@@ -13,11 +13,11 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 09/06/2026 |
+| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 14/12/2026 |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
-| Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 09/06/2026 |
-| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 09/06/2026 |
-| Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 09/06/2026 |
+| Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 14/12/2026 |
+| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 14/12/2026 |
+| Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 14/12/2026 |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
 | Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 30/05/2026 |
 | Sessions UnrealClaude | Docs/Session_UnrealClaude.md | Log continu |
@@ -28,7 +28,7 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Module / Systeme | Fichier | Statut |
 |---|---|---|
-| Decisions architecturales & Patterns | Decisions.md | Mis a jour 03/06/2026 |
+| Decisions architecturales & Patterns | Decisions.md | Mis a jour 14/12/2026 |
 | Index inputs & controles | Input_Architecture.md | Mis a jour 21/05 |
 | Radial Menu | RadialMenu_Architecture.md | Mis a jour 21/05 |
 | Magic System | Magic_System.md | POC valide |
@@ -53,6 +53,8 @@ A mettre a jour a chaque creation ou modification de document.
 | Ennemi health bar | Enemy_HealthBar_Architecture.md | Stable |
 | Ennemi weapon collision | Enemy_WeaponCollision_And_Damage.md | Stable |
 | Animation weapon | Animation_WeaponIntegration.md | Stable |
+| Pipeline art 3D (export Blender -> UE5.7) | ART_Pipeline.md | Cree 14/12/2026 (extrait du doc ART-Pipeline claude.ai) |
+| Pipeline art 3D -- suivi de mise en place (tests, decisions, journal) | ART_Pipeline_Session.md | Cree 14/12/2026 -- tenu par Claude Code |
 | Gameplay de base | BasicGameplay_Architecture.md | Stable |
 | Audio | (a creer -- AUDIO-C1SFX) | Pas commence |
 | Quetes | (a creer -- NAR-QuestSystem C4) | Pas commence |
@@ -93,6 +95,7 @@ A mettre a jour a chaque creation ou modification de document.
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
 | COMBAT-LockOnRefacto | ✅ VALIDE PIE (09/06/2026) | BPI_Lockable, HP bars hide/show, SwitchLockOnTarget corrige |
+| ART-Pipeline Phase 1 | ✅ COMPLET (14/12/2026) | T01/T03/T04 OK -- voir ART_Pipeline_Session.md |
 | ENEMY-Base | A faire | stats BP_Enemy_Base, HandleTargetDeath |
 | ENEMY-Boss1 | A faire | saut + magie placeholder C1 |
 | MAP-C1Level | A faire | geometrie BSP/kit C1 |
@@ -119,3 +122,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 02/06/2026 : SYS-EssenceMana VALIDE PIE
 - MAJ 03/06/2026 : SYS-SaveGame VALIDE PIE, SaveSystem.md mis a jour
 - MAJ 09/06/2026 : SYS-StatSystem, INFRA-BlueprintSnapshotLayer, ENEMY-DropSystem, UI-FountainMenu, COMBAT-LockOnRefacto VALIDE PIE
+- MAJ 14/12/2026 : ajout ART_Pipeline.md (conventions export Blender -> UE5.7) + ART_Pipeline_Session.md (suivi de mise en place)

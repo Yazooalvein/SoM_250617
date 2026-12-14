@@ -24,6 +24,7 @@ Il est lu aussi bien par Claude.ai (via GitHub MCP) que par l'agent UnrealClaude
   - Panel : Tools -> Claude Assistant dans l'editeur UE5.7
 - **GitHub MCP** : node.exe --use-system-ca + NODE_TLS_REJECT_UNAUTHORIZED=0
 - **Claude** : plan Pro, memoire activee
+- **Claude Code** (depuis 14/12/2026) : pilote seul le pipeline art 3D -- Blender 5.3.1 sans fenetre via blender-agent-skills 2.0.0. Voir Docs/Architecture/ART_Pipeline.md + ART_Pipeline_Session.md (suivi tenu par Claude Code)
 
 ---
 
@@ -297,6 +298,13 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - Logique metier dans BP_CorruptionComponent
 - Voir Docs/Architecture/Combat_StatusEffects.md
 
+### Pipeline art 3D -- Phase 1 COMPLETE (14/12/2026)
+- Conventions : Docs/Architecture/ART_Pipeline.md -- 1 unite Blender = 1 m, origine au sol au centre, transforms appliques, prefixes SM_/SK_/T_/M_/A_
+- Sources : Art/Source/<NomAsset>/ (concepts + scripts versionnes, .blend hors repo) -- Art/Source/Test/ = essais
+- Export : preset `unreal` + `--set mesh_smooth_type=FACE` OBLIGATOIRE
+- UCX_ seulement si la forme de collision compte, sinon collision auto Unreal
+- Suivi des tests T01-T14 : Docs/Architecture/ART_Pipeline_Session.md
+
 ### Hero 3D
 - ABP actif : ABP_Manny_Platforming (pas ABP_Unarmed)
 - Mesh : Meshy_AI_Crimson_Scarf_Adventu_0513214252_texture
@@ -352,6 +360,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - [x] ENEMY-DropSystem VALIDE PIE (06/06/2026)
 - [x] UI-FountainMenu VALIDE PIE (07/06/2026)
 - [x] COMBAT-LockOnRefacto VALIDE PIE (09/06/2026)
+- [x] ART-Pipeline Phase 1 COMPLET (14/12/2026) -- T01/T03/T04 OK, export Blender -> UE5.7 valide
 
 ## Jalon en cours
 
@@ -392,6 +401,9 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **BPI_Lockable GetLockMesh()** : eliminer Cast BP_Enemy_Base dans UpdateLockOnUIIndicator -> C2
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
+- **SM_TestCube importe dans /Game/Art/Test/** au lieu de /Game/SoM/Art/Test/SM_TestCube/ -> deplacer ou supprimer (ART-Pipeline)
+- **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
+- **Migration UE5.7.4 -> 5.8/5.9** : avant ou apres pilote Lapyn -> a trancher (ART_Pipeline_Session.md)
 
 ---
 
@@ -444,6 +456,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - GOTCHA Lock-On : HandleTargetDeath appele uniquement depuis OnLockableTargetDied, jamais depuis SelectInitialTarget
 - GOTCHA Lock-On : OnSelfUnlocked DOIT etre binde dans .then de Branch(IsValid(LockOnComp)), en serie avec OnSelfLocked -- jamais dans .else
 - GOTCHA Lock-On : SwitchLockOnTarget -- OnLockOnDeactivated AVANT Set CurrentTarget, OnLockOnActivated APRES
+- GOTCHA Export Blender : le preset `unreal` de Blender Skills ne regle pas le lissage -> toujours `--set mesh_smooth_type=FACE`
 
 ---
 
@@ -462,4 +475,4 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 
 ---
 
-*Derniere mise a jour : 09/06/2026*
+*Derniere mise a jour : 14/12/2026*

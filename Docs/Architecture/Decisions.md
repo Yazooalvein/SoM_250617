@@ -81,6 +81,30 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ---
 
+## ART PIPELINE -- conventions d'export Blender -> UE5.7 (14/12/2026)
+
+Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pipeline_Session.md.
+
+### [14/12/2026] Art/Source/Test/ -- dossier commun des essais
+**Contexte** : la convention range les sources par asset (Art/Source/<NomAsset>/) ; les essais du pipeline (cube T03/T04) n'ont pas d'asset propre.
+**Decision** : Art/Source/Test/ regroupe tous les essais du pipeline, par exception a Art/Source/<NomAsset>/.
+**Raison** : eviter un dossier par essai jetable.
+**Consequences** : tout asset reel (ex : Lapyn) a son propre dossier Art/Source/<NomAsset>/.
+
+### [14/12/2026] Collisions -- UCX_ seulement si la forme compte
+**Contexte** : la convention initiale demandait des UCX_ sur tous les static meshes.
+**Decision** : UCX_ uniquement pour les props dont la forme de collision compte ; sinon collision generee par Unreal a l'import.
+**Raison** : eviter du travail de collision sur des props ou une boite/convexe auto suffit.
+**Consequences** : decider au cas par cas lors du nettoyage Blender (etape 5 du flux).
+
+### [14/12/2026] GOTCHA -- preset unreal de Blender Skills sans lissage
+**Contexte** : export T03 de SM_TestCube -- le preset `unreal` d'export_asset (blender-agent-skills 2.0.0) ne regle pas mesh_smooth_type ; le defaut Blender (OFF) n'exporte pas de smoothing groups.
+**Decision** : toujours exporter avec `--set mesh_smooth_type=FACE`.
+**Raison** : convention "smoothing par face" et avertissement "no smoothing groups" a l'import UE.
+**Consequences** : verifier la presence de LayerElementSmoothing dans le FBX exporte.
+
+---
+
 ## LOCK-ON -- BPI_Lockable (08/06/2026)
 
 ### [08/06/2026] BPI_Lockable -- interface de ciblage universelle

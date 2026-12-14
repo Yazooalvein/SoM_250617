@@ -5,6 +5,36 @@ Suivi precis de toutes les evolutions majeures du projet.
 
 ## Entrees
 
+### 14/12/2026 -- ART-Pipeline Phase 1 (orchestrateur + Blender) -- COMPLET
+
+#### Bascule pipeline art vers Claude Code -- COMPLET
+- Pipeline art 3D pilote desormais par Claude Code seul ; claude.ai reserve aux revues, archi et veille
+- Docs/Architecture/ART_Pipeline.md : conventions export Blender -> UE5.7 (extrait du doc ART-Pipeline claude.ai)
+- Docs/Architecture/ART_Pipeline_Session.md : suivi de mise en place (tests T01-T14, decisions, questions, journal), tenu par Claude Code
+- Outils : Claude Code + Blender 5.3.1 pilote sans fenetre par blender-agent-skills 2.0.0 (preset export `unreal`)
+
+#### Tests Phase 1 -- T01, T03, T04 OK (T02 optionnel)
+- T01 : Claude Code lit CLAUDE.md + Journal et resume jalons C1 / dettes
+- T03 : SM_TestCube (1 m) cree, transforms appliques, exporte en FBX -> Art/Source/Test/SM_TestCube.fbx (+ scripts make_cube.py, pivot_floor.py)
+- T04 : import Interchange dans UE, aucun avertissement, 100 x 100 x 100 cm, 12 tris / 24 verts, ombrage plat, collision boite auto, pose au sol
+- Bug resolu : pivot au centre geometrique (cube de -50 a +50 cm en Z) -- cause : pivot par defaut Blender -- fix : geometrie decalee pour origine au sol, au centre en X/Y
+- Bug resolu : FBX sans smoothing groups -- cause : le preset `unreal` de Blender Skills ne regle pas mesh_smooth_type (defaut OFF) -- fix : export avec `--set mesh_smooth_type=FACE`
+
+#### Conventions ajoutees (Decisions.md, section ART PIPELINE)
+- Art/Source/Test/ = dossier commun des essais du pipeline (exception a Art/Source/<NomAsset>/)
+- UCX_ seulement pour les props dont la forme compte ; sinon collision generee par Unreal
+- GOTCHA : toujours forcer mesh_smooth_type=FACE avec le preset `unreal`
+
+#### Dettes restantes
+- SM_TestCube importe dans /Game/Art/Test/ au lieu de /Game/SoM/Art/Test/SM_TestCube/ -> a deplacer (ou supprimer, asset de test)
+- Docs/Registry/ : versionner ou ajouter au .gitignore -> a trancher
+- Migration UE5.7.4 -> 5.8 / 5.9 : avant ou apres le pilote Lapyn -> a trancher (voir ART_Pipeline_Session.md)
+
+#### Etat final
+Phase 1 du pipeline art terminee : export Blender -> UE5.7 conforme aux conventions et verifie a l'import. Prochaine etape : Phase 2 (ComfyUI + TRELLIS.2, tests T05-T08).
+
+---
+
 ### 09/06/2026 -- COMBAT-LockOnRefacto -- VALIDE PIE
 
 #### BP_CombatLockOnComponent + BP_Enemy_Base -- lock-on PIE complet
