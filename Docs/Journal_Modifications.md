@@ -5,6 +5,38 @@ Suivi precis de toutes les evolutions majeures du projet.
 
 ## Entrees
 
+### 14/12/2026 -- ART-Pipeline Phase 2 (generation locale TRELLIS.2) -- COMPLET
+
+#### ComfyUI + TRELLIS.2 -- COMPLET
+- ComfyUI portable v0.48.0 (build NVIDIA) installe dans C:\AI\ComfyUI\ : Python 3.13.14 embarque, PyTorch 2.14.1+cu130
+- Pilote NVIDIA garde en 616.56 (CUDA 13.4, suffisant) ; 621.47 ecarte (ecritures SSD non voulues signalees)
+- TRELLIS.2 natif dans ComfyUI (pas de node communautaire ni de wheel compilee) ; modeles int8 + 2 VAE + DINOv3 vit_l + BiRefNet (8,5 Go, SHA-256 verifies)
+- Workflow TRELLIS.2 seul derive du template officiel (Pixal3D et MoGe retires) + prompt API 12 Go + scripts dans Art/Pipeline/ComfyUI/
+
+#### Tests Phase 2 -- T05 a T08 OK
+- T05 : workflow charge, 40 types de nodes presents, 5 modeles detectes (verifie via l'API)
+- T06 : hache du template generee sans erreur memoire -- 76,5 s, pic VRAM 11,1 Go (upsample 1024, texture 2048) ; 699 746 tris, 3 textures, UV
+- T07 : run_prompt.py autonome (demarre ComfyUI, genere, copie le .glb dans Art/Source/Test/, arrete le serveur) -- 64,5 s
+- T08 : controle VRAM libre avant generation (seuil 9,5 Go, liste UE/Blender/Ollama a fermer) ; refus et cas nominal testes
+- Bug resolu : Save3DAdvanced/Preview3DAdvanced bloquent l'execution sans interface -- cause : viewport_state fourni par le navigateur -- fix : remplaces par SaveGLB dans le prompt API
+- Bug resolu : prompt rejete (ImageCropToMask, RemeshMesh) -- cause : convertisseur UI -> API ignorait les widgets COLOR et COMFY_DYNAMICCOMBO_V3 -- fix : gestion des deux types (sous-parametres `sign_mode.fill`)
+
+#### Decisions (Decisions.md + ART_Pipeline_Session.md)
+- ComfyUI en version portable (pilotage par script, environnement fige)
+- Pixal3D ecarte : acces bloque dans l'UE par Tencent sur Hugging Face (meme motif que Hunyuan3D)
+- Workflows et scripts ComfyUI versionnes dans Art/Pipeline/ComfyUI/
+- .glb generes hors git pendant le pilote (`*.glb` dans .gitignore)
+
+#### Dettes restantes
+- Maillage TRELLIS.2 a ~700K tris : reduction au budget (prop 500-3 000, mob 5-10K) a faire dans Blender -> T10
+- Orientation des .glb generes a recaler dans Blender -> T10
+- Marge VRAM faible (pic 10,6-11,4 Go / 12) : UE, Blender et Ollama fermes pendant une generation
+
+#### Etat final
+Phase 2 du pipeline art terminee : generation image -> 3D locale et pilotee par Claude Code. Prochaine etape : Phase 3, pilote Lapyn (T09-T12), en attente de l'image de concept.
+
+---
+
 ### 14/12/2026 -- ART-Pipeline Phase 1 (orchestrateur + Blender) -- COMPLET
 
 #### Bascule pipeline art vers Claude Code -- COMPLET

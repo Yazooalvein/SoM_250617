@@ -1,10 +1,11 @@
-# Usage : python run_prompt.py <prompt_api.json> [--prefix NOM] [--seed N] [--image FICHIER] [--copy-to DOSSIER] [--start-server]
+# Usage : python run_prompt.py <prompt_api.json> [--prefix NOM] [--seed N] [--image FICHIER] [--copy-to DOSSIER] [--start-server] [--min-free-vram MiB]
 # Soumet un prompt API au serveur ComfyUI local (127.0.0.1:8188), attend la fin, affiche duree, pic VRAM et sorties.
 #   --prefix      renomme les sorties SaveGLB : 3d/<NOM>_1_structure, _2_painted, _3_final
 #   --seed        fixe la graine des KSampler (sinon celle du prompt)
 #   --image       image d'entree, deja presente dans ComfyUI/input/
 #   --copy-to     copie le .glb final dans ce dossier (ex : Art/Source/Test)
 #   --start-server demarre ComfyUI s'il ne repond pas, et l'arrete a la fin (libere la VRAM)
+#   --min-free-vram refuse de lancer si la VRAM libre est sous ce seuil (defaut 9728 MiB), liste UE/Blender/Ollama a fermer
 import argparse, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
 
 COMFY_ROOT = r"C:\AI\ComfyUI"
@@ -29,6 +30,41 @@ def vram_used():
     return int(out.decode().strip())
 
 
+def vram_free():
+    out = subprocess.check_output(["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"])
+    return int(out.decode().strip())
+
+
+def gpu_occupants():
+    """Gros occupants connus de la VRAM : UE5, Blender, modeles Ollama charges."""
+    found = []
+    try:
+        tl = subprocess.check_output(["tasklist", "/FO", "CSV", "/NH"]).decode(errors="ignore").lower()
+        for exe, label in (("unrealeditor.exe", "Unreal Editor"), ("blender.exe", "Blender")):
+            if '"' + exe + '"' in tl:
+                found.append(label)
+    except Exception:
+        pass
+    try:
+        ps = subprocess.check_output(["ollama", "ps"], stderr=subprocess.DEVNULL).decode(errors="ignore").splitlines()[1:]
+        for line in ps:
+            if line.strip():
+                found.append("Ollama : " + line.split()[0] + " (ollama stop " + line.split()[0] + ")")
+    except Exception:
+        pass
+    return found
+
+
+def check_vram(min_free_mib):
+    free = vram_free()
+    occ = gpu_occupants()
+    print("vram_libre_MiB", free, "seuil_MiB", min_free_mib, "occupants", occ or "aucun", flush=True)
+    if free < min_free_mib:
+        print("REFUS : VRAM libre insuffisante (%d < %d MiB). Fermer : %s"
+              % (free, min_free_mib, ", ".join(occ) if occ else "les applications qui utilisent le GPU"), flush=True)
+        sys.exit(3)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("prompt")
@@ -37,6 +73,8 @@ def main():
     ap.add_argument("--image")
     ap.add_argument("--copy-to")
     ap.add_argument("--start-server", action="store_true")
+    ap.add_argument("--min-free-vram", type=int, default=9728,
+                    help="VRAM libre minimale en MiB avant generation (defaut 9728 = 9,5 Go ; pic TRELLIS.2 mesure 8,2-9,2 Go)")
     a = ap.parse_args()
 
     data = json.load(open(a.prompt, encoding="utf-8"))
@@ -55,7 +93,11 @@ def main():
                 n["inputs"]["image"] = a.image
 
     proc = None
-    if not server_up():
+    already_up = server_up()
+    if not already_up:
+        # T08 : controle avant de charger quoi que ce soit sur le GPU
+        check_vram(a.min_free_vram)
+    if not already_up:
         if not a.start_server:
             sys.exit("Serveur ComfyUI injoignable (relancer avec --start-server)")
         log = open(os.path.join(os.path.dirname(COMFY_ROOT), "comfyui_run_prompt.log"), "w", encoding="utf-8")

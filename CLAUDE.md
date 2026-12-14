@@ -24,7 +24,7 @@ Il est lu aussi bien par Claude.ai (via GitHub MCP) que par l'agent UnrealClaude
   - Panel : Tools -> Claude Assistant dans l'editeur UE5.7
 - **GitHub MCP** : node.exe --use-system-ca + NODE_TLS_REJECT_UNAUTHORIZED=0
 - **Claude** : plan Pro, memoire activee
-- **Claude Code** (depuis 14/12/2026) : pilote seul le pipeline art 3D -- Blender 5.3.1 sans fenetre via blender-agent-skills 2.0.0. Voir Docs/Architecture/ART_Pipeline.md + ART_Pipeline_Session.md (suivi tenu par Claude Code)
+- **Claude Code** (depuis 14/12/2026) : pilote seul le pipeline art 3D -- Blender 5.3.1 sans fenetre via blender-agent-skills 2.0.0, ComfyUI portable + TRELLIS.2 dans C:\AI\ComfyUI\. Voir Docs/Architecture/ART_Pipeline.md + ART_Pipeline_Session.md (suivi tenu par Claude Code)
 
 ---
 
@@ -298,12 +298,16 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - Logique metier dans BP_CorruptionComponent
 - Voir Docs/Architecture/Combat_StatusEffects.md
 
-### Pipeline art 3D -- Phase 1 COMPLETE (14/12/2026)
+### Pipeline art 3D -- Phases 1 et 2 COMPLETES (14/12/2026)
 - Conventions : Docs/Architecture/ART_Pipeline.md -- 1 unite Blender = 1 m, origine au sol au centre, transforms appliques, prefixes SM_/SK_/T_/M_/A_
 - Sources : Art/Source/<NomAsset>/ (concepts + scripts versionnes, .blend hors repo) -- Art/Source/Test/ = essais
 - Dossiers UE : /Game/Art/<Categorie>/<NomAsset>/ (PAS de /Game/SoM/) -- essais dans /Game/Art/Test/, hors repo
 - Export : preset `unreal` + `--set mesh_smooth_type=FACE` OBLIGATOIRE
 - UCX_ seulement si la forme de collision compte, sinon collision auto Unreal
+- Generation : ComfyUI portable v0.48.0 + TRELLIS.2 natif (int8) dans C:\AI\ComfyUI\ ; Pixal3D ECARTE (bloque UE)
+- Lancement : `python Art/Pipeline/ComfyUI/run_prompt.py Art/Pipeline/ComfyUI/SoM_TRELLIS2_api_12GB.json --start-server --prefix X --image Y --copy-to Art/Source/<NomAsset>` (python embarque de ComfyUI)
+- VRAM : run_prompt.py refuse sous 9,5 Go libres ; fermer UE, Blender, Ollama avant de generer
+- .glb et .blend hors git pendant le pilote
 - Suivi des tests T01-T14 : Docs/Architecture/ART_Pipeline_Session.md
 
 ### Hero 3D
@@ -362,6 +366,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - [x] UI-FountainMenu VALIDE PIE (07/06/2026)
 - [x] COMBAT-LockOnRefacto VALIDE PIE (09/06/2026)
 - [x] ART-Pipeline Phase 1 COMPLET (14/12/2026) -- T01/T03/T04 OK, export Blender -> UE5.7 valide
+- [x] ART-Pipeline Phase 2 COMPLET (14/12/2026) -- T05 a T08 OK, generation TRELLIS.2 locale pilotee par Claude Code
 
 ## Jalon en cours
 
@@ -404,6 +409,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
 - **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
 - **Migration UE5.7.4 -> 5.8/5.9** : avant ou apres pilote Lapyn -> a trancher (ART_Pipeline_Session.md)
+- **Meshes TRELLIS.2 ~700K tris** : decimation au budget + orientation a recaler dans Blender -> ART-Pipeline T10
 
 ---
 
@@ -457,6 +463,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - GOTCHA Lock-On : OnSelfUnlocked DOIT etre binde dans .then de Branch(IsValid(LockOnComp)), en serie avec OnSelfLocked -- jamais dans .else
 - GOTCHA Lock-On : SwitchLockOnTarget -- OnLockOnDeactivated AVANT Set CurrentTarget, OnLockOnActivated APRES
 - GOTCHA Export Blender : le preset `unreal` de Blender Skills ne regle pas le lissage -> toujours `--set mesh_smooth_type=FACE`
+- GOTCHA ComfyUI sans interface : Save3DAdvanced/Preview3DAdvanced exigent le navigateur -> SaveGLB ; widgets COMFY_DYNAMICCOMBO_V3 passes en `nom.sousparam` dans le prompt API
 
 ---
 

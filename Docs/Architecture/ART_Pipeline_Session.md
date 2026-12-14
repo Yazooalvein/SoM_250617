@@ -53,7 +53,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 | T05 | 2 | ComfyUI charge le workflow TRELLIS.2 seul | Aucun nœud ni modèle manquant | OK (14/12/2026) |
 | T06 | 2 | Génération d'un prop simple depuis une image | .glb sans erreur mémoire ; temps et pic de VRAM notés | OK (14/12/2026) — 76,5 s, pic 11,1 Go |
 | T07 | 2 | Claude lance une génération seul via l'API de ComfyUI | .glb récupéré dans `Art/Source/` | OK (14/12/2026) |
-| T08 | 2 | Claude vérifie la VRAM libre (`nvidia-smi`) avant de générer | Génération lancée seulement VRAM libre | À faire |
+| T08 | 2 | Claude vérifie la VRAM libre (`nvidia-smi`) avant de générer | Génération lancée seulement VRAM libre | OK (14/12/2026) |
 | T09 | 3 | Génération de Lapyn depuis son concept [Nico] | Silhouette validée par Nico | À faire |
 | T10 | 3 | Nettoyage Blender : échelle, origine, décimation, PBR | 10 000 triangles au plus, matériaux PBR assignés | À faire |
 | T11 | 3 | Rig (SkinTokens ou AccuRIG) puis vérification dans Blender | Os nommés proprement, aucun os racine parasite ; pic de VRAM noté | À faire |
@@ -107,6 +107,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Étape | Résultat |
 | --- | --- | --- |
+| 14/12/2026 | T08 — fin de phase 2 | OK : `run_prompt.py` vérifie la VRAM libre (`nvidia-smi`) avant de démarrer ComfyUI ; seuil par défaut 9 728 MiB (9,5 Go, pic TRELLIS.2 mesuré 8,2 à 9,2 Go), option `--min-free-vram` ; liste les occupants à fermer (UE, Blender, modèles Ollama chargés). Refus testé : seuil impossible → code 3, serveur non démarré ; Blender sans fenêtre détecté → « Fermer : Blender ». Cas nominal : 10 133 MiB libres ≥ seuil → génération OK, 74,4 s, pic 10,6 Go, serveur arrêté. Phase 2 terminée (T05 à T08). Commit de fin de phase 2 préparé (Journal, CLAUDE.md, Roadmap, index) |
 | 14/12/2026 | .glb hors git | `*.glb` ajouté au `.gitignore` (aucun .glb suivi auparavant) ; convention ajoutée à ART_Pipeline.md. Non commité |
 | 14/12/2026 | T07 | OK : `run_prompt.py` étendu (--start-server, --prefix, --seed, --image, --copy-to) ; Claude démarre ComfyUI, génère (graine 7), copie le .glb final dans `Art/Source/Test/SoM_T07_axe.glb` (39 Mo) et arrête le serveur. 64,5 s, pic VRAM 11,2 Go (base 2,2 Go). Vérifié dans Blender : 699 794 tris, 3 textures, UV, aucune erreur. .glb non commité |
 | 14/12/2026 | Rangement après T06 | `Art/Pipeline/ComfyUI/` créé : workflow UI TRELLIS.2 seul, prompt API 12 Go (SaveGLB, upsample 1024, texture 2048), `make_trellis_only.py`, `ui_to_api.py`, `run_prompt.py`. Convention ajoutée à ART_Pipeline.md et Decisions.md. Archive ComfyUI (2 Go) supprimée de `C:\AI\_downloads\`. Non commité |
