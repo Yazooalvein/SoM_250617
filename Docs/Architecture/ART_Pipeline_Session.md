@@ -65,6 +65,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Décision |
 | --- | --- |
+| 14/12/2026 | Dossiers UE : `/Game/Art/<Catégorie>/<NomAsset>/`, pas de `/Game/SoM/` ; essais dans `/Game/Art/Test/`, .uasset de test hors repo |
 | 14/12/2026 | `Art/Source/Test/` = dossier commun des essais du pipeline (exception à `Art/Source/<NomAsset>/`) |
 | 14/12/2026 | `UCX_` seulement pour les props dont la forme compte ; sinon collision générée par Unreal |
 | 14/12/2026 | Nico travaille désormais avec Claude Code seul ; le chat claude.ai sert aux revues, à l'architecture et à la veille |
@@ -99,6 +100,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Étape | Résultat |
 | --- | --- | --- |
+| 14/12/2026 | Commit, push et correction des dossiers UE | Commit 9f59d0a pushé (docs phase 1 + Art/Source/Test). Écart T04 levé : `/Game/Art/Test/` est le bon chemin, convention corrigée (pas de `/Game/SoM/`). Cube retiré de NewMap ; SM_TestCube.uasset gardé hors du repo. Correction non commitée |
 | 14/12/2026 | T04 — fin de phase 1 | T04 OK : SM_TestCube importé par Interchange, aucun avertissement, 100 × 100 × 100, 12 triangles / 24 vertices, ombrage plat, collision boîte, posé au sol (snap End sans déplacement). Écart : importé dans `/Game/Art/Test/` au lieu de `/Game/SoM/Art/Test/SM_TestCube/`. Phase 1 terminée (T02 optionnel) |
 | 14/12/2026 | Conventions et suivi | ART_Pipeline.md complété (dossier Test, règle UCX_, lissage FACE forcé) ; 3 décisions consignées dans Decisions.md ; ART_Pipeline_Session.md ajouté à l'index. T04 lancé par Nico. Non commité |
 | 14/12/2026 | Bascule vers Claude Code | Doc de session déplacé dans le repo ; som-commit-protocol adapté aux commits git locaux |

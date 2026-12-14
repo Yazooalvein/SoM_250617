@@ -24,9 +24,9 @@ Suivi precis de toutes les evolutions majeures du projet.
 - Art/Source/Test/ = dossier commun des essais du pipeline (exception a Art/Source/<NomAsset>/)
 - UCX_ seulement pour les props dont la forme compte ; sinon collision generee par Unreal
 - GOTCHA : toujours forcer mesh_smooth_type=FACE avec le preset `unreal`
+- Dossiers UE : /Game/Art/<Categorie>/<NomAsset>/ (pas de /Game/SoM/) ; essais dans /Game/Art/Test/, .uasset de test hors repo
 
 #### Dettes restantes
-- SM_TestCube importe dans /Game/Art/Test/ au lieu de /Game/SoM/Art/Test/SM_TestCube/ -> a deplacer (ou supprimer, asset de test)
 - Docs/Registry/ : versionner ou ajouter au .gitignore -> a trancher
 - Migration UE5.7.4 -> 5.8 / 5.9 : avant ou apres le pilote Lapyn -> a trancher (voir ART_Pipeline_Session.md)
 

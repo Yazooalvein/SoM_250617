@@ -91,6 +91,12 @@ Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pip
 **Raison** : eviter un dossier par essai jetable.
 **Consequences** : tout asset reel (ex : Lapyn) a son propre dossier Art/Source/<NomAsset>/.
 
+### [14/12/2026] Dossiers UE -- /Game/Art/, sans dossier SoM
+**Contexte** : la convention initiale (doc ART-Pipeline claude.ai) placait les assets dans /Game/SoM/Art/ ; le Content du projet n'a pas de dossier SoM a la racine.
+**Decision** : assets art dans /Game/Art/<Categorie>/<NomAsset>/ ; essais du pipeline dans /Game/Art/Test/.
+**Raison** : suivre la structure existante du Content, pas de dossier racine supplementaire.
+**Consequences** : SM_TestCube reste dans /Game/Art/Test/ ; son .uasset reste hors du repo (asset de test).
+
 ### [14/12/2026] Collisions -- UCX_ seulement si la forme compte
 **Contexte** : la convention initiale demandait des UCX_ sur tous les static meshes.
 **Decision** : UCX_ uniquement pour les props dont la forme de collision compte ; sinon collision generee par Unreal a l'import.

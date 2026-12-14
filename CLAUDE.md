@@ -301,6 +301,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 ### Pipeline art 3D -- Phase 1 COMPLETE (14/12/2026)
 - Conventions : Docs/Architecture/ART_Pipeline.md -- 1 unite Blender = 1 m, origine au sol au centre, transforms appliques, prefixes SM_/SK_/T_/M_/A_
 - Sources : Art/Source/<NomAsset>/ (concepts + scripts versionnes, .blend hors repo) -- Art/Source/Test/ = essais
+- Dossiers UE : /Game/Art/<Categorie>/<NomAsset>/ (PAS de /Game/SoM/) -- essais dans /Game/Art/Test/, hors repo
 - Export : preset `unreal` + `--set mesh_smooth_type=FACE` OBLIGATOIRE
 - UCX_ seulement si la forme de collision compte, sinon collision auto Unreal
 - Suivi des tests T01-T14 : Docs/Architecture/ART_Pipeline_Session.md
@@ -401,7 +402,6 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **BPI_Lockable GetLockMesh()** : eliminer Cast BP_Enemy_Base dans UpdateLockOnUIIndicator -> C2
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
-- **SM_TestCube importe dans /Game/Art/Test/** au lieu de /Game/SoM/Art/Test/SM_TestCube/ -> deplacer ou supprimer (ART-Pipeline)
 - **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
 - **Migration UE5.7.4 -> 5.8/5.9** : avant ou apres pilote Lapyn -> a trancher (ART_Pipeline_Session.md)
 

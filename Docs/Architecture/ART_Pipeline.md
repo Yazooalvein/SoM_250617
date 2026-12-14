@@ -20,9 +20,9 @@ Rappel : les assets IA sont des placeholders de prototype. Un éventuel produit 
 | Lissage | Smoothing exporté par face, pour éviter les avertissements d'import |
 | Collisions | Meshes de collision préfixés `UCX_` pour les props dont la forme compte ; sinon, collision générée par Unreal |
 | Nommage | `SM_` static mesh · `SK_` skeletal mesh · `T_` texture · `M_` matériau · `A_` animation |
-| Dossiers UE | `/Game/SoM/Art/<Catégorie>/<NomAsset>/` |
+| Dossiers UE | `/Game/Art/<Catégorie>/<NomAsset>/` (pas de dossier `SoM` à la racine du Content) |
 | Sources | Images de concept et scripts dans `Art/Source/<NomAsset>/`, versionnés ; les .blend restent hors du repo pendant le pilote |
-| Essais du pipeline | `Art/Source/Test/` est le dossier commun des essais (exception à `Art/Source/<NomAsset>/`) |
+| Essais du pipeline | `Art/Source/Test/` est le dossier commun des essais (exception à `Art/Source/<NomAsset>/`) ; côté UE : `/Game/Art/Test/`. Les assets de test restent hors du repo |
 
 ## Budgets de départ (à ajuster après Lapyn)
 
