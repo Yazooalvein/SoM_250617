@@ -52,7 +52,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 | T04 | 1 | Import du cube dans UE5.7 [Nico] | Cube de 100 cm, posé au sol, sans avertissement | OK (14/12/2026) |
 | T05 | 2 | ComfyUI charge le workflow TRELLIS.2 seul | Aucun nœud ni modèle manquant | OK (14/12/2026) |
 | T06 | 2 | Génération d'un prop simple depuis une image | .glb sans erreur mémoire ; temps et pic de VRAM notés | OK (14/12/2026) — 76,5 s, pic 11,1 Go |
-| T07 | 2 | Claude lance une génération seul via l'API de ComfyUI | .glb récupéré dans `Art/Source/` | À faire |
+| T07 | 2 | Claude lance une génération seul via l'API de ComfyUI | .glb récupéré dans `Art/Source/` | OK (14/12/2026) |
 | T08 | 2 | Claude vérifie la VRAM libre (`nvidia-smi`) avant de générer | Génération lancée seulement VRAM libre | À faire |
 | T09 | 3 | Génération de Lapyn depuis son concept [Nico] | Silhouette validée par Nico | À faire |
 | T10 | 3 | Nettoyage Blender : échelle, origine, décimation, PBR | 10 000 triangles au plus, matériaux PBR assignés | À faire |
@@ -65,6 +65,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Décision |
 | --- | --- |
+| 14/12/2026 | `.glb` générés hors git pendant le pilote (`*.glb` dans `.gitignore`), comme les .blend ; Git LFS tranché après Lapyn |
 | 14/12/2026 | Workflows et scripts ComfyUI versionnés dans `Art/Pipeline/ComfyUI/` ; modèles et sorties restent dans `C:\AI\ComfyUI\` |
 | 14/12/2026 | Pixal3D écarté (accès bloqué dans l'UE par Tencent, même motif que Hunyuan3D) ; workflow TRELLIS.2 seul, modèle int8 uniquement, DINOv3 `vit_l` pris dans le dépôt TRELLIS.2. À rouvrir seulement si T09 déçoit |
 | 14/12/2026 | ComfyUI en version portable (build NVIDIA), dans `C:\AI\ComfyUI\` : pilotable par script, environnement Python figé, pas de mise à jour automatique |
@@ -84,6 +85,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 - [x] ComfyUI en version portable ou Desktop ? → Portable (décision du 14/12/2026)
 - [x] TRELLIS.2 tient-il dans 12 Go en int8 ? → Oui, avec upsample 1024 et texture 2048 : pic de 11,1 Go dont ~3,2 Go pris par le bureau (T06). Marge faible : UE, Ollama et Blender GUI fermés pendant une génération
 - [x] Pixal3D : licence MIT, mais la page Hugging Face de TencentARC bloque l'UE (`extra_gated_eu_disallowed`) → écarté (décision du 14/12/2026)
+- [x] Les .glb générés (≈ 40 Mo, sans LFS) vont-ils dans git ? → Non pendant le pilote : `*.glb` dans `.gitignore` (décision du 14/12/2026)
 - [ ] Retenir SkinTokens pour le rig automatique (successeur d'UniRig, MIT, environ 14 Go de poids) ?
 - [ ] T02 encore utile ? Blender Skills suffit pour les exports ; un connecteur MCP ne servirait qu'à travailler dans une session Blender ouverte.
 - [ ] Migration du projet (5.7.4) vers UE5.8 (installé le 14/12/2026) ou UE5.9 (sorti le 10/12/2026, Unreal MCP et Unreal Assistant intégrés) : avant ou après le pilote Lapyn ? Compatibilité du plugin UnrealClaude 1.4.5 à vérifier ; sauvegarde du projet sur D: avant toute migration.
@@ -105,6 +107,8 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Étape | Résultat |
 | --- | --- | --- |
+| 14/12/2026 | .glb hors git | `*.glb` ajouté au `.gitignore` (aucun .glb suivi auparavant) ; convention ajoutée à ART_Pipeline.md. Non commité |
+| 14/12/2026 | T07 | OK : `run_prompt.py` étendu (--start-server, --prefix, --seed, --image, --copy-to) ; Claude démarre ComfyUI, génère (graine 7), copie le .glb final dans `Art/Source/Test/SoM_T07_axe.glb` (39 Mo) et arrête le serveur. 64,5 s, pic VRAM 11,2 Go (base 2,2 Go). Vérifié dans Blender : 699 794 tris, 3 textures, UV, aucune erreur. .glb non commité |
 | 14/12/2026 | Rangement après T06 | `Art/Pipeline/ComfyUI/` créé : workflow UI TRELLIS.2 seul, prompt API 12 Go (SaveGLB, upsample 1024, texture 2048), `make_trellis_only.py`, `ui_to_api.py`, `run_prompt.py`. Convention ajoutée à ART_Pipeline.md et Decisions.md. Archive ComfyUI (2 Go) supprimée de `C:\AI\_downloads\`. Non commité |
 | 14/12/2026 | T06 | OK : hache viking du template, sans interface via l'API. Réglages 12 Go : upsample 1536 → 1024, texture 4096 → 2048. 76,5 s, pic VRAM 11,1 Go (base bureau 3,2 Go), aucune erreur mémoire. Sorties dans `C:\AI\ComfyUI\ComfyUI\output\3d\` : structure (4 264 tris), peint, final (699 746 tris, 3 textures, UV, ~1 m). Rendu Blender conforme au concept ; yeux émissifs perdus, runes simplifiées, orientation à recaler. Notes : Save3DAdvanced/Preview3DAdvanced exigent le navigateur → remplacés par SaveGLB ; convertisseur UI → API à gérer COLOR et COMFY_DYNAMICCOMBO_V3 (`sign_mode.fill`) |
 | 14/12/2026 | T05 | OK : workflow `SoM_TRELLIS2_image_to_model.json` (dérivé du template officiel, Pixal3D et MoGe retirés, DINOv3 `vit_l`) dans `C:\AI\ComfyUI\ComfyUI\user\default\workflows\`. Vérifié via l'API du serveur : 40 types de nodes tous présents, 5 modèles détectés, aucune erreur au démarrage. Modèles TRELLIS.2 téléchargés (int8, 2 VAE, DINOv3 vit_l, BiRefNet ; 8,5 Go), SHA-256 vérifiés |

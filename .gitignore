@@ -12,3 +12,5 @@ Saved
 *.suo
 *.xcodeproj
 *.xcworkspace
+# ART-Pipeline : modeles generes (.glb) hors git pendant le pilote (decision 14/12/2026, LFS tranche apres Lapyn)
+*.glb
