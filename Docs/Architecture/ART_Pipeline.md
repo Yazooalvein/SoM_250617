@@ -22,6 +22,7 @@ Rappel : les assets IA sont des placeholders de prototype. Un éventuel produit 
 | Nommage | `SM_` static mesh · `SK_` skeletal mesh · `T_` texture · `M_` matériau · `A_` animation |
 | Dossiers UE | `/Game/Art/<Catégorie>/<NomAsset>/` (pas de dossier `SoM` à la racine du Content) |
 | Sources | Images de concept et scripts dans `Art/Source/<NomAsset>/`, versionnés ; les .blend restent hors du repo pendant le pilote |
+| Outils du pipeline | Workflows et scripts ComfyUI dans `Art/Pipeline/ComfyUI/`, versionnés (workflow UI, prompt API, scripts de conversion et de lancement) ; les modèles et les sorties restent dans `C:\AI\ComfyUI\` |
 | Essais du pipeline | `Art/Source/Test/` est le dossier commun des essais (exception à `Art/Source/<NomAsset>/`) ; côté UE : `/Game/Art/Test/`. Les assets de test restent hors du repo |
 
 ## Budgets de départ (à ajuster après Lapyn)

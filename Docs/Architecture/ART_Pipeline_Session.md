@@ -30,8 +30,8 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 - [x] Claude Code installé (`C:\Users\nmarc\.local\bin\claude.exe`) et connecté au compte Pro
 - [x] grill-me (mattpocock-skills) et Blender Skills (blender-agent-skills 2.0.0) installés
 - [ ] `C:\Users\nmarc\.local\bin` ajouté au PATH
-- [ ] Pilote NVIDIA à jour pour la RTX 3080 Ti
-- [ ] 7-Zip installé
+- [x] Pilote NVIDIA : 616.56 conservé (CUDA 13.4, suffisant pour ComfyUI cu130+) ; 621.47 non installé (écritures SSD non voulues signalées)
+- [x] 7-Zip installé
 - [ ] Image de concept de Lapyn prête, fond uni de préférence
 - [ ] Sauvegarde du projet UE5.7 avant le premier import scripté
 
@@ -50,8 +50,8 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 | T02 | 1 | Connecteur MCP Blender enregistré | `claude mcp list` affiche blender | Optionnel (voir questions) |
 | T03 | 1 | Claude crée un cube de 1 m dans Blender et l'exporte en FBX | FBX dans `Art/Source/Test/` | OK (14/12/2026) |
 | T04 | 1 | Import du cube dans UE5.7 [Nico] | Cube de 100 cm, posé au sol, sans avertissement | OK (14/12/2026) |
-| T05 | 2 | ComfyUI charge le workflow Pixal3D & TRELLIS.2 | Aucun nœud ni modèle manquant | À faire |
-| T06 | 2 | Génération d'un prop simple depuis une image | .glb sans erreur mémoire ; temps et pic de VRAM notés | À faire |
+| T05 | 2 | ComfyUI charge le workflow TRELLIS.2 seul | Aucun nœud ni modèle manquant | OK (14/12/2026) |
+| T06 | 2 | Génération d'un prop simple depuis une image | .glb sans erreur mémoire ; temps et pic de VRAM notés | OK (14/12/2026) — 76,5 s, pic 11,1 Go |
 | T07 | 2 | Claude lance une génération seul via l'API de ComfyUI | .glb récupéré dans `Art/Source/` | À faire |
 | T08 | 2 | Claude vérifie la VRAM libre (`nvidia-smi`) avant de générer | Génération lancée seulement VRAM libre | À faire |
 | T09 | 3 | Génération de Lapyn depuis son concept [Nico] | Silhouette validée par Nico | À faire |
@@ -65,6 +65,10 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Décision |
 | --- | --- |
+| 14/12/2026 | Workflows et scripts ComfyUI versionnés dans `Art/Pipeline/ComfyUI/` ; modèles et sorties restent dans `C:\AI\ComfyUI\` |
+| 14/12/2026 | Pixal3D écarté (accès bloqué dans l'UE par Tencent, même motif que Hunyuan3D) ; workflow TRELLIS.2 seul, modèle int8 uniquement, DINOv3 `vit_l` pris dans le dépôt TRELLIS.2. À rouvrir seulement si T09 déçoit |
+| 14/12/2026 | ComfyUI en version portable (build NVIDIA), dans `C:\AI\ComfyUI\` : pilotable par script, environnement Python figé, pas de mise à jour automatique |
+| 14/12/2026 | Pilote NVIDIA gardé en 616.56 ; 621.47 écarté pour le moment (écritures SSD non voulues signalées) |
 | 14/12/2026 | Dossiers UE : `/Game/Art/<Catégorie>/<NomAsset>/`, pas de `/Game/SoM/` ; essais dans `/Game/Art/Test/`, .uasset de test hors repo |
 | 14/12/2026 | `Art/Source/Test/` = dossier commun des essais du pipeline (exception à `Art/Source/<NomAsset>/`) |
 | 14/12/2026 | `UCX_` seulement pour les props dont la forme compte ; sinon collision générée par Unreal |
@@ -77,8 +81,9 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 ## Questions ouvertes
 
-- [ ] ComfyUI en version portable ou Desktop ? La portable se pilote plus facilement par script.
-- [ ] TRELLIS.2 tient-il dans 12 Go en int8 ? Estimé à environ 5 Go, mais 24 Go annoncés en pleine précision. T06 tranche.
+- [x] ComfyUI en version portable ou Desktop ? → Portable (décision du 14/12/2026)
+- [x] TRELLIS.2 tient-il dans 12 Go en int8 ? → Oui, avec upsample 1024 et texture 2048 : pic de 11,1 Go dont ~3,2 Go pris par le bureau (T06). Marge faible : UE, Ollama et Blender GUI fermés pendant une génération
+- [x] Pixal3D : licence MIT, mais la page Hugging Face de TencentARC bloque l'UE (`extra_gated_eu_disallowed`) → écarté (décision du 14/12/2026)
 - [ ] Retenir SkinTokens pour le rig automatique (successeur d'UniRig, MIT, environ 14 Go de poids) ?
 - [ ] T02 encore utile ? Blender Skills suffit pour les exports ; un connecteur MCP ne servirait qu'à travailler dans une session Blender ouverte.
 - [ ] Migration du projet (5.7.4) vers UE5.8 (installé le 14/12/2026) ou UE5.9 (sorti le 10/12/2026, Unreal MCP et Unreal Assistant intégrés) : avant ou après le pilote Lapyn ? Compatibilité du plugin UnrealClaude 1.4.5 à vérifier ; sauvegarde du projet sur D: avant toute migration.
@@ -100,7 +105,12 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Étape | Résultat |
 | --- | --- | --- |
-| 14/12/2026 | Commit, push et correction des dossiers UE | Commit 9f59d0a pushé (docs phase 1 + Art/Source/Test). Écart T04 levé : `/Game/Art/Test/` est le bon chemin, convention corrigée (pas de `/Game/SoM/`). Cube retiré de NewMap ; SM_TestCube.uasset gardé hors du repo. Correction non commitée |
+| 14/12/2026 | Rangement après T06 | `Art/Pipeline/ComfyUI/` créé : workflow UI TRELLIS.2 seul, prompt API 12 Go (SaveGLB, upsample 1024, texture 2048), `make_trellis_only.py`, `ui_to_api.py`, `run_prompt.py`. Convention ajoutée à ART_Pipeline.md et Decisions.md. Archive ComfyUI (2 Go) supprimée de `C:\AI\_downloads\`. Non commité |
+| 14/12/2026 | T06 | OK : hache viking du template, sans interface via l'API. Réglages 12 Go : upsample 1536 → 1024, texture 4096 → 2048. 76,5 s, pic VRAM 11,1 Go (base bureau 3,2 Go), aucune erreur mémoire. Sorties dans `C:\AI\ComfyUI\ComfyUI\output\3d\` : structure (4 264 tris), peint, final (699 746 tris, 3 textures, UV, ~1 m). Rendu Blender conforme au concept ; yeux émissifs perdus, runes simplifiées, orientation à recaler. Notes : Save3DAdvanced/Preview3DAdvanced exigent le navigateur → remplacés par SaveGLB ; convertisseur UI → API à gérer COLOR et COMFY_DYNAMICCOMBO_V3 (`sign_mode.fill`) |
+| 14/12/2026 | T05 | OK : workflow `SoM_TRELLIS2_image_to_model.json` (dérivé du template officiel, Pixal3D et MoGe retirés, DINOv3 `vit_l`) dans `C:\AI\ComfyUI\ComfyUI\user\default\workflows\`. Vérifié via l'API du serveur : 40 types de nodes tous présents, 5 modèles détectés, aucune erreur au démarrage. Modèles TRELLIS.2 téléchargés (int8, 2 VAE, DINOv3 vit_l, BiRefNet ; 8,5 Go), SHA-256 vérifiés |
+| 14/12/2026 | Compatibilité TRELLIS.2 | TRELLIS.2 et Pixal3D natifs dans ComfyUI v0.48.0 (`nodes_trellis2.py`, template `3d_pixal3d_trellis2_image_to_model` présent) : aucun node communautaire ni wheel compilée. Licences : TRELLIS.2 MIT ; DINOv3 licence Meta (mondiale, usage commercial permis, propriété des sorties floue) ; Pixal3D MIT mais bloqué UE sur Hugging Face. Modèles TRELLIS.2 seul ≈ 9 Go, avec Pixal3D ≈ 16 Go. Rien téléchargé, en attente de décision |
+| 14/12/2026 | Installation ComfyUI portable | v0.48.0 build NVIDIA installée par Claude Code dans `C:\AI\ComfyUI\` (4,6 Go). Python 3.13.14 embarqué, PyTorch 2.14.1+cu130, RTX 3080 Ti détectée avec le pilote 616.56. Démarrage sans interface sur 127.0.0.1:8188 OK (`/system_stats` répond), puis arrêt. Archive gardée dans `C:\AI\_downloads\` |
+| 14/12/2026 | Commit, push et correction des dossiers UE | Commit 9f59d0a pushé (docs phase 1 + Art/Source/Test). Écart T04 levé : `/Game/Art/Test/` est le bon chemin, convention corrigée (pas de `/Game/SoM/`). Cube retiré de NewMap ; SM_TestCube.uasset gardé hors du repo. Correction commitée et pushée (c26517d) |
 | 14/12/2026 | T04 — fin de phase 1 | T04 OK : SM_TestCube importé par Interchange, aucun avertissement, 100 × 100 × 100, 12 triangles / 24 vertices, ombrage plat, collision boîte, posé au sol (snap End sans déplacement). Écart : importé dans `/Game/Art/Test/` au lieu de `/Game/SoM/Art/Test/SM_TestCube/`. Phase 1 terminée (T02 optionnel) |
 | 14/12/2026 | Conventions et suivi | ART_Pipeline.md complété (dossier Test, règle UCX_, lissage FACE forcé) ; 3 décisions consignées dans Decisions.md ; ART_Pipeline_Session.md ajouté à l'index. T04 lancé par Nico. Non commité |
 | 14/12/2026 | Bascule vers Claude Code | Doc de session déplacé dans le repo ; som-commit-protocol adapté aux commits git locaux |

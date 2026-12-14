@@ -85,6 +85,12 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pipeline_Session.md.
 
+### [14/12/2026] Art/Pipeline/ComfyUI/ -- workflows et scripts ComfyUI versionnes
+**Contexte** : T05/T06 ont produit un workflow TRELLIS.2 seul et des scripts de pilotage par API, ranges seulement hors repo (C:\AI\ et scratchpad).
+**Decision** : workflows (UI + API) et scripts ComfyUI versionnes dans Art/Pipeline/ComfyUI/. Modeles, sorties et installation ComfyUI restent dans C:\AI\ComfyUI\, hors repo.
+**Raison** : rendre la generation reproductible et relisible ; les scripts deviennent la base de T07.
+**Consequences** : toute modification de workflow passe par ce dossier ; regenerer SoM_TRELLIS2_api_12GB.json via ui_to_api.py apres changement du workflow UI.
+
 ### [14/12/2026] Art/Source/Test/ -- dossier commun des essais
 **Contexte** : la convention range les sources par asset (Art/Source/<NomAsset>/) ; les essais du pipeline (cube T03/T04) n'ont pas d'asset propre.
 **Decision** : Art/Source/Test/ regroupe tous les essais du pipeline, par exception a Art/Source/<NomAsset>/.
