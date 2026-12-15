@@ -115,6 +115,7 @@ C4 — Alpha Test
 | INFRA-BlueprintSnapshotLayer | ✅ COMPLET | 04/06/2026 | -- |
 | INFRA-MigrationUE59 | ✅ COMPLET | 15/12/2026 | -- |
 | INFRA-RetraitUnrealClaude | ✅ COMPLET | 15/12/2026 | -- |
+| ART-Hero (modele provisoire) | ✅ VALIDE PIE | 15/12/2026 | decalage tete/col en posture epee -> ANIM-Pass1 |
 | SYS-StatSystem | ✅ VALIDE PIE | 04/06/2026 | TMap stats, Option B GetStatValue, validation complete |
 | ENEMY-DropSystem | ✅ VALIDE PIE | 06/06/2026 | BP_EssenceOrb vol auto + BP_ItemDrop stub C1 |
 | UI-FountainMenu | ✅ VALIDE PIE | 07/06/2026 | BPI_Interactable, mini-menu, SetInputModeUIOnly |
@@ -281,3 +282,4 @@ C4 — Alpha Test
 - MAJ 15/12/2026 : ART-Pipeline Phase 3 COMPLET (pilote Lapyn)
 - MAJ 15/12/2026 : INFRA-MigrationUE59 COMPLET (projet en UE5.9)
 - MAJ 15/12/2026 : INFRA-RetraitUnrealClaude COMPLET (Claude Code modifie les BP, Nico valide)
+- MAJ 15/12/2026 : ART-Hero provisoire VALIDE PIE (Manny invisible + HeroVisual, chaine_hero.sh, Outil Greffe)

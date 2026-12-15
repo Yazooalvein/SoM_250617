@@ -16,7 +16,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 | Audit global | PERIME -- audit requis avant ENEMY-Base |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15/12/2026 partiel) | Audit global ; ART-Hero (composants, EquipWeapon) | PERIME -- regenerer depuis le graphe avant ENEMY-Base |
 | BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 08/06/2026 | COMBAT-LockOnRefacto | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 | Audit global | A JOUR |

@@ -3,7 +3,7 @@
 **Path UE5 :** `/Game/Characters/Players/Blueprint/BP_SoM_HeroCharacter`
 **Parent :** Character (Blueprint Only)
 **Noeuds totaux :** 395
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Dernier snapshot :** 05/06/2026 -- Audit global (composants et EquipWeapon mis a jour le 15/12/2026 -- ART-Hero)
 
 ---
 
@@ -33,7 +33,7 @@
 |---|---|---|---|
 | Add_Main_HUD | -- | -- | Cree + ajoute UI_HUD_Main |
 | InitAttributesFromDatatable | -- | -- | Appelle AttributeSet.InitStats |
-| EquipWeapon | RowName:FName | -- | Spawn BP + InventoryComp.AddWeapon + ComboManager.EquipWeapon |
+| EquipWeapon | RowName:FName | -- | Spawn BP + attache a HeroVisual socket HandGrip_R (15/12/2026) + InventoryComp.AddWeapon + ComboManager.EquipWeapon |
 | IsDead | -- | bool | Pure getter bIsDead |
 | Move | AxisX:double, AxisY:double | -- | |
 | Aim | AxisX:float, AxisY:double | -- | |
@@ -43,7 +43,8 @@
 ## Composants
 
 - CapsuleComponent (root)
-- SkeletalMeshComponent (Mesh hero)
+- SkeletalMeshComponent Mesh : SKM_Manny_Simple INVISIBLE, porte ABP_Manny_Platforming (VisibilityBasedAnimTickOption = AlwaysTickPoseAndRefreshBones) -- depuis 15/12/2026
+- SkeletalMeshComponent HeroVisual (enfant de Mesh) : SK_Hero, anim class ABP_Hero_RetargetFromParent (retarget a l'execution depuis Mesh) -- 15/12/2026
 - SpringArmComponent
 - CameraComponent
 - BP_CombatLockOnComponent

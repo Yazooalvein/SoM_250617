@@ -90,6 +90,14 @@ Nico intervient à trois points de contrôle, notés **[Nico]**.
 - Ne jamais garder les matériaux créés par l'import FBX : Interchange les fait dériver de `FBXLegacyPhongSurfaceMaterial`, qui n'utilise que la couleur et la normale (l'ORM est ignoré).
 - Exception : un matériau de couleur unie sans texture (ex. `M_Lapyn_Bouche`) peut rester tel quel en attendant un paramètre de couleur dans le maître.
 
+## Personnage humanoïde (hero)
+
+- Chaîne Blender complète : `bash Art/Source/Hero/chaine_hero.sh` (assemblage tête/corps, nettoyage, squelette aux noms UE Mannequin, skin, export). `--outil` régénère le .blend de l'Outil Greffe.
+- Placement tête↔corps : `Art/Source/Hero/Outil_Greffe.bat` (panneau « Greffe » dans Blender), « Valider » écrit `greffe_hero.json`, relu par la chaîne.
+- Export FBX d'un squelette : passer la scène en centimètres avant export (`t07_05_echelle_cm.py`) et exporter avec `apply_scale_options=FBX_SCALE_NONE`, sinon l'os root arrive à l'échelle 100 dans UE.
+- Réimport UE par-dessus l'existant avec `FbxImportUI.skeleton = SK_Hero_Skeleton` (sockets conservés), puis réassigner `MI_Hero`.
+- En jeu : le modèle est animé par retarget depuis le Manny invisible du HC (voir Decisions.md, 15/12/2026).
+
 ## Import scripté (UE5.9)
 
 Enchaîné par Claude Code dans un seul script `execute_python` via le MCP UE5.9 :

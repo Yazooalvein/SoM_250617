@@ -160,7 +160,7 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Fontaine** : BP_FountainComponent + UI_FountainMenu (1re interaction = activation/save sans menu, ensuite mini-menu)
 - **Mort/respawn** : HC.OnPlayerDeath -> PC.OnHeroDied (drop Essence, fade, restauration stats, fontaine ou PlayerStart)
 - **Corruption** : phase 1 plafond 50 / phase 2 plafond 100 -- Combat_StatusEffects.md
-- **Hero 3D** : ABP actif = ABP_Manny_Platforming (pas ABP_Unarmed) ; Rotation Rate Z = -1
+- **Hero 3D** : Mesh = SKM_Manny_Simple INVISIBLE (porte ABP_Manny_Platforming, pas ABP_Unarmed) ; visuel = composant HeroVisual (SK_Hero, retarget RTG_Manny_To_Hero) ; armes attachees a HeroVisual/HandGrip_R ; Rotation Rate Z = -1
 - **Camera** : SpringArm 350, Z 60, Lag 8 ; IA_Look dans le PC
 - **Inputs** : IMC_Gameplay / Radial / Menu / Dialogue / Cutscene ; source unique Content/Input/InputActions/
 - **Magie** : BP_MagicComponent, deite C1 = Lumina
@@ -176,6 +176,7 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] ART-Pipeline Phases 1-3 COMPLET (14-15/12/2026) -- pilote Lapyn du concept au mob anime
 - [x] INFRA-MigrationUE59 COMPLET (15/12/2026) -- projet en UE5.9, MCP officiel, import art scripte
 - [x] INFRA-RetraitUnrealClaude COMPLET (15/12/2026) -- Claude Code modifie les BP, Nico valide
+- [x] ART-Hero (modele provisoire) VALIDE PIE (15/12/2026) -- chaine Art/Source/Hero/chaine_hero.sh + Outil_Greffe.bat
 
 ## Jalon en cours
 
@@ -208,7 +209,7 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - **Roll en lock-on** -> ANIM-Pass1 (C2)
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1 (C2)
 - **WeaponClass hardcode BP_Enemy_Sword01** -> ENEMY-Types (C2)
-- **Retopo hero 246K -> 10-15K** -> ART-Hero
+- **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1 (C2)
 - **Radial curseur position initiale a l'ouverture** -> UI-RadialRefacto (C2)
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2)
 - **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay (C2)
@@ -254,4 +255,4 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (CLAUDE.md allege : detail systemes -> Docs/Architecture/Systemes_Reference.md)*
+*Derniere mise a jour : 15/12/2026 (nouveau hero provisoire : Manny invisible + HeroVisual)*

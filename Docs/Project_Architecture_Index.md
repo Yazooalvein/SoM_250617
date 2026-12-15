@@ -96,6 +96,7 @@ A mettre a jour a chaque creation ou modification de document.
 | INFRA-BlueprintSnapshotLayer | ✅ COMPLET (04/06/2026) | -- |
 | INFRA-MigrationUE59 | ✅ COMPLET (15/12/2026) | Projet en UE5.9, MCP officiel -- voir Decisions.md |
 | INFRA-RetraitUnrealClaude | ✅ COMPLET (15/12/2026) | Claude Code modifie les BP, Nico valide -- voir Decisions.md |
+| ART-Hero (modele provisoire) | ✅ VALIDE PIE (15/12/2026) | Manny invisible + HeroVisual, chaine Art/Source/Hero -- voir Decisions.md |
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
@@ -132,6 +133,7 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 15/12/2026 : ART-Pipeline Phase 3 COMPLET
 - MAJ 15/12/2026 : INFRA-MigrationUE59 COMPLET
 - MAJ 15/12/2026 : INFRA-RetraitUnrealClaude COMPLET ; CLAUDE.md allege (Systemes_Reference.md), journal archive
+- MAJ 15/12/2026 : ART-Hero provisoire VALIDE PIE
 - MAJ 15/12/2026 : ajout ART_Pipeline_Map.html (carte mentale du pipeline art)
 - MAJ 14/12/2026 : ajout ART_Pipeline.md (conventions export Blender -> UE5.7) + ART_Pipeline_Session.md (suivi de mise en place)
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET

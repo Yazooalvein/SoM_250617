@@ -350,6 +350,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ## ASSETS & PIPELINE
 
+### [15/12/2026] Hero : modele separe du squelette d'animation (Manny invisible + HeroVisual)
+**Contexte** : le hero genere (TRELLIS.2, squelette aux noms UE Mannequin) n'a pas les proportions de Manny ; ABP_Manny_Platforming et les anims tournent sur SKM_Manny_Simple.
+**Decision** : Mesh du HC = SKM_Manny_Simple invisible qui porte l'ABP et les anims (tick pose toujours) ; composant HeroVisual (SK_Hero) enfant de Mesh, anime par ABP_Hero_RetargetFromParent (RetargetPoseFromMesh, RTG_Manny_To_Hero). Armes attachees a HeroVisual (sockets HandGrip_R/L sur SK_Hero_Skeleton).
+**Raison** : changer de modele sans toucher a l'ABP ni aux anims ; un futur modele n'exige que reimport + retarget.
+**Consequences** : effets visuels sur Mesh (hit flash) invisibles ; GetAnimInstance reste sur Mesh ; tout attachement visuel va sur HeroVisual. Chaine art rejouable : Art/Source/Hero/chaine_hero.sh, placement tete via Outil_Greffe.bat.
+
 ### [15/12/2026] UnrealClaude retire -- Claude modifie les Blueprints, Nico valide
 **Contexte** : depuis la migration UE5.9, le MCP officiel lit les graphes en texte (BlueprintDslToolset), les modifie de facon transactionnelle (un echec laisse l'asset intact), compile, lance la PIE et lit les logs. Le plugin UnrealClaude 1.4.5 n'existe qu'en 5.7.
 **Decision** : plugin UnrealClaude, scripts Content/UnrealClaude et workflow « agent = audit uniquement » retires. Claude Code modifie les Blueprints : lecture du graphe reel, presentation du changement avant application, compilation, test PIE ; Nico valide en jeu avant tout commit. AnimBlueprints : essai sur copie d'abord.
