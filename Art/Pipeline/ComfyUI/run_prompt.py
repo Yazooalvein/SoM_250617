@@ -1,6 +1,6 @@
 # Usage : python run_prompt.py <prompt_api.json> [--prefix NOM] [--seed N] [--image FICHIER] [--copy-to DOSSIER] [--start-server] [--min-free-vram MiB]
 # Soumet un prompt API au serveur ComfyUI local (127.0.0.1:8188), attend la fin, affiche duree, pic VRAM et sorties.
-#   --prefix      renomme les sorties SaveGLB : 3d/<NOM>_1_structure, _2_painted, _3_final
+#   --prefix      renomme les sorties SaveGLB : 3d/<NOM>_1_structure, _2_painted, _3_final ; SaveImage : img/<NOM>
 #   --seed        fixe la graine des KSampler (sinon celle du prompt)
 #   --image       image d'entree, deja presente dans ComfyUI/input/
 #   --copy-to     copie le .glb final dans ce dossier (ex : Art/Source/Test)
@@ -86,9 +86,12 @@ def main():
         for nid, suf in SAVE_SUFFIX.items():
             if nid in p and p[nid]["class_type"] == "SaveGLB":
                 p[nid]["inputs"]["filename_prefix"] = f"3d/{a.prefix}_{suf}"
+        for n in p.values():
+            if n["class_type"] == "SaveImage":
+                n["inputs"]["filename_prefix"] = f"img/{a.prefix}"
     if a.seed is not None:
         for n in p.values():
-            if n["class_type"] == "KSampler":
+            if n["class_type"] in ("KSampler", "KSamplerAdvanced"):
                 n["inputs"]["seed"] = a.seed
     for kv in a.set:
         key, val = kv.split("=", 1)
@@ -164,6 +167,8 @@ def main():
                 print(json.dumps(m[1])[:3000])
         final = None
         for nid, o in h[pid].get("outputs", {}).items():
+            for f in o.get("images", []):
+                print("sortie", nid, os.path.join(COMFY_ROOT, "ComfyUI", f.get("type", "output"), f.get("subfolder", ""), f["filename"]))
             for f in o.get("3d", []):
                 path = os.path.join(COMFY_ROOT, "ComfyUI", f.get("type", "output"), f.get("subfolder", ""), f["filename"])
                 print("sortie", nid, path)
