@@ -68,3 +68,8 @@
 
 - IA_Dodge (esquive acceptee, apres ConsumeStamina) : ComboManager.CancelCombo + DisableWeaponCollision sur CurrentWeapon si valide
 - Gotcha : editer ce BP en DSL avec scope = "EventGraph" (un Edit global casse EquipWeapon)
+
+## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
+
+- Prints retires (DIAG ReceiveDamage, OnLockOnActivated_Handler, SHAKE, InitAttributesFromDatatable)
+- IA_Jump : StopJumping dans Canceled ET Completed (avant : instruction apres les blocs de pins, recablee par une reconstruction -> saut casse)

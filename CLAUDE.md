@@ -154,7 +154,8 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 ## Architecture cle -- carte (detail : Docs/Architecture/Systemes_Reference.md)
 
 - **HC** `BP_SoM_HeroCharacter` = coordinateur leger, pas d'etat metier ; composants : CombatLockOn (lock-on), Magic (magie), ComboManager (arme courante = source unique CurrentWeaponID, combo), Inventory (armes decouvertes), Corruption (deites, purge, faiblesse 75)
-- **Stats** : BP_AttributeSet_Base (TMap StatValues/Min/Max) -- voir regles transverses ci-dessous ; Stats_Progression.md
+- **Stats** : BP_AttributeSet_Base (TMap StatValues/Min/Max, lignes de DT_StatList dont Attaque et ChanceCritique) -- voir regles transverses ci-dessous ; Stats_Progression.md
+- **Degats hero** : BP_Weapon_Base.TryDealDamage = Attaque x WeaponCoeff (DT_Weapons) x crit (ChanceCritique + ChanceCrit arme, plafond 75 %, x(1+DamageCrit/100)) x bonus coup parfait ; une touche par cible et par coup (TouchedActors)
 - **Essence** : BP_EssenceDrop = drop passif au sol, MORT HERO ; BP_EssenceOrb = drop actif qui vole, MORT ENNEMI -- ne pas confondre
 - **Interfaces** : BPI_Lockable (ciblage), BPI_Saveable (save, SaveSystem.md), BPI_Interactable (PC.OnInteract, jamais de cast sur type concret)
 - **Fontaine** : BP_FountainComponent + UI_FountainMenu (1re interaction = activation/save sans menu, ensuite mini-menu) ; GameMode.OnFountainRest soigne et purge AVANT d'ecrire la save
@@ -184,6 +185,7 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] HUD-LockOnTarget + HUD-Quickslots VALIDE PIE (15/12/2026) -- point de lock (LockDotOffset), cadre cible UI_TargetFrame, icones quickslots + cooldown
 - [x] COMBAT-InputBuffer VALIDE PIE (15/12/2026) -- file d'un coup, AN_ComboWindow a 65 % des coups legers, esquive = CancelCombo
 - [x] COMBAT-PerfectHit VALIDE PIE (15/12/2026) -- ANS_PerfectWindow, coup suivant immediat a 1.4 + degats x1.3, cible UI_PerfectHitCue, anti-matraquage
+- [x] COMBAT-DegatsCritique + QA-NettoyagePreBoss1 VALIDE PIE (15/12/2026) -- degats = Attaque x CoeffArme x crit (plafond 75 %), anti multi-touche, coups lourds/2H qui touchent, logs propres
 
 ## Jalon en cours
 
@@ -199,17 +201,15 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 ## Dettes techniques
 
 ### C1 -- suivi
-- **PrintString DIAG dans HC.ReceiveDamage** (temporaire) : surveille l'epee du hero qui blessait le hero (corrige dans BP_Weapon_Base le 15/12) -> retirer quand plus aucun `causer=BP_Weapon_Sword0` dans les logs
-- **ObjectTypeQuery3 dans DetectAvailableTargets** : probablement Pawn et non PhysicsBody, a verifier
+- **Saut corrige le 15/12 (StopJumping dans Canceled/Completed)** : a confirmer en jeu en debut de session (simple, maintenu, double, mural)
+- **Timings a affiner a l'oeil** : fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique
 
 ### C1 -- avant ou pendant MAP-C1Level
-- **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick, prints BTTask_PerformAttack (~870 lignes/min de log), "Se Reposer : Regen + Save" dans UI_FountainMenu, "SetStatValue called for" dans l'AttributeSet
-- **Warnings HandGrip_R** : instances BP_Enemy_Base posees sans SkeletalMesh -> nettoyer la map de test
+- **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick (garde pour regler le boss)
 - **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
 
 ### Nettoyage opportuniste (quand on touche le BP)
-- **SetStatValue HP/ST/MP dans OnHeroDied ET dans AttributeSet.LoadData** -- doublon a nettoyer
-- **NextStepID et AnimToPlay dans ComboManager** : variables non utilisees -> nettoyage futur
+- **CanAttack dans ComboManager** : jamais mis a false -> clarifier ou supprimer
 
 ### C2 et plus
 - **Roll en lock-on** -> ANIM-Pass1 (C2)
@@ -230,9 +230,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **UI_FountainMenu Menu Inventaire stub vide** -> jalon dedie C2
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority C2
 - **Quickslots en double** : PC.QuickslotUp/Left/Right vs MagicComponent.QuickslotSlots (le HUD lit le PC) -> UI-RadialRefacto (C2)
-- **Stat Attaque absente des degats de l'arme** (seul DT_Weapons.Damage compte) -> a trancher avant d'equilibrer ENEMY-Boss1
 - **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + talents C2
-- **Coups lourds sans notify EnableCollision** (AM_Heavy_Sword_1, AM_2HSword_Heavy1, AM_2HSword_Light2/3) : aucun degat -> ANIM-Pass1 (C2)
 
 ---
 
@@ -243,6 +241,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - GOTCHA CRITIQUE : guard HealthMax dans SetStatValue = SET natif direct, jamais FMin(Value, HealthCurrent) (-> HealthMax = 0)
 - Composants : NE PAS stocker AttributeSetRef en variable -- GetOwner -> Cast dynamiquement
 - Lock-On : GetComponentByClass(BP_CombatLockOnComponent) sur GetPlayerCharacter(0), PAS GetPlayerController(0)
+- DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
 - Git : si conflit LFS -> git checkout origin/main -- Docs/ + commit + push --force-with-lease
 
@@ -263,4 +262,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (COMBAT-PerfectHit valide)*
+*Derniere mise a jour : 15/12/2026 (COMBAT-DegatsCritique + QA-NettoyagePreBoss1 ; prochain : ENEMY-Boss1)*

@@ -89,3 +89,7 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 - `EnableWeaponCollision` / `DisableWeaponCollision` : IsValid(SpawnedWeapon) avant SetCollisionEnabled (fix erreurs a la sortie de PIE)
 
 *Dernier snapshot : 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer*
+
+## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
+
+- EquipWeapon : GetSocketTransform(HandGrip_R) sur SkeletalMesh (modele visible) et plus sur Mesh (CharacterMesh0 vide) -> fin des warnings HandGrip_R

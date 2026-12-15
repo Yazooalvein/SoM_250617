@@ -90,6 +90,15 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 - Seule l'esquive coupe un coup : IA_Dodge acceptee -> ComboManager.CancelCombo + DisableWeaponCollision
 - Les notifies retrouvent leur composant par GetComponentByClass sur le porteur du mesh, jamais par cast sur le hero
 
+### [15/12/2026] Degats du hero sur ses stats -- critique plafonne a 75 %
+- Degats = Attaque x WeaponCoeff x critique x bonus coup parfait ; DT_Weapons.Stats.Damage n'est plus lu
+- Chance de critique = stat du hero + chance de l'arme, plafond 75 % (eviter que le critique devienne systematique) ; multiplicateur propre a l'arme (DamageCrit)
+- Tirage aleatoire stocke dans une variable (bLastHitCrit) : un noeud pur (RandomFloat) relie a plusieurs consommateurs peut etre re-evalue
+
+### [15/12/2026] GOTCHA -- DSL : instruction apres des blocs de pins
+- Dans un event Enhanced Input, une instruction ecrite apres (:`Started` ...) (:`Completed` ...) n'a pas de pin d'origine fiable : une reconstruction complete l'a recablee (le saut appelait StopJumping juste apres Jump)
+- Toujours ecrire l'instruction dans chaque bloc de pin concerne
+
 ### [15/12/2026] Coup parfait -- fenetre dans le montage, bonus propre
 - Fenetre = notify state ANS_PerfectWindow pose dans chaque montage (option A) : se regle a l'oeil, sans code
 - Appui dans la fenetre -> coup suivant immediat ; appui deja en file avant la fenetre -> coup normal (anti-matraquage)

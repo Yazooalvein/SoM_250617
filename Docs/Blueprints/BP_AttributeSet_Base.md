@@ -59,3 +59,9 @@
 - GOTCHA : FMin(Value, GetStatValue(HealthCurrent)) dans guard HealthMax -> HealthMax=0 si HealthCurrent absente au ForEach
 - SetStatValue = UNIQUE point de modification stats -- zero exception
 - GetStatValue(Name) = UNIQUE point de lecture stats
+
+## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
+
+- Prints retires dans SetStatValue (SetStatValue called for, EssenceValue Guard / changed) ; alerte "GetStatValue key not find" conservee
+- Nouvelles lignes DT_StatList chargees par InitStats : Attaque, ChanceCritique
+- Pas de LoadData dans l'AttributeSet (seul SaveData) : la restauration HP/ST/MP a la mort est faite par PC.OnHeroDied

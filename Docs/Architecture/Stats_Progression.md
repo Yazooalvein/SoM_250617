@@ -242,3 +242,11 @@ Seules sources de soin : sorts Heal, consommables (Bonbon/Noix/Miel), Fontaine d
 *Cree le 28/05/2026*
 *MAJ 28/05/2026 : ajout ManaMax, PO, equipement, formule cout sorts*
 *MAJ 29/05/2026 : TenaciteEtat heros base 25 acte (RESOLU -- C1-WeaponArchitecture), points ouverts nettoyes*
+
+## Implementation C1 (15/12/2026)
+
+- Stats hero ajoutees a DT_StatList : `Attaque` (base 10, max 999), `ChanceCritique` (base 0.05, max 0.75)
+- Degats physiques du hero (BP_Weapon_Base.TryDealDamage) : `Attaque x WeaponCoeff x Crit x BonusCoupParfait`, puis `max(1, Degats - Defense x 0.5)` cote ennemi
+- Critique : chance = ChanceCritique (hero) + ChanceCrit (arme, DT_Weapons.Stats), **plafond 75 %** ; multiplicateur = 1 + DamageCrit/100 (arme) -- remplace le x1.5 fixe pour le hero
+- Coup parfait : bonus propre x1.3 (PerfectHitDamageMultiplier), cumulable avec le critique
+- Armes C1 : Sword_01 coeff 1 / 20 % / +50 % ; 2HSword_01 coeff 1.6 / 10 % / +50 %

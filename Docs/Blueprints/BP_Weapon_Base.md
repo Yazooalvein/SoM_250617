@@ -47,3 +47,10 @@
 
 - TryDealDamage : Degats = DT_Weapons.Damage x (ComboManager.bCurrentHitPerfect ? PerfectHitDamageMultiplier : 1)
 - Dette : la stat Attaque du hero n'entre pas dans les degats
+
+## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
+
+- TryDealDamage : Degats = Attaque (hero, AttributeSetRef) x WeaponCoeff x crit x bonus coup parfait ; Stats.Damage n'est plus lu
+- Critique : bLastHitCrit = RandomFloat < min(0.75, ChanceCritique + Stats.ChanceCrit) ; x(1 + DamageCrit/100) ; ecrit ComboManager.LastCritHitTime
+- Anti multi-touche corrige : cible ignoree si deja dans TouchedActors, sinon ajoutee (liste videe par EnableWeaponCollision) -- dette "TouchedActors jamais rempli" close
+- Nouvelle variable : bLastHitCrit (bool, cat. Combat)

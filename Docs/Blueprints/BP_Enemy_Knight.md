@@ -25,3 +25,8 @@ Aucune variable propre -- herite tout de BP_Enemy_Base.
 - `EnableWeaponCollision_0` doublon -> supprimer ENEMY-Types C2
 
 - 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer : CDO EnemyName = "Chevalier"
+
+## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
+
+- EnableWeaponCollision / DisableWeaponCollision agissent directement sur Sword_Box ; doublons _0 et prints supprimes
+- Le Knight ne spawn pas d'arme (EquipWeapon vide) : il frappe avec Sword_Box

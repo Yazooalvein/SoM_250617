@@ -125,6 +125,7 @@ C4 — Alpha Test
 | HUD-Quickslots | ✅ VALIDE PIE | 15/12/2026 | icones + cooldown, FSoM_SpellData.Icon |
 | COMBAT-InputBuffer | ✅ VALIDE PIE | 15/12/2026 | file d'un coup, AN_ComboWindow, esquive annule |
 | COMBAT-PerfectHit | ✅ VALIDE PIE | 15/12/2026 | ANS_PerfectWindow, vitesse 1.4 + degats x1.3, cible visuelle -- bonus en stats/talents C2 |
+| COMBAT-DegatsCritique + QA-NettoyagePreBoss1 | ✅ VALIDE PIE | 15/12/2026 | Attaque x CoeffArme x crit plafonne 75 %, anti multi-touche, coups lourds/2H touchent, logs nettoyes |
 
 ### Jalons restants C1
 

@@ -29,3 +29,7 @@
 **Contenu dans :** UI_HUD_Main (PerfectHitCue)
 
 *Dernier snapshot : 15/12/2026 -- COMBAT-PerfectHit (cree)*
+
+## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
+
+- Text_Crit [var] ("Critique !", 18, orange, bas de l'overlay) : visible 0.5 s apres ComboManager.LastCritHitTime

@@ -67,3 +67,8 @@
 - `CanAttack` jamais mis a false : a clarifier ou supprimer
 - Bonus coup parfait en variables (pas en stats) -> talents C2
 - LevelMin = 0 dans DT_Combo (regle permanente)
+
+## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
+
+- Variable LastCritHitTime (float, -100) : ecrite par BP_Weapon_Base sur critique, lue par UI_PerfectHitCue
+- NextStepID et AnimToPlay supprimees

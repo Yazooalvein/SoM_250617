@@ -19,7 +19,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15/12/2026 partiel) | Audit global ; ART-Hero (composants, EquipWeapon) | PERIME -- regenerer depuis le graphe avant ENEMY-Base |
 | BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 08/06/2026 (+15/12/2026 partiel) | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 15/12/2026 | ENEMY-Base | A JOUR |
-| BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 | Audit global | A JOUR |
+| BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
 | BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 15/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 05/06/2026 | Audit global | A JOUR |
@@ -32,9 +32,9 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
 | BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 15/12/2026 | ENEMY-Base ; HUD-LockOnTarget | A JOUR |
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
-| BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 | Audit global | A JOUR |
+| BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 05/06/2026 | Audit global | A JOUR |
-| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 15/12/2026 | ENEMY-Base ; COMBAT-PerfectHit | A JOUR |
+| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 15/12/2026 | COMBAT-PerfectHit ; COMBAT-DegatsCritique | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |
@@ -112,13 +112,13 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | 3 | BP_AttributeSet_Base | `EssenceValue` et `Corruption` dupliques : native ET StatValues | Faible | SYS-Cleanup C2 |
 | 4 | BP_Enemy_Base | `WeaponClass` hardcode en BP_Enemy_Sword01_C* | CLOS 15/12/2026 : les ennemis ne changent pas d'arme, chaque type regle sa WeaponClass | -- |
 | 5 | BP_Enemy_Base | `TriggerHitFlash` present malgre Hit Flash ABANDONNE | Faible | Nettoyage C2 |
-| 6 | BP_Enemy_Knight | `EnableWeaponCollision_0` et `EnableWeaponCollision` coexistent | Moyen | ENEMY-Types C2 |
+| 6 | BP_Enemy_Knight | `EnableWeaponCollision_0` et `EnableWeaponCollision` coexistent | CLOS 15/12/2026 : doublons fusionnes | -- |
 | 7 | BP_SaveGame_SoM | Variable `CurrentSaveGame` auto-referentielle dans le SaveGame | A verifier | Avant prochain SYS-Save |
 | 8 | UI_HUD_Main | `PlayerCharacterRef` de type vide (vestige debug) | Faible | UI-HUDPolish C4 |
 | 9 | BP_SaveGame_SoM | `SpellUsageCounters` type FName au lieu de TMap<FName,int32> -- probablement vide/inutilise | Moyen | Avant MAGIC-TreeModule C2 |
 | 10 | BP_Fountain_Actor | Event Tick : dead code (GetComponentByClass orphelin deconnecte) | Faible | Nettoyage C2 |
-| 11 | BP_SoM_PlayerController | InitializeSystems contient DebugPrintVar (macro debug) | Faible | Avant MAP-C1Level |
+| 11 | BP_SoM_PlayerController | InitializeSystems contient DebugPrintVar (macro debug) | CLOS 15/12/2026 : retire | -- |
 
 ---
 
-*Derniere mise a jour : 15/12/2026 -- COMBAT-PerfectHit VALIDE PIE*
+*Derniere mise a jour : 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1*

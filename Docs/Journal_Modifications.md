@@ -6,6 +6,37 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1 -- VALIDE PIE (saut a confirmer)
+
+#### Degats du hero et critique -- VALIDE PIE
+- DT_StatList : nouvelles stats Attaque (base 10, max 999) et ChanceCritique (base 0.05, max 0.75) ; chargees par AttributeSet.InitStats
+- BP_Weapon_Base.TryDealDamage : Degats = Attaque x WeaponCoeff x critique x bonus coup parfait (la defense reste appliquee par la cible)
+- Critique : chance = ChanceCritique hero + ChanceCrit arme, plafond 75 % (decision Nico) ; multiplicateur 1 + DamageCrit/100 ; tirage une fois par touche (bLastHitCrit)
+- DT_Weapons : Sword_01 coeff 1 / 20 % / +50 % (10 degats au lieu de 5) ; 2HSword_01 coeff 1.6 / 10 % / +50 % (etait tout a 0 : aucun degat)
+- Retour "Critique !" (orange, 0.5 s) dans UI_PerfectHitCue via ComboManager.LastCritHitTime
+
+#### Collisions et touches -- VALIDE PIE
+- Anti multi-touche : TryDealDamage ignore une cible deja dans TouchedActors et l'y ajoute (le test Conv_IntToBool(Array_Find) etait faux et la liste jamais remplie)
+- Reperes AN_EnableCollision / AN_DisableCollision a 35 % / 55 % : AM_Heavy_Sword_1, AM_2HSword_Heavy1, AM_2HSword_Light2, AM_2HSword_Light3 (n'infligeaient rien)
+- BP_Enemy_Base.EquipWeapon : socket HandGrip_R lu sur SkeletalMesh (le modele visible) au lieu de Mesh (CharacterMesh0 vide) -> fin des warnings HandGrip_R (la map n'etait pas en cause)
+
+#### Nettoyage
+- Debug retire : DIAG HC.ReceiveDamage (0 occurrence depuis le fix de 20h35), prints HC (LockOn, SHAKE, InitAttributes), AttributeSet (SetStatValue called for, EssenceValue x2), BTTask_PerformAttack x2, UI_FountainMenu "Se Reposer", PC.InitializeSystems ; garde : alerte "GetStatValue key not find", DrawDebugString niveau/PV ennemis, "Menu Inventaire : WIP"
+- BP_Enemy_Knight : Enable/DisableWeaponCollision fusionnes avec les doublons _0 (supprimes), prints retires
+- ComboManager : NextStepID et AnimToPlay supprimees
+- Dettes closes sans modif : ObjectTypeQuery3 = Pawn ; doublon SetStatValue OnHeroDied/AttributeSet.LoadData perime (l'AttributeSet n'a plus de LoadData)
+
+#### Saut -- CORRIGE (a confirmer en jeu)
+- Bug : le saut ne marchait plus apres le retrait des prints du HC. Cause : la reconstruction complete de l'EventGraph a recable StopJumping (instruction ecrite apres les blocs de pins de IA_Jump, sans pin d'origine fiable). Fix : StopJumping explicite dans Canceled et Completed
+
+#### Dettes restantes
+- Timings a affiner a l'oeil : fenetres ANS_PerfectWindow, reperes de collision des coups lourds / 2HSword, taux de critique
+- CanAttack (ComboManager) jamais mis a false
+- Bonus coup parfait en variables (pas en stats) -> talents C2
+
+#### Etat final
+Degats du hero branches sur ses stats avec critique plafonne, toutes les attaques touchent une seule fois, logs propres : ENEMY-Boss1 peut etre equilibre.
+
 ### 15/12/2026 -- COMBAT-PerfectHit -- VALIDE PIE
 
 #### Coup parfait -- VALIDE PIE
@@ -129,34 +160,6 @@ Les ennemis ont un niveau et des stats en table, le lock-on survit a la mort de 
 
 #### Etat final
 Nouveau hero provisoire en jeu, chaine art rejouable en une commande ; place a ENEMY-Base.
-
----
-
-### 15/12/2026 -- INFRA-RetraitUnrealClaude -- COMPLET
-
-#### Retrait de l'agent UnrealClaude -- OK
-- Plugins/UnrealClaude/ (169 fichiers, 138 Mo) et Content/UnrealClaude/Scripts/ (10 scripts) supprimes ; entree du plugin retiree du .uproject
-- Docs/Session_UnrealClaude.md archive dans Docs/Archives/ (fige)
-- CLAUDE.md : « Workflow dual-agent » remplace par « Workflow Claude » (regles de modification Blueprint), protocole des fiches Blueprint allege, sections agent supprimees, demarrage de session Claude Code
-- Docs/Blueprints/INDEX.md, Project_Architecture_Index.md : references a l'audit agent remplacees par la regeneration depuis le graphe reel
-- Skills som-session-start et som-commit-protocol : regles Blueprint « Claude Code modifie, Nico valide », plus d'audit agent ; copies dans Docs/Skills/
-
-#### Allegement de la doc lue en debut de session -- OK
-- CLAUDE.md 30 Ko -> 13 Ko : detail des systemes et gotchas deplaces tels quels dans Docs/Architecture/Systemes_Reference.md ; CLAUDE.md garde une carte, les regles transverses, les dettes
-- Journal 28 Ko -> 11 Ko : entrees jusqu'au 14/12/2026 archivees dans Docs/Archives/Journal_Modifications_2025-2026.md
-- Skill som-commit-protocol adapte (carte + Systemes_Reference.md, ~5 entrees de journal)
-
-- .gitignore : Docs/Registry/ (essai de dashboard abandonne) et Content/Art/Test/ (essais pipeline art)
-
-#### Decision (Decisions.md)
-- Claude modifie les Blueprints via MCP UE5.9 (lecture, presentation, compilation, PIE) ; Nico valide avant commit
-
-#### Dettes restantes
-- Skills som-session-start / som-commit-protocol : versions locales mises a jour ; a re-uploader sur claude.ai par Nico (sinon la synchro les ecrase)
-- Fiches Docs/Blueprints/ au format allege : a regenerer au fil des jalons (BP_SoM_HeroCharacter deja PERIME)
-
-#### Etat final
-Plus d'agent UnrealClaude : Claude Code travaille directement sur les Blueprints du projet UE5.9.
 
 ---
 
