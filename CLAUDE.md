@@ -216,7 +216,6 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - **BPI_Lockable GetLockMesh()** : eliminer Cast BP_Enemy_Base dans UpdateLockOnUIIndicator -> C2
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
-- **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
 - **UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)** : 124 erreurs/s quand la cible verrouillee meurt (5.7 et 5.9) -> ENEMY-Base, avec le binding OnLockableTargetDied
 
 ---

@@ -20,6 +20,8 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 - Journal 28 Ko -> 11 Ko : entrees jusqu'au 14/12/2026 archivees dans Docs/Archives/Journal_Modifications_2025-2026.md
 - Skill som-commit-protocol adapte (carte + Systemes_Reference.md, ~5 entrees de journal)
 
+- .gitignore : Docs/Registry/ (essai de dashboard abandonne) et Content/Art/Test/ (essais pipeline art)
+
 #### Decision (Decisions.md)
 - Claude modifie les Blueprints via MCP UE5.9 (lecture, presentation, compilation, PIE) ; Nico valide avant commit
 

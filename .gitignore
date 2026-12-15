@@ -14,3 +14,6 @@ Saved
 *.xcworkspace
 # ART-Pipeline : modeles generes (.glb) hors git pendant le pilote (decision 14/12/2026, LFS tranche apres Lapyn)
 *.glb
+# Essais : dashboard Docs/Registry (abandonne 15/12/2026) et assets de test du pipeline art
+Docs/Registry/
+Content/Art/Test/
