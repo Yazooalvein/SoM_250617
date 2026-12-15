@@ -5,6 +5,7 @@
 #   --image       image d'entree, deja presente dans ComfyUI/input/
 #   --copy-to     copie le .glb final dans ce dossier (ex : Art/Source/Test)
 #   --start-server demarre ComfyUI s'il ne repond pas, et l'arrete a la fin (libere la VRAM)
+#   --set         surcharge NODE.INPUT=VALEUR : 94.target_resolution (upsample), 186.target_face_count (decimation), 288.value (texture)
 #   --min-free-vram refuse de lancer si la VRAM libre est sous ce seuil (defaut 9728 MiB), liste UE/Blender/Ollama a fermer
 import argparse, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
 
@@ -73,6 +74,8 @@ def main():
     ap.add_argument("--image")
     ap.add_argument("--copy-to")
     ap.add_argument("--start-server", action="store_true")
+    ap.add_argument("--set", action="append", default=[], metavar="NODE.INPUT=VALEUR",
+                    help="surcharge un parametre, ex : --set 94.target_resolution=768 (valeur JSON ou texte)")
     ap.add_argument("--min-free-vram", type=int, default=9728,
                     help="VRAM libre minimale en MiB avant generation (defaut 9728 = 9,5 Go ; pic TRELLIS.2 mesure 8,2-9,2 Go)")
     a = ap.parse_args()
@@ -87,6 +90,15 @@ def main():
         for n in p.values():
             if n["class_type"] == "KSampler":
                 n["inputs"]["seed"] = a.seed
+    for kv in a.set:
+        key, val = kv.split("=", 1)
+        nid, inp = key.split(".", 1)
+        try:
+            val = json.loads(val)
+        except ValueError:
+            pass
+        p[nid]["inputs"][inp] = val
+        print("surcharge", nid, p[nid]["class_type"], inp, "=", val, flush=True)
     if a.image:
         for n in p.values():
             if n["class_type"] == "LoadImage":
@@ -129,7 +141,10 @@ def main():
         req = urllib.request.Request(BASE + "/prompt", data=json.dumps(data).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
-            pid = json.load(urllib.request.urlopen(req))["prompt_id"]
+            resp = json.load(urllib.request.urlopen(req))
+            pid = resp["prompt_id"]
+            if resp.get("node_errors"):
+                print("ATTENTION nodes rejetes (sorties ignorees) :", json.dumps(resp["node_errors"])[:2000], flush=True)
         except urllib.error.HTTPError as e:
             sys.exit("REJET " + e.read().decode()[:3000])
         t0 = time.time()

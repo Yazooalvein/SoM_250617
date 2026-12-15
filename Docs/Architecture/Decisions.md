@@ -85,6 +85,12 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pipeline_Session.md.
 
+### [15/12/2026] Nettoyage mesh TRELLIS.2 -- rebake high -> low, jamais decimer le mesh texture
+**Contexte** : T10 Lapyn -- decimer directement le mesh TRELLIS.2 texture (200K -> 8K tris) a casse son atlas UV (28,5 % de recouvrement) et laisse des defauts de topologie issus du bouchage des trous.
+**Decision** : le mesh TRELLIS.2 soude et repare sert de high ; une copie decimee au budget sert de low, avec des UV neufs (depliage sur une copie lissee, recopie sur le low), puis bake Cycles high -> low (BC, N, ORM 2048). QA `qa_check --profile game` obligatoire avant export.
+**Raison** : UV propres et sans recouvrement, detail de fourrure conserve dans la normal map, chaine rejouable par scripts (Art/Source/<NomAsset>/t10_*.py).
+**Consequences** : le high reste dans le .blend de travail (masque, exclu de l'export) pour pouvoir rebaker ; meme methode pour les prochains assets generes.
+
 ### [14/12/2026] Art/Pipeline/ComfyUI/ -- workflows et scripts ComfyUI versionnes
 **Contexte** : T05/T06 ont produit un workflow TRELLIS.2 seul et des scripts de pilotage par API, ranges seulement hors repo (C:\AI\ et scratchpad).
 **Decision** : workflows (UI + API) et scripts ComfyUI versionnes dans Art/Pipeline/ComfyUI/. Modeles, sorties et installation ComfyUI restent dans C:\AI\ComfyUI\, hors repo.

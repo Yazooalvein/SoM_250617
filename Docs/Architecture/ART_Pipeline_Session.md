@@ -32,7 +32,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 - [ ] `C:\Users\nmarc\.local\bin` ajouté au PATH
 - [x] Pilote NVIDIA : 616.56 conservé (CUDA 13.4, suffisant pour ComfyUI cu130+) ; 621.47 non installé (écritures SSD non voulues signalées)
 - [x] 7-Zip installé
-- [ ] Image de concept de Lapyn prête, fond uni de préférence
+- [x] Image de concept de Lapyn prête, fond uni de préférence (`Art/Source/Lapyn/Lapyn_concept_v02.jpg`)
 - [ ] Sauvegarde du projet UE5.7 avant le premier import scripté
 
 ## Phases
@@ -54,8 +54,8 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 | T06 | 2 | Génération d'un prop simple depuis une image | .glb sans erreur mémoire ; temps et pic de VRAM notés | OK (14/12/2026) — 76,5 s, pic 11,1 Go |
 | T07 | 2 | Claude lance une génération seul via l'API de ComfyUI | .glb récupéré dans `Art/Source/` | OK (14/12/2026) |
 | T08 | 2 | Claude vérifie la VRAM libre (`nvidia-smi`) avant de générer | Génération lancée seulement VRAM libre | OK (14/12/2026) |
-| T09 | 3 | Génération de Lapyn depuis son concept [Nico] | Silhouette validée par Nico | À faire |
-| T10 | 3 | Nettoyage Blender : échelle, origine, décimation, PBR | 10 000 triangles au plus, matériaux PBR assignés | À faire |
+| T09 | 3 | Génération de Lapyn depuis son concept [Nico] | Silhouette validée par Nico | OK (15/12/2026) |
+| T10 | 3 | Nettoyage Blender : échelle, origine, décimation, PBR | 10 000 triangles au plus, matériaux PBR assignés | OK (15/12/2026) — 8 444 tris, 1,05 m, QA game OK |
 | T11 | 3 | Rig (SkinTokens ou AccuRIG) puis vérification dans Blender | Os nommés proprement, aucun os racine parasite ; pic de VRAM noté | À faire |
 | T12 | 3 | Export FBX, import scripté dans UE5.7, clip test [Nico] | SK_Lapyn s'anime sans déformation grave | À faire |
 | T13 | 4 | Claude délègue un message de commit à Ollama | Message relu par Claude, puis accepté ou corrigé | À faire |
@@ -65,6 +65,8 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Décision |
 | --- | --- |
+| 15/12/2026 | Lapyn mesure 1,05 m de haut, oreilles comprises (×1,75 du premier essai) : le héros (1,80 m) doit pouvoir le frapper sans viser le sol |
+| 15/12/2026 | Nettoyage d'un mesh TRELLIS.2 : réparer la topologie sur le high soudé, décimer une copie, redéplier ses UV (sur une copie lissée), puis rebaker high → low (BC, N, ORM). Décimer le mesh texturé directement casse l'atlas UV (28 % de recouvrement mesuré) |
 | 14/12/2026 | `.glb` générés hors git pendant le pilote (`*.glb` dans `.gitignore`), comme les .blend ; Git LFS tranché après Lapyn |
 | 14/12/2026 | Workflows et scripts ComfyUI versionnés dans `Art/Pipeline/ComfyUI/` ; modèles et sorties restent dans `C:\AI\ComfyUI\` |
 | 14/12/2026 | Pixal3D écarté (accès bloqué dans l'UE par Tencent, même motif que Hunyuan3D) ; workflow TRELLIS.2 seul, modèle int8 uniquement, DINOv3 `vit_l` pris dans le dépôt TRELLIS.2. À rouvrir seulement si T09 déçoit |
@@ -89,6 +91,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 - [ ] Retenir SkinTokens pour le rig automatique (successeur d'UniRig, MIT, environ 14 Go de poids) ?
 - [ ] T02 encore utile ? Blender Skills suffit pour les exports ; un connecteur MCP ne servirait qu'à travailler dans une session Blender ouverte.
 - [ ] Migration du projet (5.7.4) vers UE5.8 (installé le 14/12/2026) ou UE5.9 (sorti le 10/12/2026, Unreal MCP et Unreal Assistant intégrés) : avant ou après le pilote Lapyn ? Compatibilité du plugin UnrealClaude 1.4.5 à vérifier ; sauvegarde du projet sur D: avant toute migration.
+- [x] Taille de Lapyn en jeu → 1,05 m oreilles comprises (décision du 15/12/2026)
 - [ ] `Docs/Registry/` : à versionner ou à ajouter au `.gitignore` ?
 
 ## Outils en veille (14/12/2026)
@@ -107,6 +110,11 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Étape | Résultat |
 | --- | --- | --- |
+| 15/12/2026 | T10 — fin | Taille choisie par Nico dans Blender parmi 0,9 / 1,05 / 1,2 m : 1,05 m. `t10_08_echelle.py` (low et high, facteur 1,7487) → `C:\AI\Blender\Lapyn\SK_Lapyn_T10_final.blend` : 1,091 × 0,967 × 1,05 m, origine au sol au centre, 8 444 tris, QA game PASS. T10 OK. Non commité |
+| 15/12/2026 | T10 — queue et taille | L'« appendice » retiré était la queue, mal générée (tige fine d'environ 28 cm au lieu d'une touffe). Nico fournit une référence : pompom touffu à l'arrière, mi-hauteur basse. `t10_07_queue.py` : moignon retiré aussi sur le high (763 sommets) ; queue high = cœur bruité + 200 touffes couchées, fusionnées par remaillage voxel, lissées, grain fin (50 020 tris) ; queue low = sphère de 520 tris, pièce séparée (un os de queue en T11). Chaîne relancée : UV (243 îlots, 6 faces UV nulles corrigées dans `t10_03`), bake OptiX, matériau. QA game : PASS, 8 444 tris, 2 pièces. Piège corrigé : des images `T_Lapyn_*` déjà présentes dans le .blend → le bake écrit `.001` et le matériau recharge les anciennes textures ; `t10_03` les retire désormais avant le bake. Taille : 0,6 m jugé trop petit ; 3 variantes ouvertes dans Blender pour Nico. Fichier courant : `C:\AI\Blender\Lapyn\SK_Lapyn_T10_10_final.blend`. Non commité |
+| 15/12/2026 | T10 — nettoyage Lapyn | Scripts `Art/Source/Lapyn/t10_01` à `t10_06`, fichiers de travail dans `C:\AI\Blender\Lapyn\`. **High** (source du bake) : coutures glTF soudées, appendice retiré, trous bouchés, topologie réparée, 190 568 tris. **Low** `SK_Lapyn` : décimation à 7 924 tris, 0,62 × 0,49 × 0,60 m, origine au sol au centre, maillage fermé. 1er essai (décimation du mesh texturé) : QA en échec, 28,5 % de recouvrement UV → méthode refaite. UV : dépliage direct = 795 îlots (relief de fourrure) ; dépliage sur une copie lissée puis recopie = 192 îlots. Bake Cycles OptiX high → low 2048 px : `T_Lapyn_BC`, `T_Lapyn_N`, `T_Lapyn_ORM` (AO, rugosité, métal). Matériau `M_Lapyn` branché. Moignon de l'appendice resté collé sous l'arrière : retiré sur le low (`t10_06`), trou fermé en éventail. QA game : PASS (0 bord, 0 non-manifold, 0 normale incohérente, recouvrement UV 0,04 %, 0 face UV nulle). Rendus 4 angles conformes ; reste une petite étoile de bouchage en bas à l'arrière et un creux d’origine au centre du dessous. Échelle 0,6 m provisoire. En attente de validation Nico. Non commité |
+| 15/12/2026 | T09 — génération Lapyn | Concept v02 (tête autonome, fond uni ; Lapyn est une tête seule par design, l'objection « pas de corps » sur v01 était une erreur). 3 échecs avant réussite : maillage brut de 112 M faces (contre 6 M pour la hache, tête ronde à fourrure) ; le bake (node 147) reprojette sur ce maillage brut via `reference_mesh` → BVH > 5 Go → manque de VRAM (essais 1 et 3, jusqu'à 24 min par débordement en RAM) ; upsample < 1024 refusé par le node (essai 2). Correctif : `--set '147.reference_mesh=["241",0]'` (référence = maillage remaillé) + décimation intermédiaire 200 000. Réussi en 169 s, pic 12,0 Go : 199 981 tris, 3 textures, UV → `Art/Source/Lapyn/SK_Lapyn_T09_raw.glb`. Rendu : silhouette fidèle (tête ronde, oreilles, yeux, dent) ; un appendice fin non voulu à l'arrière-bas (ombre du concept ?) ; moustaches absentes. `run_prompt.py` : options `--set` et affichage des nodes rejetés. Validé par Nico le 15/12/2026 |
+| 14/12/2026 | Concept Lapyn v01 | Reçu (Leonardo, 1024 px), rangé dans `Art/Source/Lapyn/Lapyn_concept_v01.jpg`. Non retenu pour T09 : tête seule en gros plan, oreilles coupées par le cadre, pas de corps (rig impossible en T11), fond gris texturé, signature en bas à droite. Concept plein corps demandé à Nico. Non commité |
 | 14/12/2026 | T08 — fin de phase 2 | OK : `run_prompt.py` vérifie la VRAM libre (`nvidia-smi`) avant de démarrer ComfyUI ; seuil par défaut 9 728 MiB (9,5 Go, pic TRELLIS.2 mesuré 8,2 à 9,2 Go), option `--min-free-vram` ; liste les occupants à fermer (UE, Blender, modèles Ollama chargés). Refus testé : seuil impossible → code 3, serveur non démarré ; Blender sans fenêtre détecté → « Fermer : Blender ». Cas nominal : 10 133 MiB libres ≥ seuil → génération OK, 74,4 s, pic 10,6 Go, serveur arrêté. Phase 2 terminée (T05 à T08). Commit de fin de phase 2 préparé (Journal, CLAUDE.md, Roadmap, index) |
 | 14/12/2026 | .glb hors git | `*.glb` ajouté au `.gitignore` (aucun .glb suivi auparavant) ; convention ajoutée à ART_Pipeline.md. Non commité |
 | 14/12/2026 | T07 | OK : `run_prompt.py` étendu (--start-server, --prefix, --seed, --image, --copy-to) ; Claude démarre ComfyUI, génère (graine 7), copie le .glb final dans `Art/Source/Test/SoM_T07_axe.glb` (39 Mo) et arrête le serveur. 64,5 s, pic VRAM 11,2 Go (base 2,2 Go). Vérifié dans Blender : 699 794 tris, 3 textures, UV, aucune erreur. .glb non commité |
