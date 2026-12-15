@@ -16,15 +16,6 @@
 			"Enabled": true
 		},
 		{
-			"Name": "UnrealClaude",
-			"Enabled": false,
-			"SupportedTargetPlatforms": [
-				"Win64",
-				"Linux",
-				"Mac"
-			]
-		},
-		{
 			"Name": "PythonScriptPlugin",
 			"Enabled": true
 		}
