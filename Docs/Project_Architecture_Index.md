@@ -55,6 +55,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Animation weapon | Animation_WeaponIntegration.md | Stable |
 | Pipeline art 3D (export Blender -> UE5.7) | ART_Pipeline.md | Cree 14/12/2026 (extrait du doc ART-Pipeline claude.ai) |
 | Pipeline art 3D -- suivi de mise en place (tests, decisions, journal) | ART_Pipeline_Session.md | Cree 14/12/2026 -- tenu par Claude Code |
+| Pipeline art 3D -- carte mentale (HTML, a ouvrir dans un navigateur) | ART_Pipeline_Map.html | Cree 15/12/2026 -- etat au 15/12/2026 (phases 1-2 OK, T09/T10 OK) |
 | Gameplay de base | BasicGameplay_Architecture.md | Stable |
 | Audio | (a creer -- AUDIO-C1SFX) | Pas commence |
 | Quetes | (a creer -- NAR-QuestSystem C4) | Pas commence |
@@ -123,5 +124,6 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 02/06/2026 : SYS-EssenceMana VALIDE PIE
 - MAJ 03/06/2026 : SYS-SaveGame VALIDE PIE, SaveSystem.md mis a jour
 - MAJ 09/06/2026 : SYS-StatSystem, INFRA-BlueprintSnapshotLayer, ENEMY-DropSystem, UI-FountainMenu, COMBAT-LockOnRefacto VALIDE PIE
+- MAJ 15/12/2026 : ajout ART_Pipeline_Map.html (carte mentale du pipeline art)
 - MAJ 14/12/2026 : ajout ART_Pipeline.md (conventions export Blender -> UE5.7) + ART_Pipeline_Session.md (suivi de mise en place)
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET

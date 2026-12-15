@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipeline art SoM</title>
+<meta name="claude:search" content="Carte mentale du pipeline de production d'assets 3D d'un jeu : de l'image de concept à l'import dans Unreal Engine, en passant par la génération TRELLIS.2 dans ComfyUI, le nettoyage Blender, le rig et un modèle local Ollama. Schéma radial avec un état par branche et une barre d'avancement par phase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101317);--ink:light-dark(#141821,#e8ebf0);--mute:light-dark(#5b6472,#9aa3b2);--card:light-dark(#f3f5f9,#1a1f27);--line:light-dark(#c9cfd9,#38404c);--done:light-dark(#2457d6,#6d9bff);--next:light-dark(#c2185b,#ff6fa3);--later:light-dark(#8a93a1,#6f7887)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,50px)/1.05 Outfit,Inter,sans-serif;margin:0 0 10px}
+h2{font:600 24px/1.1 Outfit,Inter,sans-serif;margin:0 0 16px}
+.lead{max-width:68ch;margin:0;color:var(--mute);font-size:17px}
+.lead b{color:var(--ink)}
+.scroll{overflow-x:auto}
+figure{margin:20px 0 0}
+svg{display:block;width:100%;min-width:860px;height:auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.phases{display:grid;gap:14px}
+.ph{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:14px;align-items:center}
+.ph .t{font-weight:600}.ph .t small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.bar{height:16px;border-radius:8px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+.ph .n{font:600 18px Outfit,Inter,sans-serif;text-align:end}
+.alt{background:var(--card)}
+@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr) 4em}.ph .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Pipeline art SoM</h1>
+<p class="lead">Claude Code pilote tout, du concept jusqu'à Unreal. <b>Phases 1 et 2 terminées, Lapyn généré et nettoyé : restent le rig (T11) et l'import dans UE5.7 (T12).</b> Le modèle local de la phase 4 n'est pas encore installé.</p>
+<div class="key"><span style="--c:var(--done)">Validé</span><span style="--c:var(--next)">Prochaine étape</span><span style="--c:var(--later)">Plus tard</span></div>
+<figure>
+<div class="scroll"><svg id="map" viewBox="0 0 1240 845" role="img" aria-label="Carte mentale du pipeline art : Claude Code au centre, cinq étapes de production enchaînées (concept, génération, nettoyage Blender, rig, export vers UE5.7), plus le modèle local et les règles transverses."></svg></div>
+<figcaption>Les flèches pleines suivent un asset d'une étape à l'autre ; « Contrôle Nico » marque les trois points de contrôle humains.</figcaption>
+</figure>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+<h2>Avancement par phase</h2>
+<div class="phases" id="phases"></div>
+</div></section>
+
+<script>
+{
+const S={done:'var(--done)',next:'var(--next)',later:'var(--later)'};
+const L={done:'Validé',next:'À faire ensuite',later:'Plus tard'};
+const nodes=[
+ {n:1,x:40,y:40,t:'Concept',tool:'Leonardo ou croquis, fond uni',st:'done',nico:true,b:['Rangé dans Art/Source/<Asset>/','Catégorie choisie : prop, mob, boss…','Lapyn : concept v02 retenu']},
+ {n:2,x:470,y:24,t:'Génération 3D',tool:'ComfyUI portable + TRELLIS.2 int8',st:'done',b:['run_prompt.py : lance, génère, copie','Refus sous 9,5 Go de VRAM libre','Repli TRELLIS v1 · Meshy si majeur','Écartés : Pixal3D, Hunyuan3D']},
+ {n:3,x:900,y:40,t:'Nettoyage Blender',tool:'Blender 5.3.1 sans fenêtre',st:'done',nico:true,b:['Réparer le high, décimer une copie','UV sur copie lissée, bake BC/N/ORM','Lapyn : 8 444 tris, 1,05 m','Budget mob : 5 000 à 10 000 tris']},
+ {n:4,x:900,y:340,t:'Rig',tool:'AccuRIG ou SkinTokens',st:'next',b:['T11 : choix SkinTokens à trancher','Os nommés, pas d\'os racine parasite','Lapyn = tête seule, rig simple']},
+ {n:5,x:760,y:620,t:'Export vers UE5.7',tool:'FBX, preset unreal',st:'next',nico:true,b:['mesh_smooth_type=FACE obligatoire','SM_ SK_ T_ M_ A_ · /Game/Art/<Cat>/','Import scripté · UCX_ si utile','T12 : clip test de SK_Lapyn']},
+ {x:180,y:620,t:'Modèle local',tool:'Ollama + Qwen3.5-9B (phase 4)',st:'later',b:['Pas encore téléchargé (6,6 Go)','Commits, résumés de logs, renommages','Toujours relu par Claude','Qwen4-35B-A3B : trop lourd (37 Go)']},
+ {x:40,y:330,t:'Règles transverses',tool:'Valables à chaque étape',st:'done',b:['GPU : un seul occupant des 12 Go','.blend et .glb hors git','Journal + Registry + som-commit','Assets IA = placeholders']}
+];
+const W=300,H=215,cx=620,cy=415;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mid=d=>[d.x+W/2,d.y+H/2];
+let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+s+=nodes.map(d=>{const[x,y]=mid(d);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>`}).join('');
+const flow=[[0,1,'.png'],[1,2,'.glb'],[2,3,'.blend'],[3,4,'.fbx']];
+const edge=(a,b)=>{const[ax,ay]=mid(a),[bx,by]=mid(b),dx=bx-ax,dy=by-ay;const k=t=>Math.min(Math.abs((W/2+8)/(dx||1e-9)),Math.abs((H/2+8)/(dy||1e-9)));const ka=k(),kb=k();return[ax+dx*ka,ay+dy*ka,bx-dx*kb,by-dy*kb]};
+s+=flow.map(([i,j,lab])=>{const[x1,y1,x2,y2]=edge(nodes[i],nodes[j]);const mx=(x1+x2)/2,my=(y1+y2)/2;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/><rect x="${mx-30}" y="${my-13}" width="60" height="24" rx="12" fill="var(--bg)" stroke="var(--line)"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${lab}</text>`}).join('');
+s+=`<circle cx="${cx}" cy="${cy}" r="112" fill="var(--ink)"/><text text-anchor="middle" fill="var(--bg)" font-family="Outfit,Inter,sans-serif"><tspan x="${cx}" y="${cy-28}" font-size="28" font-weight="700">Claude Code</tspan><tspan x="${cx}" y="${cy+2}" font-size="15">orchestre le pipeline</tspan><tspan x="${cx}" y="${cy+32}" font-size="15" font-weight="600">Pilote : Lapyn</tspan><tspan x="${cx}" y="${cy+54}" font-size="13">Coût hors Pro : 0 €</tspan></text>`;
+s+=nodes.map(d=>{const c=S[d.st];let g=`<g transform="translate(${d.x},${d.y})"><rect width="${W}" height="${H}" rx="14" fill="var(--card)" stroke="${c}" stroke-width="2"/><rect width="8" height="${H}" rx="4" fill="${c}"/>`;
+ let tx=24;
+ if(d.n){g+=`<circle cx="36" cy="32" r="15" fill="${c}"/><text x="36" y="37.5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--bg)">${d.n}</text>`;tx=60}
+ g+=`<text x="${tx}" y="39" font-family="Outfit,Inter,sans-serif" font-size="20" font-weight="700" fill="currentColor">${esc(d.t)}</text>`;
+ if(d.nico)g+=`<rect x="20" y="${H-31}" width="104" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="72" y="${H-15}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Contrôle Nico</text>`;
+ g+=`<text x="24" y="66" font-size="13" font-weight="600" fill="${c}">${esc(d.tool)}</text>`;
+ g+=d.b.map((t,i)=>`<circle cx="28" cy="${89+i*25}" r="2.5" fill="var(--mute)"/><text x="38" y="${94+i*25}" font-size="13" fill="currentColor">${esc(t)}</text>`).join('');
+ return g+`<text x="${W-16}" y="${H-12}" text-anchor="end" font-size="12" fill="var(--mute)">${L[d.st]}</text></g>`}).join('');
+document.getElementById('map').innerHTML=s;
+
+const ph=[
+ {t:'Phase 1 · Orchestrateur et Blender',d:'T01, T03, T04 (T02 optionnel)',ok:3,of:3,st:'done'},
+ {t:'Phase 2 · Génération locale',d:'T05 à T08',ok:4,of:4,st:'done'},
+ {t:'Phase 3 · Pilote Lapyn',d:'T09, T10 OK · T11, T12 à faire',ok:2,of:4,st:'next'},
+ {t:'Phase 4 · Délégation locale',d:'T13, T14 · Qwen3.5-9B à installer',ok:0,of:2,st:'later'}
+];
+document.getElementById('phases').innerHTML=ph.map(p=>`<div class="ph"><div class="t">${p.t}<small>${p.d}</small></div><div class="bar"><i style="width:${p.ok/p.of*100}%;--c:${S[p.st]}"></i></div><div class="n">${p.ok} / ${p.of}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
