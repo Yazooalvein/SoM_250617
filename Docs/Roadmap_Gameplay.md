@@ -124,12 +124,12 @@ C4 — Alpha Test
 | HUD-LockOnTarget | ✅ VALIDE PIE | 15/12/2026 | point de lock + cadre cible via BPI_Lockable |
 | HUD-Quickslots | ✅ VALIDE PIE | 15/12/2026 | icones + cooldown, FSoM_SpellData.Icon |
 | COMBAT-InputBuffer | ✅ VALIDE PIE | 15/12/2026 | file d'un coup, AN_ComboWindow, esquive annule |
+| COMBAT-PerfectHit | ✅ VALIDE PIE | 15/12/2026 | ANS_PerfectWindow, vitesse 1.4 + degats x1.3, cible visuelle -- bonus en stats/talents C2 |
 
 ### Jalons restants C1
 
 | Jalon | Prefixe | Contenu | Mode POC C1 | Dependances |
 |---|---|---|---|---|
-| COMBAT-PerfectHit | COMBAT | Coup parfait : fenetre courte autour de ComboWindow, enchainement plus rapide + bonus degats | POC : cible visuelle, multiplicateur simple | COMBAT-InputBuffer ✅ |
 | ENEMY-Boss1 | ENEMY | 1 boss, 1-2 patterns simples | POC : gros mob avec saut + magie placeholder -- patterns enrichis C2 | ENEMY-Base ✅ |
 | MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 |
 

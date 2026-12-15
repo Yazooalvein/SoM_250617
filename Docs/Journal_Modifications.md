@@ -6,6 +6,24 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 15/12/2026 -- COMBAT-PerfectHit -- VALIDE PIE
+
+#### Coup parfait -- VALIDE PIE
+- Nouveau notify state ANS_PerfectWindow (/Game/Weapons/Animation/) : Begin -> ComboManager.OpenPerfectWindow(TotalDuration), End -> ClosePerfectWindow (GetComponentByClass, sans cast)
+- Fenetre de 0.2 s (temps montage, ~0.16 s reelles) qui finit sur ComboWindow, posee dans les 5 coups legers ; reglable a la main par montage
+- ComboManager.HandleAttack : appui dans la fenetre sans appui deja en file (anti-matraquage, bBufferedBeforeWindow) -> le coup suivant part tout de suite, en coup parfait
+- Coup parfait : vitesse PerfectHitPlayRate (1.4 au lieu de 1.25) + degats x PerfectHitDamageMultiplier (1.3) appliques dans BP_Weapon_Base.TryDealDamage via bCurrentHitPerfect
+- Bonus propre au coup parfait, distinct du critique (decision Nico) : d'autres types de bonus (vitesse, soin...) pourront s'y brancher
+- Nouveau widget UI_PerfectHitCue (/Game/UI/Widgets/PerfectHit/) dans UI_HUD_Main (centre, Y -120) : cercle blanc qui se retrecit sur un cercle dore pendant la fenetre + "Parfait !" 0.5 s ; texture T_UI_Ring (source Art/Source/UI/)
+
+#### Dettes restantes
+- Bonus du coup parfait en variables du ComboManager (pas encore en stats GetStatValue) -> talents C2
+- Stat Attaque du hero absente des degats de l'arme (seul DT_Weapons.Damage compte) -> SESSION-Equilibrage / avant ENEMY-Boss1 si besoin
+- Pas de son ni d'effet visuel de coup parfait (texte seul) -> AUDIO / VFX plus tard
+
+#### Etat final
+Le combat a son coup parfait : fenetre courte, cible visuelle, enchainement plus rapide et bonus de degats. Prochain jalon : ENEMY-Boss1.
+
 ### 15/12/2026 -- HUD-LockOnTarget + HUD-Quickslots + COMBAT-InputBuffer -- VALIDE PIE
 
 #### Point de lock lumineux -- VALIDE PIE
@@ -38,7 +56,7 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 - Position exacte de ComboWindow vs DisableCollision non verifiee par script : ajuster a l'oeil dans les montages
 
 #### Etat final
-Le lock affiche un point et un cadre cible, les sorts rapides montrent leur cooldown, les coups s'enchainent sans se couper : prochain jalon COMBAT-PerfectHit (design).
+Le lock affiche un point et un cadre cible, les sorts rapides montrent leur cooldown, les coups s'enchainent sans se couper : prochain jalon COMBAT-PerfectHit.
 
 ### 15/12/2026 -- ENEMY-Base -- VALIDE PIE
 
@@ -139,53 +157,6 @@ Nouveau hero provisoire en jeu, chaine art rejouable en une commande ; place a E
 
 #### Etat final
 Plus d'agent UnrealClaude : Claude Code travaille directement sur les Blueprints du projet UE5.9.
-
----
-
-### 15/12/2026 -- INFRA-MigrationUE59 -- COMPLET
-
-#### Migration du projet principal -- OK
-- Sauvegarde complete du projet 5.7 (git compris, sans caches) : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15 (12 710 fichiers, 1,67 Go)
-- SoM_250617.uproject : EngineAssociation 5.9, UnrealClaude desactive (binaires 5.7 seulement), PythonScriptPlugin active, dossier de plugins Reallusion (vide) retire -- commit 8d4a507
-- Ouverture en UE 5.9.0 : 66/66 Blueprints compilent sans erreur ni avertissement ; log de chargement identique a la copie testee
-- Assets non resauves en masse : chaque asset passe au format 5.9 a sa prochaine sauvegarde
-
-#### Lapyn remplace dans le projet -- OK
-- M_Master_PBR + assets Lapyn copies depuis la copie 5.9 ; ancien SK_Lapyn consolide dans le nouveau (l'acteur de NewMap suit), anciens assets supprimes (dont M_Lapyn Phong et SK_Lapyn_PhysicsAsset), nouveaux deplaces dans /Game/Art/Mobs/Lapyn/, redirecteur corrige -- commit 4ca68ee
-- /Game/Art/Mobs/Lapyn/ : SK_Lapyn, SK_Lapyn_Skeleton, A_Lapyn_* (5), MI_Lapyn, M_Lapyn_Bouche, T_Lapyn_BC/N/ORM/E
-
-#### Dettes restantes
-- Role de l'agent UnrealClaude (desactive en 5.9) et workflow dual-agent a transposer au MCP officiel -> a trancher
-- Acteur Lapyn de NewMap (Content/__ExternalActors__/Maps/NewMap/8/N4/) jamais versionne -> a trancher avec Nico
-- Copie SoM_250617_UE59 : supprimee le 15/12/2026
-
-#### Etat final
-Projet en UE5.9, pilotable par Claude Code via le MCP officiel ; Lapyn PBR avec veines dans le jeu.
-
----
-
-### 15/12/2026 -- Migration UE5.9 VALIDEE + veines Lapyn
-
-#### Test PIE copie 5.9 -- OK (pas de regression)
-- Erreurs PIE : 3 x 124 Blueprint Runtime Errors dans BP_SoM_PlayerController.UpdateLockOnUIIndicator (Cast BPI_Lockable / GetLockSocketName, Cast BP_Enemy_Base, Branch) + avertissement HandGrip_R (BP_Enemy_Base sans Skeletal Mesh)
-- Memes erreurs reproduites en 5.7 par Nico -> independantes de la migration
-- Cause : cible verrouillee tuee puis detruite, CurrentTarget garde l'acteur detruit -- OnLockableTargetDied -> HandleTargetDeath non branche (dette ENEMY-Base), UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)
-- Migration UE5.7.4 -> UE5.9 validee par Nico
-
-#### Veines violettes + croc blanc Lapyn -- VALIDE (copie 5.9)
-- Cause de l'absence : TRELLIS.2 n'a pas genere les veines fines du concept (texture brute : violet aux yeux seulement) ; croc peint mauve
-- Art/Source/Lapyn/t12_02_veines.py : bake EMIT d'un masque procedural en espace objet (veines Voronoi cassees par zones + ellipse du croc), composition BC / ORM + nouveau masque T_Lapyn_E
-- Bug resolu : grillage de veines sur toute la tete -- cause : aretes de Voronoi fermees + plaques trop larges -- fix : aretes cassees par un bruit, plaques resserrees (couverture 7,7 % -> 0,94 %)
-- Bug resolu : barres blanches autour du croc -- cause : boite de selection englobant les levres (aussi avancees que le croc) -- fix : ellipse X/Z
-- M_Master_PBR : emission optionnelle (switch statique UseEmissive=false par defaut, Emissive R x EmissiveColor x EmissiveStrength) ; MI_Lapyn l'active (force 8)
-
-#### Dettes restantes
-- Migration effective du projet principal (depot) vers UE5.9 + sauvegarde sur D: avant
-- Garde IsValid(CurrentTarget) dans UpdateLockOnUIIndicator + binding OnLockableTargetDied -> HandleTargetDeath -> ENEMY-Base
-- Reporter Lapyn (veines, MI_Lapyn) et M_Master_PBR dans le projet migre
-
-#### Etat final
-Migration UE5.9 validee sur copie ; Lapyn conforme au concept (veines, croc) dans la copie 5.9.
 
 ---
 

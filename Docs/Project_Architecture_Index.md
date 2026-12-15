@@ -107,7 +107,7 @@ A mettre a jour a chaque creation ou modification de document.
 | ENEMY-Base | ✅ VALIDE PIE (15/12/2026) | BP_EnemyStatsComponent, niveau par ennemi, purge avant save -- voir Decisions.md |
 | HUD-LockOnTarget / HUD-Quickslots | ✅ VALIDE PIE (15/12/2026) | UI_TargetFrame, UI_QuickslotIcon, BPI_Lockable.GetTargetInfo -- voir Decisions.md |
 | COMBAT-InputBuffer | ✅ VALIDE PIE (15/12/2026) | file d'un coup, AN_ComboWindow -- voir Decisions.md |
-| COMBAT-PerfectHit | Design | coup parfait, avant ENEMY-Boss1 |
+| COMBAT-PerfectHit | ✅ VALIDE PIE (15/12/2026) | ANS_PerfectWindow, UI_PerfectHitCue, bonus propre distinct du critique -- voir Decisions.md |
 | ENEMY-Boss1 | A faire | saut + magie placeholder C1 |
 | MAP-C1Level | A faire | geometrie BSP/kit C1 |
 

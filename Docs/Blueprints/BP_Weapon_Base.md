@@ -42,3 +42,8 @@
 ## Dettes actives
 
 - Le test `Array_Find(TouchedActors) -> Conv_IntToBool` ne remplit jamais TouchedActors : anti-multi-hit a verifier
+
+## Ajouts 15/12/2026 -- COMBAT-PerfectHit
+
+- TryDealDamage : Degats = DT_Weapons.Damage x (ComboManager.bCurrentHitPerfect ? PerfectHitDamageMultiplier : 1)
+- Dette : la stat Attaque du hero n'entre pas dans les degats

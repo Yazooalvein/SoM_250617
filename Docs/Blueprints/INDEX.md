@@ -20,7 +20,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 08/06/2026 (+15/12/2026 partiel) | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 | Audit global | A JOUR |
-| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 15/12/2026 | COMBAT-InputBuffer | A JOUR |
+| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 15/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 05/06/2026 | Audit global | A JOUR |
@@ -34,7 +34,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 05/06/2026 | Audit global | A JOUR |
-| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 15/12/2026 | ENEMY-Base | A JOUR |
+| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 15/12/2026 | ENEMY-Base ; COMBAT-PerfectHit | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |
@@ -42,6 +42,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_Spell_Debuff | [BP_Spell_Debuff.md](BP_Spell_Debuff.md) | 05/06/2026 | Audit global | A JOUR |
 | UI_HUD_Main | [UI_HUD_Main.md](UI_HUD_Main.md) | 05/06/2026 (+15/12/2026 partiel) | HUD-LockOnTarget / HUD-Quickslots | A JOUR |
 | UI_TargetFrame | [UI_TargetFrame.md](UI_TargetFrame.md) | 15/12/2026 | HUD-LockOnTarget (cree) | A JOUR |
+| UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
 | UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 15/12/2026 | HUD-Quickslots (cree) | A JOUR |
 | UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 05/06/2026 | Audit global | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
@@ -66,6 +67,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_Weapon_Sword / BP_Weapon_2HSword | Sous-classes BP_Weapon_Base, variable unique RowName |
 | BP_SpellCategoryThresholds | Objet data seul, TMap<E_SpellCategory,int32> |
 | BP_ItemDrop | Stub C1 -- overlap -> DestroyActor, pas de logique inventaire. Documenter a ENEMY-Types C2 |
+| ANS_PerfectWindow | Notify state : Begin/End -> ComboManager.Open/ClosePerfectWindow (GetComponentByClass) |
 | AN_ComboWindow | Notify : GetComponentByClass(ComboManager) sur le porteur -> OnComboWindow |
 | BTTask_PerformAttack / BTService_CheckAggroDistance | BT Tasks -- documenter a ENEMY-Types C2 |
 | BP_enemyTest / BP_Enemy_TestBed | Assets de test -- hors scope doc |
@@ -119,4 +121,4 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 ---
 
-*Derniere mise a jour : 15/12/2026 -- HUD-LockOnTarget / HUD-Quickslots / COMBAT-InputBuffer VALIDE PIE*
+*Derniere mise a jour : 15/12/2026 -- COMBAT-PerfectHit VALIDE PIE*

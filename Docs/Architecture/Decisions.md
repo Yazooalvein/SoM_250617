@@ -90,6 +90,12 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 - Seule l'esquive coupe un coup : IA_Dodge acceptee -> ComboManager.CancelCombo + DisableWeaponCollision
 - Les notifies retrouvent leur composant par GetComponentByClass sur le porteur du mesh, jamais par cast sur le hero
 
+### [15/12/2026] Coup parfait -- fenetre dans le montage, bonus propre
+- Fenetre = notify state ANS_PerfectWindow pose dans chaque montage (option A) : se regle a l'oeil, sans code
+- Appui dans la fenetre -> coup suivant immediat ; appui deja en file avant la fenetre -> coup normal (anti-matraquage)
+- Bonus propre au coup parfait, distinct du critique (le critique garde son interet) ; C1 = vitesse 1.4 + degats x1.3, extensible (vitesse+, soin...) en C2
+- Etat porte par le ComboManager (bCurrentHitPerfect, source unique) ; l'arme le lit pour le bonus de degats
+
 ### [15/12/2026] Infos de cible via BPI_Lockable
 - GetTargetInfo (nom, niveau, % PV) et GetLockDotLocation : le HUD et le PC ne castent plus vers BP_Enemy_Base
 - Le point de lock est decale par ennemi (LockDotOffset) ; la camera continue de viser l'acteur

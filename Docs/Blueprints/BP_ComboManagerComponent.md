@@ -2,7 +2,7 @@
 
 **Path UE5 :** `/Game/Systems/Combo/BP_ComboManagerComponent`
 **Parent :** ActorComponent
-**Dernier snapshot :** 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer
+**Dernier snapshot :** 15/12/2026 -- COMBAT-PerfectHit
 
 ---
 
@@ -18,6 +18,14 @@
 | bIsAttacking | bool | Coup en cours, fenetre d'enchainement pas encore ouverte (cat. Combo/File) |
 | bHasBufferedInput | bool | Un appui attend dans la file |
 | BufferedInput | EAttackInputType | Type d'attaque en file (un seul, le dernier gagne) |
+| bInPerfectWindow | bool | Fenetre de coup parfait ouverte (cat. Combo/PerfectHit) |
+| bBufferedBeforeWindow | bool | Appui deja en file a l'ouverture : pas de coup parfait |
+| bNextHitPerfect / bCurrentHitPerfect | bool | Prochain coup / coup en cours parfait (lu par BP_Weapon_Base) |
+| PerfectWindowStart / PerfectWindowDuration | float | Debut (temps de jeu) et duree reelle de la fenetre (lus par UI_PerfectHitCue) |
+| LastPerfectHitTime | float | Dernier coup parfait (texte "Parfait !") |
+| CurrentPlayRate | float | Vitesse du montage en cours (1.25 ou PerfectHitPlayRate) |
+| PerfectHitPlayRate | float | 1.4 |
+| PerfectHitDamageMultiplier | float | 1.3 -- bonus propre, distinct du critique |
 | ComboStepMap | TMap<FName,FComboStep> | |
 | NextStepID | FName | non utilise -- dette nettoyage |
 | AnimToPlay | FName | non utilise -- dette nettoyage |
@@ -28,8 +36,10 @@
 |---|---|---|---|
 | EquipWeapon | WeaponID:FName, WeaponLevel:int32 | -- | SET CurrentWeaponID -- point d'entree unique |
 | InitComboTree | WeaponData:FWeaponData | -- | Peuple ComboStepMap depuis DT_Combo |
-| HandleAttack | AttackType:EAttackInputType | -- | bIsAttacking -> met en file ; sinon etape suivante ; fin de chaine -> ResetCombo + relance depuis Start |
-| PlayAttackMontage | StepID:FName | -- | bIsAttacking = true, Montage_Play 1.25, timer ResetCombo = longueur / 1.25 |
+| HandleAttack | AttackType:EAttackInputType | -- | bIsAttacking + fenetre parfaite (sans appui en file avant) -> coup parfait immediat ; bIsAttacking -> met en file ; sinon etape suivante ; fin de chaine -> ResetCombo + relance depuis Start |
+| PlayAttackMontage | StepID:FName | -- | bIsAttacking = true, CurrentPlayRate = 1.25 ou PerfectHitPlayRate, bCurrentHitPerfect = bNextHitPerfect, timer ResetCombo = longueur / CurrentPlayRate |
+| OpenPerfectWindow | Duration:float | Appele par ANS_PerfectWindow (debut) : ouvre la fenetre, note bBufferedBeforeWindow, duree / CurrentPlayRate |
+| ClosePerfectWindow | -- | Fin de ANS_PerfectWindow |
 | OnComboWindow | -- | -- | Appele par AN_ComboWindow : bIsAttacking = false, lance le coup en file |
 | CancelCombo | -- | -- | Esquive : vide la file, ClearTimer ResetCombo, ResetCombo |
 | ResetCombo | -- | -- | Start, bIsAttacking = false ; si appui en file -> HandleAttack (repli des coups sans repere) |
@@ -43,16 +53,17 @@
 - File des coups style Dark Souls : un appui pendant un coup ne coupe pas le coup ; seule l'esquive coupe (CancelCombo)
 - Le moment d'enchainement vit dans le montage (notify AN_ComboWindow, 65 % des coups legers) : se regle a l'oeil, pas dans le code
 - Coups sans AN_ComboWindow (lourds) : l'enchainement se fait en fin de montage via ResetCombo
-- Base du futur COMBAT-PerfectHit (fenetre courte autour de ComboWindow)
+- Coup parfait : fenetre ANS_PerfectWindow (finit sur ComboWindow) ; ResetCombo ne vide pas bNextHitPerfect (un coup parfait en fin de chaine relance la chaine avec le bonus) ; CancelCombo le vide
 
 ## Dependances
 
 **Appelle :** BP_CombatLockOnComponent, DT_Combo_Sword
-**Appele par :** BP_SoM_HeroCharacter (EquipWeapon, HandleAttack, CancelCombo sur IA_Dodge), AN_ComboWindow (OnComboWindow)
+**Appele par :** BP_SoM_HeroCharacter (EquipWeapon, HandleAttack, CancelCombo sur IA_Dodge), AN_ComboWindow (OnComboWindow), ANS_PerfectWindow (Open/ClosePerfectWindow) ; lu par BP_Weapon_Base et UI_PerfectHitCue
 **BPI_Saveable :** oui -- SaveData/LoadData implementes
 
 ## Dettes actives
 
 - `NextStepID` et `AnimToPlay` non utilises -> supprimer jalon nettoyage
 - `CanAttack` jamais mis a false : a clarifier ou supprimer
+- Bonus coup parfait en variables (pas en stats) -> talents C2
 - LevelMin = 0 dans DT_Combo (regle permanente)
