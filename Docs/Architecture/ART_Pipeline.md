@@ -70,7 +70,7 @@ Nico intervient à trois points de contrôle, notés **[Nico]**.
    - Créature simple ou non humanoïde : rig par script (`Art/Source/<NomAsset>/t11_*.py` pour Lapyn), contrôle `rig_check --profile unreal` et planche de poses de test.
    - Humanoïde : AccuRIG, ou SkinTokens si retenu.
    - Animations : clips décrits dans `Art/Source/<NomAsset>/anims_<nom>.json`, construits par `Art/Pipeline/Blender/anim_build.py`, aperçus MP4 et planches par `Art/Pipeline/Blender/anim_preview.py`. **[Nico]** valide sur les vidéos.
-8. Claude exporte en FBX selon les conventions, puis importe dans UE par script — **validé en UE5.9 seulement** (copie de test, 15/12/2026) ; en UE5.7, import manuel par Nico. Voir « Import scripté (UE5.9) » plus bas.
+8. Claude exporte en FBX selon les conventions, puis importe dans UE5.9 par script via le MCP officiel (projet migré le 15/12/2026). Voir « Import scripté (UE5.9) » plus bas.
 9. **[Nico]** Contrôler l'asset dans UE5.7 (échelle, matériaux, et un clip test pour un personnage).
 10. Claude met à jour le Journal et le dashboard Registry, puis commite selon som-commit-protocol.
 

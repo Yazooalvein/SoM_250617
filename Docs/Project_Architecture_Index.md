@@ -1,4 +1,4 @@
-# Index d'Architecture Technique -- Shadow of Mana (ARPG / UE5.7)
+# Index d'Architecture Technique -- Shadow of Mana (ARPG / UE5.9)
 
 ---
 
@@ -92,6 +92,7 @@ A mettre a jour a chaque creation ou modification de document.
 | SYS-EssenceMana | ✅ VALIDE PIE (02/06/2026) | drop au sol C1, mob porteur C2 |
 | SYS-SaveGame | ✅ VALIDE PIE (03/06/2026) | BPI_Saveable, LastFountainTransform, overlap auto C1 |
 | INFRA-BlueprintSnapshotLayer | ✅ COMPLET (04/06/2026) | -- |
+| INFRA-MigrationUE59 | ✅ COMPLET (15/12/2026) | Projet en UE5.9, MCP officiel -- voir Decisions.md |
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
@@ -126,6 +127,7 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 03/06/2026 : SYS-SaveGame VALIDE PIE, SaveSystem.md mis a jour
 - MAJ 09/06/2026 : SYS-StatSystem, INFRA-BlueprintSnapshotLayer, ENEMY-DropSystem, UI-FountainMenu, COMBAT-LockOnRefacto VALIDE PIE
 - MAJ 15/12/2026 : ART-Pipeline Phase 3 COMPLET
+- MAJ 15/12/2026 : INFRA-MigrationUE59 COMPLET
 - MAJ 15/12/2026 : ajout ART_Pipeline_Map.html (carte mentale du pipeline art)
 - MAJ 14/12/2026 : ajout ART_Pipeline.md (conventions export Blender -> UE5.7) + ART_Pipeline_Session.md (suivi de mise en place)
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET

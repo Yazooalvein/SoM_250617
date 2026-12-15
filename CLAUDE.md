@@ -11,13 +11,14 @@ Il est lu aussi bien par Claude.ai (via GitHub MCP) que par l'agent UnrealClaude
 - **Genre** : ARPG Blueprint Only, inspire Secret of Mana + Dark Souls
 - **Developpeur** : Nico (GitHub : Yazooalvein)
 - **Repo** : https://github.com/Yazooalvein/SoM_250617
-- **Moteur** : Unreal Engine 5.7.4
+- **Moteur** : Unreal Engine 5.9 (migre depuis 5.7.4 le 15/12/2026 ; sauvegarde 5.7 : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15)
 
 ---
 
 ## Setup technique actuel Claude <> Projet
 
-- **UnrealClaude v1.4.5** (plugin dans Plugins/UnrealClaude/)
+- **MCP officiel UE5.9** (depuis 15/12/2026) : serveur `unreal59` de Claude Code, http://127.0.0.1:8000/mcp, actif quand l'editeur est ouvert ; Python editeur active (PythonScriptPlugin)
+- **UnrealClaude v1.4.5** (plugin dans Plugins/UnrealClaude/) -- DESACTIVE depuis la migration 5.9 (binaires 5.7 seulement) ; sections UnrealClaude ci-dessous a revoir
   - Authentification via `claude auth login` (compte Anthropic Pro -- pas d'API key separee)
   - MCP bridge Node.js port 3000 (auto-start au lancement editeur)
   - 28 outils MCP natifs : Blueprint, AnimBlueprint, Enhanced Input, Material, Actor, Level, Asset...
@@ -310,15 +311,16 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - .glb et .blend hors git pendant le pilote
 - Suivi des tests T01-T14 : Docs/Architecture/ART_Pipeline_Session.md
 - Rig + animation par Claude Code : rig par script, clips decrits en JSON (canaux semantiques) -> `Art/Pipeline/Blender/anim_build.py` (+ `anim_preview.py` pour les videos de validation)
-- Pilote Lapyn : /Game/Art/Mobs/Lapyn/ -- SK_Lapyn 8 554 tris, 11 os (root au sol), 5 clips A_Lapyn_* (Idle, Hop, Attack_Bite, Hit, Death)
-- Import UE : manuel par Nico (plugin Python Editor Script absent) ; normal map Blender = OpenGL -> Flip Green Channel ; ORM sRGB off + Masks
+- Pilote Lapyn : /Game/Art/Mobs/Lapyn/ -- SK_Lapyn 8 554 tris, 11 os (root au sol), 5 clips A_Lapyn_* (Idle, Hop, Attack_Bite, Hit, Death), MI_Lapyn (veines emissives, croc blanc : Art/Source/Lapyn/t12_02_veines.py), pas de Physics Asset
+- Import UE : scripte par Claude Code via MCP UE5.9 (methode : ART_Pipeline.md « Import scripte ») ; normal map Blender = OpenGL -> Flip Green Channel ; ORM sRGB off + Masks
 - Materiaux : maitre unique `/Game/Art/Materials/M_Master_PBR` (BaseColor / Normal / ORM) + `MI_<NomAsset>` par asset ; ne pas garder les materiaux crees par l'import FBX (Phong legacy, ORM ignore)
 
-### Test UE5.9 -- copie SoM_250617_UE59 (15/12/2026)
+### Migration UE5.9 -- FAITE (15/12/2026)
 - Copie hors git sur C:, UE5.9 dans E:/Epic/UE_5.9 ; UnrealClaude desactive, PythonScriptPlugin active
 - MCP officiel : serveur `unreal59` de Claude Code (http://127.0.0.1:8000/mcp), actif quand UE5.9 est ouvert
 - Valide sur la copie : 66/66 BP compilent, renommage des clips Lapyn, import scripte (identique au manuel), M_Master_PBR (+ emission optionnelle UseEmissive) + MI_Lapyn, veines Lapyn (t12_02_veines.py), PIE sans regression
-- **MIGRATION UE5.9 VALIDEE (15/12/2026)** -- reste a migrer le projet principal. Asset sauve en 5.9 = illisible en 5.7 : migration en une fois, sauvegarde sur D: avant
+- **Projet principal migre (15/12/2026)** : .uproject 5.9 (commit 8d4a507), 66/66 BP compilent ; Lapyn remplace par la version de la copie (commit 4ca68ee). Asset sauve en 5.9 = illisible en 5.7
+- La copie SoM_250617_UE59 ne sert plus (peut etre supprimee)
 
 ### Hero 3D
 - ABP actif : ABP_Manny_Platforming (pas ABP_Unarmed)
@@ -378,6 +380,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - [x] ART-Pipeline Phase 1 COMPLET (14/12/2026) -- T01/T03/T04 OK, export Blender -> UE5.7 valide
 - [x] ART-Pipeline Phase 2 COMPLET (14/12/2026) -- T05 a T08 OK, generation TRELLIS.2 locale pilotee par Claude Code
 - [x] ART-Pipeline Phase 3 COMPLET (15/12/2026) -- T09 a T12 OK, pilote Lapyn du concept au mob anime dans UE5.7
+- [x] INFRA-MigrationUE59 COMPLET (15/12/2026) -- projet en UE5.9, MCP officiel, import art scripte, Lapyn PBR + veines
 
 ## Jalon en cours
 
@@ -419,11 +422,8 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
 - **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
-- **Migration UE5.7.4 -> 5.9** : VALIDEE le 15/12/2026 sur copie -> migrer le projet principal (sauvegarde D: avant), revoir le role UnrealClaude face au MCP officiel, reporter Lapyn (veines, MI_Lapyn) + M_Master_PBR
+- **Role de l'agent UnrealClaude** : plugin desactive en 5.9 ; regles « blueprint_query uniquement » et workflow dual-agent a transposer au MCP officiel -> a trancher
 - **UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)** : 124 erreurs/s quand la cible verrouillee meurt (5.7 et 5.9) -> ENEMY-Base, avec le binding OnLockableTargetDied
-- **Renommage SK_LapynArmature_A_Lapyn_* -> A_Lapyn_*** : script valide sur la copie 5.9 ; a rejouer sur le projet principal apres migration
-- **Lapyn 5.7 : ORM non branche** (M_Lapyn = instance Phong legacy, BC + N seulement) -> MI_Lapyn sous M_Master_PBR a la migration
-- **SK_Lapyn_PhysicsAsset auto** : capsules surdimensionnees (bounds 138x120x177 au lieu de 109x97x105, sol de preview trop bas) -> alleger ou supprimer (ENEMY-Base)
 
 ---
 
@@ -500,4 +500,4 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (migration UE5.9 validee)*
+*Derniere mise a jour : 15/12/2026 (migration UE5.9 faite)*

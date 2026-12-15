@@ -5,6 +5,28 @@ Suivi precis de toutes les evolutions majeures du projet.
 
 ## Entrees
 
+### 15/12/2026 -- INFRA-MigrationUE59 -- COMPLET
+
+#### Migration du projet principal -- OK
+- Sauvegarde complete du projet 5.7 (git compris, sans caches) : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15 (12 710 fichiers, 1,67 Go)
+- SoM_250617.uproject : EngineAssociation 5.9, UnrealClaude desactive (binaires 5.7 seulement), PythonScriptPlugin active, dossier de plugins Reallusion (vide) retire -- commit 8d4a507
+- Ouverture en UE 5.9.0 : 66/66 Blueprints compilent sans erreur ni avertissement ; log de chargement identique a la copie testee
+- Assets non resauves en masse : chaque asset passe au format 5.9 a sa prochaine sauvegarde
+
+#### Lapyn remplace dans le projet -- OK
+- M_Master_PBR + assets Lapyn copies depuis la copie 5.9 ; ancien SK_Lapyn consolide dans le nouveau (l'acteur de NewMap suit), anciens assets supprimes (dont M_Lapyn Phong et SK_Lapyn_PhysicsAsset), nouveaux deplaces dans /Game/Art/Mobs/Lapyn/, redirecteur corrige -- commit 4ca68ee
+- /Game/Art/Mobs/Lapyn/ : SK_Lapyn, SK_Lapyn_Skeleton, A_Lapyn_* (5), MI_Lapyn, M_Lapyn_Bouche, T_Lapyn_BC/N/ORM/E
+
+#### Dettes restantes
+- Role de l'agent UnrealClaude (desactive en 5.9) et workflow dual-agent a transposer au MCP officiel -> a trancher
+- Acteur Lapyn de NewMap (Content/__ExternalActors__/Maps/NewMap/8/N4/) jamais versionne -> a trancher avec Nico
+- Copie SoM_250617_UE59 a supprimer
+
+#### Etat final
+Projet en UE5.9, pilotable par Claude Code via le MCP officiel ; Lapyn PBR avec veines dans le jeu.
+
+---
+
 ### 15/12/2026 -- Migration UE5.9 VALIDEE + veines Lapyn
 
 #### Test PIE copie 5.9 -- OK (pas de regression)
