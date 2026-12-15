@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.7",
+	"EngineAssociation": "5.9",
 	"Category": "",
 	"Description": "",
 	"Plugins": [
@@ -17,15 +17,16 @@
 		},
 		{
 			"Name": "UnrealClaude",
-			"Enabled": true,
+			"Enabled": false,
 			"SupportedTargetPlatforms": [
 				"Win64",
 				"Linux",
 				"Mac"
 			]
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true
 		}
-	],
-	"AdditionalPluginDirectories": [
-		"../../../../../Program Files/Reallusion"
 	]
 }
