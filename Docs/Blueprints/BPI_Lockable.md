@@ -45,4 +45,13 @@
 
 ---
 
-*Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto*
+## Ajouts 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer
+
+| Fonction | Sorties | Notes |
+|---|---|---|
+| GetTargetInfo | DisplayName:Text, Level:int32, HealthPercent:Float | Lu par UI_TargetFrame |
+| GetLockDotLocation | Location:Vector | Position du point de lock, projetee par PC.UpdateLockOnUIIndicator |
+
+- Gotcha : toujours appeler ces messages APRES IsValid + IsDeadOrDestroyed (sinon erreurs pending kill)
+
+*Dernier snapshot : 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer*

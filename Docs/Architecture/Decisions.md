@@ -82,6 +82,24 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ---
 
+## COMBAT / HUD -- file des coups et cible (15/12/2026)
+
+### [15/12/2026] File des coups -- un seul appui, repere ComboWindow dans le montage
+- Pendant un coup, HandleAttack memorise l'appui (BufferedInput, le dernier gagne) au lieu de relancer un montage
+- Le coup suivant part au notify AN_ComboWindow (place dans chaque montage, 65 % par defaut, reglable a l'oeil) ; sans repere : a la fin du montage (ResetCombo)
+- Seule l'esquive coupe un coup : IA_Dodge acceptee -> ComboManager.CancelCombo + DisableWeaponCollision
+- Les notifies retrouvent leur composant par GetComponentByClass sur le porteur du mesh, jamais par cast sur le hero
+
+### [15/12/2026] Infos de cible via BPI_Lockable
+- GetTargetInfo (nom, niveau, % PV) et GetLockDotLocation : le HUD et le PC ne castent plus vers BP_Enemy_Base
+- Le point de lock est decale par ennemi (LockDotOffset) ; la camera continue de viser l'acteur
+
+### [15/12/2026] GOTCHA -- un widget masque ne Tick pas
+- Un UserWidget Collapsed/Hidden ne recoit plus Tick : masquer un conteneur interne (ex. VB_Target), jamais le widget lui-meme
+
+### [15/12/2026] GOTCHA -- DSL Edit sur HeroCharacter : utiliser scope = "EventGraph"
+- Un Edit sans scope reconstruit tout l'asset et peut casser une fonction voisine (EquipWeapon : pin Spawn Transform) ; avec scope "EventGraph" seul le graphe vise est reconstruit
+
 ## ENNEMIS -- stats et niveau (15/12/2026)
 
 ### [15/12/2026] Stats ennemies dans un composant dedie -- BP_EnemyStatsComponent

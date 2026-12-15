@@ -72,4 +72,9 @@
 
 ---
 
-*Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto (+15/12/2026 partiel : UpdateLockOnUIIndicator, ENEMY-Base)*
+## Ajouts 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer
+
+- `UpdateLockOnUIIndicator` : IsValid(cible) -> not IsDeadOrDestroyed -> GetLockDotLocation -> ProjectWorldToScreen -> SetPositionInViewport (-12, -12) ; plus de cast BP_Enemy_Base ni de socket
+- `QuickslotUp/Left/Right` lus par UI_QuickslotIcon (defauts Lumina_Heal / Attack / Buff) -- doublon avec MagicComponent.QuickslotSlots (dette C2)
+
+*Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto (+15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer partiel)*

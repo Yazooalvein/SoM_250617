@@ -6,6 +6,40 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 15/12/2026 -- HUD-LockOnTarget + HUD-Quickslots + COMBAT-InputBuffer -- VALIDE PIE
+
+#### Point de lock lumineux -- VALIDE PIE
+- UI_LockOnIndicator : croix remplacee par T_UI_LockDot (point lumineux 24x24, teinte bleu clair)
+- BPI_Lockable.GetLockDotLocation ; BP_Enemy_Base : centre capsule + LockDotOffset (Float, 30 cm, Instance Editable, cat. LockOn)
+- PC.UpdateLockOnUIIndicator : cast BP_Enemy_Base + socket supprimes, projette GetLockDotLocation (dans IsValid + not dead) ; la camera vise toujours l'acteur (UpdateLockOnRotation inchange)
+
+#### Cadre cible en haut au centre -- VALIDE PIE
+- BPI_Lockable.GetTargetInfo (DisplayName, Level, HealthPercent) ; BP_Enemy_Base : EnemyName (Text, Instance Editable) ; Knight = "Chevalier"
+- Nouveau widget UI_TargetFrame (/Game/UI/Widgets/Target/) : nom + "Nv X" + barre PV, Tick lit la cible du LockOn ; ajoute a UI_HUD_Main (ancre haut centre)
+- Mini barre PV de l'ennemi masquee quand il est la cible verrouillee (UpdateHealthBarVisibility, appelee aussi par ReceiveDamage)
+
+#### Icones quickslots avec cooldown -- VALIDE PIE
+- FSoM_SpellData : champ Icon (Texture2D) ; DT_Spells : icones Lumina Heal/Attack/Buff/Debuff (T_Icon_Lumina_*, sources Art/Source/UI/)
+- Nouveau widget UI_QuickslotIcon (/Game/UI/Widgets/Quickslot/) : SlotKey Up/Left/Right, icone + voile BottomToTop + secondes restantes (MagicComponent.SpellCooldowns)
+- UI_HUD_Main : 3 quickslots en bas a droite ; lit PC.QuickslotUp/Left/Right
+
+#### File des coups (style Dark Souls) -- VALIDE PIE
+- ComboManager : bIsAttacking / bHasBufferedInput / BufferedInput ; HandleAttack met en file pendant un coup (1 appui, le dernier gagne)
+- Nouveau notify AN_ComboWindow -> ComboManager.OnComboWindow (via GetComponentByClass sur le porteur, sans cast) : lance le coup en file
+- Repere a 65 % des 5 coups legers (AM_Light_Sword_1/2, AM_2HSword_Light1/2/3) ; coups lourds sans repere : enchainement en fin de montage (ResetCombo)
+- Fin de chaine : un appui relance un nouvel enchainement depuis Start
+- Esquive (IA_Dodge acceptee) : CancelCombo + DisableWeaponCollision de l'arme
+- Timer ResetCombo = longueur / 1.25 (vitesse reelle du montage) ; print "Reseting !" retire
+- Bug resolu : erreurs "pending kill" / Accessed None sur BP_Enemy_Base.EnableWeaponCollision a la sortie de PIE. Cause : notify d'attaque ennemi apres destruction de SpawnedWeapon. Fix : IsValid(SpawnedWeapon) dans Enable/DisableWeaponCollision
+
+#### Dettes restantes
+- Quickslots en double : PC.QuickslotUp/Left/Right vs MagicComponent.QuickslotSlots (le HUD lit le PC) -> UI-RadialRefacto (C2)
+- Coups lourds (AM_Heavy_Sword_1, AM_2HSword_Heavy1) et AM_2HSword_Light2/3 sans notify EnableCollision : pas de degats -> ANIM-Pass1 (C2)
+- Position exacte de ComboWindow vs DisableCollision non verifiee par script : ajuster a l'oeil dans les montages
+
+#### Etat final
+Le lock affiche un point et un cadre cible, les sorts rapides montrent leur cooldown, les coups s'enchainent sans se couper : prochain jalon COMBAT-PerfectHit (design).
+
 ### 15/12/2026 -- ENEMY-Base -- VALIDE PIE
 
 #### Lock-on a la mort de la cible -- VALIDE PIE
@@ -154,67 +188,6 @@ Projet en UE5.9, pilotable par Claude Code via le MCP officiel ; Lapyn PBR avec 
 Migration UE5.9 validee sur copie ; Lapyn conforme au concept (veines, croc) dans la copie 5.9.
 
 ---
-
-### 15/12/2026 -- Test migration UE5.9 (copie SoM_250617_UE59) -- PARTIEL (PIE a faire)
-
-#### Audit de la copie -- OK
-- Copie `C:\Users\nmarc\Documents\Unreal Projects\SoM_250617_UE59` ouverte en UE5.9 (hors git, UnrealClaude desactive, PythonScriptPlugin active)
-- MCP officiel UE5.9 joignable par Claude Code (serveur `unreal59`, http://127.0.0.1:8000/mcp), Python editeur executable
-- 66/66 Blueprints (BP, widgets, AnimBP) compilent sans erreur ni avertissement
-- Log de chargement : avertissement FSoM_SpellData sur BP_Spell_Base deja present en 5.7 ; M_LP_RPGWepons_01 (Dev/SandBox) non compile en SM6 ; navmesh recree
-
-#### Renommage clips Lapyn par script -- OK (copie)
-- SK_LapynArmature_A_Lapyn_* -> A_Lapyn_* via AssetTools.rename_assets : squelette conserve, 0 redirecteur, sauvegarde
-
-#### Import scripte Lapyn -- OK (copie, /Game/Art/Test/Lapyn_Import/)
-- SkeletalMeshToolset.ImportFile (sans Physics Asset) + TextureToolset.ImportFile + reglages N/ORM + renommage clips, enchaines en Python
-- Identique a l'import manuel : 11 os, 5 934 sommets, bounds, 2 slots, 5 clips (memes durees/images)
-
-#### Materiau maitre PBR -- OK (copie)
-- /Game/Art/Materials/M_Master_PBR (BaseColor, Normal, ORM Masks -> AO/rugosite/metal) + MI_Lapyn assignee au SK_Lapyn de test ; capture : fourrure mate avec AO
-- Bug resolu : M_Lapyn de l'import n'utilisait pas l'ORM -- cause : Interchange cree des instances de FBXLegacyPhongSurfaceMaterial (BC + N) -- fix : materiau maitre PBR + MI par asset
-- Bug resolu : M_Master_PBR ne compilait pas -- cause : DefaultTexture/DefaultWhite absents en 5.9 -- fix : DefaultDiffuse, FlatNormal, DefaultDiffuse_TC_Masks
-
-#### Decisions (Decisions.md + ART_Pipeline.md)
-- Materiau maitre PBR unique + MI_<NomAsset> par asset ; materiaux d'import FBX non gardes
-- Import scripte via MCP UE5.9 documente (ART_Pipeline.md, « Import scripte (UE5.9) »)
-
-#### Dettes restantes
-- Lapyn du projet 5.7 : ORM non branche (materiau Phong) -> corrige a la migration, ou MI a la main en 5.7
-- Test PIE de la map C1 dans la copie 5.9 -> avant de trancher la migration
-- Assets de la copie (sauves en 5.9) non reportables dans le repo tant que le projet principal reste en 5.7
-
-#### Etat final
-UE5.9 + MCP officiel valides sur copie pour le pipeline art (renommage, import, materiau) ; migration du projet principal suspendue au test PIE.
-
----
-
-### 15/12/2026 -- ART-Pipeline Phase 3 (pilote Lapyn) -- COMPLET
-
-#### Lapyn, du concept au mob anime dans UE5.7 -- VALIDE (pose en niveau)
-- T09 : generation TRELLIS.2 depuis le concept, silhouette validee par Nico
-- T10 : nettoyage Blender (echelle 1,05 m, origine au sol, decimation, queue, PBR, bake depuis SK_Lapyn_high) -- QA game OK
-- T11 : bouche decoupee par script (t11_05_bouche.py), rig 11 os par script (t11_02_rig.py) -- root/body non-deform, body_squash porte l'ecrasement, 2 chaines d'oreilles, queue, machoire ; rig_check PASS
-- T11 : 5 clips (Idle, Hop, Attack_Bite, Hit, Death) generes depuis anims_lapyn.json par Art/Pipeline/Blender/anim_build.py, valides sur video par Nico
-- T12 : export FBX (t12_01_preparer_export.py + preset unreal_skeletal), import manuel dans /Game/Art/Mobs/Lapyn/ (8 554 tris, 11 os), 5 clips joues, acteur pose au sol en niveau
-- Bug resolu : machoire fermait la bouche en rotation positive -- cause : roll de l'os -- fix : align_roll((0,0,-1))
-- Bug resolu : pics dans la bouche ouverte -- cause : sommets de la levre basse sans poids machoire -- fix : groupe levre_bas marque au moment de la decoupe
-- Bug resolu : oreilles etirees en ailes a l'ecrasement -- cause : heritage de l'echelle non uniforme de body -- fix : ecrasement porte par body_squash, appendices decales sur la surface
-- Bug resolu (faux) : Lapyn flotte dans l'editeur d'animation -- cause : sol de preview Persona au bas des bounds gonflees par le Physics Asset -- en niveau a Z=0 il est au sol
-
-#### Decisions (Decisions.md + ART_Pipeline_Session.md)
-- Rig et animation faits par Claude Code (script + JSON) pour les mobs simples ; SkinTokens non retenu pour Lapyn
-- Import UE manuel tant que le plugin Python Editor Script n'est pas active
-- Assets UE de Lapyn versionnes (Content/Art/Mobs/Lapyn/) ; /Game/Art/Test/ reste hors repo
-
-#### Dettes restantes
-- Sequences importees sous le nom SK_LapynArmature_A_Lapyn_* -> renommer en A_Lapyn_* apres migration UE5.9, par Claude Code (test MCP/Python)
-- SK_Lapyn_PhysicsAsset auto surdimensionne -> alleger ou supprimer -> ENEMY-Base
-- Notifies Attack_Bite (14/18/21) et Death (22) a brancher sur la logique ennemie -> ENEMY-Base
-- Migration UE5.9 (MCP officiel, import scripte) a tester sur copie -> a trancher
-
-#### Etat final
-Pipeline art valide de bout en bout sur Lapyn : concept -> TRELLIS.2 -> Blender -> rig/anim par script -> UE5.7. Reste la Phase 4 (delegation Ollama, T13-T14).
 
 ---
 

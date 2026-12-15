@@ -163,7 +163,9 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Hero 3D** : Mesh = SKM_Manny_Simple INVISIBLE (porte ABP_Manny_Platforming, pas ABP_Unarmed) ; visuel = composant HeroVisual (SK_Hero, retarget RTG_Manny_To_Hero) ; armes attachees a HeroVisual/HandGrip_R ; Rotation Rate Z = -1
 - **Camera** : SpringArm 350, Z 60, Lag 8 ; IA_Look dans le PC
 - **Inputs** : IMC_Gameplay / Radial / Menu / Dialogue / Cutscene ; source unique Content/Input/InputActions/
-- **Magie** : BP_MagicComponent, deite C1 = Lumina
+- **Magie** : BP_MagicComponent, deite C1 = Lumina ; icone des sorts = FSoM_SpellData.Icon (DT_Spells)
+- **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo
+- **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base)
 - **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_EnemyBase) ; degats recus = max(1, Degats - Defense x 0.5)
 - **Pipeline art** : conventions et import scripte dans ART_Pipeline.md ; suivi ART_Pipeline_Session.md ; materiau maitre /Game/Art/Materials/M_Master_PBR + MI_<Asset> ; pilote Lapyn dans /Game/Art/Mobs/Lapyn/
 - **UE5.9** : migre le 15/12/2026 (sauvegarde 5.7 : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15) ; asset sauve en 5.9 = illisible en 5.7
@@ -179,15 +181,18 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] INFRA-RetraitUnrealClaude COMPLET (15/12/2026) -- Claude Code modifie les BP, Nico valide
 - [x] ART-Hero (modele provisoire) VALIDE PIE (15/12/2026) -- chaine Art/Source/Hero/chaine_hero.sh + Outil_Greffe.bat
 - [x] ENEMY-Base VALIDE PIE (15/12/2026) -- BP_EnemyStatsComponent + niveau par ennemi, lock-on robuste a la mort de cible, purge avant save
+- [x] HUD-LockOnTarget + HUD-Quickslots VALIDE PIE (15/12/2026) -- point de lock (LockDotOffset), cadre cible UI_TargetFrame, icones quickslots + cooldown
+- [x] COMBAT-InputBuffer VALIDE PIE (15/12/2026) -- file d'un coup, AN_ComboWindow a 65 % des coups legers, esquive = CancelCombo
 
 ## Jalon en cours
 
-Aucun -- prochain : **ENEMY-Boss1**
+**COMBAT-PerfectHit** (fiche de design) : fenetre courte autour de ComboWindow, cible visuelle, enchainement plus rapide + bonus degats
 
 ## Prochains jalons C1 (dans l'ordre recommande)
 
-1. **ENEMY-Boss1** : 1 boss, 1-2 patterns
-2. **MAP-C1Level** : couloir -> mobs -> fontaine -> arene boss
+1. **COMBAT-PerfectHit** : coup parfait (fondation combat, avant d'equilibrer le boss)
+2. **ENEMY-Boss1** : 1 boss, 1-2 patterns
+3. **MAP-C1Level** : couloir -> mobs -> fontaine -> arene boss
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
 
@@ -224,7 +229,8 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **UI_FountainMenu FountainID hardcode None** -> passer via variable widget C2
 - **UI_FountainMenu Menu Inventaire stub vide** -> jalon dedie C2
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority C2
-- **BPI_Lockable GetLockMesh()** : eliminer Cast BP_Enemy_Base dans UpdateLockOnUIIndicator -> C2
+- **Quickslots en double** : PC.QuickslotUp/Left/Right vs MagicComponent.QuickslotSlots (le HUD lit le PC) -> UI-RadialRefacto (C2)
+- **Coups lourds sans notify EnableCollision** (AM_Heavy_Sword_1, AM_2HSword_Heavy1, AM_2HSword_Light2/3) : aucun degat -> ANIM-Pass1 (C2)
 
 ---
 
@@ -255,4 +261,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (ENEMY-Base valide)*
+*Derniere mise a jour : 15/12/2026 (HUD-LockOnTarget, HUD-Quickslots, COMBAT-InputBuffer valides)*

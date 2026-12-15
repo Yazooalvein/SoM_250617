@@ -105,6 +105,9 @@ A mettre a jour a chaque creation ou modification de document.
 | ART-Pipeline Phase 2 | ✅ COMPLET (14/12/2026) | T05 a T08 OK -- ComfyUI + TRELLIS.2, scripts dans Art/Pipeline/ComfyUI/ |
 | ART-Pipeline Phase 3 | ✅ COMPLET (15/12/2026) | T09 a T12 OK -- pilote Lapyn, rig/anim par script (Art/Pipeline/Blender/), assets /Game/Art/Mobs/Lapyn/ |
 | ENEMY-Base | ✅ VALIDE PIE (15/12/2026) | BP_EnemyStatsComponent, niveau par ennemi, purge avant save -- voir Decisions.md |
+| HUD-LockOnTarget / HUD-Quickslots | ✅ VALIDE PIE (15/12/2026) | UI_TargetFrame, UI_QuickslotIcon, BPI_Lockable.GetTargetInfo -- voir Decisions.md |
+| COMBAT-InputBuffer | ✅ VALIDE PIE (15/12/2026) | file d'un coup, AN_ComboWindow -- voir Decisions.md |
+| COMBAT-PerfectHit | Design | coup parfait, avant ENEMY-Boss1 |
 | ENEMY-Boss1 | A faire | saut + magie placeholder C1 |
 | MAP-C1Level | A faire | geometrie BSP/kit C1 |
 

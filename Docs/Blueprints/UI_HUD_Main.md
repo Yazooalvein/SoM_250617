@@ -3,7 +3,7 @@
 **Path UE5 :** `/Game/UI/Widgets/Main/UI_HUD_Main`
 **Parent :** UserWidget
 **Noeuds totaux :** 88
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Dernier snapshot :** 05/06/2026 -- Audit global (+15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer partiel)
 
 ---
 
@@ -45,3 +45,8 @@
 - EssenceValue : Conv_DoubleToString (pas Conv_Int64ToString)
 - CorruptionPercent = GetStatValue("Corruption") / 100 (ProgressBar attend 0..1)
 - HUD_OnStatChanged -> appel direct RefreshAllStats (plus de Switch)
+
+## Ajouts 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer
+
+- `TargetFrame` (UI_TargetFrame) dans CanvasPanel_0 : ancre (0.5, 0), alignement (0.5, 0), position (0, 30), autosize
+- `Quickslot_Up / Left / Right` (UI_QuickslotIcon, SlotKey regle) : ancre (1, 1), positions (-110,-180) / (-180,-110) / (-40,-110), autosize

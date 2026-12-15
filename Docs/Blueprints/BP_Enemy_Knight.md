@@ -23,3 +23,5 @@ Aucune variable propre -- herite tout de BP_Enemy_Base.
 ## Dettes actives
 
 - `EnableWeaponCollision_0` doublon -> supprimer ENEMY-Types C2
+
+- 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer : CDO EnemyName = "Chevalier"

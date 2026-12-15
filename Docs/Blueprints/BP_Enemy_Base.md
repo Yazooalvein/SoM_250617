@@ -80,4 +80,12 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 
 ---
 
-*Dernier snapshot : 15/12/2026 -- ENEMY-Base*
+## Ajouts 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer
+
+- Variables : `EnemyName` (Text, "Ennemi", Instance Editable, cat. Stats), `LockDotOffset` (Float, 30, Instance Editable, cat. LockOn -- hauteur du point de lock au-dessus du centre capsule)
+- `GetTargetInfo` (BPI_Lockable) : EnemyName, EnemyLevel, HealthCurrent / max(1, HealthMax)
+- `GetLockDotLocation` (BPI_Lockable) : ActorLocation + (0, 0, LockDotOffset)
+- `UpdateHealthBarVisibility` : mini barre masquee si l'ennemi est la cible verrouillee ; appelee par ReceiveDamage
+- `EnableWeaponCollision` / `DisableWeaponCollision` : IsValid(SpawnedWeapon) avant SetCollisionEnabled (fix erreurs a la sortie de PIE)
+
+*Dernier snapshot : 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer*

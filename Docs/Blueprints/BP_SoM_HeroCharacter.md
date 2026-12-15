@@ -63,3 +63,8 @@
 - `bRadialUnlocked` espace trailing -> corriger FName avant tout usage conditionnel
 - `DiscoveredWeapons` par defaut via Details panel HC -> migrer vers BeginPlay C2
 - `EquipWeapon` spawn physique = point d'entree unique OK
+
+## Ajouts 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer
+
+- IA_Dodge (esquive acceptee, apres ConsumeStamina) : ComboManager.CancelCombo + DisableWeaponCollision sur CurrentWeapon si valide
+- Gotcha : editer ce BP en DSL avec scope = "EventGraph" (un Edit global casse EquipWeapon)
