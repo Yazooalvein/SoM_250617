@@ -312,6 +312,13 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - Rig + animation par Claude Code : rig par script, clips decrits en JSON (canaux semantiques) -> `Art/Pipeline/Blender/anim_build.py` (+ `anim_preview.py` pour les videos de validation)
 - Pilote Lapyn : /Game/Art/Mobs/Lapyn/ -- SK_Lapyn 8 554 tris, 11 os (root au sol), 5 clips A_Lapyn_* (Idle, Hop, Attack_Bite, Hit, Death)
 - Import UE : manuel par Nico (plugin Python Editor Script absent) ; normal map Blender = OpenGL -> Flip Green Channel ; ORM sRGB off + Masks
+- Materiaux : maitre unique `/Game/Art/Materials/M_Master_PBR` (BaseColor / Normal / ORM) + `MI_<NomAsset>` par asset ; ne pas garder les materiaux crees par l'import FBX (Phong legacy, ORM ignore)
+
+### Test UE5.9 -- copie SoM_250617_UE59 (15/12/2026)
+- Copie hors git sur C:, UE5.9 dans E:/Epic/UE_5.9 ; UnrealClaude desactive, PythonScriptPlugin active
+- MCP officiel : serveur `unreal59` de Claude Code (http://127.0.0.1:8000/mcp), actif quand UE5.9 est ouvert
+- Valide sur la copie : 66/66 BP compilent, renommage des clips Lapyn, import scripte (identique au manuel), M_Master_PBR + MI_Lapyn
+- Reste : test PIE map C1 avant de trancher la migration. Asset sauve en 5.9 = illisible en 5.7 : rien de la copie ne revient dans le repo
 
 ### Hero 3D
 - ABP actif : ABP_Manny_Platforming (pas ABP_Unarmed)
@@ -412,8 +419,9 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
 - **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
-- **Migration UE5.7.4 -> 5.8/5.9** : pilote Lapyn fini en 5.7 ; tester 5.9 (MCP officiel, Unreal Assistant, Python etendu) sur une copie du projet sur D: -> a trancher
-- **Renommage SK_LapynArmature_A_Lapyn_* -> A_Lapyn_*** : reporte apres migration UE5.9, a faire par Claude Code via MCP/Python (test de la migration)
+- **Migration UE5.7.4 -> 5.9** : copie testee le 15/12/2026 (BP, renommage, import scripte, materiau OK) ; reste le test PIE map C1 -> a trancher
+- **Renommage SK_LapynArmature_A_Lapyn_* -> A_Lapyn_*** : script valide sur la copie 5.9 ; a rejouer sur le projet principal apres migration
+- **Lapyn 5.7 : ORM non branche** (M_Lapyn = instance Phong legacy, BC + N seulement) -> MI_Lapyn sous M_Master_PBR a la migration
 - **SK_Lapyn_PhysicsAsset auto** : capsules surdimensionnees (bounds 138x120x177 au lieu de 109x97x105, sol de preview trop bas) -> alleger ou supprimer (ENEMY-Base)
 
 ---
@@ -470,6 +478,8 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - GOTCHA Export Blender : le preset `unreal` de Blender Skills ne regle pas le lissage -> toujours `--set mesh_smooth_type=FACE`
 - GOTCHA Persona : le sol de preview suit le bas des bounds (Physics Asset compris), pas z=0 -> un mesh qui flotte en preview peut etre au sol en niveau ; verifier en posant l'acteur
 - GOTCHA Export FBX rig Blender : objet armature nomme `Armature` (sinon os racine parasite) + `use_armature_deform_only=False` (sinon root/body non-deform perdus)
+- GOTCHA Import FBX Interchange : les materiaux crees sont des instances de FBXLegacyPhongSurfaceMaterial (BC + N, pas d'ORM) -> toujours remplacer par une MI de M_Master_PBR
+- GOTCHA UE5.9 : /Engine/EngineMaterials/DefaultTexture et DefaultWhite n'existent plus -> defauts de parametres DefaultDiffuse, FlatNormal, DefaultDiffuse_TC_Masks
 - GOTCHA ComfyUI sans interface : Save3DAdvanced/Preview3DAdvanced exigent le navigateur -> SaveGLB ; widgets COMFY_DYNAMICCOMBO_V3 passes en `nom.sousparam` dans le prompt API
 
 ---
@@ -489,4 +499,4 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 
 ---
 
-*Derniere mise a jour : 15/12/2026*
+*Derniere mise a jour : 15/12/2026 (test UE5.9)*

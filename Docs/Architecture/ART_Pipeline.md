@@ -70,7 +70,7 @@ Nico intervient à trois points de contrôle, notés **[Nico]**.
    - Créature simple ou non humanoïde : rig par script (`Art/Source/<NomAsset>/t11_*.py` pour Lapyn), contrôle `rig_check --profile unreal` et planche de poses de test.
    - Humanoïde : AccuRIG, ou SkinTokens si retenu.
    - Animations : clips décrits dans `Art/Source/<NomAsset>/anims_<nom>.json`, construits par `Art/Pipeline/Blender/anim_build.py`, aperçus MP4 et planches par `Art/Pipeline/Blender/anim_preview.py`. **[Nico]** valide sur les vidéos.
-8. Claude exporte en FBX selon les conventions, puis importe dans UE5.7 par un script Python Unreal.
+8. Claude exporte en FBX selon les conventions, puis importe dans UE par script — **validé en UE5.9 seulement** (copie de test, 15/12/2026) ; en UE5.7, import manuel par Nico. Voir « Import scripté (UE5.9) » plus bas.
 9. **[Nico]** Contrôler l'asset dans UE5.7 (échelle, matériaux, et un clip test pour un personnage).
 10. Claude met à jour le Journal et le dashboard Registry, puis commite selon som-commit-protocol.
 
@@ -81,3 +81,21 @@ Nico intervient à trois points de contrôle, notés **[Nico]**.
 - Génération : ComfyUI + TRELLIS.2 int8 (TRELLIS v1 en repli). Hunyuan3D exclu (licence hors UE).
 - Rig et animation : scripts Blender du pipeline dans `Art/Pipeline/Blender/` (versionnés) ; canaux sémantiques décrits en tête de `anim_build.py`.
 - Modèle local : Ollama + Qwen3.5-9B, modèles sur C:.
+- UE5.9 : MCP officiel de l'éditeur (`http://127.0.0.1:8000/mcp`, serveur `unreal59` de Claude Code), Python éditeur compris. Actif seulement quand UE5.9 est ouvert.
+
+## Matériaux
+
+- Un seul matériau maître PBR : `/Game/Art/Materials/M_Master_PBR`, paramètres de texture `BaseColor` (Color), `Normal` (Normal), `ORM` (Masks : R = AO, G = rugosité, B = métal). Coché « Used with Skeletal Mesh ».
+- Chaque asset reçoit une instance `MI_<NomAsset>` de ce maître, rangée avec l'asset, branchée sur ses `T_<NomAsset>_BC/N/ORM`.
+- Ne jamais garder les matériaux créés par l'import FBX : Interchange les fait dériver de `FBXLegacyPhongSurfaceMaterial`, qui n'utilise que la couleur et la normale (l'ORM est ignoré).
+- Exception : un matériau de couleur unie sans texture (ex. `M_Lapyn_Bouche`) peut rester tel quel en attendant un paramètre de couleur dans le maître.
+
+## Import scripté (UE5.9)
+
+Enchaîné par Claude Code dans un seul script `execute_python` via le MCP UE5.9 :
+1. `EditorToolset.SkeletalMeshToolset.ImportFile` : FBX → `SK_`, squelette et clips ; `bCreatePhysicsAsset=False` (le Physics Asset automatique est surdimensionné), `bImportTextures=False`.
+2. `EditorToolset.TextureToolset.ImportFile` pour chaque `T_<NomAsset>_BC/N/ORM.png`.
+3. Réglages : N = Flip Green Channel + `TC_NORMALMAP` + sRGB off ; ORM = sRGB off + `TC_MASKS`.
+4. Renommage des clips `SK_<Armature>_A_*` → `A_*` (`AssetTools.rename_assets`).
+5. `MI_<NomAsset>` créée sous `M_Master_PBR`, assignée au slot avec `SkeletalMeshToolset.SetMaterial`.
+6. Sauvegarde, puis capture `EditorAppToolset.CaptureAssetImage` pour le contrôle visuel.

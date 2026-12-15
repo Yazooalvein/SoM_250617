@@ -5,6 +5,40 @@ Suivi precis de toutes les evolutions majeures du projet.
 
 ## Entrees
 
+### 15/12/2026 -- Test migration UE5.9 (copie SoM_250617_UE59) -- PARTIEL (PIE a faire)
+
+#### Audit de la copie -- OK
+- Copie `C:\Users\nmarc\Documents\Unreal Projects\SoM_250617_UE59` ouverte en UE5.9 (hors git, UnrealClaude desactive, PythonScriptPlugin active)
+- MCP officiel UE5.9 joignable par Claude Code (serveur `unreal59`, http://127.0.0.1:8000/mcp), Python editeur executable
+- 66/66 Blueprints (BP, widgets, AnimBP) compilent sans erreur ni avertissement
+- Log de chargement : avertissement FSoM_SpellData sur BP_Spell_Base deja present en 5.7 ; M_LP_RPGWepons_01 (Dev/SandBox) non compile en SM6 ; navmesh recree
+
+#### Renommage clips Lapyn par script -- OK (copie)
+- SK_LapynArmature_A_Lapyn_* -> A_Lapyn_* via AssetTools.rename_assets : squelette conserve, 0 redirecteur, sauvegarde
+
+#### Import scripte Lapyn -- OK (copie, /Game/Art/Test/Lapyn_Import/)
+- SkeletalMeshToolset.ImportFile (sans Physics Asset) + TextureToolset.ImportFile + reglages N/ORM + renommage clips, enchaines en Python
+- Identique a l'import manuel : 11 os, 5 934 sommets, bounds, 2 slots, 5 clips (memes durees/images)
+
+#### Materiau maitre PBR -- OK (copie)
+- /Game/Art/Materials/M_Master_PBR (BaseColor, Normal, ORM Masks -> AO/rugosite/metal) + MI_Lapyn assignee au SK_Lapyn de test ; capture : fourrure mate avec AO
+- Bug resolu : M_Lapyn de l'import n'utilisait pas l'ORM -- cause : Interchange cree des instances de FBXLegacyPhongSurfaceMaterial (BC + N) -- fix : materiau maitre PBR + MI par asset
+- Bug resolu : M_Master_PBR ne compilait pas -- cause : DefaultTexture/DefaultWhite absents en 5.9 -- fix : DefaultDiffuse, FlatNormal, DefaultDiffuse_TC_Masks
+
+#### Decisions (Decisions.md + ART_Pipeline.md)
+- Materiau maitre PBR unique + MI_<NomAsset> par asset ; materiaux d'import FBX non gardes
+- Import scripte via MCP UE5.9 documente (ART_Pipeline.md, « Import scripte (UE5.9) »)
+
+#### Dettes restantes
+- Lapyn du projet 5.7 : ORM non branche (materiau Phong) -> corrige a la migration, ou MI a la main en 5.7
+- Test PIE de la map C1 dans la copie 5.9 -> avant de trancher la migration
+- Assets de la copie (sauves en 5.9) non reportables dans le repo tant que le projet principal reste en 5.7
+
+#### Etat final
+UE5.9 + MCP officiel valides sur copie pour le pipeline art (renommage, import, materiau) ; migration du projet principal suspendue au test PIE.
+
+---
+
 ### 15/12/2026 -- ART-Pipeline Phase 3 (pilote Lapyn) -- COMPLET
 
 #### Lapyn, du concept au mob anime dans UE5.7 -- VALIDE (pose en niveau)
