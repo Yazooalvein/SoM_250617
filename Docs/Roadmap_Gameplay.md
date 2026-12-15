@@ -114,6 +114,7 @@ C4 — Alpha Test
 | SYS-SaveGame | ✅ VALIDE PIE | 03/06/2026 | BPI_Saveable, BP_FountainComponent, flux save/load/respawn |
 | INFRA-BlueprintSnapshotLayer | ✅ COMPLET | 04/06/2026 | -- |
 | INFRA-MigrationUE59 | ✅ COMPLET | 15/12/2026 | -- |
+| INFRA-RetraitUnrealClaude | ✅ COMPLET | 15/12/2026 | -- |
 | SYS-StatSystem | ✅ VALIDE PIE | 04/06/2026 | TMap stats, Option B GetStatValue, validation complete |
 | ENEMY-DropSystem | ✅ VALIDE PIE | 06/06/2026 | BP_EssenceOrb vol auto + BP_ItemDrop stub C1 |
 | UI-FountainMenu | ✅ VALIDE PIE | 07/06/2026 | BPI_Interactable, mini-menu, SetInputModeUIOnly |
@@ -279,3 +280,4 @@ C4 — Alpha Test
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET (generation TRELLIS.2 locale)
 - MAJ 15/12/2026 : ART-Pipeline Phase 3 COMPLET (pilote Lapyn)
 - MAJ 15/12/2026 : INFRA-MigrationUE59 COMPLET (projet en UE5.9)
+- MAJ 15/12/2026 : INFRA-RetraitUnrealClaude COMPLET (Claude Code modifie les BP, Nico valide)

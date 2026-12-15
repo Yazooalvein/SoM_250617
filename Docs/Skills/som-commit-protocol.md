@@ -108,6 +108,7 @@ doc: Decisions.md - ajout decision architecture BPI_Saveable
 | `Docs/Roadmap_Gameplay.md` | Un jalon change de statut ou un nouveau jalon est cree |
 | `Docs/Architecture/Decisions.md` | Une decision importante est prise (abandon, choix archi, gotcha, nouveau pattern) |
 | `Docs/Architecture/[Systeme].md` | L'architecture d'un systeme change ou est implementee |
+| `Docs/Architecture/Systemes_Reference.md` | Un systeme est valide ou un gotcha Blueprint est decouvert |
 | `Docs/Project_Architecture_Index.md` | Un jalon change de statut ou un nouveau fichier doc est cree |
 | `Docs/Architecture/ART_Pipeline_Session.md` | Un test du pipeline art passe ou echoue, une decision ou une question du pipeline evolue |
 | `Docs/Architecture/ART_Pipeline.md` | Une convention d'export, une regle de routage ou un outil du pipeline change |
@@ -143,6 +144,7 @@ Les quatre fichiers se mettent a jour dans la meme session.
 - Bugs resolus : toujours noter cause + fix (precieux pour les sessions futures)
 - Pas de prose -- bullet points factuels uniquement
 - Nouvelle entree **en haut** de la section Entrees, pas en bas
+- Garder ~5 entrees dans le journal ; deplacer les plus anciennes dans `Docs/Archives/Journal_Modifications_2025-2026.md`
 
 ---
 
@@ -153,8 +155,8 @@ Quand un jalon est complete, mettre a jour **toutes** ces sections dans le meme 
 1. **Jalons completes** : ajouter `- [x] [Jalon] VALIDE PIE (JJ/MM/AAAA)`
 2. **Dettes techniques** : supprimer les dettes resolues, ajouter les nouvelles
 3. **Prochains jalons** : reordonner si necessaire, supprimer le jalon termine
-4. **Notes techniques importantes** : ajouter toute regle critique decouverte
-5. **Architecture cle** : mettre a jour la section du systeme modifie
+4. **Regles transverses** : ajouter seulement une regle critique qui touche plusieurs systemes
+5. **Architecture cle -- carte** : une ligne par systeme ; le detail et les gotchas vont dans `Docs/Architecture/Systemes_Reference.md`
 6. **Ligne `Derniere mise a jour`** : toujours mettre la date du jour en bas du fichier
 
 ---
