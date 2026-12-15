@@ -5,6 +5,31 @@ Suivi precis de toutes les evolutions majeures du projet.
 
 ## Entrees
 
+### 15/12/2026 -- Migration UE5.9 VALIDEE + veines Lapyn
+
+#### Test PIE copie 5.9 -- OK (pas de regression)
+- Erreurs PIE : 3 x 124 Blueprint Runtime Errors dans BP_SoM_PlayerController.UpdateLockOnUIIndicator (Cast BPI_Lockable / GetLockSocketName, Cast BP_Enemy_Base, Branch) + avertissement HandGrip_R (BP_Enemy_Base sans Skeletal Mesh)
+- Memes erreurs reproduites en 5.7 par Nico -> independantes de la migration
+- Cause : cible verrouillee tuee puis detruite, CurrentTarget garde l'acteur detruit -- OnLockableTargetDied -> HandleTargetDeath non branche (dette ENEMY-Base), UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)
+- Migration UE5.7.4 -> UE5.9 validee par Nico
+
+#### Veines violettes + croc blanc Lapyn -- VALIDE (copie 5.9)
+- Cause de l'absence : TRELLIS.2 n'a pas genere les veines fines du concept (texture brute : violet aux yeux seulement) ; croc peint mauve
+- Art/Source/Lapyn/t12_02_veines.py : bake EMIT d'un masque procedural en espace objet (veines Voronoi cassees par zones + ellipse du croc), composition BC / ORM + nouveau masque T_Lapyn_E
+- Bug resolu : grillage de veines sur toute la tete -- cause : aretes de Voronoi fermees + plaques trop larges -- fix : aretes cassees par un bruit, plaques resserrees (couverture 7,7 % -> 0,94 %)
+- Bug resolu : barres blanches autour du croc -- cause : boite de selection englobant les levres (aussi avancees que le croc) -- fix : ellipse X/Z
+- M_Master_PBR : emission optionnelle (switch statique UseEmissive=false par defaut, Emissive R x EmissiveColor x EmissiveStrength) ; MI_Lapyn l'active (force 8)
+
+#### Dettes restantes
+- Migration effective du projet principal (depot) vers UE5.9 + sauvegarde sur D: avant
+- Garde IsValid(CurrentTarget) dans UpdateLockOnUIIndicator + binding OnLockableTargetDied -> HandleTargetDeath -> ENEMY-Base
+- Reporter Lapyn (veines, MI_Lapyn) et M_Master_PBR dans le projet migre
+
+#### Etat final
+Migration UE5.9 validee sur copie ; Lapyn conforme au concept (veines, croc) dans la copie 5.9.
+
+---
+
 ### 15/12/2026 -- Test migration UE5.9 (copie SoM_250617_UE59) -- PARTIEL (PIE a faire)
 
 #### Audit de la copie -- OK

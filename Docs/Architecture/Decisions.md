@@ -98,6 +98,12 @@ Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pip
 **Consequences** : animations de prototype stylisees (placeholders) ; pas de retarget Mannequin pour les creatures non humanoides ; frames d'evenements du JSON (`evenements`) a reporter en AnimNotify dans UE. Une bouche fermee doit etre ouverte au mesh avant d'ajouter une machoire (Lapyn : `t11_05_bouche.py`).
 **Regle de rig (15/12/2026)** : l'os du mouvement (`body`) ne porte jamais d'echelle ; l'ecrasement est sur un os enfant dedie (`body_squash`) qui deforme seulement la masse. Les appendices (oreilles, machoire, queue) dependent de `body`, pas de l'os d'ecrasement : une echelle non uniforme heritee les cisaille et passe mal en FBX / UE. L'ecrasement est ancre au sol.
 
+### [15/12/2026] Migration UE5.7.4 -> UE5.9 validee
+**Contexte** : copie `SoM_250617_UE59` testee le 15/12/2026 : 66/66 BP compilent, import scripte et renommage via MCP officiel OK, PIE sans regression (seules erreurs = lock-on sur cible detruite, identiques en 5.7).
+**Decision** : le projet principal passe en UE5.9. Le MCP officiel de l'editeur (serveur `unreal59`) remplace UnrealClaude pour Claude Code ; import des assets art scripte.
+**Raison** : import et retouches d'assets sans intervention manuelle ; outils MCP (Blueprint, materiaux, PIE, logs) plus complets.
+**Consequences** : un asset sauve en 5.9 ne s'ouvre plus en 5.7 -- migration en une fois, sauvegarde du projet sur D: avant. Role de l'agent UnrealClaude et regles « blueprint_query uniquement » a revoir pour le MCP officiel. Les assets de la copie (Lapyn_Import, M_Master_PBR) sont a reporter dans le projet migre (copie des .uasset ou rejeu des scripts).
+
 ### [15/12/2026] Materiau maitre PBR unique + import scripte (UE5.9)
 **Contexte** : test UE5.9 sur copie -- l'import scripte par le MCP officiel reproduit l'import manuel a l'identique, et revele que les materiaux crees par Interchange derivent de `FBXLegacyPhongSurfaceMaterial` (BC + N seulement) : l'ORM de Lapyn n'est branche nulle part, y compris dans le projet 5.7.
 **Decision** : un materiau maitre `/Game/Art/Materials/M_Master_PBR` (BaseColor / Normal / ORM en Masks, R=AO G=rugosite B=metal) ; une instance `MI_<NomAsset>` par asset, rangee avec lui. Les materiaux de l'import FBX ne sont pas gardes. En UE5.9, import + reglages textures + renommage des clips + MI faits par Claude Code via MCP (methode : ART_Pipeline.md, « Import scripte »).

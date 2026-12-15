@@ -317,8 +317,8 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 ### Test UE5.9 -- copie SoM_250617_UE59 (15/12/2026)
 - Copie hors git sur C:, UE5.9 dans E:/Epic/UE_5.9 ; UnrealClaude desactive, PythonScriptPlugin active
 - MCP officiel : serveur `unreal59` de Claude Code (http://127.0.0.1:8000/mcp), actif quand UE5.9 est ouvert
-- Valide sur la copie : 66/66 BP compilent, renommage des clips Lapyn, import scripte (identique au manuel), M_Master_PBR + MI_Lapyn
-- Reste : test PIE map C1 avant de trancher la migration. Asset sauve en 5.9 = illisible en 5.7 : rien de la copie ne revient dans le repo
+- Valide sur la copie : 66/66 BP compilent, renommage des clips Lapyn, import scripte (identique au manuel), M_Master_PBR (+ emission optionnelle UseEmissive) + MI_Lapyn, veines Lapyn (t12_02_veines.py), PIE sans regression
+- **MIGRATION UE5.9 VALIDEE (15/12/2026)** -- reste a migrer le projet principal. Asset sauve en 5.9 = illisible en 5.7 : migration en une fois, sauvegarde sur D: avant
 
 ### Hero 3D
 - ABP actif : ABP_Manny_Platforming (pas ABP_Unarmed)
@@ -419,7 +419,8 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
 - **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
-- **Migration UE5.7.4 -> 5.9** : copie testee le 15/12/2026 (BP, renommage, import scripte, materiau OK) ; reste le test PIE map C1 -> a trancher
+- **Migration UE5.7.4 -> 5.9** : VALIDEE le 15/12/2026 sur copie -> migrer le projet principal (sauvegarde D: avant), revoir le role UnrealClaude face au MCP officiel, reporter Lapyn (veines, MI_Lapyn) + M_Master_PBR
+- **UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)** : 124 erreurs/s quand la cible verrouillee meurt (5.7 et 5.9) -> ENEMY-Base, avec le binding OnLockableTargetDied
 - **Renommage SK_LapynArmature_A_Lapyn_* -> A_Lapyn_*** : script valide sur la copie 5.9 ; a rejouer sur le projet principal apres migration
 - **Lapyn 5.7 : ORM non branche** (M_Lapyn = instance Phong legacy, BC + N seulement) -> MI_Lapyn sous M_Master_PBR a la migration
 - **SK_Lapyn_PhysicsAsset auto** : capsules surdimensionnees (bounds 138x120x177 au lieu de 109x97x105, sol de preview trop bas) -> alleger ou supprimer (ENEMY-Base)
@@ -499,4 +500,4 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (test UE5.9)*
+*Derniere mise a jour : 15/12/2026 (migration UE5.9 validee)*
