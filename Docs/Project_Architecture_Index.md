@@ -98,6 +98,7 @@ A mettre a jour a chaque creation ou modification de document.
 | COMBAT-LockOnRefacto | ✅ VALIDE PIE (09/06/2026) | BPI_Lockable, HP bars hide/show, SwitchLockOnTarget corrige |
 | ART-Pipeline Phase 1 | ✅ COMPLET (14/12/2026) | T01/T03/T04 OK -- voir ART_Pipeline_Session.md |
 | ART-Pipeline Phase 2 | ✅ COMPLET (14/12/2026) | T05 a T08 OK -- ComfyUI + TRELLIS.2, scripts dans Art/Pipeline/ComfyUI/ |
+| ART-Pipeline Phase 3 | ✅ COMPLET (15/12/2026) | T09 a T12 OK -- pilote Lapyn, rig/anim par script (Art/Pipeline/Blender/), assets /Game/Art/Mobs/Lapyn/ |
 | ENEMY-Base | A faire | stats BP_Enemy_Base, HandleTargetDeath |
 | ENEMY-Boss1 | A faire | saut + magie placeholder C1 |
 | MAP-C1Level | A faire | geometrie BSP/kit C1 |
@@ -124,6 +125,7 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 02/06/2026 : SYS-EssenceMana VALIDE PIE
 - MAJ 03/06/2026 : SYS-SaveGame VALIDE PIE, SaveSystem.md mis a jour
 - MAJ 09/06/2026 : SYS-StatSystem, INFRA-BlueprintSnapshotLayer, ENEMY-DropSystem, UI-FountainMenu, COMBAT-LockOnRefacto VALIDE PIE
+- MAJ 15/12/2026 : ART-Pipeline Phase 3 COMPLET
 - MAJ 15/12/2026 : ajout ART_Pipeline_Map.html (carte mentale du pipeline art)
 - MAJ 14/12/2026 : ajout ART_Pipeline.md (conventions export Blender -> UE5.7) + ART_Pipeline_Session.md (suivi de mise en place)
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET

@@ -5,6 +5,35 @@ Suivi precis de toutes les evolutions majeures du projet.
 
 ## Entrees
 
+### 15/12/2026 -- ART-Pipeline Phase 3 (pilote Lapyn) -- COMPLET
+
+#### Lapyn, du concept au mob anime dans UE5.7 -- VALIDE (pose en niveau)
+- T09 : generation TRELLIS.2 depuis le concept, silhouette validee par Nico
+- T10 : nettoyage Blender (echelle 1,05 m, origine au sol, decimation, queue, PBR, bake depuis SK_Lapyn_high) -- QA game OK
+- T11 : bouche decoupee par script (t11_05_bouche.py), rig 11 os par script (t11_02_rig.py) -- root/body non-deform, body_squash porte l'ecrasement, 2 chaines d'oreilles, queue, machoire ; rig_check PASS
+- T11 : 5 clips (Idle, Hop, Attack_Bite, Hit, Death) generes depuis anims_lapyn.json par Art/Pipeline/Blender/anim_build.py, valides sur video par Nico
+- T12 : export FBX (t12_01_preparer_export.py + preset unreal_skeletal), import manuel dans /Game/Art/Mobs/Lapyn/ (8 554 tris, 11 os), 5 clips joues, acteur pose au sol en niveau
+- Bug resolu : machoire fermait la bouche en rotation positive -- cause : roll de l'os -- fix : align_roll((0,0,-1))
+- Bug resolu : pics dans la bouche ouverte -- cause : sommets de la levre basse sans poids machoire -- fix : groupe levre_bas marque au moment de la decoupe
+- Bug resolu : oreilles etirees en ailes a l'ecrasement -- cause : heritage de l'echelle non uniforme de body -- fix : ecrasement porte par body_squash, appendices decales sur la surface
+- Bug resolu (faux) : Lapyn flotte dans l'editeur d'animation -- cause : sol de preview Persona au bas des bounds gonflees par le Physics Asset -- en niveau a Z=0 il est au sol
+
+#### Decisions (Decisions.md + ART_Pipeline_Session.md)
+- Rig et animation faits par Claude Code (script + JSON) pour les mobs simples ; SkinTokens non retenu pour Lapyn
+- Import UE manuel tant que le plugin Python Editor Script n'est pas active
+- Assets UE de Lapyn versionnes (Content/Art/Mobs/Lapyn/) ; /Game/Art/Test/ reste hors repo
+
+#### Dettes restantes
+- Sequences importees sous le nom SK_LapynArmature_A_Lapyn_* -> renommer en A_Lapyn_* apres migration UE5.9, par Claude Code (test MCP/Python)
+- SK_Lapyn_PhysicsAsset auto surdimensionne -> alleger ou supprimer -> ENEMY-Base
+- Notifies Attack_Bite (14/18/21) et Death (22) a brancher sur la logique ennemie -> ENEMY-Base
+- Migration UE5.9 (MCP officiel, import scripte) a tester sur copie -> a trancher
+
+#### Etat final
+Pipeline art valide de bout en bout sur Lapyn : concept -> TRELLIS.2 -> Blender -> rig/anim par script -> UE5.7. Reste la Phase 4 (delegation Ollama, T13-T14).
+
+---
+
 ### 14/12/2026 -- ART-Pipeline Phase 2 (generation locale TRELLIS.2) -- COMPLET
 
 #### ComfyUI + TRELLIS.2 -- COMPLET

@@ -192,7 +192,7 @@ C4 — Alpha Test
 
 | Session | Contenu |
 |---------|---------|
-| ART-Pipeline | Pipeline local concept -> asset UE5.7 (4 phases, pilote Lapyn). Phases 1 et 2 ✅ COMPLETES 14/12/2026 (export Blender, generation TRELLIS.2 locale) ; Phase 3 pilote Lapyn a venir -- voir Architecture/ART_Pipeline_Session.md |
+| ART-Pipeline | Pipeline local concept -> asset UE5.7 (4 phases, pilote Lapyn). Phases 1 et 2 ✅ COMPLETES 14/12/2026 (export Blender, generation TRELLIS.2 locale) ; Phase 3 ✅ COMPLETE 15/12/2026 (pilote Lapyn anime dans UE5.7) ; Phase 4 delegation Ollama a venir -- voir Architecture/ART_Pipeline_Session.md |
 | ART-Hero | LODs + correction 6 doigts + sockets (retopo 246K -> 10-15K) |
 | ART-Enemies | Meshes ennemis (Knight + 1-2 types) |
 | ART-Weapons | Assets armes Mana (Sword_01, 2HSword_01, Arc_01, Lance_01, Axe_01...) |
@@ -276,3 +276,4 @@ C4 — Alpha Test
 - MAJ 09/06/2026 : COMBAT-LockOnRefacto VALIDE PIE -- 3 jalons restants C1
 - MAJ 14/12/2026 : ART-Pipeline Phase 1 COMPLET (export Blender -> UE5.7 valide)
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET (generation TRELLIS.2 locale)
+- MAJ 15/12/2026 : ART-Pipeline Phase 3 COMPLET (pilote Lapyn)

@@ -85,6 +85,12 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pipeline_Session.md.
 
+### [15/12/2026] Import UE manuel + assets de mobs versionnes
+**Contexte** : T12 Lapyn -- le plugin Python Editor Script n'est pas active dans le projet, l'import ne peut pas etre scripte.
+**Decision** : Claude Code exporte le FBX (rig + clips) et les textures ; Nico importe a la main dans `/Game/Art/<Categorie>/<NomAsset>/` (Normal : Flip Green Channel ; ORM : sRGB off + Masks). Les assets UE des vrais assets de jeu (`Content/Art/Mobs/Lapyn/`) sont versionnes ; `/Game/Art/Test/` reste hors repo.
+**Raison** : pas de migration ni de nouveau plugin pendant le pilote ; l'import scripte sera reevalue avec UE5.9 (MCP officiel + Python etendu).
+**Consequences** : l'import n'est valide qu'en posant l'acteur dans un niveau -- le sol de preview Persona suit les bounds (Physics Asset compris), pas z=0.
+
 ### [15/12/2026] Rig et animation par Claude Code -- squelette scripte + clips decrits en JSON
 **Contexte** : T11 Lapyn -- tete seule, non humanoide : AccuRIG (humanoides) et SkinTokens (lourd) inadaptes ; Nico veut que Claude puisse rigger ET animer.
 **Decision** : rig construit par script par creature (os places sur des mesures du mesh, skinning par chaleur puis corrections scriptees, root non deformant). Animations decrites dans `Art/Source/<NomAsset>/anims_<nom>.json` en canaux semantiques (haut, avant, tangage, roulis, ecrasement, pli/ecart d'oreilles, ouverture de machoire), construites par `Art/Pipeline/Blender/anim_build.py` (suivi d'inertie automatique des appendices, jamais sous le sol, une Action `A_<Nom>_<Clip>` par clip, 30 i/s, sur place). Apercus MP4 + planches par `anim_preview.py` ; Nico valide sur les videos.

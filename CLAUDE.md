@@ -298,7 +298,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - Logique metier dans BP_CorruptionComponent
 - Voir Docs/Architecture/Combat_StatusEffects.md
 
-### Pipeline art 3D -- Phases 1 et 2 COMPLETES (14/12/2026)
+### Pipeline art 3D -- Phases 1, 2 et 3 COMPLETES (15/12/2026)
 - Conventions : Docs/Architecture/ART_Pipeline.md -- 1 unite Blender = 1 m, origine au sol au centre, transforms appliques, prefixes SM_/SK_/T_/M_/A_
 - Sources : Art/Source/<NomAsset>/ (concepts + scripts versionnes, .blend hors repo) -- Art/Source/Test/ = essais
 - Dossiers UE : /Game/Art/<Categorie>/<NomAsset>/ (PAS de /Game/SoM/) -- essais dans /Game/Art/Test/, hors repo
@@ -309,6 +309,9 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - VRAM : run_prompt.py refuse sous 9,5 Go libres ; fermer UE, Blender, Ollama avant de generer
 - .glb et .blend hors git pendant le pilote
 - Suivi des tests T01-T14 : Docs/Architecture/ART_Pipeline_Session.md
+- Rig + animation par Claude Code : rig par script, clips decrits en JSON (canaux semantiques) -> `Art/Pipeline/Blender/anim_build.py` (+ `anim_preview.py` pour les videos de validation)
+- Pilote Lapyn : /Game/Art/Mobs/Lapyn/ -- SK_Lapyn 8 554 tris, 11 os (root au sol), 5 clips A_Lapyn_* (Idle, Hop, Attack_Bite, Hit, Death)
+- Import UE : manuel par Nico (plugin Python Editor Script absent) ; normal map Blender = OpenGL -> Flip Green Channel ; ORM sRGB off + Masks
 
 ### Hero 3D
 - ABP actif : ABP_Manny_Platforming (pas ABP_Unarmed)
@@ -367,6 +370,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - [x] COMBAT-LockOnRefacto VALIDE PIE (09/06/2026)
 - [x] ART-Pipeline Phase 1 COMPLET (14/12/2026) -- T01/T03/T04 OK, export Blender -> UE5.7 valide
 - [x] ART-Pipeline Phase 2 COMPLET (14/12/2026) -- T05 a T08 OK, generation TRELLIS.2 locale pilotee par Claude Code
+- [x] ART-Pipeline Phase 3 COMPLET (15/12/2026) -- T09 a T12 OK, pilote Lapyn du concept au mob anime dans UE5.7
 
 ## Jalon en cours
 
@@ -408,8 +412,9 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
 - **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
-- **Migration UE5.7.4 -> 5.8/5.9** : avant ou apres pilote Lapyn -> a trancher (ART_Pipeline_Session.md)
-- **Meshes TRELLIS.2 ~700K tris** : decimation au budget + orientation a recaler dans Blender -> ART-Pipeline T10
+- **Migration UE5.7.4 -> 5.8/5.9** : pilote Lapyn fini en 5.7 ; tester 5.9 (MCP officiel, Unreal Assistant, Python etendu) sur une copie du projet sur D: -> a trancher
+- **Renommage SK_LapynArmature_A_Lapyn_* -> A_Lapyn_*** : reporte apres migration UE5.9, a faire par Claude Code via MCP/Python (test de la migration)
+- **SK_Lapyn_PhysicsAsset auto** : capsules surdimensionnees (bounds 138x120x177 au lieu de 109x97x105, sol de preview trop bas) -> alleger ou supprimer (ENEMY-Base)
 
 ---
 
@@ -463,6 +468,8 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - GOTCHA Lock-On : OnSelfUnlocked DOIT etre binde dans .then de Branch(IsValid(LockOnComp)), en serie avec OnSelfLocked -- jamais dans .else
 - GOTCHA Lock-On : SwitchLockOnTarget -- OnLockOnDeactivated AVANT Set CurrentTarget, OnLockOnActivated APRES
 - GOTCHA Export Blender : le preset `unreal` de Blender Skills ne regle pas le lissage -> toujours `--set mesh_smooth_type=FACE`
+- GOTCHA Persona : le sol de preview suit le bas des bounds (Physics Asset compris), pas z=0 -> un mesh qui flotte en preview peut etre au sol en niveau ; verifier en posant l'acteur
+- GOTCHA Export FBX rig Blender : objet armature nomme `Armature` (sinon os racine parasite) + `use_armature_deform_only=False` (sinon root/body non-deform perdus)
 - GOTCHA ComfyUI sans interface : Save3DAdvanced/Preview3DAdvanced exigent le navigateur -> SaveGLB ; widgets COMFY_DYNAMICCOMBO_V3 passes en `nom.sousparam` dans le prompt API
 
 ---
@@ -482,4 +489,4 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 
 ---
 
-*Derniere mise a jour : 14/12/2026*
+*Derniere mise a jour : 15/12/2026*
