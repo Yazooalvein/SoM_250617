@@ -6,6 +6,49 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 15/12/2026 -- ENEMY-Base -- VALIDE PIE
+
+#### Lock-on a la mort de la cible -- VALIDE PIE
+- PC.UpdateLockOnUIIndicator : IsValid(CurrentTarget) avant le message IsDeadOrDestroyed ; cible invalide ou morte -> indicateur Hidden
+- LockOn Tick : cible invalide ou morte -> HandleTargetDeath ; hors portee -> DeactivateLockOn
+- DetectAvailableTargets / SelectInitialTarget : IsValid avant chaque message BPI_Lockable
+- DeactivateLockOn : appelle toujours OnLockOnDeactivated, puis CurrentTarget = null
+- Bug resolu : 124 erreurs/s "pending kill" quand la cible verrouillee meurt, et lock qui reste actif sans ennemi. Cause : message BPI_Lockable envoye a un acteur pending kill (IsValid teste apres le message, ou pas du tout). Fix : IsValid imbrique AVANT chaque message.
+
+#### Fontaine : purge avant la save -- VALIDE PIE
+- GameMode : WriteSaveAndApplyFountainEffects scinde en ApplyFountainEffects (HP/MP/ST au max + PurgeCorruption(0)) et WriteSave (SaveGameToSlot)
+- OnFountainRest : ApplyFountainEffects -> CollectSaveData -> CollectFountainTransform -> WriteSave : la save contient l'etat soigne et purge
+- PurgeCorruption etait deja branche cote GameMode : la dette "UI_FountainMenu PurgeCorruption non branche" etait perimee
+
+#### Stats ennemis par niveau -- VALIDE PIE
+- Nouveau composant BP_EnemyStatsComponent (/Game/Characters/Enemies/Components/) : TMap StatValues, GetStatValue / SetStatValue / OnStatChanged, InitStats(Level) depuis ProgressionTable (repli sur le niveau inferieur existant, avec message)
+- S_EnemyStatsRow + DT_Prog_EnemyBase (niveaux 1 a 3) dans /Game/Characters/Enemies/Data/
+- BP_Enemy_Base : composant EnemyStats + variable EnemyLevel (Instance Editable) ; CurrentHealth et MaxHealth supprimes
+- Degats recus = max(1, Degats - Defense x 0.5) ; la mort se declenche une seule fois dans ReceiveDamage (plus dans le Tick) ; SetLifeSpan 0.1 au lieu de DestroyActor
+- EssenceDrop lu dans la table (15/20/27) ; BP_Enemy_Sword01 inflige l'Attaque de son porteur (au lieu de 5 fixe)
+- Defense abaissee apres playtest : 2/4/6 (au lieu de 5/7/9)
+- Debug : DrawDebugString "Nv X  PV a/b" au-dessus de chaque ennemi
+
+#### Epee du hero qui blesse le hero -- CORRIGE (a confirmer en jeu)
+- Diagnostic temporaire dans HC.ReceiveDamage : 5 coups de 5 degats avec causer=BP_Weapon_Sword0, instigator=PlayerController
+- BP_Weapon_Base : l'overlap n'envoie ReceiveDamage que si OtherActor != Owner et Degats > 0 ; TryDealDamage compare les acteurs (plus les DisplayName)
+- Cause exacte du passage du filtre par DisplayName non identifiee ; le diagnostic reste en place jusqu'a confirmation
+
+#### Nettoyage debug
+- DebugPrintVar retires : BP_Enemy_Base (EnableWeaponCollision, EquipWeapon, OnSelfUnlocked), BP_Weapon_Base (Enable/DisableWeaponCollision), BP_CombatLockOnComponent (DetectAvailableTargets)
+- BP_EssenceOrb n'appelait deja plus de debug
+
+#### Dettes restantes
+- PrintString DIAG dans HC.ReceiveDamage : retirer quand plus aucun causer=BP_Weapon_Sword0 dans les logs
+- Debug a retirer avant MAP-C1Level : DrawDebugString + DrawDebugSphere (BP_Enemy_Base), prints BTTask_PerformAttack (~870 lignes/min), "Se Reposer : Regen + Save" (UI_FountainMenu), "SetStatValue called for" (AttributeSet)
+- Niveau ennemi fixe par la zone -> SYS-ZoneLevel
+- Calibrage Essence par niveau -> SESSION-Economie
+- Warnings HandGrip_R : instances BP_Enemy_Base posees sans SkeletalMesh
+- ObjectTypeQuery3 dans DetectAvailableTargets : probablement Pawn et non PhysicsBody, a verifier
+
+#### Etat final
+Les ennemis ont un niveau et des stats en table, le lock-on survit a la mort de sa cible, la fontaine purge avant de sauvegarder : ENEMY-Boss1 est debloque.
+
 ### 15/12/2026 -- ART-Hero (modele provisoire) -- VALIDE PIE
 
 #### Generation du hero -- OK (provisoire)

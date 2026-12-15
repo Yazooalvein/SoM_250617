@@ -28,7 +28,7 @@
 | Nom | Notes |
 |---|---|
 | GetBP_CombatLockOnComponent | Accessor vers le composant lock-on sur le Hero |
-| UpdateLockOnUIIndicator | GetBP_CombatLockOnComponent -> Message GetLockSocketName(CurrentTarget) -> GetSocketLocation -> ProjectWorldToScreen -> SetPositionInViewport. Branch(ProjectionOK) -> SetVisibility(Visible) / SetVisibility(Hidden) |
+| UpdateLockOnUIIndicator | GetBP_CombatLockOnComponent -> IsValid(CurrentTarget) puis Message IsDeadOrDestroyed : cible invalide ou morte -> SetVisibility(Hidden) ; sinon Message GetLockSocketName(CurrentTarget) -> GetSocketLocation -> ProjectWorldToScreen -> SetPositionInViewport. Branch(ProjectionOK) -> SetVisibility(Visible) / SetVisibility(Hidden) |
 | UpdateLockOnRotation | GetBP_CombatLockOnComponent -> DoesImplementInterface(CurrentTarget, BPI_Lockable) -> True : RInterpTo + SetControlRotation. False : DeactivateLockOn |
 | OnInteract | IA_Interact Triggered -> GetOverlappingActors(HC) -> ForEachLoop -> DoesImplementInterface(BPI_Interactable) -> Message Interact(Target=Element, Instigator=Self) |
 | OnHeroDied | Flux mort/respawn complet (voir Architecture cle CLAUDE.md) |
@@ -72,4 +72,4 @@
 
 ---
 
-*Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto*
+*Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto (+15/12/2026 partiel : UpdateLockOnUIIndicator, ENEMY-Base)*

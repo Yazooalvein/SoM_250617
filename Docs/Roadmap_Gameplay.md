@@ -120,13 +120,13 @@ C4 — Alpha Test
 | ENEMY-DropSystem | ✅ VALIDE PIE | 06/06/2026 | BP_EssenceOrb vol auto + BP_ItemDrop stub C1 |
 | UI-FountainMenu | ✅ VALIDE PIE | 07/06/2026 | BPI_Interactable, mini-menu, SetInputModeUIOnly |
 | COMBAT-LockOnRefacto | ✅ VALIDE PIE | 09/06/2026 | BPI_Lockable, HP bars hide/show, plus d'erreurs pending kill |
+| ENEMY-Base | ✅ VALIDE PIE | 15/12/2026 | BP_EnemyStatsComponent + DT_Prog_EnemyBase (niveaux 1-3), lock-on robuste a la mort, purge avant save -- niveau par zone -> SYS-ZoneLevel |
 
 ### Jalons restants C1
 
 | Jalon | Prefixe | Contenu | Mode POC C1 | Dependances |
 |---|---|---|---|---|
-| ENEMY-Base | ENEMY | Stats sur BP_Enemy_Base, ResistanceElementaire, HandleTargetDeath | POC : valeurs hardcodees, callback mort cible -- calibrage et types C2 | DESIGN-StatsProgression ✅, COMBAT-LockOnRefacto ✅ |
-| ENEMY-Boss1 | ENEMY | 1 boss, 1-2 patterns simples | POC : gros mob avec saut + magie placeholder -- patterns enrichis C2 | ENEMY-Base |
+| ENEMY-Boss1 | ENEMY | 1 boss, 1-2 patterns simples | POC : gros mob avec saut + magie placeholder -- patterns enrichis C2 | ENEMY-Base ✅ |
 | MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 |
 
 **Critere de completion C1 :** la MAP-C1Level est jouable de bout en bout -- spawn, combattre, mourir, respawn a la fontaine, tuer le boss. Tout en placeholder, tout fonctionnel.

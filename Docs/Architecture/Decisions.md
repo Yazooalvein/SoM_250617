@@ -47,6 +47,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 | Save courante | GameMode.CurrentSaveGame |
 | Etat activation Fontaine | BP_FountainComponent.bIsActivated |
 | Etat lock-on | BP_CombatLockOnComponent |
+| Stats ennemi | BP_EnemyStatsComponent (sur chaque ennemi) |
 **Ne pas faire** : Stocker CurrentWeaponID a la fois dans HC et dans ComboManager.
 
 ### [PERMANENT] Extensibilite par interface Blueprint
@@ -80,6 +81,30 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 **Ne pas faire** : Sauvegarder une Map complexe qui est une vue calculee depuis une DataTable.
 
 ---
+
+## ENNEMIS -- stats et niveau (15/12/2026)
+
+### [15/12/2026] Stats ennemies dans un composant dedie -- BP_EnemyStatsComponent
+**Decision** : les stats d'un ennemi vivent dans BP_EnemyStatsComponent (TMap StatValues, GetStatValue / SetStatValue / OnStatChanged), pas dans des variables de BP_Enemy_Base ni dans BP_AttributeSet_Base.
+**Pourquoi** : meme API que le hero sans embarquer la jauge stamina, la corruption ni la progression par usage ; les boss et les types C2 heritent du composant sans toucher a l'AttributeSet.
+**Ne pas faire** : relire une variable CurrentHealth/MaxHealth sur l'ennemi (supprimees) ; ecrire StatValues hors de SetStatValue.
+
+### [15/12/2026] Niveau par ennemi, table de progression par type
+**Decision** : chaque ennemi a un niveau (EnemyLevel) ; InitStats(Level) lit la ligne correspondante de la table de progression de son type (DT_Prog_EnemyBase en C1, une table par type ensuite). Ligne absente -> repli sur le niveau inferieur existant.
+**A venir** : le niveau sera fixe par la zone (range de niveaux) -> SYS-ZoneLevel. Le niveau fait varier l'Essence (colonne EssenceDrop) ; calibrage -> SESSION-Economie.
+**Pas de table d'armes ennemies** : les ennemis ne changent jamais d'arme (lore) ; les degats de leur arme = stat Attaque du porteur.
+
+### [15/12/2026] Fontaine -- soigner et purger AVANT d'ecrire la save
+**Decision** : OnFountainRest = ApplyFountainEffects -> CollectSaveData -> CollectFountainTransform -> WriteSave.
+**Pourquoi** : la save doit contenir l'etat apres repos (PV pleins, Corruption purgee), sinon un rechargement restaure la Corruption d'avant la purge.
+
+### [15/12/2026] GOTCHA -- message d'interface sur un acteur pending kill
+**Probleme** : envoyer un message BPI (IsDeadOrDestroyed) a une cible en cours de destruction leve "pending kill" a chaque frame.
+**Regle** : IsValid(cible) imbrique AVANT tout message d'interface sur une reference d'acteur qui peut mourir.
+
+### [15/12/2026] GOTCHA -- exclure le porteur par reference, jamais par DisplayName
+**Probleme** : l'epee du hero a blesse le hero malgre un filtre GetDisplayName(OtherActor) != GetDisplayName(Owner).
+**Regle** : comparer les references d'acteurs (OtherActor != GetOwner), et ne pas envoyer ReceiveDamage quand TryDealDamage n'a pas valide le coup (degats 0).
 
 ## ART PIPELINE -- conventions d'export Blender -> UE5.7 (14/12/2026)
 

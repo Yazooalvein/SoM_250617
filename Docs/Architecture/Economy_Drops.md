@@ -39,6 +39,8 @@ Les PO = economie du monde, filet de securite stable.
 | Mini-boss (respawn) | 200-300 | 100-150 | 40% | 30% |
 | Boss (no respawn) | 500-800 | 300-500 | Garanti x1 | Garanti x1 |
 
+**Implementation C1 (ENEMY-Base, 15/12/2026)** : l'Essence droppee = colonne EssenceDrop de la table de progression de l'ennemi, donc elle monte avec son niveau (DT_Prog_EnemyBase : 15 / 20 / 27 aux niveaux 1 a 3). Calibrage niveau x type -> SESSION-Economie.
+
 Valeurs a ajuster au playtest. Avec bonus Corruption x1.60, un joueur risque peut reduire le grind d'Essence d'environ 35%.
 
 ### Coffres droppes par ennemis

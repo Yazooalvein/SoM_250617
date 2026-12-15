@@ -2,8 +2,7 @@
 
 **Path UE5 :** `/Game/Core/BP_SoM_GameMode`
 **Parent :** GameModeBase
-**Noeuds totaux :** 44
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Dernier snapshot :** 15/12/2026 -- ENEMY-Base
 
 ---
 
@@ -18,20 +17,25 @@
 
 | Nom | Inputs | Notes |
 |---|---|---|
-| OnFountainRest | FountainID:FName | Point d'entree unique save/fontaine |
+| OnFountainRest | FountainID:FName | Point d'entree unique save/fontaine : ApplyFountainEffects -> CollectSaveData -> CollectFountainTransform -> WriteSave |
+| ApplyFountainEffects | -- | SetStatValue HealthCurrent/ManaCurrent/StaminaCurrent = max, puis PurgeCorruption(0) |
 | CollectSaveData | FountainID:FName | Collecte donnees via BPI_Saveable (GetComponentsByInterface) |
 | CollectFountainTransform | FountainID:FName | ⚠️ prend index 0 -- filtrage par FountainID -> C2 |
-| WriteSaveAndApplyFountainEffects | -- | Ecrit slot + soigne HP/ST/MP via SetStatValue |
+| WriteSave | -- | SaveGameToSlot(CurrentSaveGame, CurrentSlotName) -- seul appel a SaveGameToSlot du projet |
+
+## Intentions et gotchas
+
+- Soigner et purger AVANT de collecter : la save contient l'etat repose (Decisions.md 15/12/2026). WriteSaveAndApplyFountainEffects (ancien nom) n'existe plus.
 
 ## Dependances
 
-**Appelle :** BP_SaveGame_SoM, BPI_Saveable (GetComponentsByInterface), BP_AttributeSet_Base (SetStatValue)
-**Appele par :** BP_FountainComponent.OnPlayerInteract, BP_SoM_PlayerController.OnHeroDied
+**Appelle :** BP_SaveGame_SoM, BPI_Saveable (GetComponentsByInterface), BP_AttributeSet_Base (SetStatValue), BP_CorruptionComponent (PurgeCorruption)
+**Appele par :** BP_FountainComponent.OnPlayerInteract, UI_FountainMenu (Se reposer), BP_SoM_PlayerController.OnHeroDied
 
 ## Dettes actives
 
 - `CollectFountainTransform` prend index 0 -> filtrage par FountainID a faire C2
-- `WriteSaveAndApplyFountainEffects` SET HP/ST/MP = doublon avec AttributeSet.LoadData -> nettoyage C2
+- SET HP/ST/MP de ApplyFountainEffects = doublon avec AttributeSet.LoadData -> nettoyage C2
 
 ## Notes techniques
 

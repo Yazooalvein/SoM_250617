@@ -1,93 +1,83 @@
 # BP_Enemy_Base -- Snapshot
 
-**Role** : Classe de base pour tous les ennemis. Gere les stats, le comportement de mort, les drops, le lock-on et la barre de vie.
+**Role** : Classe de base de tous les ennemis : stats (via BP_EnemyStatsComponent), degats recus, mort et drops, lock-on, barre de vie, arme.
 **Path UE5** : /Game/Characters/Enemies/Blueprints/BP_Enemy_Base
 **Type** : Character Blueprint
-**Jalon** : COMBAT-LockOnRefacto (08/06/2026)
+**Enfants** : BP_Enemy_Knight (EventGraph vide, herite tout)
+**Jalon** : ENEMY-Base (15/12/2026)
 
 ---
 
 ## Interfaces implementees
 
-| Interface | Fonctions implementees |
+| Interface | Implementation |
 |---|---|
-| BPI_Lockable | GetLockSocketName (retourne "HeadLock"), IsDeadOrDestroyed (bIsDead OR IsActorBeingDestroyed), OnLockableTargetDied (appele depuis KillMeNow) |
+| BPI_Lockable | GetLockSocketName -> "HeadLock" ; IsDeadOrDestroyed -> bIsDead OR IsActorBeingDestroyed ; OnLockableTargetDied -> OnDeath |
+| BPI_TakeDamage | ReceiveDamage(DamageAmount, Instigator, Causer) |
 
 ---
 
-## Variables
+## Composants et variables (regeneres depuis le graphe)
 
 | Nom | Type | Notes |
 |---|---|---|
-| bIsDead | bool | true apres KillMeNow |
-| bIsLocked | bool | true quand cible lockee par le hero |
-| bForceHealthBarVisible | bool | Force affichage barre HP independamment du lock |
-| EnemyHealthBarRef | UI_Enemy_HealthBar ref | Widget barre de vie |
-| SkeletalMesh | SkeletalMeshComponent | Mesh de l'ennemi (utilise pour GetSocketLocation) |
-| WeaponClass | BP_Enemy_Sword01_C* | Dette : hardcode, migrer vers DT_Enemy C2 |
+| EnemyStats | BP_EnemyStatsComponent | ProgressionTable = DT_Prog_EnemyBase. SEULE source des stats (PV, Attaque, Defense...) |
+| EnemyLevel | int (defaut 1) | Instance Editable, categorie Stats. Sera fixe par la zone -> SYS-ZoneLevel |
+| bIsDead | bool | true dans KillMeNow |
+| bIsLocked / bForceHealthBarVisible | bool | Visibilite barre de vie |
+| EnemyHealthBarRef | UI_Enemy_HealthBar | Widget de Widget_HealthBar |
+| FadeTimerHandle / HealthBarFadeDelay | TimerHandle / float | Masquage differe de la barre |
+| WeaponClass / SpawnedWeapon | classe / Actor | Arme spawnee sur HandGrip_R du SkeletalMesh |
+| bIsAttacking / bHasAlreadyHit / AttackRadius | bool / bool / float | Attaque (BTTask_PerformAttack) |
+| HitFlashDMIs | Array MID | Vestige Hit Flash (ABANDONNE) |
+| As BP Platforming Character / As BP AIController Enemy Base | refs | Cache PawnSensing |
+
+CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 
 ---
 
-## Fonctions / Events
+## Events / fonctions
 
-| Nom | Type | Notes |
-|---|---|---|
-| KillMeNow | Custom Event | SET bIsDead=true -> Call OnLockableTargetDied -> flux mort (OnDeath dispatcher, spawn EssenceOrb) |
-| OnSelfLocked | Custom Event | Bind sur OnLockOnActivated. GetPlayerCharacter -> Cast HC -> GetComponentByClass(BP_CombatLockOnComponent) -> GetCurrentLockOnTarget == Self -> SET bIsLocked=true -> UpdateHealthBarVisibility |
-| OnSelfUnlocked | Custom Event | Bind sur OnLockOnDeactivated. SET bIsLocked=false -> UpdateHealthBarVisibility |
-| UpdateHealthBarVisibility | Custom Event | Branch(bIsLocked OR bForceHealthBarVisible) -> SetVisibility(Visible / Hidden) sur EnemyHealthBarRef |
-| EnableWeaponCollision | Function | Active collision arme |
-| DisableWeaponCollision | Function | Desactive collision arme |
-| TriggerHitFlash | Function | ABANDONNE -- presente mais ne sert a rien |
-
----
-
-## BeginPlay
-
-```
-GetPlayerCharacter(0) -> GetComponentByClass(BP_CombatLockOnComponent) -> IsValid
-  -> Bind OnLockOnActivated -> OnSelfLocked
-  -> Bind OnLockOnDeactivated -> OnSelfUnlocked
-```
+| Nom | Role |
+|---|---|
+| BeginPlay | Bind OnPlayerDeath ; DMIs ; **EnemyStats.InitStats(EnemyLevel)** ; barre de vie a 100 % cachee ; EquipWeapon ; bind OnLockOnActivated/Deactivated du lock-on du hero |
+| ReceiveDamage | Si vivant : HealthCurrent -= max(1, Degats - Defense x 0.5) via SetStatValue ; barre de vie ; PV <= 0 -> KillMeNow, sinon barre visible + timer + knockback 400 |
+| KillMeNow | bIsDead ; OnLockableTargetDied ; camera shake ; spawn BP_EssenceOrb avec EssenceDropValue = stat EssenceDrop ; detruit l'arme ; SetLifeSpan 0.1 ; branche drop objet (0.5) vide |
+| Tick | DrawDebugSphere(AttackRadius) + DrawDebugString "Nv X  PV a/b" (DEBUG, a retirer avant MAP-C1Level) |
+| PerformAttack | Rotation vers la cible, montage AM_Enemy_Light_Sword_1, son |
+| EquipWeapon / Enable- / DisableWeaponCollision | Spawn + attache de l'arme ; collision QueryOnly / NoCollision |
+| OnSelfLocked / OnSelfUnlocked / UpdateHealthBarVisibility / OnHealthBarFadeTimerExpired | Barre de vie selon le lock |
+| OnPlayerDied | AIController.LoseAggro |
+| PawnSensing OnSeePawn | AIController.RegisterTarget(hero) |
+| TriggerHitFlash | Plus appele (Hit Flash ABANDONNE) |
 
 ---
 
-## Flux mort (KillMeNow)
+## Intentions et gotchas
 
-```
-SET bIsDead=true
--> Call OnLockableTargetDied (BPI_Lockable)
--> Call OnDeath dispatcher
--> SpawnActor(BP_EssenceOrb, GetActorLocation) -> SET EssenceDropValue=15
--> RandomFloat > 0.5 -> SpawnActor(BP_ItemDrop) [stub C1]
-```
+- Ne jamais relire de PV en variable : `GetStatValue(EnemyStats, "HealthCurrent")`. Toute ecriture passe par SetStatValue.
+- La mort se declenche dans ReceiveDamage, une seule fois (garde bIsDead) -- plus de test de mort dans le Tick.
+- SetLifeSpan 0.1 plutot que DestroyActor : laisse le lock-on et l'UI voir IsDeadOrDestroyed = true une frame avant la destruction.
+- Les degats de l'arme ennemie viennent de la stat Attaque du porteur (lue par BP_Enemy_Sword01).
 
 ---
 
 ## Dependances
 
-- **Implemente** : BPI_Lockable
-- **Ecoute dispatchers** : BP_CombatLockOnComponent.OnLockOnActivated, OnLockOnDeactivated
-- **Spawne** : BP_EssenceOrb (mort), BP_ItemDrop (chance)
-- **Reference** : BP_SoM_PlayerController via GetPlayerController (pour InputMode lors interactions futures)
+- **Utilise** : BP_EnemyStatsComponent, BP_EssenceOrb, BP_AIController_Enemy_Base, UI_Enemy_HealthBar, CS_EnemyDeath
+- **Ecoute** : BP_CombatLockOnComponent.OnLockOnActivated / OnLockOnDeactivated, HC.OnPlayerDeath
+- **Appele par** : BP_Weapon_Base (ReceiveDamage), BP_CombatLockOnComponent (BPI_Lockable), BTTask_PerformAttack, BP_Enemy_Sword01 (lit EnemyStats)
 
 ---
 
 ## Dettes actives
 
-- WeaponClass hardcode BP_Enemy_Sword01_C* -> migrer vers DT_Enemy en C2
-- TriggerHitFlash : dead code, Hit Flash ABANDONNE -> nettoyage C2
-- EssenceDropValue hardcode 15 -> DT_Enemy C2
-- ItemDropChance hardcode 0.5 -> DT_Item C2
-- DebugPrintVar a supprimer avant MAP-C1Level
-- Stats ennemis (HP, ATK...) -> ENEMY-Base C1
+- DrawDebugString + DrawDebugSphere dans le Tick -> avant MAP-C1Level
+- Drop objet : branche RandomFloat > 0.5 vide, chance hardcodee -> DT_Item C2
+- TriggerHitFlash + HitFlashDMIs : code mort -> nettoyage C2
+- EnemyLevel regle a la main par instance -> SYS-ZoneLevel
+- Warnings HandGrip_R quand une instance n'a pas de SkeletalMesh
 
 ---
 
-## Anomalies connues
-
-- TriggerHitFlash presente malgre Hit Flash ABANDONNE (anomalie #5 audit 05/06/2026)
-
----
-
-*Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto*
+*Dernier snapshot : 15/12/2026 -- ENEMY-Base*

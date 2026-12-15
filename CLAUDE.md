@@ -157,13 +157,14 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Stats** : BP_AttributeSet_Base (TMap StatValues/Min/Max) -- voir regles transverses ci-dessous ; Stats_Progression.md
 - **Essence** : BP_EssenceDrop = drop passif au sol, MORT HERO ; BP_EssenceOrb = drop actif qui vole, MORT ENNEMI -- ne pas confondre
 - **Interfaces** : BPI_Lockable (ciblage), BPI_Saveable (save, SaveSystem.md), BPI_Interactable (PC.OnInteract, jamais de cast sur type concret)
-- **Fontaine** : BP_FountainComponent + UI_FountainMenu (1re interaction = activation/save sans menu, ensuite mini-menu)
+- **Fontaine** : BP_FountainComponent + UI_FountainMenu (1re interaction = activation/save sans menu, ensuite mini-menu) ; GameMode.OnFountainRest soigne et purge AVANT d'ecrire la save
 - **Mort/respawn** : HC.OnPlayerDeath -> PC.OnHeroDied (drop Essence, fade, restauration stats, fontaine ou PlayerStart)
 - **Corruption** : phase 1 plafond 50 / phase 2 plafond 100 -- Combat_StatusEffects.md
 - **Hero 3D** : Mesh = SKM_Manny_Simple INVISIBLE (porte ABP_Manny_Platforming, pas ABP_Unarmed) ; visuel = composant HeroVisual (SK_Hero, retarget RTG_Manny_To_Hero) ; armes attachees a HeroVisual/HandGrip_R ; Rotation Rate Z = -1
 - **Camera** : SpringArm 350, Z 60, Lag 8 ; IA_Look dans le PC
 - **Inputs** : IMC_Gameplay / Radial / Menu / Dialogue / Cutscene ; source unique Content/Input/InputActions/
 - **Magie** : BP_MagicComponent, deite C1 = Lumina
+- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_EnemyBase) ; degats recus = max(1, Degats - Defense x 0.5)
 - **Pipeline art** : conventions et import scripte dans ART_Pipeline.md ; suivi ART_Pipeline_Session.md ; materiau maitre /Game/Art/Materials/M_Master_PBR + MI_<Asset> ; pilote Lapyn dans /Game/Art/Mobs/Lapyn/
 - **UE5.9** : migre le 15/12/2026 (sauvegarde 5.7 : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15) ; asset sauve en 5.9 = illisible en 5.7
 
@@ -177,28 +178,28 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] INFRA-MigrationUE59 COMPLET (15/12/2026) -- projet en UE5.9, MCP officiel, import art scripte
 - [x] INFRA-RetraitUnrealClaude COMPLET (15/12/2026) -- Claude Code modifie les BP, Nico valide
 - [x] ART-Hero (modele provisoire) VALIDE PIE (15/12/2026) -- chaine Art/Source/Hero/chaine_hero.sh + Outil_Greffe.bat
+- [x] ENEMY-Base VALIDE PIE (15/12/2026) -- BP_EnemyStatsComponent + niveau par ennemi, lock-on robuste a la mort de cible, purge avant save
 
 ## Jalon en cours
 
-**ENEMY-Base** : stats sur BP_Enemy_Base, HandleTargetDeath, OnLockableTargetDied
+Aucun -- prochain : **ENEMY-Boss1**
 
 ## Prochains jalons C1 (dans l'ordre recommande)
 
-1. **ENEMY-Base** : stats sur BP_Enemy_Base
-2. **ENEMY-Boss1** : 1 boss, 1-2 patterns
-3. **MAP-C1Level** : couloir -> mobs -> fontaine -> arene boss
+1. **ENEMY-Boss1** : 1 boss, 1-2 patterns
+2. **MAP-C1Level** : couloir -> mobs -> fontaine -> arene boss
+
+Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
 
 ## Dettes techniques
 
-### C1 -- dans ENEMY-Base (ou juste avant)
-- **UI_FountainMenu Se reposer : PurgeCorruption non branche** -> corriger avant ENEMY-Base
-- **UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)** : 124 erreurs/s quand la cible verrouillee meurt (5.7 et 5.9) -> ENEMY-Base, avec le binding OnLockableTargetDied
-- **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
-- **Stats ennemis BP_Enemy_Base** -> ENEMY-Base (C1)
-- **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
+### C1 -- suivi
+- **PrintString DIAG dans HC.ReceiveDamage** (temporaire) : surveille l'epee du hero qui blessait le hero (corrige dans BP_Weapon_Base le 15/12) -> retirer quand plus aucun `causer=BP_Weapon_Sword0` dans les logs
+- **ObjectTypeQuery3 dans DetectAvailableTargets** : probablement Pawn et non PhysicsBody, a verifier
 
 ### C1 -- avant ou pendant MAP-C1Level
-- **BP_EssenceOrb + BP_Enemy_Base + BP_CombatLockOnComponent : DebugPrintVar a supprimer** -> avant MAP-C1Level
+- **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick, prints BTTask_PerformAttack (~870 lignes/min de log), "Se Reposer : Regen + Save" dans UI_FountainMenu, "SetStatValue called for" dans l'AttributeSet
+- **Warnings HandGrip_R** : instances BP_Enemy_Base posees sans SkeletalMesh -> nettoyer la map de test
 - **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
 
 ### Nettoyage opportuniste (quand on touche le BP)
@@ -208,7 +209,6 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 ### C2 et plus
 - **Roll en lock-on** -> ANIM-Pass1 (C2)
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1 (C2)
-- **WeaponClass hardcode BP_Enemy_Sword01** -> ENEMY-Types (C2)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1 (C2)
 - **Radial curseur position initiale a l'ouverture** -> UI-RadialRefacto (C2)
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2)
@@ -219,7 +219,7 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - **Mob porteur Essence** -> C2
 - **CollectFountainTransform prend index 0** -- filtrage par FountainID -> C2
 - **MAGIC-TreeModule** -> reporte C2
-- **BP_EssenceOrb EssenceDropValue hardcode 15** -> DT_Enemy C2
+- **Calibrage EssenceDrop par niveau ennemi** (DT_Prog_*) -> SESSION-Economie
 - **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item C2
 - **UI_FountainMenu FountainID hardcode None** -> passer via variable widget C2
 - **UI_FountainMenu Menu Inventaire stub vide** -> jalon dedie C2
@@ -255,4 +255,4 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (nouveau hero provisoire : Manny invisible + HeroVisual)*
+*Derniere mise a jour : 15/12/2026 (ENEMY-Base valide)*

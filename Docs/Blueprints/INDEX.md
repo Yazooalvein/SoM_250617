@@ -17,11 +17,11 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
 | BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15/12/2026 partiel) | Audit global ; ART-Hero (composants, EquipWeapon) | PERIME -- regenerer depuis le graphe avant ENEMY-Base |
-| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 08/06/2026 | COMBAT-LockOnRefacto | A JOUR |
-| BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 05/06/2026 | Audit global | A JOUR |
+| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 08/06/2026 (+15/12/2026 partiel) | COMBAT-LockOnRefacto ; ENEMY-Base (UpdateLockOnUIIndicator) | A JOUR |
+| BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 05/06/2026 | Audit global | A JOUR |
-| BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 08/06/2026 | COMBAT-LockOnRefacto | A JOUR |
+| BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 05/06/2026 | Audit global | A JOUR |
@@ -30,10 +30,11 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
 | BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
-| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 08/06/2026 | COMBAT-LockOnRefacto | A JOUR |
+| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 15/12/2026 | ENEMY-Base | A JOUR |
+| BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 05/06/2026 | Audit global | A JOUR |
-| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 05/06/2026 | Audit global | A JOUR |
+| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |
@@ -59,7 +60,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Raison |
 |---|---|
-| BP_Enemy_Sword01 | Arme physique ennemie -- pas de variables, overlap -> BPI_TakeDamage |
+| BP_Enemy_Sword01 | Arme physique ennemie -- pas de variables, overlap -> BPI_TakeDamage avec degats = stat Attaque du porteur (EnemyStats) |
 | BP_Weapon_Sword / BP_Weapon_2HSword | Sous-classes BP_Weapon_Base, variable unique RowName |
 | BP_SpellCategoryThresholds | Objet data seul, TMap<E_SpellCategory,int32> |
 | BP_ItemDrop | Stub C1 -- overlap -> DestroyActor, pas de logique inventaire. Documenter a ENEMY-Types C2 |
@@ -78,6 +79,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | DataTable | Fichier | Dernier snapshot | Statut |
 |---|---|---|---|
 | DT_StatList | [DT_StatList.md](DT_StatList.md) | 04/06/2026 | A JOUR (structure partielle) |
+| DT_Prog_EnemyBase | [DT_Prog_EnemyBase.md](../DataTables/DT_Prog_EnemyBase.md) | 15/12/2026 | A JOUR |
 | DT_Weapons | *(a creer)* | -- | MANQUANT |
 | DT_Combo_Sword | *(a creer)* | -- | MANQUANT |
 | DT_Deities | *(a creer)* | -- | MANQUANT |
@@ -92,6 +94,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | StatStruct | [StatStruct.md](../Structs/StatStruct.md) | 04/06/2026 | A JOUR |
 | EStatType | [EStatType.md](../Structs/EStatType.md) | 04/06/2026 | PARTIEL |
 | EElementType | [EElementType.md](../Structs/EElementType.md) | 04/06/2026 | PARTIEL |
+| S_EnemyStatsRow | [S_EnemyStatsRow.md](../Structs/S_EnemyStatsRow.md) | 15/12/2026 | A JOUR |
 
 ---
 
@@ -102,7 +105,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | 1 | BP_SoM_HeroCharacter | `bRadialUnlocked` a un espace trailing dans le nom | Moyen | Prochain jalon touchant HC |
 | 2 | BP_AttributeSet_Base | `StaminaCurrent` encore en variable native en plus de StatValues | Faible | SYS-Cleanup C2 |
 | 3 | BP_AttributeSet_Base | `EssenceValue` et `Corruption` dupliques : native ET StatValues | Faible | SYS-Cleanup C2 |
-| 4 | BP_Enemy_Base | `WeaponClass` hardcode en BP_Enemy_Sword01_C* | Dette connue | ENEMY-Types C2 |
+| 4 | BP_Enemy_Base | `WeaponClass` hardcode en BP_Enemy_Sword01_C* | CLOS 15/12/2026 : les ennemis ne changent pas d'arme, chaque type regle sa WeaponClass | -- |
 | 5 | BP_Enemy_Base | `TriggerHitFlash` present malgre Hit Flash ABANDONNE | Faible | Nettoyage C2 |
 | 6 | BP_Enemy_Knight | `EnableWeaponCollision_0` et `EnableWeaponCollision` coexistent | Moyen | ENEMY-Types C2 |
 | 7 | BP_SaveGame_SoM | Variable `CurrentSaveGame` auto-referentielle dans le SaveGame | A verifier | Avant prochain SYS-Save |
@@ -113,4 +116,4 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 ---
 
-*Derniere mise a jour : 09/06/2026 -- COMBAT-LockOnRefacto VALIDE PIE*
+*Derniere mise a jour : 15/12/2026 -- ENEMY-Base VALIDE PIE*

@@ -2,8 +2,8 @@
 
 **Path UE5 :** `/Game/Weapons/Blueprints/BP_Weapon_Base`
 **Parent :** Actor
-**Noeuds totaux :** 47
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Role :** Arme du hero : collision de frappe, calcul des degats depuis DT_Weapons, envoi de BPI_TakeDamage.
+**Dernier snapshot :** 15/12/2026 -- ENEMY-Base
 
 ---
 
@@ -11,28 +11,34 @@
 
 | Nom | Type | Notes |
 |---|---|---|
-| WeaponData | FWeaponData | Donnees depuis DT_Weapons |
-| OwnerCharacter | BP_SoM_HeroCharacter_C* | |
-| bIsEquipped | bool | |
-| bCanDealDamage | bool | |
-| TouchedActors | TArray<Actor*> | Anti-multi-hit |
+| WeaponCollisionBox | BoxComponent | Collision de frappe (QueryOnly pendant l'attaque) |
+| bCanDealDamage | bool | Fenetre de frappe ouverte |
+| TouchedActors | TArray<Actor*> | Anti-multi-hit, vide a chaque EnableWeaponCollision |
 
-## Fonctions
+## Fonctions / events
 
-| Nom | Inputs | Outputs | Notes |
-|---|---|---|---|
-| OnEquipped | -- | -- | |
-| OnUnequipped | -- | -- | |
-| EnableWeaponCollision | -- | -- | |
-| DisableWeaponCollision | -- | -- | |
-| TryDealDamage | OtherActor:Actor* | Damages:double, Instigator:Actor*, Weapon:Actor* | Appelle BPI_TakeDamage |
+| Nom | Notes |
+|---|---|
+| WeaponCollisionBox.OnComponentBeginOverlap | TryDealDamage(OtherActor) ; ReceiveDamage envoye seulement si OtherActor != Owner ET Degats > 0 ET OtherActor implemente BPI_TakeDamage |
+| TryDealDamage(OtherActor) -> Damages, Instigator, Weapon | Si bCanDealDamage et OtherActor != Owner (comparaison d'acteurs) : degats = DT_Weapons[ComboManager.CurrentWeaponID].Stats.Damage |
+| EnableWeaponCollision | bCanDealDamage = true, QueryOnly, vide TouchedActors |
+| DisableWeaponCollision | NoCollision, bCanDealDamage = false |
+| OnEquipped / OnUnequipped | Vides |
 
 ## Sous-classes
 
-- **BP_Weapon_Sword** : variable unique `RowName (FName)` -- identifiant DT_Weapons
-- **BP_Weapon_2HSword** : idem
+- **BP_Weapon_Sword** / **BP_Weapon_2HSword** : variable unique `RowName (FName)` -- identifiant DT_Weapons
+
+## Intentions et gotchas
+
+- Exclure le porteur par reference d'acteur, jamais par DisplayName : le filtre par nom a laisse l'epee blesser le hero (5 coups de 5, diagnostic 15/12/2026). Cause exacte non identifiee.
+- TryDealDamage suppose un porteur BP_SoM_HeroCharacter (cast) : arme du hero uniquement ; les ennemis utilisent BP_Enemy_Sword01.
 
 ## Dependances
 
-**Appelle :** BPI_TakeDamage sur cible
+**Appelle :** BPI_TakeDamage.ReceiveDamage sur la cible, DT_Weapons, BP_ComboManagerComponent.CurrentWeaponID
 **Spawn par :** BP_SoM_HeroCharacter.EquipWeapon
+
+## Dettes actives
+
+- Le test `Array_Find(TouchedActors) -> Conv_IntToBool` ne remplit jamais TouchedActors : anti-multi-hit a verifier

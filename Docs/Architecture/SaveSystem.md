@@ -178,6 +178,9 @@ ActorBeginOverlap BP_Fountain_Actor
   -> OnPlayerInteract()
     -> GetGameMode -> Cast to BP_SoM_GameMode
     -> OnFountainRest(FountainID)
+      -> ApplyFountainEffects()          (AVANT la collecte : la save contient l'etat repose)
+           SetStatValue(HP/ST/MP = Max)
+           PurgeCorruption(0.0)
       -> CollectSaveData(FountainID)
            CreateSaveGameObject -> SET CurrentSaveGame
            SET LastFountainID, Array_Add(ActivatedFountains, FountainID)
@@ -188,10 +191,8 @@ ActorBeginOverlap BP_Fountain_Actor
            GetAllActorsOfClass(BP_Fountain_Actor)[0] -> GetTransform
            SET CurrentSaveGame.LastFountainTransform
            (C1 = index 0, filtrage par FountainID -> C2)
-      -> WriteSaveAndApplyFountainEffects()
+      -> WriteSave()
            SaveGameToSlot(CurrentSaveGame, CurrentSlotName, 0)
-           SetStatValue(HP/ST/MP = Max)
-           PurgeCorruption(0.0)
 ```
 
 ### Flux de chargement (mort) -- C1

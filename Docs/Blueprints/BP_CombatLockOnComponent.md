@@ -3,7 +3,7 @@
 **Role** : Gestion complete du systeme lock-on. Detecte, selectionne, maintient et desactive le ciblage d'un ennemi.
 **Path UE5** : /Game/Systems/LockOn/BP_CombatLockOnComponent
 **Type** : ActorComponent Blueprint
-**Jalon** : COMBAT-LockOnRefacto (08/06/2026)
+**Jalon** : ENEMY-Base (15/12/2026)
 
 ---
 
@@ -26,9 +26,9 @@
 | Nom | Inputs | Outputs | Notes |
 |---|---|---|---|
 | ActivateLockOn | - | - | DetectAvailableTargets -> SelectInitialTarget -> Branch IsValid(CurrentTarget) -> SET bisLockOnActive=true -> DoesImplementInterface check -> Call OnLockOnActivated |
-| DeactivateLockOn | - | - | SET bisLockOnActive=false -> IsValid(CurrentTarget) -> Call OnLockOnDeactivated -> SET CurrentTarget=null |
-| DetectAvailableTargets | - | - | Clear AvailableTargets -> SphereOverlap(Pawn) -> ForEachLoop -> DoesImplementInterface(BPI_Lockable) -> Message IsDeadOrDestroyed -> Branch(NOT bIsDead) -> Array_Add |
-| SelectInitialTarget | - | - | Branch(Length > 0) -> ForEachLoop -> Message IsDeadOrDestroyed -> AND(IsValid, NOT bIsDead) -> update BestTarget par distance -> SET CurrentTarget=BestTarget |
+| DeactivateLockOn | - | - | SET bisLockOnActive=false -> Call OnLockOnDeactivated (toujours) -> SET CurrentTarget=null |
+| DetectAvailableTargets | - | - | Clear AvailableTargets -> SphereOverlap(ObjectTypeQuery3) -> ForEachLoop -> IsValid AND DoesImplementInterface(BPI_Lockable) -> Message IsDeadOrDestroyed -> Branch(NOT bIsDead) -> Array_Add |
+| SelectInitialTarget | - | - | Branch(Length > 0) -> ForEachLoop -> IsValid AVANT Message IsDeadOrDestroyed -> NOT bIsDead -> update BestTarget par distance -> SET CurrentTarget=BestTarget |
 | SwitchLockOnTarget | Direction : float | - | Trouve la prochaine cible dans la direction (gauche/droite) avec SwitchCooldown |
 | HandleTargetDeath | - | - | CurrentTarget mort -> DetectAvailableTargets -> si cibles disponibles : SelectInitialTarget, sinon : DeactivateLockOn |
 | GetCurrentLockOnTarget | - | CurrentTarget : Actor | Getter pure |
@@ -38,10 +38,13 @@
 ## Event Tick
 
 ```
-bisLockOnActive AND IsValid(CurrentTarget)
-  -> VSize(GetOwner.Location - CurrentTarget.Location) > LockOnRange
-      -> True : DeactivateLockOn
+bisLockOnActive
+  -> NOT IsValid(CurrentTarget)            : HandleTargetDeath
+  -> sinon Message IsDeadOrDestroyed
+       -> mort                             : HandleTargetDeath
+       -> distance > LockOnRange           : DeactivateLockOn
 ```
+C'est le Tick qui detecte la mort de la cible (pas de binding OnLockableTargetDied) : la mort de l'ennemi est visible une frame avant sa destruction (SetLifeSpan 0.1).
 
 ---
 
@@ -58,16 +61,15 @@ bisLockOnActive AND IsValid(CurrentTarget)
 
 - GetComponentByClass(BP_CombatLockOnComponent) -> cible = GetPlayerCharacter(0), PAS GetPlayerController(0)
 - SelectInitialTarget : bIsDead output -> NOT Boolean -> AND.B (filtre vivants uniquement)
-- HandleTargetDeath NE DOIT PAS etre appele depuis SelectInitialTarget directement -- uniquement depuis OnLockableTargetDied callback
-- DebugPrintVar presente dans DetectAvailableTargets -- a supprimer avant MAP-C1Level
+- HandleTargetDeath NE DOIT PAS etre appele depuis SelectInitialTarget directement -- uniquement depuis le Tick (cible morte ou invalide)
+- IsValid(cible) AVANT tout message BPI_Lockable : sinon erreur "pending kill" a chaque frame (bug corrige le 15/12/2026)
 
 ---
 
 ## Dettes actives
 
-- OnLockableTargetDied binding -> HandleTargetDeath : implementer proprement (actuellement non branche)
-- DebugPrintVar a supprimer avant MAP-C1Level
+- ObjectTypeQuery3 dans DetectAvailableTargets : probablement Pawn et non PhysicsBody, a verifier
 
 ---
 
-*Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto*
+*Dernier snapshot : 15/12/2026 -- ENEMY-Base*

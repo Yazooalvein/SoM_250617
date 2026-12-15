@@ -38,8 +38,18 @@ Systeme simplifie dedie, pas les memes stats que le heros.
 | VitesseAttaque | Cible des debuffs offensifs, multiplieur PlayRate montage |
 | TenaciteEtat | Resistance aux effets de statut (0.0 a 1.0) |
 
-A ajouter sur BP_Enemy_Base comme variables Instance Editable.
-Ennemis n'ont PAS de jauge stamina, de niveau global, ni de progression par usage.
+Implementees (ENEMY-Base, 15/12/2026) dans BP_EnemyStatsComponent, lues avec GetStatValue : HealthMax / HealthCurrent, Attaque, Defense, Resistance, Vitesse, VitesseAttaque, TenaciteEtat, EssenceDrop.
+Chaque ennemi a un **niveau** (EnemyLevel) : InitStats(Level) lit la ligne du niveau dans la table de progression de son type (DT_Prog_EnemyBase en C1, struct S_EnemyStatsRow). Le niveau sera fixe par la zone -> SYS-ZoneLevel.
+Degats recus par un ennemi = max(1, Degats - Defense x 0.5). Degats de l'arme ennemie = Attaque du porteur.
+
+| Niveau (DT_Prog_EnemyBase) | HealthMax | Attaque | Defense | Resistance | EssenceDrop |
+|---|---|---|---|---|---|
+| 1 | 100 | 5 | 2 | 5 | 15 |
+| 2 | 130 | 7 | 4 | 7 | 20 |
+| 3 | 170 | 9 | 6 | 9 | 27 |
+
+Vitesse 1, VitesseAttaque 1, TenaciteEtat 0.25 a tous les niveaux. Valeurs POC, calibrage au playtest.
+Les ennemis n'ont PAS de jauge stamina ni de progression par usage.
 
 ---
 
