@@ -320,7 +320,7 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - MCP officiel : serveur `unreal59` de Claude Code (http://127.0.0.1:8000/mcp), actif quand UE5.9 est ouvert
 - Valide sur la copie : 66/66 BP compilent, renommage des clips Lapyn, import scripte (identique au manuel), M_Master_PBR (+ emission optionnelle UseEmissive) + MI_Lapyn, veines Lapyn (t12_02_veines.py), PIE sans regression
 - **Projet principal migre (15/12/2026)** : .uproject 5.9 (commit 8d4a507), 66/66 BP compilent ; Lapyn remplace par la version de la copie (commit 4ca68ee). Asset sauve en 5.9 = illisible en 5.7
-- La copie SoM_250617_UE59 ne sert plus (peut etre supprimee)
+- Copie de test SoM_250617_UE59 supprimee le 15/12/2026 (contenu reporte dans le projet)
 
 ### Hero 3D
 - ABP actif : ABP_Manny_Platforming (pas ABP_Unarmed)

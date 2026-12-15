@@ -20,7 +20,7 @@ Suivi precis de toutes les evolutions majeures du projet.
 #### Dettes restantes
 - Role de l'agent UnrealClaude (desactive en 5.9) et workflow dual-agent a transposer au MCP officiel -> a trancher
 - Acteur Lapyn de NewMap (Content/__ExternalActors__/Maps/NewMap/8/N4/) jamais versionne -> a trancher avec Nico
-- Copie SoM_250617_UE59 a supprimer
+- Copie SoM_250617_UE59 : supprimee le 15/12/2026
 
 #### Etat final
 Projet en UE5.9, pilotable par Claude Code via le MCP officiel ; Lapyn PBR avec veines dans le jeu.
