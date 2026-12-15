@@ -189,34 +189,41 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 
 ## Dettes techniques
 
+### C1 -- dans ENEMY-Base (ou juste avant)
+- **UI_FountainMenu Se reposer : PurgeCorruption non branche** -> corriger avant ENEMY-Base
+- **UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)** : 124 erreurs/s quand la cible verrouillee meurt (5.7 et 5.9) -> ENEMY-Base, avec le binding OnLockableTargetDied
+- **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
+- **Stats ennemis BP_Enemy_Base** -> ENEMY-Base (C1)
+- **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
+
+### C1 -- avant ou pendant MAP-C1Level
+- **BP_EssenceOrb + BP_Enemy_Base + BP_CombatLockOnComponent : DebugPrintVar a supprimer** -> avant MAP-C1Level
+- **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
+
+### Nettoyage opportuniste (quand on touche le BP)
+- **SetStatValue HP/ST/MP dans OnHeroDied ET dans AttributeSet.LoadData** -- doublon a nettoyer
+- **NextStepID et AnimToPlay dans ComboManager** : variables non utilisees -> nettoyage futur
+
+### C2 et plus
 - **Roll en lock-on** -> ANIM-Pass1 (C2)
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1 (C2)
 - **WeaponClass hardcode BP_Enemy_Sword01** -> ENEMY-Types (C2)
 - **Retopo hero 246K -> 10-15K** -> ART-Hero
 - **Radial curseur position initiale a l'ouverture** -> UI-RadialRefacto (C2)
-- **Stats ennemis BP_Enemy_Base** -> ENEMY-Base (C1)
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2)
 - **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay (C2)
 - **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
 - **Calibrage couts purge Corruption** -> SESSION-Economie
-- **NextStepID et AnimToPlay dans ComboManager** : variables non utilisees -> nettoyage futur
 - **ANIM-DeathMontage** -> ANIM-Pass1 (C2)
 - **Mob porteur Essence** -> C2
-- **SetStatValue HP/ST/MP dans OnHeroDied ET dans AttributeSet.LoadData** -- doublon a nettoyer
 - **CollectFountainTransform prend index 0** -- filtrage par FountainID -> C2
 - **MAGIC-TreeModule** -> reporte C2
 - **BP_EssenceOrb EssenceDropValue hardcode 15** -> DT_Enemy C2
 - **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item C2
-- **BP_EssenceOrb + BP_Enemy_Base + BP_CombatLockOnComponent : DebugPrintVar a supprimer** -> avant MAP-C1Level
 - **UI_FountainMenu FountainID hardcode None** -> passer via variable widget C2
-- **UI_FountainMenu Se reposer : PurgeCorruption non branche** -> corriger avant ENEMY-Base
-- **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
 - **UI_FountainMenu Menu Inventaire stub vide** -> jalon dedie C2
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority C2
 - **BPI_Lockable GetLockMesh()** : eliminer Cast BP_Enemy_Base dans UpdateLockOnUIIndicator -> C2
-- **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
-- **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
-- **UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)** : 124 erreurs/s quand la cible verrouillee meurt (5.7 et 5.9) -> ENEMY-Base, avec le binding OnLockableTargetDied
 
 ---
 
