@@ -85,6 +85,13 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pipeline_Session.md.
 
+### [15/12/2026] Rig et animation par Claude Code -- squelette scripte + clips decrits en JSON
+**Contexte** : T11 Lapyn -- tete seule, non humanoide : AccuRIG (humanoides) et SkinTokens (lourd) inadaptes ; Nico veut que Claude puisse rigger ET animer.
+**Decision** : rig construit par script par creature (os places sur des mesures du mesh, skinning par chaleur puis corrections scriptees, root non deformant). Animations decrites dans `Art/Source/<NomAsset>/anims_<nom>.json` en canaux semantiques (haut, avant, tangage, roulis, ecrasement, pli/ecart d'oreilles, ouverture de machoire), construites par `Art/Pipeline/Blender/anim_build.py` (suivi d'inertie automatique des appendices, jamais sous le sol, une Action `A_<Nom>_<Clip>` par clip, 30 i/s, sur place). Apercus MP4 + planches par `anim_preview.py` ; Nico valide sur les videos.
+**Raison** : canaux independants du roll des os, clips relisibles et modifiables en texte, chaine rejouable de bout en bout.
+**Consequences** : animations de prototype stylisees (placeholders) ; pas de retarget Mannequin pour les creatures non humanoides ; frames d'evenements du JSON (`evenements`) a reporter en AnimNotify dans UE. Une bouche fermee doit etre ouverte au mesh avant d'ajouter une machoire (Lapyn : `t11_05_bouche.py`).
+**Regle de rig (15/12/2026)** : l'os du mouvement (`body`) ne porte jamais d'echelle ; l'ecrasement est sur un os enfant dedie (`body_squash`) qui deforme seulement la masse. Les appendices (oreilles, machoire, queue) dependent de `body`, pas de l'os d'ecrasement : une echelle non uniforme heritee les cisaille et passe mal en FBX / UE. L'ecrasement est ancre au sol.
+
 ### [15/12/2026] Nettoyage mesh TRELLIS.2 -- rebake high -> low, jamais decimer le mesh texture
 **Contexte** : T10 Lapyn -- decimer directement le mesh TRELLIS.2 texture (200K -> 8K tris) a casse son atlas UV (28,5 % de recouvrement) et laisse des defauts de topologie issus du bouchage des trous.
 **Decision** : le mesh TRELLIS.2 soude et repare sert de high ; une copie decimee au budget sert de low, avec des UV neufs (depliage sur une copie lissee, recopie sur le low), puis bake Cycles high -> low (BC, N, ORM 2048). QA `qa_check --profile game` obligatoire avant export.

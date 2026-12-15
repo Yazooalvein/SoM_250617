@@ -66,7 +66,10 @@ Nico intervient à trois points de contrôle, notés **[Nico]**.
 4. Claude importe le .glb dans Blender et sauvegarde le .blend.
 5. Claude nettoie : échelle, origine, transforms appliqués, décimation au budget, matériaux PBR.
 6. **[Nico]** Valider le rendu dans Blender (capture fournie par Claude).
-7. Pour un personnage : rig (AccuRIG, ou SkinTokens si retenu), puis retour dans Blender pour vérifier le nommage des os et les déformations.
+7. Pour un personnage : rig, puis animations.
+   - Créature simple ou non humanoïde : rig par script (`Art/Source/<NomAsset>/t11_*.py` pour Lapyn), contrôle `rig_check --profile unreal` et planche de poses de test.
+   - Humanoïde : AccuRIG, ou SkinTokens si retenu.
+   - Animations : clips décrits dans `Art/Source/<NomAsset>/anims_<nom>.json`, construits par `Art/Pipeline/Blender/anim_build.py`, aperçus MP4 et planches par `Art/Pipeline/Blender/anim_preview.py`. **[Nico]** valide sur les vidéos.
 8. Claude exporte en FBX selon les conventions, puis importe dans UE5.7 par un script Python Unreal.
 9. **[Nico]** Contrôler l'asset dans UE5.7 (échelle, matériaux, et un clip test pour un personnage).
 10. Claude met à jour le Journal et le dashboard Registry, puis commite selon som-commit-protocol.
@@ -76,4 +79,5 @@ Nico intervient à trois points de contrôle, notés **[Nico]**.
 - Blender 5.3.1 piloté par le plugin Claude Code `blender-agent-skills` (preset d'export `unreal`), sans fenêtre Blender.
   - Le preset `unreal` de Blender Skills ne règle pas le lissage : toujours forcer `mesh_smooth_type=FACE` (`--set mesh_smooth_type=FACE`).
 - Génération : ComfyUI + TRELLIS.2 int8 (TRELLIS v1 en repli). Hunyuan3D exclu (licence hors UE).
+- Rig et animation : scripts Blender du pipeline dans `Art/Pipeline/Blender/` (versionnés) ; canaux sémantiques décrits en tête de `anim_build.py`.
 - Modèle local : Ollama + Qwen3.5-9B, modèles sur C:.

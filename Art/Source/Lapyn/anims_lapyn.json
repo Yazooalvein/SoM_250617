@@ -1,0 +1,374 @@
+{
+ "_doc": "Clips de Lapyn (socle mob C1) pour Art/Pipeline/Blender/anim_build.py. Canaux semantiques decrits en tete du script. 30 i/s, sur place (le deplacement vient du CharacterMovement UE). evenements = frames a reporter en AnimNotify dans UE.",
+ "armature": "Armature_Lapyn",
+ "mesh": "SK_Lapyn",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "oreilles": {
+   "os_l": [
+    "ear_01_l",
+    "ear_02_l",
+    "ear_03_l"
+   ],
+   "os_r": [
+    "ear_01_r",
+    "ear_02_r",
+    "ear_03_r"
+   ],
+   "repartition": [
+    0.45,
+    0.35,
+    0.2
+   ],
+   "suivi": {
+    "raideur": 200,
+    "amorti": 9,
+    "gain": 290,
+    "gain_haut": 1.0,
+    "gain_avant": 1.0,
+    "gain_tangage": 0.3
+   }
+  }
+ },
+ "simples": {
+  "machoire": "jaw",
+  "queue": "tail"
+ },
+ "suivis_simples": {
+  "queue": {
+   "raideur": 260,
+   "amorti": 10,
+   "gain": 250,
+   "gain_haut": 1.0
+  }
+ },
+ "clips": [
+  {
+   "nom": "A_Lapyn_Idle",
+   "frames": 60,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "haut": 0.0,
+     "oreilles.pli": 0,
+     "oreilles.ecart": 0,
+     "queue.lacet": -8
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.035,
+     "haut": 0.008,
+     "oreilles.pli": -4,
+     "oreilles.ecart": -3,
+     "queue.lacet": 8
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "haut": 0.0,
+     "oreilles.pli": 0,
+     "oreilles.ecart": 2,
+     "queue.lacet": -8
+    },
+    {
+     "f": 45,
+     "ecrasement": 1.035,
+     "haut": 0.008,
+     "oreilles.pli": 3,
+     "oreilles.ecart": -2,
+     "queue.lacet": 8
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "haut": 0.0,
+     "oreilles.pli": 0,
+     "oreilles.ecart": 0,
+     "queue.lacet": -8
+    }
+   ]
+  },
+  {
+   "nom": "A_Lapyn_Hop",
+   "frames": 24,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.0,
+     "ecrasement": 0.86,
+     "tangage": 4
+    },
+    {
+     "f": 3,
+     "haut": 0.0,
+     "ecrasement": 0.8,
+     "tangage": 6,
+     "interp": "sortie"
+    },
+    {
+     "f": 7,
+     "haut": 0.12,
+     "ecrasement": 1.14,
+     "tangage": -4,
+     "interp": "sortie"
+    },
+    {
+     "f": 12,
+     "haut": 0.3,
+     "ecrasement": 1.03,
+     "tangage": -6,
+     "interp": "sortie"
+    },
+    {
+     "f": 17,
+     "haut": 0.14,
+     "ecrasement": 1.08,
+     "tangage": 0,
+     "interp": "entree"
+    },
+    {
+     "f": 20,
+     "haut": 0.0,
+     "ecrasement": 0.82,
+     "tangage": 6,
+     "interp": "entree"
+    },
+    {
+     "f": 24,
+     "haut": 0.0,
+     "ecrasement": 0.86,
+     "tangage": 4
+    }
+   ]
+  },
+  {
+   "nom": "A_Lapyn_Attack_Bite",
+   "frames": 40,
+   "boucle": false,
+   "evenements": {
+    "morsure_debut": 14,
+    "morsure_impact": 18,
+    "fin_danger": 21
+   },
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0.0,
+     "haut": 0.0,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0
+    },
+    {
+     "f": 9,
+     "avant": -0.08,
+     "haut": 0.0,
+     "ecrasement": 0.8,
+     "tangage": -12,
+     "machoire.ouverture": 8,
+     "oreilles.pli": -20,
+     "interp": "sortie"
+    },
+    {
+     "f": 14,
+     "avant": 0.42,
+     "haut": 0.18,
+     "ecrasement": 1.16,
+     "tangage": 10,
+     "machoire.ouverture": 38,
+     "oreilles.pli": -30,
+     "interp": "sortie"
+    },
+    {
+     "f": 18,
+     "avant": 0.5,
+     "haut": 0.07,
+     "ecrasement": 1.0,
+     "tangage": 14,
+     "machoire.ouverture": 0,
+     "oreilles.pli": -10,
+     "interp": "entree"
+    },
+    {
+     "f": 22,
+     "avant": 0.46,
+     "haut": 0.0,
+     "ecrasement": 0.84,
+     "tangage": 4,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0,
+     "interp": "entree"
+    },
+    {
+     "f": 29,
+     "avant": 0.22,
+     "haut": 0.12,
+     "ecrasement": 1.06,
+     "tangage": -4,
+     "interp": "sortie"
+    },
+    {
+     "f": 35,
+     "avant": 0.03,
+     "haut": 0.0,
+     "ecrasement": 0.9,
+     "tangage": 2,
+     "interp": "entree"
+    },
+    {
+     "f": 40,
+     "avant": 0.0,
+     "haut": 0.0,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Lapyn_Hit",
+   "frames": 18,
+   "boucle": false,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0.0,
+     "tangage": 0,
+     "ecrasement": 1.0,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0,
+     "oreilles.ecart": 0
+    },
+    {
+     "f": 3,
+     "avant": -0.12,
+     "tangage": -18,
+     "ecrasement": 0.84,
+     "machoire.ouverture": 16,
+     "oreilles.pli": -25,
+     "oreilles.ecart": 12,
+     "interp": "sortie"
+    },
+    {
+     "f": 8,
+     "avant": -0.09,
+     "tangage": -6,
+     "ecrasement": 1.05,
+     "machoire.ouverture": 6,
+     "oreilles.pli": -8,
+     "oreilles.ecart": 4
+    },
+    {
+     "f": 18,
+     "avant": 0.0,
+     "tangage": 0,
+     "ecrasement": 1.0,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0,
+     "oreilles.ecart": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Lapyn_Death",
+   "frames": 48,
+   "boucle": false,
+   "evenements": {
+    "au_sol": 22
+   },
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0.0,
+     "tangage": 0,
+     "ecrasement": 1.0,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0,
+     "oreilles.ecart": 0
+    },
+    {
+     "f": 4,
+     "avant": -0.07,
+     "tangage": -14,
+     "ecrasement": 0.86,
+     "machoire.ouverture": 20,
+     "oreilles.pli": -20,
+     "oreilles.ecart": 10,
+     "interp": "sortie"
+    },
+    {
+     "f": 11,
+     "avant": -0.09,
+     "tangage": -6,
+     "ecrasement": 1.07,
+     "machoire.ouverture": 14,
+     "oreilles.pli": -8,
+     "oreilles.ecart": 0
+    },
+    {
+     "f": 19,
+     "avant": -0.1,
+     "tangage": 6,
+     "ecrasement": 0.78,
+     "machoire.ouverture": 10,
+     "oreilles.pli": 8,
+     "oreilles.ecart": 90,
+     "interp": "entree"
+    },
+    {
+     "f": 22,
+     "avant": -0.1,
+     "tangage": 8,
+     "ecrasement": 0.68,
+     "machoire.ouverture": 8,
+     "oreilles.pli": 16,
+     "oreilles.ecart": 150,
+     "interp": "entree"
+    },
+    {
+     "f": 28,
+     "avant": -0.1,
+     "tangage": 6,
+     "ecrasement": 0.74,
+     "machoire.ouverture": 12,
+     "oreilles.pli": 14,
+     "oreilles.ecart": 138,
+     "interp": "sortie"
+    },
+    {
+     "f": 36,
+     "avant": -0.1,
+     "tangage": 7,
+     "ecrasement": 0.71,
+     "machoire.ouverture": 10,
+     "oreilles.pli": 16,
+     "oreilles.ecart": 152
+    },
+    {
+     "f": 48,
+     "avant": -0.1,
+     "tangage": 7,
+     "ecrasement": 0.72,
+     "machoire.ouverture": 10,
+     "oreilles.pli": 18,
+     "oreilles.ecart": 155
+    }
+   ],
+   "repartition": {
+    "oreilles": [
+     0.5,
+     0.35,
+     0.15
+    ]
+   }
+  }
+ ]
+}
