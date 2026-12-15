@@ -103,7 +103,7 @@ C4 — Alpha Test
 | DESIGN-StatusEffects | ✅ DESIGN VALIDE | 28/05/2026 | -- |
 | DESIGN-Corruption | ✅ DESIGN VALIDE | 28/05/2026 | -- |
 | DESIGN-Economy | ✅ DESIGN VALIDE | 28/05/2026 | -- |
-| DESIGN-Lore | ✅ DESIGN VALIDE enrichi | 29/05/2026 | -- |
+| DESIGN-Lore | ✅ DESIGN VALIDE enrichi | 15/12/2026 (revue coherence) | -- |
 | COMBAT-WeaponArchitecture | ✅ VALIDE PIE | 29/05/2026 | -- |
 | DESIGN-WeaponProgression | ✅ DESIGN VALIDE | 30/05/2026 | -- |
 | HUD-Core | ✅ VALIDE PIE | 31/05/2026 | -- |
@@ -209,6 +209,7 @@ C4 — Alpha Test
 | ART-Fontaine | Vision : racines arbre Mana poussant a l'activation (Fee), Fee se reposant dans la Fontaine lors des interactions. A elaborer quand pipeline ART confirme. |
 | MAP-Test/Hub/Start | Maps terrain UE5 |
 | MUS-1/2/3 | Themes musicaux (workflow Suno etabli) |
+| SESSION-Mappemonde | Nouvelle carte (PNG source versionne), ports/routes, placement Empire, lieu eveil Ombre, trajet A1 |
 | SESSION-Noms | Tous les personnages -- Soeur ET Fee ENSEMBLE ⚠️, ville hub |
 | SESSION-LoreDeites | Rituels par deite, cout Essence, confirmation ordre |
 | SESSION-ZonesA1 | Structure zones, Fontaines, enchainement narratif |
@@ -229,7 +230,9 @@ C4 — Alpha Test
 | Origine precise conflit Tribu Loup / DragonFolk | SESSION-ZonesA2 | ❌ Ouvert |
 | Structure zones acte 1 + placement Fontaines | SESSION-ZonesA1 | ❌ Ouvert |
 | Presence General avant boss A2 (Option A ou B) | SESSION lore A2 | ❌ En maturation |
-| Circonstances mort Oracle | SESSION lore A3/A4 | ❌ En maturation |
+| Circonstances mort Oracle (moment : fin A3) | SESSION lore A3 | ❌ En maturation |
+| Mappemonde : ports, Empire, lieu eveil Ombre, trajet A1 | SESSION-Mappemonde | ❌ Ouvert |
+| Agent "lore_keeper" (garant de la coherence du lore) | Workflow agents | ❌ A concevoir |
 | Histoire propre de Flammy | C3 | ❌ Ouvert |
 | Effet narratif Fee Corruption=100 | SESSION Lore Fee | ❌ Ouvert |
 | Aura visuelle Corruption >= 25 | ART ou C3 | ❌ Ouvert |
@@ -251,6 +254,8 @@ C4 — Alpha Test
 | Corruption 75 : depuis derniere purge ? | Combat_StatusEffects | ✅ Resolu : depuis derniere purge |
 | Garcon Loup : deite ? | Lore_ShadowOfMana | ✅ Resolu : sans deite, recoit Ondine |
 | Colosse : Gnome confirme ? | Lore_ShadowOfMana | ✅ Resolu : Gnome confirme |
+| Moment mort Oracle | Lore_ShadowOfMana | ✅ Resolu : cloture Acte 3, A4 s'ouvre sur ses consequences |
+| Rencontre deite = liaison immediate ? | Lore_ShadowOfMana | ✅ Resolu : non, liaison via arc dedie |
 | Source de verite arme courante | COMBAT-WeaponArchitecture | ✅ Resolu : ComboManager |
 | Perimetre EquipWeapon/DiscoveredWeapons | COMBAT-WeaponArchitecture | ✅ Resolu : InventoryComponent |
 | Switching armes : reset combo ? | COMBAT-WeaponArchitecture | ✅ Resolu : reset complet (punition) |

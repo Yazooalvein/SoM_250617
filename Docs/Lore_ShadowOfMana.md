@@ -1,5 +1,5 @@
 # Lore & Narrative — Shadow of Mana
-# Derniere mise a jour : 30/05/2026
+# Derniere mise a jour : 15/12/2026
 
 ---
 
@@ -24,15 +24,19 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 
 ## Mapmonde
 
+> ⚠️ **SECTION A REFAIRE -- SESSION-Mappemonde** (decision 15/12/2026). Points a redefinir : ports et routes maritimes, placement de l'Empire (absent de la carte actuelle), lieu de l'eveil du lien Ombre (Acte 1), trajet Acte 1 (plus de passage par la presqu'ile d'Ombre). Une nouvelle carte sera generee pendant cette session. Le contenu ci-dessous reste la reference provisoire.
+
 ### Ebauche visuelle
 - Asset UE5 : `Content/Dev/images/ChatGPT_Image_30_mai_2026__16_56_27.uasset`
 - Version generee par IA (ChatGPT/DALL-E) a partir d'un croquis manuscrit -- statut : reference visuelle provisoire
+- L'asset est une texture UE stockee en Git LFS : l'image source (PNG) n'est pas versionnee et n'est pas consultable depuis GitHub. Une nouvelle carte sera regeneree en SESSION-Mappemonde -- versionner aussi le PNG source dans `Docs/` cette fois.
 
 ### Structure generale
 - Un continent principal structure par les racines de l'Arbre Mana
 - L'Arbre Mana au nord : point culminant du monde, ses racines descendent et delimitent naturellement les territoires
 - Chaque deite dispose de son propre territoire, delimite par des frontieres naturelles (forets, montagnes, cotes)
 - Deux presqu'iles : **Ombre** (nord-ouest) et **Ondine** (est) -- separees du continent principal par la mer sur la majorite de leur perimetre
+- La presqu'ile d'Ombre n'est accessible que tard dans le jeu (pendant la reconstruction du Hub), une fois le lien Heros/Ombre eveille -- acces a impact narratif
 - Une mer interieure/exterieure encadre le continent
 
 ### Territoires par deite
@@ -40,7 +44,7 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 | Deite | Position | Caracteristiques visuelles | Specificites |
 |-------|----------|--------------------------|--------------|
 | Arbre Mana | Nord, centre | Arbre colossal, racines structurantes | Pas un territoire de deite -- coeur du monde |
-| Ombre | Nord-ouest (presqu'ile) | Montagnes violettes/sombres | **Grottes** -- zone oppressante, Sanctuaire d'Ombre |
+| Ombre | Nord-ouest (presqu'ile) | Montagnes violettes/sombres | **Grottes** -- zone oppressante, Sanctuaire d'Ombre. Acces tardif (Acte 2+) |
 | Luna | Ouest (continental) | Zone de lune, ambiance nocturne | Territoire continental, lien avec la Suivante |
 | Sylphide | Nord-est (continental) | Bulles/nuages translucides, zone aerienne | Pays du vent, royaume DragonFolk |
 | Dryade | Centre-nord (continental) | Forets denses autour de l'Arbre | **Village cache** -- difficile a trouver, organique |
@@ -55,6 +59,8 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 **Ports :**
 - **Port ouest** : cote ouest du continent -- point de depart de la route maritime principale
 - **Port sud (cote Gnome)** : port sud-ouest -- terminus de la route maritime, acces au territoire Gnome
+
+> ⚠️ Ports et routes a redefinir en SESSION-Mappemonde (l'itineraire de la Pretresse mentionne un "port est" absent de cette liste ; le port "inutilisable" de l'Acte 1 n'est pas identifie).
 
 **Routes de navigation :**
 - Route maritime principale : port ouest -> port sud (cote Gnome) -- contourne le continent par le sud
@@ -72,8 +78,10 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 3. Descente dans les **grottes** -- rencontre Forgeron, Garcon Loup, Colosse -- deblocage Gnome
 4. Port inutilisable (detruit/bloque) -- le groupe doit contourner
 5. Remontee par le cote de **Salamandre** (region volcanique)
-6. **Sanctuaire d'Ombre** -- evenement narratif majeur, Corruption Phase 2
+6. **Eveil du lien Ombre** -- evenement narratif majeur, Corruption Phase 2 -- lieu a definir (PAS la presqu'ile d'Ombre, accessible plus tard)
 7. Fin Acte 1
+
+> ⚠️ Trajet a reprendre en SESSION-Mappemonde.
 
 8. **Debut Acte 2** : arrivee au Hub (non reconstruit)
 
@@ -84,8 +92,8 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 - C'est ce chemin qui les amene a la rencontre avec le heros
 
 ### Notes de conception
-- La proximite geographique Gnome/Salamandre justifie narrativement le lien Forgeron (Salamandre) / Garcon Loup (Gnome)
-- Ombre et Ondine en presqu'ile = isolation geographique coherente avec leur deblocage tardif
+- La proximite geographique Gnome/Salamandre justifie narrativement le lien Forgeron (Salamandre) / Colosse (Gnome), et la presence du Garcon Loup (fils adoptif du Forgeron, sans deite)
+- Ombre et Ondine en presqu'ile = isolation geographique coherente avec un acces tardif a leurs territoires. Attention : le lien Heros/Ombre, lui, s'eveille des l'Acte 1 -- c'est le territoire d'Ombre qui est tardif, pas la deite
 - Le Hub au centre = point de convergence naturel de tous les territoires
 - Dryade en village cache dans les forets = coherent avec la nature discrete d'un Sproutling
 - Les grottes d'Ombre et de Gnome renforcent l'identite souterraine/cachee de ces deux deites
@@ -95,7 +103,7 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 ## Les trois entites fondamentales
 
 ### La Deesse Mana
-Elle n'est pas une antagoniste -- elle est l'equilibre lui-meme, l'intelligence de l'Arbre. Depuis la destruction, elle n'a plus de forme physique et communique uniquement a travers l'Oracle (Dryade). Quand l'Oracle meurt au debut de l'Acte 4, le heros perd le seul canal direct vers la Deesse. Elle parle une derniere fois a travers quelqu'un d'inattendu lors du combat final.
+Elle n'est pas une antagoniste -- elle est l'equilibre lui-meme, l'intelligence de l'Arbre. Depuis la destruction, elle n'a plus de forme physique et communique uniquement a travers l'Oracle (Dryade). Quand l'Oracle meurt a la fin de l'Acte 3, le heros perd le seul canal direct vers la Deesse. Elle parle une derniere fois a travers quelqu'un d'inattendu lors du combat final.
 
 ### Le Demon Mana
 Ne accidentellement du rituel rate de l'Empire. En forcant la liaison esprits/hotes, l'Empire a fracture quelque chose de plus profond dans le Mana -- cette fracture est devenue consciente. Le Demon Mana n'existe que pour consommer le Mana restant et achever la destruction de l'Arbre. L'Empire le craint, mais certains fanatiques en son sein pensent pouvoir le controler. Il est le boss de l'Acte 3.
@@ -110,10 +118,11 @@ L'antagoniste final, revele seulement a l'Acte 4. Il existait avant l'Arbre Mana
 ### Le Heros -- Representant d'Ombre
 - **Race** : Humain
 - **Nom** : a definir ⚠️
-- Ancien soldat de la grande ville principale. A perdu sa petite soeur lors du cataclysme Mana -- il la croit morte.
+- Avant la catastrophe Mana : soldat emerite du Hub (la grande ville principale). Vit ensuite dans son village natal (sud-ouest). A perdu sa petite soeur lors du cataclysme Mana -- il la croit morte.
+- L'arrivee au Hub en debut d'Acte 2 est une premiere fois pour le joueur, mais un **retour** pour le personnage.
 - Tire vers la quete par la Pretresse, pas par destin : elle a besoin de lui specifiquement, sans qu'il comprenne pourquoi au depart.
 - Part a contre-coeur pour aider la Pretresse dans sa quete de restaurer la Mana et comprendre l'origine du cataclysme.
-- Lien avec Ombre : decouvert progressivement via le Sanctuaire d'Ombre (milieu acte 1).
+- Lien avec Ombre : la deite Ombre est venue le chercher dans son village natal. Le lien s'eveille au milieu de l'Acte 1 (voir Eveil d'Ombre), puis se revele progressivement. Le territoire d'Ombre (presqu'ile, Sanctuaire) n'est accessible que plus tard, avec un impact narratif.
 - **Seul humanoide impacte physiquement par la Corruption** -- indices visuels subtils sur son apparence (marques, teinte des yeux...).
 - La Pretresse et la Suivante percoivent ces signes (sensibilite Mana de leurs deites Lumina/Luna). Le Garcon Loup et le Colosse ne les voient pas (pas encore eveilles a leur deite).
 - La verite sur sa soeur sera revelee progressivement. S'il a epargne le General de l'Empire, ce dernier lui donnera un fragment crucial de cette verite avant l'Acte 4.
@@ -149,7 +158,7 @@ L'antagoniste final, revele seulement a l'Acte 4. Il existait avant l'Arbre Mana
 - **Race** : Nain (style Secret of Mana)
 - **Nom** : a definir ⚠️
 - Maitre forgeron. Pere adoptif du Garcon Loup.
-- Non combattant. Maitrise le feu et la forge -- il EST le representant de Salamandre, peut-etre sans le savoir pleinement.
+- Non combattant. Maitrise le feu et la forge -- il EST le representant de Salamandre, mais ni lui ni le groupe ne le savent a la rencontre (Acte 1). Le lien se revele dans le domaine du Volcan (Acte 2), via un arc narratif dedie lie a la forge.
 - Gere la forge de la ville hub une fois celle-ci reconstruite. Reste actif et utile tout au long du jeu.
 - L'une des personnes que cherche la Pretresse apres avoir retrouve le heros (connaissance du cataclysme / de l'Arbre Mana).
 - Tentera une premiere reparation de l'Epee Mana -- echec partiel : l'epee est reparee mais n'est pas encore l'Epee Mana. La restauration complete se fera par etapes successives tout au long du jeu.
@@ -161,6 +170,7 @@ L'antagoniste final, revele seulement a l'Acte 4. Il existait avant l'Arbre Mana
 - Lie a la region de pierre / carriere de Gnome.
 - Rencontre en meme temps que le Forgeron et le Garcon Loup (milieu acte 1).
 - Ne percoit pas les signes de Corruption sur le heros (pas encore eveille a Gnome).
+- Gnome est rencontree a l'Acte 1, mais sa liaison avec le Colosse se fait plus tard, via un arc narratif dedie.
 
 ### La Reine du Vent -- Representante de Sylphide
 - **Race** : DragonFolk (style Careena dans Vision of Mana)
@@ -174,7 +184,7 @@ L'antagoniste final, revele seulement a l'Acte 4. Il existait avant l'Arbre Mana
 - **Nom** : a definir ⚠️
 - Non combattante. Seul canal vers la Deesse Mana.
 - N'apparait pas au debut -- arrive en fin d'acte 2 (revelation sur l'Empire).
-- Meurt au debut de l'Acte 4 -- evenement pivot, lie a la soeur et a l'Empire d'une maniere ou d'une autre. Prive le groupe du lien avec la Deesse et initie l'Acte 4 (restauration de l'Arbre). Circonstances exactes a definir ⚠️
+- Meurt a la **fin de l'Acte 3** (cloture de l'acte) -- evenement pivot, lie a la soeur et a l'Empire d'une maniere ou d'une autre. Prive le groupe du lien avec la Deesse. L'Acte 4 s'ouvre sur les consequences de cette mort (restauration de l'Arbre). Circonstances exactes a definir ⚠️
 
 ### Le Garcon Loup
 - **Race** : Beastman Loup (style Kevin dans Trials of Mana)
@@ -225,16 +235,16 @@ Ce combat est aussi le moment ou le heros apprend que sa soeur est encore en vie
 
 ---
 
-## Sanctuaire d'Ombre -- Evenement narratif cle (milieu acte 1)
+## Eveil d'Ombre -- Evenement narratif cle (milieu acte 1)
 
-Zone obligatoire, passage narratif structurant.
+Passage narratif obligatoire et structurant. **Lieu a definir en SESSION-Mappemonde** : ce n'est plus le Sanctuaire de la presqu'ile d'Ombre, accessible seulement plus tard (pendant la reconstruction du Hub). Le Sanctuaire d'Ombre reste un lieu majeur, visite plus tard avec des impacts narratifs.
 
-**Avant le sanctuaire :**
+**Avant l'evenement :**
 - Corruption monte anormalement vite dans la zone -- le joueur remarque sans comprendre
 - Ennemis lies a Ombre (effet Malediction frequent) -- pression croissante
 - Pas d'explication : le joueur ressent avant de savoir
 
-**Le boss du sanctuaire :**
+**Le boss :**
 - Combat difficile
 - Le heros est mis a terre (0 PV) -- normalement mort
 - Ombre intervient via la Corruption : la jauge s'emballe visuellement, le heros se releve
@@ -255,13 +265,15 @@ Zone obligatoire, passage narratif structurant.
 
 ## Ordre de deblocage des deites
 
+**Principe (15/12/2026) : rencontre ≠ liaison.** Rencontrer une deite ne la lie pas forcement a un personnage sur le moment. La liaison deite/representant arrive via un arc narratif dedie (ex. Gnome/Colosse, Salamandre/Forgeron).
+
 | Ordre | Deite | Acte | Moment | Representant |
 |-------|-------|------|--------|-------------|
 | 1 | Lumina | 1 debut | Point de depart | La Pretresse |
 | 2 | Luna | 1 debut | Compagnon immediat | La Suivante |
-| 3 | Gnome | 1 milieu | Rencontre Forgeron + Colosse + Garcon Loup | Le Colosse |
-| 4 | Ombre | 1 milieu | Sanctuaire obligatoire (apres Gnome) | Le Heros |
-| 5 | Salamandre | 2 | Region volcanique | Le Forgeron Nain |
+| 3 | Gnome | 1 milieu | Rencontre Forgeron + Colosse + Garcon Loup (liaison Colosse plus tard, arc dedie) | Le Colosse |
+| 4 | Ombre | 1 milieu | Eveil du lien (apres Gnome, lieu a definir) -- Ombre etait venue chercher le heros au village. Presqu'ile accessible plus tard | Le Heros |
+| 5 | Salamandre | 2 | Domaine du Volcan -- revelation du lien, arc lie a la forge | Le Forgeron Nain |
 | 6 | Sylphide | 2 | Pays du vent, conflit Loup/DragonFolk | La Reine du Vent |
 | 7 | Dryade | 2 fin | Revelation sur l'Empire | L'Oracle Mana |
 | 8 | Ondine | 3 | Revelation soeur | La Soeur (fusion incomplete) |
@@ -287,9 +299,9 @@ Ordre provisoire -- susceptible de changer.
 
 - **Ville detruite du heros** : point de depart, une vingtaine de survivants
 - **Ville hub (nom a definir ⚠️)** : ville de lumiere, reference a Wendel + Tsaata. Non reconstruite a l'arrivee du groupe en debut d'Acte 2 (zone encore instable). Se reconstruit progressivement au fil des liberations de zones. PNJs rencontres en route reviennent et participent activement a la reconstruction. Marchands, forge, services se debloquent etape par etape.
-- **Sanctuaire d'Ombre** : zone obligatoire milieu acte 1, revelation Corruption Phase 2 -- dans la presqu'ile d'Ombre (nord-ouest)
+- **Sanctuaire d'Ombre** : dans la presqu'ile d'Ombre (nord-ouest), accessible tard (pendant la reconstruction du Hub), avec impact narratif. L'eveil du lien Ombre (Corruption Phase 2, milieu Acte 1) a lieu ailleurs -- lieu a definir
 - **Village des Gnomes** : village dans la montagne, accessible par un pont depuis le village du heros, grottes souterraines
-- **Region volcanique** : domaine du Forgeron Nain, du Garcon Loup et du Colosse -- territoire Salamandre/Gnome
+- **Region volcanique** : domaine de Salamandre -- c'est la que se revele le lien du Forgeron Nain avec Salamandre (Acte 2, arc forge)
 - **Pays du vent** : royaume de la Reine DragonFolk, en conflit avec la tribu Loup -- territoire Sylphide (nord-est)
 - **Village cache de Dryade** : village dissimule dans les forets du centre-nord, difficile a trouver
 - **Zone Beastmen Loups** : tribu du Garcon Loup (en guerre avec DragonFolk)
@@ -307,13 +319,14 @@ Ordre provisoire -- susceptible de changer.
 2. Objectif : retrouver le Forgeron Nain (connaissance cataclysme / Arbre Mana / Epee Mana)
 3. Rencontre Forgeron + Colosse + Garcon Loup -- Gnome debloque
 4. Premiere tentative de reparation de l'Epee Mana par le Forgeron -- echec partiel, epee fonctionnelle mais pas encore Epee Mana. Le heros l'utilise, elle se brise : signal qu'il est reconnu par l'epee.
-5. Sanctuaire d'Ombre -- revelation Corruption Phase 2, Ombre ambigue
+5. Eveil d'Ombre (lieu a definir) -- revelation Corruption Phase 2, Ombre ambigue
 6. Premiers sanctuaires, premieres magies
 - **Theme** : mise en place du monde brise, du groupe, du mystere heros/Ombre
 
 ### Acte 2 -- Les representants
-- Debut : retour a la ville hub -- non reconstruite, zone instable. Premier etablissement du quartier general.
-- Voyage zone par zone : Salamandre (region volcanique) -> Sylphide (pays du vent, conflit Loup/DragonFolk a resoudre)
+- Debut : retour a la ville hub (le heros y etait soldat avant la catastrophe) -- non reconstruite, zone instable. Premier etablissement du quartier general.
+- Pendant la reconstruction du Hub : acces a la presqu'ile d'Ombre et au Sanctuaire d'Ombre (impact narratif)
+- Voyage zone par zone : Salamandre (domaine du Volcan, arc forge, revelation Forgeron/Salamandre) -> Sylphide (pays du vent, conflit Loup/DragonFolk a resoudre)
 - Chaque zone liberee = deite retrouvee + esthetique de la region restauree + PNJs qui reviennent au Hub
 - La ville hub se reconstruit progressivement : forge debloquee avec Salamandre, services supplementaires avec chaque zone liberee
 - L'Empire tente de recuperer les representants avant le heros
@@ -326,12 +339,13 @@ Ordre provisoire -- susceptible de changer.
 - Recherche de la soeur du heros -- decouverte progressive de sa situation (fusion incomplete avec Ondine)
 - Ondine debloquee -- revelation soeur
 - Revelations sur la Grande Guerre et la manipulation de l'Empire par quelque chose de plus ancien
-- Mort de l'Oracle (debut A4 ou fin A3) -- perte du lien avec la Deesse Mana, evenement pivot
-- L'Epee Mana atteint son etat final (derniere etape de restauration) -- permet d'affronter le Demon Mana
 - Boss acte 3 : Demon Mana
+- L'Epee Mana atteint son etat final (derniere etape de restauration) -- permet d'affronter le Demon Mana
+- **Cloture de l'acte : mort de l'Oracle** -- perte du lien avec la Deesse Mana, evenement pivot
 - **Theme** : verite sur la soeur, verite sur la Grande Guerre, l'Empire comme victime autant que coupable
 
 ### Acte 4 -- Le Demon Primordial
+- Ouverture : consequences de la mort de l'Oracle (groupe prive du lien avec la Deesse)
 - Le vrai antagoniste se materialise
 - Flammy debloque -- acces aux derniers lieux
 - Consequences du choix moral (Suivante vit ou meurt)
@@ -423,7 +437,11 @@ Ne pas nommer l'une sans nommer l'autre.
 | Noms de tous les personnages | Haute -- session dediee |
 | Presence General avant boss A2 (Option A ou B) | Haute -- en maturation |
 | Origine precise conflit Tribu Loup / DragonFolk | Moyenne -- session zones |
-| Circonstances mort Oracle | Moyenne -- en maturation |
+| Circonstances mort Oracle (moment fixe : fin Acte 3) | Moyenne -- en maturation |
+| Mappemonde a refaire : ports, routes, Empire, lieu eveil Ombre, trajet A1 + nouvelle carte | Haute -- SESSION-Mappemonde |
+| Lieu de l'eveil du lien Ombre (Acte 1) | Haute -- SESSION-Mappemonde |
+| Placement de l'Empire sur la carte | Haute -- SESSION-Mappemonde |
+| Arcs de liaison deite/representant (Gnome/Colosse, Salamandre/Forgeron...) | Moyenne -- session Lore Deites |
 | Histoire propre de Flammy | Basse -- acte 2+ |
 | Rituels de communion par deite | Moyenne -- session Lore Deites |
 | Cout Essence par niveau de deite | Moyenne -- session Lore Deites |
@@ -444,3 +462,4 @@ Ne pas nommer l'une sans nommer l'autre.
 - MAJ 28/05/2026 : Cast complet avec races, Fee fragment ame soeur, Sanctuaire Ombre, ordre deites, conflit Loup/DragonFolk, restructuration complete
 - MAJ 29/05/2026 : Decheance Mana, Hub reconstruction, structure actes enrichie, Armes Mana, Epee Mana, Flammy, conflit Loup/DragonFolk amplifie
 - MAJ 30/05/2026 : Section Mapmonde ajoutee (territoires par deite, routes, parcours A1, itineraire Pretresse), grottes Ombre/Gnome, village cache Dryade, asset mapmonde reference (Content/Dev/images/), lieux majeurs enrichis
+- MAJ 15/12/2026 : Revue de coherence -- heros soldat emerite du Hub, Ombre venue le chercher au village, eveil d'Ombre deplace hors de la presqu'ile (acces tardif), principe rencontre ≠ liaison (Gnome/Colosse, Salamandre/Forgeron), mort de l'Oracle fixee en fin d'Acte 3, Mapmonde marquee a refaire (SESSION-Mappemonde)

@@ -65,7 +65,7 @@ C'est un systeme de risque/recompense : haute Corruption = farming accelere mais
 - Pas de faiblesse elementaire, pas d'effets de statut
 - Le joueur apprend le systeme sans risque maximal
 
-**Phase 2 -- apres le Sanctuaire d'Ombre (milieu acte 1)**
+**Phase 2 -- apres l'eveil du lien Ombre (milieu acte 1, lieu a definir -- voir Lore_ShadowOfMana.md)**
 - Plafond : 100 (leve involontairement par Ombre suite a la decheance de la Mana)
 - Narrativement : Ombre ne "choisit" pas de corrompre le heros -- c'est la consequence de son etat blesse
 - Faiblesse a 75 : element de la **deite la plus utilisee DEPUIS LA DERNIERE PURGE** (deterministe, lisible)

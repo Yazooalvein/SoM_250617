@@ -6,6 +6,26 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 15/12/2026 -- DESIGN-Lore : revue de coherence -- DESIGN
+
+#### Lore_ShadowOfMana.md -- DESIGN
+- Heros : soldat emerite du Hub avant la catastrophe ; l'arrivee au Hub (Acte 2) est un retour pour le personnage
+- Ombre est venue chercher le heros dans son village natal ; l'eveil du lien (Corruption Phase 2, milieu A1) n'a plus lieu sur la presqu'ile d'Ombre (lieu a definir)
+- Presqu'ile/Sanctuaire d'Ombre accessibles tard (pendant la reconstruction du Hub), avec impact narratif
+- Principe "rencontre ≠ liaison" : Gnome/Colosse et Salamandre/Forgeron se lient via des arcs dedies (Salamandre : domaine du Volcan, arc forge)
+- Mort de l'Oracle fixee en cloture d'Acte 3 ; l'Acte 4 s'ouvre sur ses consequences
+- Erreur corrigee : lien Forgeron/"Garcon Loup (Gnome)" -> Forgeron (Salamandre) / Colosse (Gnome)
+- Section Mapmonde marquee a refaire (ports, routes, Empire absent, trajet A1) -> SESSION-Mappemonde ; image source de la carte non versionnee (texture UE en LFS seulement)
+
+#### Autres docs
+- Combat_StatusEffects.md : Phase 2 declenchee par l'eveil du lien Ombre (plus "Sanctuaire d'Ombre")
+- Roadmap_Gameplay.md : SESSION-Mappemonde ajoutee, points ouverts/resolus mis a jour, agent "lore_keeper" a concevoir
+
+#### Etat final
+Lore coherent sur les 9 points de la revue ; la mappemonde reste le prochain chantier lore.
+
+---
+
 ### 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1 -- VALIDE PIE (saut a confirmer)
 
 #### Degats du hero et critique -- VALIDE PIE
