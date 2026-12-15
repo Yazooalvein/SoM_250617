@@ -1,7 +1,7 @@
 # CLAUDE.md -- Shadow of Mana / Contexte IA
 
 Ce fichier est lu par Claude au debut de chaque session pour retrouver le contexte du projet rapidement.
-Il est lu aussi bien par Claude.ai (via GitHub MCP) que par l'agent UnrealClaude dans l'editeur UE5.7.
+Il est lu par Claude.ai (via GitHub MCP) et par Claude Code (repo local + MCP officiel UE5.9).
 
 ---
 
@@ -18,11 +18,7 @@ Il est lu aussi bien par Claude.ai (via GitHub MCP) que par l'agent UnrealClaude
 ## Setup technique actuel Claude <> Projet
 
 - **MCP officiel UE5.9** (depuis 15/12/2026) : serveur `unreal59` de Claude Code, http://127.0.0.1:8000/mcp, actif quand l'editeur est ouvert ; Python editeur active (PythonScriptPlugin)
-- **UnrealClaude v1.4.5** (plugin dans Plugins/UnrealClaude/) -- DESACTIVE depuis la migration 5.9 (binaires 5.7 seulement) ; sections UnrealClaude ci-dessous a revoir
-  - Authentification via `claude auth login` (compte Anthropic Pro -- pas d'API key separee)
-  - MCP bridge Node.js port 3000 (auto-start au lancement editeur)
-  - 28 outils MCP natifs : Blueprint, AnimBlueprint, Enhanced Input, Material, Actor, Level, Asset...
-  - Panel : Tools -> Claude Assistant dans l'editeur UE5.7
+- **UnrealClaude** : RETIRE le 15/12/2026 (plugin, scripts, workflow agent) -- remplace par le MCP officiel UE5.9 ; ancien journal : Docs/Archives/Session_UnrealClaude.md
 - **GitHub MCP** : node.exe --use-system-ca + NODE_TLS_REJECT_UNAUTHORIZED=0
 - **Claude** : plan Pro, memoire activee
 - **Claude Code** (depuis 14/12/2026) : pilote seul le pipeline art 3D -- Blender 5.3.1 sans fenetre via blender-agent-skills 2.0.0, ComfyUI portable + TRELLIS.2 dans C:\AI\ComfyUI\. Voir Docs/Architecture/ART_Pipeline.md + ART_Pipeline_Session.md (suivi tenu par Claude Code)
@@ -57,16 +53,20 @@ Prefixes :
 
 ---
 
-## Workflow dual-agent
+## Workflow Claude
 
 ### Roles
-**Claude.ai** : chef de projet, planification, decisions archi, mise a jour docs via GitHub MCP
-**Agent UnrealClaude** : discovery/audit Blueprint uniquement (pas de modif/creation), logue dans Session_UnrealClaude.md
+**Claude.ai** : chef de projet, planification, decisions archi, revues, mise a jour docs via GitHub MCP
+**Claude Code** : repo local + MCP officiel UE5.9 -- lit, modifie, compile et teste les Blueprints ; pipeline art 3D ; docs et commits
 
-### Regles
-1. Nico pushe toujours en premier, Claude.ai committe la doc ensuite
-2. L'agent UE logue ses actions dans Docs/Session_UnrealClaude.md en temps reel
-3. Claude.ai lit Session_UnrealClaude.md en debut de session
+### Regles de modification Blueprint (depuis 15/12/2026) -- Claude modifie, Nico valide
+1. Lire avant d'ecrire : le graphe reel (BlueprintDslToolset.Read) fait foi, pas la fiche Docs/Blueprints/
+2. Presenter le changement (DSL ou description nœud par nœud) AVANT de l'appliquer
+3. Edit cible de preference a Write ; rester dans le perimetre du jalon
+4. Apres modification : CompileBlueprint, puis test PIE + lecture des logs quand le comportement change
+5. Nico valide en jeu ; commit seulement apres son accord explicite
+6. AnimBlueprints : tester d'abord sur une copie de l'asset avant de toucher l'original
+7. Le MCP n'est joignable que si l'editeur UE5.9 est ouvert sur le projet
 
 ---
 
@@ -101,9 +101,9 @@ Prefixes :
 ## Blueprint Snapshot Layer -- PROTOCOLE PERMANENT
 
 ### Pourquoi
-Claude n'a pas acces aux fichiers binaires Blueprint. Sans snapshots textuels, il travaille
-a l'aveugle et peut proposer une architecture incompatible avec l'existant.
-Ce layer garantit que Claude a toujours une vision exacte de l'etat reel du projet.
+Le MCP UE5.9 ne donne acces aux graphes que quand l'editeur est ouvert, et les sessions claude.ai ne voient que GitHub.
+Les fiches gardent ce que le graphe ne dit pas (role, dependances, intentions, gotchas, dettes) et un resume
+des variables/fonctions, regenere depuis le graphe reel.
 
 ### Structure
 ```
@@ -136,11 +136,11 @@ Docs/
     FSoM_SpellData.md
 ```
 
-### Format d'un fichier snapshot
+### Format d'un fichier snapshot (allege depuis 15/12/2026)
 Chaque fichier `Docs/Blueprints/[BP].md` contient :
 - Role, Path UE5
-- Variables : Nom | Type | Categorie | Notes
-- Fonctions : Nom | Inputs | Outputs | Notes
+- Variables et fonctions : liste regeneree depuis le graphe (ListVariables / ListFunctions / DSL Read), sans detail nœud par nœud
+- Intentions de conception et gotchas (ce que le graphe ne montre pas)
 - Dependances : qui appelle ce BP, qui il appelle
 - Dettes actives liees a ce BP
 - Date et jalon du dernier snapshot
@@ -152,13 +152,13 @@ Chaque fichier `Docs/Blueprints/[BP].md` contient :
 - **INDEX.md** -> mis a jour en meme temps que chaque snapshot
 
 ### Qui fait quoi
-- **Agent UnrealClaude** : produit les donnees brutes (blueprint_query T3D)
-- **Claude.ai** : formate les snapshots en Markdown et committe
+- **Claude Code** : regenere les fiches depuis le graphe reel via MCP en fin de jalon et committe
+- **Claude.ai** : lit les fiches (pas d'acces a l'editeur)
 - **Nico** : ne touche pas a ces fichiers manuellement
 
 ### Regle de lecture en debut de jalon
-Avant de concevoir quoi que ce soit sur un BP, Claude lit son snapshot dans `Docs/Blueprints/`.
-Si le snapshot est absent ou date de plus d'un jalon, demander un audit agent avant de continuer.
+Avant de concevoir quoi que ce soit sur un BP, lire sa fiche dans `Docs/Blueprints/`.
+Si l'editeur UE5.9 est ouvert, relire aussi le graphe reel (il fait foi) ; si fiche et graphe divergent, regenerer la fiche.
 
 ### Commit message pour les snapshots
 ```
@@ -167,17 +167,7 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 
 ---
 
-## Instructions pour l'agent UnrealClaude
-
-### Ligne de contexte OBLIGATOIRE
-```
-CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Claude Assistant", tu as acces a 28 MCP Tools.
-```
-
-### Regles agent
-- blueprint_query UNIQUEMENT. Jamais blueprint_modify, jamais execute_script.
-- JAMAIS creer d'assets AnimGraph via MCP (add_state produit des shells corrompus)
-- Agent = discovery/audit uniquement. Ouvrir une NOUVELLE session a chaque fois.
+## Conventions Blueprint
 
 ### Conventions architecture (IMPERATIVES)
 - `SetStatValue(StatName, Value)` = UNIQUE point de modification des stats
@@ -422,7 +412,6 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - **OnLockableTargetDied binding HandleTargetDeath** : implementer proprement le callback mort cible -> ENEMY-Base
 - **ObjectTypeQuery3 (PhysicsBody) dans DetectAvailableTargets** : peut rater des ennemis -> ENEMY-Base
 - **Docs/Registry/ non versionne** : versionner ou .gitignore -> a trancher
-- **Role de l'agent UnrealClaude** : plugin desactive en 5.9 ; regles « blueprint_query uniquement » et workflow dual-agent a transposer au MCP officiel -> a trancher
 - **UpdateLockOnUIIndicator sans garde IsValid(CurrentTarget)** : 124 erreurs/s quand la cible verrouillee meurt (5.7 et 5.9) -> ENEMY-Base, avec le binding OnLockableTargetDied
 
 ---
@@ -444,9 +433,8 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 - BP_EssenceOrb : condition arrivee = VSize < ArrivalThreshold (pas >)
 - ABP_Manny_Platforming = ABP du HERO (pas ABP_Unarmed)
 - SwitchCooldown = dans BP_CombatLockOnComponent UNIQUEMENT
-- T3D export = meilleur outil d'audit Blueprint
-- search_nodes UnrealClaude : utiliser espaces ("Set Stat Value" pas "SetStatValue")
-- add_state MCP AnimGraph = shell corrompu -> creer manuellement
+- Lecture Blueprint : BlueprintDslToolset.Read (parametre assetPath, scope = nom de graphe/fonction) -- remplace l'export T3D
+- AnimGraph via MCP UE5.9 : AnimBlueprintDslToolset (ecriture transactionnelle) ; l'ancien add_state UnrealClaude produisait des shells corrompus -- tester sur copie d'abord
 - IA_Look dans PC (pas HeroCharacter)
 - LevelMin = 0 dans DT_Combo
 - HandleAttack sans parametre ChoosenWeapon
@@ -490,14 +478,14 @@ CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis "Tools => Clau
 ### Session claude.ai
 1. Nico dit : "on travaille sur SoM"
 2. Lire CLAUDE.md + Journal_Modifications.md
-3. Si la session touche un BP specifique : lire son snapshot dans Docs/Blueprints/
+3. Si la session touche un BP specifique : lire sa fiche dans Docs/Blueprints/
 4. Resume etat actuel + proposition suite
 
-### Session UnrealClaude
-1. Tools -> Claude Assistant -> NOUVELLE session
-2. "CONTEXTE : Tu es l'assistant UnrealClaude lance dans UE5.7 depuis 'Tools => Claude Assistant', tu as acces a 28 MCP Tools."
-3. DISCOVERY UNIQUEMENT
+### Session Claude Code
+1. Nico dit : "on reprend" / "on travaille sur SoM"
+2. Lire CLAUDE.md + Journal_Modifications.md (+ ART_Pipeline_Session.md pour le pipeline art)
+3. Si l'editeur UE5.9 est ouvert : le MCP `unreal59` donne acces aux graphes, a la compilation, a la PIE et aux logs
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (migration UE5.9 faite)*
+*Derniere mise a jour : 15/12/2026 (UnrealClaude retire, Claude modifie les BP via MCP UE5.9)*

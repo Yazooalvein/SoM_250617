@@ -1,14 +1,14 @@
 # Blueprint Snapshot Index -- Shadow of Mana
 
 Ce fichier liste tous les Blueprints documentes avec leur date de dernier snapshot.
-Un snapshot perime (> 1 jalon sans mise a jour) = audit agent requis avant modification.
+Un snapshot perime (> 1 jalon sans mise a jour) = fiche a regenerer depuis le graphe reel (MCP UE5.9) avant modification.
 
 ---
 
 ## Regle de lecture
 
 Avant tout travail sur un BP, Claude lit le fichier snapshot correspondant.
-Si absent ou marque PERIME : lancer un audit UnrealClaude avant de continuer.
+Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9, editeur ouvert) avant de continuer.
 
 ---
 

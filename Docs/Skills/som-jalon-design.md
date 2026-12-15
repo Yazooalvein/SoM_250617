@@ -1,12 +1,6 @@
 ---
 name: som-jalon-design
-description: >
-  Phase de design obligatoire avant tout nouveau jalon technique Shadow of Mana.
-  Declencher des que Nico annonce un nouveau jalon de code (ex: "on attaque MAGIC-TreeModule",
-  "on fait ENEMY-Base", "prochaine etape c'est MAP-C1Level", "on commence SYS-X").
-  NE PAS declencher pour les sessions de design pur (DESIGN-*, SESSION-*).
-  Ce skill force une reflexion architecturale complete AVANT de proposer du code.
-  Ne jamais sauter cette etape sous peine de produire une dette technique immediate.
+description: "Phase de design obligatoire avant tout nouveau jalon technique Shadow of Mana. Declencher des que Nico annonce un nouveau jalon de code (ex: \"on attaque MAGIC-TreeModule\", \"on fait ENEMY-Base\", \"prochaine etape c'est MAP-C1Level\", \"on commence SYS-X\"). NE PAS declencher pour les sessions de design pur (DESIGN-*, SESSION-*). Ce skill force une reflexion architecturale complete AVANT de proposer du code. Ne jamais sauter cette etape sous peine de produire une dette technique immediate."
 ---
 
 # SoM -- Protocole de design de jalon technique

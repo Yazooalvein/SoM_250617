@@ -20,7 +20,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 14/12/2026 |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
 | Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 30/05/2026 |
-| Sessions UnrealClaude | Docs/Session_UnrealClaude.md | Log continu |
+| Sessions UnrealClaude (archive) | Docs/Archives/Session_UnrealClaude.md | Fige le 15/12/2026 -- agent retire |
 
 ---
 

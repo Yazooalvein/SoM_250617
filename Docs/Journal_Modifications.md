@@ -5,6 +5,27 @@ Suivi precis de toutes les evolutions majeures du projet.
 
 ## Entrees
 
+### 15/12/2026 -- INFRA-RetraitUnrealClaude -- COMPLET
+
+#### Retrait de l'agent UnrealClaude -- OK
+- Plugins/UnrealClaude/ (169 fichiers, 138 Mo) et Content/UnrealClaude/Scripts/ (10 scripts) supprimes ; entree du plugin retiree du .uproject
+- Docs/Session_UnrealClaude.md archive dans Docs/Archives/ (fige)
+- CLAUDE.md : « Workflow dual-agent » remplace par « Workflow Claude » (regles de modification Blueprint), protocole des fiches Blueprint allege, sections agent supprimees, demarrage de session Claude Code
+- Docs/Blueprints/INDEX.md, Project_Architecture_Index.md : references a l'audit agent remplacees par la regeneration depuis le graphe reel
+- Skills som-session-start et som-commit-protocol : regles Blueprint « Claude Code modifie, Nico valide », plus d'audit agent ; copies dans Docs/Skills/
+
+#### Decision (Decisions.md)
+- Claude modifie les Blueprints via MCP UE5.9 (lecture, presentation, compilation, PIE) ; Nico valide avant commit
+
+#### Dettes restantes
+- Skills som-session-start / som-commit-protocol : versions locales mises a jour ; a re-uploader sur claude.ai par Nico (sinon la synchro les ecrase)
+- Fiches Docs/Blueprints/ au format allege : a regenerer au fil des jalons (BP_SoM_HeroCharacter deja PERIME)
+
+#### Etat final
+Plus d'agent UnrealClaude : Claude Code travaille directement sur les Blueprints du projet UE5.9.
+
+---
+
 ### 15/12/2026 -- INFRA-MigrationUE59 -- COMPLET
 
 #### Migration du projet principal -- OK

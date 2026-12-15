@@ -152,7 +152,7 @@ Content/
 
 - **Blueprint Only** (aucune classe C++)
 - **Unreal Engine 5.7.4** — template Plateforming (Third Person variant)
-- **UnrealClaude v1.4.5** : plugin IA intégré à l'éditeur (discovery & audit Blueprint via MCP)
+- **MCP officiel UE5.9** : Claude Code lit, modifie, compile et teste les Blueprints dans l'éditeur (UnrealClaude retiré le 15/12/2026)
 - Versioning : **Git + LFS** pour les assets volumineux
 - Documentation centralisée dans `/Docs` et `/Docs/Architecture`
 - Journal des modifications et roadmap maintenus à chaque session
@@ -163,7 +163,7 @@ Content/
 
 - **Blueprint Only** (no C++ classes)
 - **Unreal Engine 5.7.4** — Platforming template (Third Person variant)
-- **UnrealClaude v1.4.5**: AI plugin embedded in the editor (Blueprint discovery & audit via MCP)
+- **Official UE5.9 MCP**: Claude Code reads, edits, compiles and tests Blueprints in the editor (UnrealClaude removed on 15/12/2026)
 - Versioning: **Git + LFS** for large assets
 - Documentation centralized in `/Docs` and `/Docs/Architecture`
 - Change log and roadmap maintained after every session

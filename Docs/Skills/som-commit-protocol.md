@@ -7,7 +7,8 @@ description: "Protocole obligatoire pour toute ecriture, mise a jour ou commit s
 
 ## Regle fondamentale
 
-Ne jamais ecrire sur GitHub sans confirmation explicite de Nico dans le chat.
+Ne jamais committer ni pousser (git local ou GitHub) sans confirmation explicite de Nico dans le chat.
+Preparer et modifier des fichiers locaux est permis ; le commit et le push attendent la confirmation.
 Les confirmations valides sont des formulations comme :
 - "mets a jour la doc"
 - "committe"
@@ -18,7 +19,32 @@ Une discussion sur ce qui *pourrait* etre commite n'est pas une confirmation.
 
 ---
 
-## Protocole avant tout `create_or_update_file`
+## Mode Claude Code (repo local) -- mode par defaut depuis le 14/12/2026
+
+Claude Code travaille directement dans le clone local `C:\Users\nmarc\Documents\Unreal Projects\SoM_250617`. Les modifications Blueprint (.uasset, faites par Claude via le MCP UE5.9 ou par Nico) et les docs sont dans le meme working tree : plus de push separe cote dev.
+
+### 1. Etat du repo
+- `git fetch` puis `git status` : signaler si la branche est en retard sur origin/main (dans ce cas, `git pull --rebase` avant toute ecriture).
+- Lister les fichiers modifies en deux groupes : contenu Unreal (`Content/`, .uasset, .umap, assets `Art/`) et documentation (`Docs/`, CLAUDE.md).
+- Demander a Nico si l'editeur UE a bien tout sauvegarde avant de committer des .uasset.
+- Blueprints modifies par Claude : compiles sans erreur et valides en jeu par Nico avant le commit ; fiche `Docs/Blueprints/[BP].md` regeneree depuis le graphe reel en fin de jalon.
+
+### 2. Mettre a jour les docs localement
+Appliquer les regles des sections ci-dessous (fichiers a mettre a jour, format de journal, CLAUDE.md, regle de coherence).
+
+### 3. Commits (apres confirmation explicite)
+- Commit 1, s'il y a du contenu : `git add` des fichiers de contenu uniquement, message `feat: [jalon] - [resume light]` ou `content: [resume]`.
+- Commit 2, la doc : `git add` des fichiers doc uniquement, message au format `doc: [fichier] - [description courte]` (plusieurs fichiers : `doc: session JJ/MM/AAAA - [jalon]`).
+- Jamais de `git add .` aveugle : verifier qu'aucun fichier genere, temporaire ou volumineux (Saved/, Intermediate/, DerivedDataCache/, .blend hors pilote) ne part dans le commit.
+
+### 4. Push
+`git push` seulement apres confirmation ("pousse ca", "committe et pousse"). Puis `git status` doit etre propre et a jour avec origin/main.
+
+---
+
+## Mode chat claude.ai (MCP GitHub) -- protocole avant tout `create_or_update_file`
+
+A utiliser seulement quand l'ecriture se fait depuis le chat claude.ai, sans acces au repo local.
 
 ### 1. Donner les commandes pour le push cote dev
 
@@ -83,7 +109,10 @@ doc: Decisions.md - ajout decision architecture BPI_Saveable
 | `Docs/Architecture/Decisions.md` | Une decision importante est prise (abandon, choix archi, gotcha, nouveau pattern) |
 | `Docs/Architecture/[Systeme].md` | L'architecture d'un systeme change ou est implementee |
 | `Docs/Project_Architecture_Index.md` | Un jalon change de statut ou un nouveau fichier doc est cree |
-| `Docs/Session_UnrealClaude.md` | L'agent UnrealClaude a effectue des actions |
+| `Docs/Architecture/ART_Pipeline_Session.md` | Un test du pipeline art passe ou echoue, une decision ou une question du pipeline evolue |
+| `Docs/Architecture/ART_Pipeline.md` | Une convention d'export, une regle de routage ou un outil du pipeline change |
+| `Docs/Blueprints/INDEX.md`       | Quand un snapshot BP est cree ou mis a jour |
+| `Docs/Blueprints/[BP].md`        | Apres chaque jalon modifiant ce Blueprint   |
 
 **Regle de coherence** : si un jalon est marque complet dans `CLAUDE.md`, il doit aussi
 apparaitre dans `Journal_Modifications.md`, `Roadmap_Gameplay.md` et `Project_Architecture_Index.md`.
@@ -142,9 +171,11 @@ Avant de clore une session productive, verifier mentalement :
 - [ ] `Project_Architecture_Index.md` reflète le bon statut du jalon complete
 - [ ] Pas d'incoherence entre CLAUDE.md, Journal et fichiers d'archi (noms, statuts, dettes)
 - [ ] `Derniere mise a jour` dans CLAUDE.md = date du jour
-- [ ] Tous les SHA recuperes frais avant chaque ecriture
+- [ ] Mode Claude Code : `git status` propre et a jour avec origin/main apres le push
+- [ ] Mode chat claude.ai : tous les SHA recuperes frais avant chaque ecriture
 - [ ] Confirmation explicite de Nico obtenue avant chaque commit
-
+- [ ] Snapshots Blueprints mis a jour pour tout BP modifie dans le jalon
+- [ ] INDEX.md mis a jour (date snapshot + statut)
 ---
 
 ## Erreurs frequentes a eviter

@@ -350,6 +350,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ## ASSETS & PIPELINE
 
+### [15/12/2026] UnrealClaude retire -- Claude modifie les Blueprints, Nico valide
+**Contexte** : depuis la migration UE5.9, le MCP officiel lit les graphes en texte (BlueprintDslToolset), les modifie de facon transactionnelle (un echec laisse l'asset intact), compile, lance la PIE et lit les logs. Le plugin UnrealClaude 1.4.5 n'existe qu'en 5.7.
+**Decision** : plugin UnrealClaude, scripts Content/UnrealClaude et workflow « agent = audit uniquement » retires. Claude Code modifie les Blueprints : lecture du graphe reel, presentation du changement avant application, compilation, test PIE ; Nico valide en jeu avant tout commit. AnimBlueprints : essai sur copie d'abord.
+**Raison** : supprimer l'aller-retour Claude -> instructions -> Nico qui pose les nœuds ; diagnostic sur le graphe reel au lieu des fiches.
+**Consequences** : fiches Docs/Blueprints/ allegees (role, intentions, gotchas, dettes + liste variables/fonctions regeneree depuis le graphe par Claude Code en fin de jalon) ; elles restent la seule vue des BP pour claude.ai. Docs/Session_UnrealClaude.md archive dans Docs/Archives/. Skills som-session-start et som-commit-protocol mis a jour (copies dans Docs/Skills/).
+
 ### [11/05/2026] AnimGraph via MCP -- INTERDIT
 ### [14/05/2026] LevelMin DT_Combo -- valeur 0
 

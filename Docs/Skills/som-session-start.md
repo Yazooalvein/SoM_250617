@@ -1,25 +1,24 @@
 ---
 name: som-session-start
-description: >
-  Protocole obligatoire de demarrage de session pour le projet Shadow of Mana (SoM).
-  Declencheur IMMEDIAT des que Nico dit "on travaille sur SoM", "lis le CLAUDE.md",
-  "reprends le projet SoM", ou toute formulation equivalente indiquant le debut d'une
-  session de travail sur ce projet. Ce skill definit exactement quels fichiers lire,
-  dans quel ordre, et quel resume produire. Ne jamais demarrer une session SoM sans
-  avoir suivi ce protocole.
+description: "Protocole obligatoire de demarrage de session pour le projet Shadow of Mana (SoM).   Declencheur IMMEDIAT des que Nico dit \"on travaille sur SoM\", \"lis le CLAUDE.md\",   \"reprends le projet SoM\", ou toute formulation equivalente indiquant le debut d'une   session de travail sur ce projet. Ce skill definit exactement quels fichiers lire,   dans quel ordre, et quel resume produire. Ne jamais demarrer une session SoM sans   avoir suivi ce protocole."
 ---
 
 # SoM -- Protocole de demarrage de session
 
 ## Etape 1 -- Lecture obligatoire des fichiers de contexte
 
-Lire dans cet ordre exact via `github:get_file_contents` (owner: Yazooalvein, repo: SoM_250617, branch: main) :
+Lire dans cet ordre exact -- claude.ai : via `github:get_file_contents` (owner: Yazooalvein, repo: SoM_250617, branch: main) ;
+Claude Code : dans le clone local, apres `git fetch` + `git status` :
 
 1. `CLAUDE.md` -- contexte global, architecture, jalons, regles critiques
 2. `Docs/Journal_Modifications.md` -- historique des sessions, derniers changements
+3. Si la session touche un BP specifique : lire `Docs/Blueprints/[BP].md`
+   Si la fiche est absente ou marquee PERIME dans INDEX.md -> la regenerer depuis le graphe reel
+   (Claude Code, MCP UE5.9, editeur ouvert) avant de continuer.
+4. Session Claude Code pipeline art : lire aussi `Docs/Architecture/ART_Pipeline_Session.md`
 
-Ces deux lectures sont **non negociables**. Ne jamais supposer que le contexte en memoire
-est suffisant -- toujours lire les fichiers frais depuis GitHub.
+Ces lectures sont **non negociables**. Ne jamais supposer que le contexte en memoire
+est suffisant -- toujours relire les fichiers frais (GitHub ou clone local a jour).
 
 ## Etape 2 -- Resume structure a produire
 
@@ -43,8 +42,13 @@ Rester court. Pas de recapitulatif exhaustif -- Nico connait le projet.
 Avant toute action, avoir en tete ces regles (issues de CLAUDE.md) :
 
 - **Ne jamais committer sans confirmation explicite de Nico.**
-- **Toujours recuperer le SHA avant d'ecrire** (`get_file_contents` du fichier cible).
-- **L'agent UnrealClaude** = discovery/audit uniquement. Jamais `blueprint_modify` ni `execute_script`.
+- **claude.ai : toujours recuperer le SHA avant d'ecrire** (`get_file_contents` du fichier cible).
+- **Blueprints (depuis 15/12/2026) : Claude Code modifie, Nico valide.** Via le MCP officiel UE5.9
+  (serveur `unreal59`, editeur ouvert) : lire le graphe reel, presenter le changement AVANT de l'appliquer,
+  compiler, tester en PIE + logs ; Nico valide en jeu avant tout commit. AnimBlueprints : essai sur copie d'abord.
+- **claude.ai n'a pas acces a l'editeur** : il raisonne sur les fiches `Docs/Blueprints/` et prepare le design ;
+  l'implementation Blueprint se fait dans une session Claude Code.
+- L'agent UnrealClaude est RETIRE (15/12/2026) -- ne plus le mentionner ni demander d'audit agent.
 
 ## Etape 4 -- Si Nico annonce un nouveau jalon technique
 
