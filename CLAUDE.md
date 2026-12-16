@@ -194,6 +194,7 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] COMBAT-Rotations (Motion Warping heros, rotation boss) VALIDE PIE (16/12/2026)
 - [x] COMBAT-Hache1H VALIDE PIE (16/12/2026) -- hache StaticMesh (WeaponStaticMesh), DT_Combo_Axe, BP_WeaponPickup + UI_TutorialMessage, deblocage radial, surbrillance radial corrigee
 - [x] UI-RadialRefacto (points 1-10) VALIDE PIE (16/12/2026)
+- [x] SYS-FixSaveMagie VALIDE PIE (16/12/2026) -- save/load de la magie remis dans le bon sens, deites debloquees, niveaux, talents, raccourcis sauvegardes
 
 ## Jalon en cours
 
@@ -213,7 +214,6 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Timings a affiner a l'oeil** : fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique
 
 ### C1 -- avant ou pendant MAP-C1Level
-- **BP_MagicComponent SaveData/LoadData inverses** (constate 16/12) : deites et compteurs de sorts mal sauvegardes ; Quickslots pas sauvegardes -> corriger avant MAP-C1Level
 - **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick
 - **Boss1 polish** : equilibrage Fauche (heros immobile : 100 PV en ~15 s)
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse

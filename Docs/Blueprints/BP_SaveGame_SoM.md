@@ -48,3 +48,4 @@
 
 ## Mise a jour 16/12/2026
 - UnlockedFeatures (Array of Name) : fonctions de jeu debloquees (ecrit/lu par BP_WorldStateComponent)
+- Magie (16/12/2026) : UnlockedDeities (Array of Name), SpellLevels (Map Name->Integer), TalentPoints (Integer), Quickslots (Map Name->Name) -- ecrits/lus par BP_MagicComponent

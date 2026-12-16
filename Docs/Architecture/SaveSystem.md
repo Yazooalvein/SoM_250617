@@ -121,7 +121,7 @@ Systemes qui implementent BPI_Saveable :
 |---|---|---|
 | BP_InventoryComponent | DiscoveredWeapons | ForEachLoop AddWeapon |
 | BP_ComboManagerComponent | CurrentWeaponID + CurrentWeaponLevel | EquipWeapon(ID, Level) -> InitComboTree |
-| BP_MagicComponent | LockedDeities + SpellUsageCounts | SET + UnlockDeity depuis DT_Deities |
+| BP_MagicComponent | LockedDeities, SpellUsageCounts, UnlockedDeities (cles de UnlockedSpells), SpellLevels, TalentPoints, Quickslots | SET + UnlockDeity pour chaque deite de UnlockedDeities (corrige 16/12/2026 : Save/Load etaient inverses) |
 | BP_AttributeSet_Base | EssenceValue | SET EssenceValue |
 | BP_WorldStateComponent (HC, 16/12/2026) | DefeatedBossIDs | SET DefeatedBossIDs -- un boss vaincu se detruit a son BeginPlay |
 | BP_QuestComponent (C4) | NarrativeFlags | -- |
@@ -158,6 +158,10 @@ BP_SaveGame_SoM (extends SaveGame)
 +-- [Magie]
 |   +-- LockedDeities : Array<Name>    -- deites bloquees (delta)
 |   +-- SpellUsageCounters : Map<Name, Int>
+|   +-- UnlockedDeities : Array<Name>  -- deites debloquees (16/12/2026)
+|   +-- SpellLevels : Map<Name, Int>
+|   +-- TalentPoints : Int
+|   +-- Quickslots : Map<Name, Name>   -- Up/Left/Right -> SpellID
 |
 +-- [Progression monde]
 |   +-- ActivatedFountains : Array<Name>

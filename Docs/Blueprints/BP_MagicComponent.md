@@ -55,4 +55,9 @@
 ## Mise a jour 16/12/2026 -- UI-RadialRefacto
 - Quickslots (Map Name -> Name, defaut Up=Lumina_Heal, Left=Lumina_Attack, Right=Lumina_Buff) = SOURCE UNIQUE des raccourcis ; GetQuickslotSpell(SlotKey) (pure) / SetQuickslotSpell(SlotKey, SpellID) (seul point d'ecriture, assignation depuis le radial en C2)
 - QuickslotSlots (vide, inutilise) supprime
-- BUG CONSTATE (non corrige) : SaveData et LoadData sont inverses (LoadData ecrit le composant dans la save, SaveData relit la save) -> deites verrouillees / compteurs de sorts mal sauvegardes ; Quickslots pas encore sauvegardes
+
+## Mise a jour 16/12/2026 -- SYS-FixSaveMagie
+- Bug corrige : SaveData et LoadData etaient inverses (LoadData ecrivait le composant dans la save, SaveData relisait la save) ; en plus LoadData debloquait TOUTES les deites de DT_Deities non verrouillees
+- SaveData : LockedDeities, SpellUsageCounts (-> SpellUsageCounters), cles de UnlockedSpells (-> UnlockedDeities), SpellLevels, TalentPoints, Quickslots
+- LoadData : relit les memes champs ; Quickslots seulement si la save en contient (anciennes saves -> defauts gardes) ; UnlockDeity pour chaque deite de UnlockedDeities uniquement
+- PIE : aller-retour save -> composant vierge -> load OK (Lumina + ses 4 sorts, 3 points de talent, raccourci Up modifie)

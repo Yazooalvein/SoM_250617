@@ -6,6 +6,17 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 16/12/2026 -- SYS-FixSaveMagie -- PIE
+
+#### Sauvegarde de la magie -- PIE (Claude Code)
+- Bug resolu : BP_MagicComponent.SaveData et LoadData etaient inverses (cause : evenements BPI_Saveable cables a l'envers) -> la save n'etait jamais ecrite et le chargement ecrasait la save avec l'etat courant
+- Bug resolu : LoadData debloquait toutes les deites de DT_Deities non verrouillees (cause : pas de liste des deites debloquees dans la save) -> ajout de BP_SaveGame_SoM.UnlockedDeities
+- Save completee : UnlockedDeities, SpellLevels, TalentPoints, Quickslots ; anciennes saves sans raccourcis -> defauts gardes
+- PIE : save dans un emplacement de test, PIE neuve, load -> Lumina (4 sorts), 3 points de talent, raccourci Up modifie restaures ; emplacement de test supprime
+
+#### Etat final
+Progression magique sauvegardee correctement ; dette levee avant MAP-C1Level.
+
 ### 16/12/2026 -- UI-RadialRefacto (10 points de l audit du radial) -- VALIDE PIE
 
 #### Radial -- PIE (Claude Code)
