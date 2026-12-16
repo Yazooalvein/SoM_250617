@@ -262,4 +262,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 15/12/2026 (COMBAT-DegatsCritique + QA-NettoyagePreBoss1 ; prochain : ENEMY-Boss1)*
+*Derniere mise a jour : 16/12/2026 (SESSION-Mappemonde : carte dans Docs/Lore/ ; prochain : ENEMY-Boss1)*

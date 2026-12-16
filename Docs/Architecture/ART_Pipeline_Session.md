@@ -65,6 +65,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 | Date | Décision |
 | --- | --- |
+| 16/12/2026 | Cartes 2D : Qwen-Image-Edit 2511 (repeinture complète ou partielle) et NoobAI-XL img2img écartés (géographie inventée ou rendu plat) ; rendu de la mappemonde fait par ChatGPT depuis un plan vectoriel. Qwen-Image-Edit garde pour effacer du texte |
 | 15/12/2026 | Lapyn mesure 1,05 m de haut, oreilles comprises (×1,75 du premier essai) : le héros (1,80 m) doit pouvoir le frapper sans viser le sol |
 | 15/12/2026 | Nettoyage d'un mesh TRELLIS.2 : réparer la topologie sur le high soudé, décimer une copie, redéplier ses UV (sur une copie lissée), puis rebaker high → low (BC, N, ORM). Décimer le mesh texturé directement casse l'atlas UV (28 % de recouvrement mesuré) |
 | 14/12/2026 | `.glb` générés hors git pendant le pilote (`*.glb` dans `.gitignore`), comme les .blend ; Git LFS tranché après Lapyn |

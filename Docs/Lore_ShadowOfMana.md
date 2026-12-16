@@ -24,77 +24,62 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 
 ## Mapmonde
 
-> ⚠️ **SECTION A REFAIRE -- SESSION-Mappemonde** (decision 15/12/2026). Points a redefinir : ports et routes maritimes, placement de l'Empire (absent de la carte actuelle), lieu de l'eveil du lien Ombre (Acte 1), trajet Acte 1 (plus de passage par la presqu'ile d'Ombre). Une nouvelle carte sera generee pendant cette session. Le contenu ci-dessous reste la reference provisoire.
-
-### Ebauche visuelle
-- Asset UE5 : `Content/Dev/images/ChatGPT_Image_30_mai_2026__16_56_27.uasset`
-- Version generee par IA (ChatGPT/DALL-E) a partir d'un croquis manuscrit -- statut : reference visuelle provisoire
-- L'asset est une texture UE stockee en Git LFS : l'image source (PNG) n'est pas versionnee et n'est pas consultable depuis GitHub. Une nouvelle carte sera regeneree en SESSION-Mappemonde -- versionner aussi le PNG source dans `Docs/` cette fois.
+> Refaite en SESSION-Mappemonde (16/12/2026). Carte de reference : `Docs/Lore/Mappemonde_SoM.png` (version sans texte pour legende : `Mappemonde_SoM_sans_texte.png` ; plan vectoriel : `Mappemonde_SoM_plan.html` ; ebauche de Nico : `Mappemonde_ebauche_Nico.png`). Statut : placeholder valide par Nico, a repeindre par un humain si commercialisation.
 
 ### Structure generale
-- Un continent principal structure par les racines de l'Arbre Mana
-- L'Arbre Mana au nord : point culminant du monde, ses racines descendent et delimitent naturellement les territoires
-- Chaque deite dispose de son propre territoire, delimite par des frontieres naturelles (forets, montagnes, cotes)
-- Deux presqu'iles : **Ombre** (nord-ouest) et **Ondine** (est) -- separees du continent principal par la mer sur la majorite de leur perimetre
-- La presqu'ile d'Ombre n'est accessible que tard dans le jeu (pendant la reconstruction du Hub), une fois le lien Heros/Ombre eveille -- acces a impact narratif
-- Une mer interieure/exterieure encadre le continent
+- Un **continent central** : l'Arbre Mana tout au nord, sa couronne deborde sur la mer ; ses racines descendent dans le continent et delimitent les territoires
+- Deux **iles** separees du continent, accessibles seulement en bateau : **Ombre** (nord-ouest) et **Ondine** (est, majoritairement glacee)
+- Une **grande ile sud** : desert au nord, Empire a l'est, volcan au centre, monts de Gnome, village du heros a la pointe sud
+- Trois ilots (ouest, est, sud-ouest), sans role defini
 
 ### Territoires par deite
 
 | Deite | Position | Caracteristiques visuelles | Specificites |
 |-------|----------|--------------------------|--------------|
-| Arbre Mana | Nord, centre | Arbre colossal, racines structurantes | Pas un territoire de deite -- coeur du monde |
-| Ombre | Nord-ouest (presqu'ile) | Montagnes violettes/sombres | **Grottes** -- zone oppressante, Sanctuaire d'Ombre. Acces tardif (Acte 2+) |
-| Luna | Ouest (continental) | Zone de lune, ambiance nocturne | Territoire continental, lien avec la Suivante |
-| Sylphide | Nord-est (continental) | Bulles/nuages translucides, zone aerienne | Pays du vent, royaume DragonFolk |
-| Dryade | Centre-nord (continental) | Forets denses autour de l'Arbre | **Village cache** -- difficile a trouver, organique |
-| Lumina | Centre (continental) | Zone lumineuse, proche du Hub | Deite de la ville principale |
-| Hub | Centre | Ville fortifiee, chateau, tours | Grande ville principale -- liee a Lumina |
-| Salamandre | Centre-sud (continental) | Montagnes volcaniques, lave orange | Region de feu et de forge |
-| Gnome | Sud (continental) | Montagnes rocheuses, zone miniere | **Grottes + village dans la montagne** -- territoire nain |
-| Ondine | Est (presqu'ile) | Zone froide, montagnes enneigees, sapins | Presqu'ile isolee, acces maritime |
+| Arbre Mana | Bord nord du continent | Arbre colossal, couronne au-dessus de la mer | Pas un territoire de deite -- coeur du monde |
+| Dryade | Nord du continent, pied de l'Arbre | Forets denses | **Village cache** -- zone a retravailler |
+| Sylphide | Nord-est du continent | Marais + foret dense, falaises du vent sur la cote | Le marais protege les **falaises du vent** (royaume DragonFolk), accessibles seulement par les marais |
+| Lumina | Centre-est du continent | Plaines lumineuses, chateau | Ville hub |
+| Luna | Sud-ouest du continent | Plateau nocturne, foret bleutee | **Pierre demi-lune** + **village de la Lune** ; port de la Lune |
+| Ombre | Ile nord-ouest | Montagnes violettes/sombres | **Grottes**, Sanctuaire d'Ombre. Ni port ni route : acces tardif avec un bateau a soi |
+| Ondine | Ile est | Glace, montagnes enneigees, sapins | Village d'Ondine + port d'Ondine |
+| Athanor (Salamandre) | Centre de l'ile sud | Volcan, lave | Region de feu et de forge |
+| (Desert) | Nord de l'ile sud | Sable | Pas de deite, lie a Athanor ; **occupe par l'Empire** ; village du sable + port |
+| Gnome | Sud de l'ile sud | Montagnes rocheuses enneigees | **Grottes + village dans la montagne** -- territoire nain |
+| (Empire) | Est de l'ile sud | Terres grises, forteresse | Forteresse imperiale, port imperial |
 
-### Points d'interet et infrastructure
+### Ports et routes maritimes
+- **Port de la Lune** (continent, sud-ouest) <-> **village du sable** (ile sud, ouest) : route par la cote ouest
+- **Port sud-est** (continent, petit village portuaire) <-> **port imperial** (ile sud, nord-est)
+- **Port sud-est** <-> **port d'Ondine** (ile d'Ondine, sud-ouest)
+- Ile d'Ombre : aucun port, aucune route
 
-**Ports :**
-- **Port ouest** : cote ouest du continent -- point de depart de la route maritime principale
-- **Port sud (cote Gnome)** : port sud-ouest -- terminus de la route maritime, acces au territoire Gnome
-
-> ⚠️ Ports et routes a redefinir en SESSION-Mappemonde (l'itineraire de la Pretresse mentionne un "port est" absent de cette liste ; le port "inutilisable" de l'Acte 1 n'est pas identifie).
-
-**Routes de navigation :**
-- Route maritime principale : port ouest -> port sud (cote Gnome) -- contourne le continent par le sud
-- Permet d'eviter les montagnes du sud qui bloquent l'acces terrestre direct
-
-**Village du heros :**
-- Petite zone sud-ouest, dans le territoire de Gnome
-- Point de depart du joueur
-- Acces aux montagnes du sud par contournement via la route maritime
+### Village du heros
+- A la pointe sud de l'ile sud, enclave entre la mer et les monts de Gnome
+- Deux sorties : **par l'Empire** (a l'est, jusqu'au port imperial), ou **par le nord** (monts de Gnome, puis volcan, puis desert jusqu'au village du sable et son port)
+- Le village des Gnomes est dans la montagne, au-dessus du village du heros
 
 ### Parcours narratif Acte 1 -- detail geographique
 
-1. **Village du heros** (sud-ouest, territoire Gnome) -- point de depart
-2. Remontee vers le **village des Gnomes** via un pont sur les montagnes
+> ⚠️ A reprendre avec la nouvelle carte (SESSION-ZonesA1) : port inutilisable, lieu de l'eveil d'Ombre, sortie de l'ile sud (Empire ou volcan + desert).
+
+1. **Village du heros** (pointe sud, territoire Gnome) -- point de depart
+2. Montee vers le **village des Gnomes**, dans la montagne
 3. Descente dans les **grottes** -- rencontre Forgeron, Garcon Loup, Colosse -- deblocage Gnome
-4. Port inutilisable (detruit/bloque) -- le groupe doit contourner
-5. Remontee par le cote de **Salamandre** (region volcanique)
-6. **Eveil du lien Ombre** -- evenement narratif majeur, Corruption Phase 2 -- lieu a definir (PAS la presqu'ile d'Ombre, accessible plus tard)
-7. Fin Acte 1
-
-> ⚠️ Trajet a reprendre en SESSION-Mappemonde.
-
-8. **Debut Acte 2** : arrivee au Hub (non reconstruit)
+4. Passage par la region du **volcan** (Athanor)
+5. **Eveil du lien Ombre** -- evenement narratif majeur, Corruption Phase 2 -- lieu a definir (PAS l'ile d'Ombre, accessible plus tard)
+6. Fin Acte 1
+7. **Debut Acte 2** : arrivee au Hub (non reconstruit)
 
 ### Itineraire Pretresse + Suivante (avant la rencontre avec le heros)
 - Depart depuis l'est (territoire Ondine ou adjacent)
-- Route maritime : port est -> port sud (cote Gnome)
-- Trajet terrestre : port sud -> village du heros (sud-ouest)
-- C'est ce chemin qui les amene a la rencontre avec le heros
+- ⚠️ A reprendre avec la nouvelle carte : arrivee sur l'ile sud par le port imperial (zone Empire) ou par le village du sable
 
 ### Notes de conception
-- La proximite geographique Gnome/Salamandre justifie narrativement le lien Forgeron (Salamandre) / Colosse (Gnome), et la presence du Garcon Loup (fils adoptif du Forgeron, sans deite)
-- Ombre et Ondine en presqu'ile = isolation geographique coherente avec un acces tardif a leurs territoires. Attention : le lien Heros/Ombre, lui, s'eveille des l'Acte 1 -- c'est le territoire d'Ombre qui est tardif, pas la deite
-- Le Hub au centre = point de convergence naturel de tous les territoires
+- La proximite Gnome/Athanor sur l'ile sud justifie le lien Forgeron (Salamandre) / Colosse (Gnome), et la presence du Garcon Loup (fils adoptif du Forgeron, sans deite)
+- Ombre et Ondine en iles = isolation coherente avec un acces tardif. Attention : le lien Heros/Ombre s'eveille des l'Acte 1 -- c'est le territoire d'Ombre qui est tardif, pas la deite
+- Le village du heros enclave : quitter la pointe sud oblige a traverser l'Empire ou la zone volcanique
+- Le Hub au centre du continent = point de convergence des territoires
 - Dryade en village cache dans les forets = coherent avec la nature discrete d'un Sproutling
 - Les grottes d'Ombre et de Gnome renforcent l'identite souterraine/cachee de ces deux deites
 

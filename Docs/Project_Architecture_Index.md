@@ -20,7 +20,8 @@ A mettre a jour a chaque creation ou modification de document.
 | Journal archive | Docs/Archives/Journal_Modifications_2025-2026.md | Entrees 2025 -> 14/12/2026 |
 | Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 14/12/2026 |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
-| Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 30/05/2026 |
+| Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 16/12/2026 (Mapmonde refaite) |
+| Mappemonde | Docs/Lore/ (Mappemonde_SoM.png, _sans_texte.png, _plan.html, ebauche) | Cree 16/12/2026 |
 | Sessions UnrealClaude (archive) | Docs/Archives/Session_UnrealClaude.md | Fige le 15/12/2026 -- agent retire |
 
 ---

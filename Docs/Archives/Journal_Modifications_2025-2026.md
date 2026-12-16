@@ -2,6 +2,104 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 15/12/2026 -- ENEMY-Base -- VALIDE PIE
+
+#### Lock-on a la mort de la cible -- VALIDE PIE
+- PC.UpdateLockOnUIIndicator : IsValid(CurrentTarget) avant le message IsDeadOrDestroyed ; cible invalide ou morte -> indicateur Hidden
+- LockOn Tick : cible invalide ou morte -> HandleTargetDeath ; hors portee -> DeactivateLockOn
+- DetectAvailableTargets / SelectInitialTarget : IsValid avant chaque message BPI_Lockable
+- DeactivateLockOn : appelle toujours OnLockOnDeactivated, puis CurrentTarget = null
+- Bug resolu : 124 erreurs/s "pending kill" quand la cible verrouillee meurt, et lock qui reste actif sans ennemi. Cause : message BPI_Lockable envoye a un acteur pending kill (IsValid teste apres le message, ou pas du tout). Fix : IsValid imbrique AVANT chaque message.
+
+#### Fontaine : purge avant la save -- VALIDE PIE
+- GameMode : WriteSaveAndApplyFountainEffects scinde en ApplyFountainEffects (HP/MP/ST au max + PurgeCorruption(0)) et WriteSave (SaveGameToSlot)
+- OnFountainRest : ApplyFountainEffects -> CollectSaveData -> CollectFountainTransform -> WriteSave : la save contient l'etat soigne et purge
+- PurgeCorruption etait deja branche cote GameMode : la dette "UI_FountainMenu PurgeCorruption non branche" etait perimee
+
+#### Stats ennemis par niveau -- VALIDE PIE
+- Nouveau composant BP_EnemyStatsComponent (/Game/Characters/Enemies/Components/) : TMap StatValues, GetStatValue / SetStatValue / OnStatChanged, InitStats(Level) depuis ProgressionTable (repli sur le niveau inferieur existant, avec message)
+- S_EnemyStatsRow + DT_Prog_EnemyBase (niveaux 1 a 3) dans /Game/Characters/Enemies/Data/
+- BP_Enemy_Base : composant EnemyStats + variable EnemyLevel (Instance Editable) ; CurrentHealth et MaxHealth supprimes
+- Degats recus = max(1, Degats - Defense x 0.5) ; la mort se declenche une seule fois dans ReceiveDamage (plus dans le Tick) ; SetLifeSpan 0.1 au lieu de DestroyActor
+- EssenceDrop lu dans la table (15/20/27) ; BP_Enemy_Sword01 inflige l'Attaque de son porteur (au lieu de 5 fixe)
+- Defense abaissee apres playtest : 2/4/6 (au lieu de 5/7/9)
+- Debug : DrawDebugString "Nv X  PV a/b" au-dessus de chaque ennemi
+
+#### Epee du hero qui blesse le hero -- CORRIGE (a confirmer en jeu)
+- Diagnostic temporaire dans HC.ReceiveDamage : 5 coups de 5 degats avec causer=BP_Weapon_Sword0, instigator=PlayerController
+- BP_Weapon_Base : l'overlap n'envoie ReceiveDamage que si OtherActor != Owner et Degats > 0 ; TryDealDamage compare les acteurs (plus les DisplayName)
+- Cause exacte du passage du filtre par DisplayName non identifiee ; le diagnostic reste en place jusqu'a confirmation
+
+#### Nettoyage debug
+- DebugPrintVar retires : BP_Enemy_Base (EnableWeaponCollision, EquipWeapon, OnSelfUnlocked), BP_Weapon_Base (Enable/DisableWeaponCollision), BP_CombatLockOnComponent (DetectAvailableTargets)
+- BP_EssenceOrb n'appelait deja plus de debug
+
+#### Dettes restantes
+- PrintString DIAG dans HC.ReceiveDamage : retirer quand plus aucun causer=BP_Weapon_Sword0 dans les logs
+- Debug a retirer avant MAP-C1Level : DrawDebugString + DrawDebugSphere (BP_Enemy_Base), prints BTTask_PerformAttack (~870 lignes/min), "Se Reposer : Regen + Save" (UI_FountainMenu), "SetStatValue called for" (AttributeSet)
+- Niveau ennemi fixe par la zone -> SYS-ZoneLevel
+- Calibrage Essence par niveau -> SESSION-Economie
+- Warnings HandGrip_R : instances BP_Enemy_Base posees sans SkeletalMesh
+- ObjectTypeQuery3 dans DetectAvailableTargets : probablement Pawn et non PhysicsBody, a verifier
+
+#### Etat final
+Les ennemis ont un niveau et des stats en table, le lock-on survit a la mort de sa cible, la fontaine purge avant de sauvegarder : ENEMY-Boss1 est debloque.
+
+### 15/12/2026 -- ART-Hero (modele provisoire) -- VALIDE PIE
+
+#### Generation du hero -- OK (provisoire)
+- Concept Nico -> Qwen-Image-Edit 2511 GGUF local (ComfyUI) : planche corps (col roule, tete mannequin) + planche tete separees
+- TRELLIS.2 x2 (corps, tete) ; visage reprojete dans Blender ; tete greffee dans le col (t06_01) ; StdGEN essaye puis abandonne
+- Nettoyage 30K tris + texture 2048 (t07_01), squelette aux noms UE Mannequin (t07_02), skin auto, export FBX scene en cm (t07_05)
+- Scripts : Art/Source/Hero/ ; chaine complete en 1 commande : `bash Art/Source/Hero/chaine_hero.sh` (~1 min)
+
+#### Outil Greffe Heros -- OK
+- Art/Source/Hero/Outil_Greffe.bat : Blender avec panneau « Greffe » (hauteur/avance/lateral cm, echelle, inclinaisons, vues), Valider -> greffe_hero.json
+- t06_01 relit greffe_hero.json ; reglage Nico : hauteur +5,4 / avance -4,5 / lateral +0,2 cm
+
+#### Integration UE -- VALIDE PIE
+- /Game/Art/Characters/Hero/ : SK_Hero, SK_Hero_Skeleton (sockets HandGrip_R/L), T_Hero_BC, MI_Hero (deux faces) ; Rig/ : IK_Manny_ForHero, IK_SK_Hero, RTG_Manny_To_Hero, ABP_Hero_RetargetFromParent
+- BP_SoM_HeroCharacter : Mesh = SKM_Manny_Simple invisible (ABP_Manny_Platforming inchange, tick pose toujours) ; nouveau composant HeroVisual (SK_Hero, enfant de Mesh) retargete a l'execution ; EquipWeapon attache l'arme a HeroVisual / HandGrip_R
+- PIE : arme en main, 0 erreur de log
+- Bug resolu : hero a 76-91 m d'altitude -- cause : FBX exporte depuis une scene en metres -> os root a l'echelle 100 ; fix : scene passee en cm + apply_scale_options=FBX_SCALE_NONE (t07_05)
+- Bug resolu : tete decalee / cou penche -- cause : auto-alignement du retarget penchait le cou de 23 deg ; fix : reset de la pose de retarget sur spine/neck/head/clavicules
+- Bug resolu : os du cou trop bas -- cause : menton detecte par la couleur de peau, fausse par le cou cache dans le col ; fix : t06_01 ecrit SK_Hero_reperes.json, lu par t07_02
+- Bug resolu : arme mal placee -- cause : arme attachee au Mesh Manny (mains a ~18 cm de celles du hero) ; fix : sockets HandGrip sur SK_Hero_Skeleton + attache a HeroVisual
+
+#### Dettes restantes
+- Decalage tete/col en posture epee une main (le cou plie, la tete sort du col) : reduire la rotation du cou dans les ops du retarget UE5.9 (les reglages par chaine sont obsoletes) -> ANIM-Pass1 (C2)
+- Hit flash sur Mesh plus visible (Mesh invisible) -- deja abandonne
+- Hero a refaire par des artistes en cas de vente (art IA non commercial)
+
+#### Etat final
+Nouveau hero provisoire en jeu, chaine art rejouable en une commande ; place a ENEMY-Base.
+
+---
+
+---
+
+### Entrees anterieures (17/06/2025 -> 14/12/2026)
+Archivees dans Docs/Archives/Journal_Modifications_2025-2026.md
+
+---
+
+## Rappel
+Pour la roadmap detaillee : voir Docs/Roadmap_Gameplay.md
+Pour les decisions architecturales : voir Docs/Architecture/Decisions.md
+Pour les stats et progression : voir Docs/Architecture/Stats_Progression.md
+Pour les effets de statut et corruption : voir Docs/Architecture/Combat_StatusEffects.md
+Pour l'economie et les drops : voir Docs/Architecture/Economy_Drops.md
+Pour le lore et la narrative : voir Docs/Lore_ShadowOfMana.md
+Pour la progression armes : voir Docs/Architecture/Weapons_Progression.md
+Pour le systeme de save : voir Docs/Architecture/SaveSystem.md
+Pour le detail des systemes et les gotchas : voir Docs/Architecture/Systemes_Reference.md
+
+## Historique
+- Creation : 17/06/2025
+- Derniere mise a jour : 15/12/2026
+
+---
+
 ### 15/12/2026 -- INFRA-RetraitUnrealClaude -- COMPLET
 
 #### Retrait de l'agent UnrealClaude -- OK

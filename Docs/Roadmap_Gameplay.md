@@ -209,7 +209,7 @@ C4 — Alpha Test
 | ART-Fontaine | Vision : racines arbre Mana poussant a l'activation (Fee), Fee se reposant dans la Fontaine lors des interactions. A elaborer quand pipeline ART confirme. |
 | MAP-Test/Hub/Start | Maps terrain UE5 |
 | MUS-1/2/3 | Themes musicaux (workflow Suno etabli) |
-| SESSION-Mappemonde | Nouvelle carte (PNG source versionne), ports/routes, placement Empire, lieu eveil Ombre, trajet A1 |
+| ~~SESSION-Mappemonde~~ | ✅ 16/12/2026 -- carte dans Docs/Lore/, ports/routes, Empire placé ; lieu eveil Ombre + trajet A1 -> SESSION-ZonesA1 |
 | SESSION-Noms | Tous les personnages -- Soeur ET Fee ENSEMBLE ⚠️, ville hub |
 | SESSION-LoreDeites | Rituels par deite, cout Essence, confirmation ordre |
 | SESSION-ZonesA1 | Structure zones, Fontaines, enchainement narratif |
@@ -231,7 +231,8 @@ C4 — Alpha Test
 | Structure zones acte 1 + placement Fontaines | SESSION-ZonesA1 | ❌ Ouvert |
 | Presence General avant boss A2 (Option A ou B) | SESSION lore A2 | ❌ En maturation |
 | Circonstances mort Oracle (moment : fin A3) | SESSION lore A3 | ❌ En maturation |
-| Mappemonde : ports, Empire, lieu eveil Ombre, trajet A1 | SESSION-Mappemonde | ❌ Ouvert |
+| Mappemonde : ports, routes, Empire | SESSION-Mappemonde | ✅ Resolu 16/12/2026 |
+| Lieu eveil Ombre + trajet A1 sur la nouvelle carte | SESSION-ZonesA1 | ❌ Ouvert |
 | Agent "lore_keeper" (garant de la coherence du lore) | Workflow agents | ❌ A concevoir |
 | Histoire propre de Flammy | C3 | ❌ Ouvert |
 | Effet narratif Fee Corruption=100 | SESSION Lore Fee | ❌ Ouvert |

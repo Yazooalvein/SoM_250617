@@ -1,0 +1,148 @@
+<title>Mappemonde Shadow of Mana</title>
+<meta name="claude:search" content="Plan de disposition de la mappemonde d'un monde de jeu de rôle d'action : un continent central dont l'arbre géant déborde au nord sur la mer, deux grandes îles d'ombre et de glace, une île au sud avec désert, volcan, montagnes, Empire et une pointe où se trouve le village du héros. Ports et routes maritimes en pointillés. Carte du monde, world map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#0e1620);--ink:light-dark(#14202c,#e6edf3);--mute:light-dark(#4d5b69,#9fb0c0);--line:light-dark(#d6dde4,#243241);--acc:light-dark(#1f5fa0,#6fb0f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{max-width:1300px;margin:0 auto}
+.cols{max-width:1300px;margin:24px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+h1{font:700 clamp(30px,4vw,46px)/1.05 Cinzel,serif;margin:0 0 8px}
+h2{font:600 21px/1.2 Cinzel,serif;margin:0 0 8px}
+p{margin:0 0 12px}.lede{color:var(--mute);font-size:18px;max-width:70ch}
+svg#map{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 8px 30px #0003}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute)}
+td b{color:var(--acc)}
+ul{padding-left:20px;margin:0}li{margin-bottom:6px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{font-family:"Alegreya Sans",sans-serif;paint-order:stroke;stroke:#fffbea;stroke-width:3.2px;stroke-linejoin:round;fill:#1c1a17}
+svg text.r{font-family:Cinzel,serif;font-weight:700;letter-spacing:.5px}
+svg text.s{font-size:12px;font-weight:500}
+</style>
+
+<div class="band">
+<div class="top">
+<h1>Plan de la mappemonde</h1>
+<p class="lede">Plan v3, tiré de ton ébauche : l'Arbre déborde au nord sur la mer, Ombre et Ondine sont de grandes îles, le village du héros est à la pointe sud. Cinq ports, trois routes maritimes, trois îlots.</p>
+<svg id="map" viewBox="0 0 1000 860" role="img" aria-label="Plan de la mappemonde"></svg>
+</div>
+<div class="cols">
+<div><h2>Les zones</h2>
+<table><thead><tr><th>Zone</th><th>Déité</th></tr></thead><tbody id="zones"></tbody></table></div>
+<div><h2>Sortir de la pointe du héros</h2>
+<ul>
+<li><b>Par l'est</b> : le long de la côte, à travers l'Empire, jusqu'au port impérial.</li>
+<li><b>Par le nord</b> : les monts de Gnome, puis le volcan, puis le désert jusqu'au village du sable et son port.</li>
+<li>Le village est coincé entre la mer et les montagnes : aucune autre issue.</li>
+</ul></div>
+<div><h2>Ports et routes</h2>
+<ul>
+<li><b>Port de la Lune</b> ↔ <b>village du sable</b>, par la côte ouest.</li>
+<li><b>Port sud-est</b> du continent (petit village portuaire) ↔ <b>port impérial</b>.</li>
+<li><b>Port sud-est</b> ↔ <b>port d'Ondine</b>.</li>
+<li>L'île d'Ombre n'a ni port ni route : accès tardif, avec un bateau à soi.</li>
+</ul></div>
+</div>
+</div>
+
+<script>
+{
+const zones=[['#2f6b3a','Dryade (pied de l\'Arbre)','Dryade'],['#55704c','Marais et falaises du vent','Sylphide'],['#b5cc72','Cité royale','Lumina'],['#56679a','Plateau et village de la Lune','Luna'],['#5a4277','Île d\'Ombre','Ombre'],['#dfe9f2','Île d\'Ondine','Ondine'],['#e2c27a','Désert, village du sable','Athanor (lié)'],['#6b3b2c','Volcan','Athanor'],['#8a8070','Monts de Gnome','Gnome'],['#76707e','Empire','aucune']];
+document.getElementById('zones').innerHTML=zones.map(z=>`<tr><td><span class="sw" style="background:${z[0]}"></span>${z[1]}</td><td><b>${z[2]}</b></td></tr>`).join('');
+
+let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const rough=p=>{const o=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];o.push(a);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,k=(r()-.5)*Math.min(14,L*.22);o.push([(a[0]+b[0])/2-dy/L*k,(a[1]+b[1])/2+dx/L*k])}return o};
+const sm=p=>{const n=p.length;let d='';for(let i=0;i<n;i++){const p0=p[(i-1+n)%n],p1=p[i],p2=p[(i+1)%n],p3=p[(i+2)%n];if(!i)d+=`M${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=`C${c1.map(v=>v.toFixed(1))} ${c2.map(v=>v.toFixed(1))} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d+'Z'};
+const shapes=[
+// continent
+[[305,205],[350,165],[440,148],[470,118],[540,108],[610,110],[700,125],[755,172],[795,212],[792,240],[745,256],[708,270],[750,290],[792,308],[775,390],[740,440],[680,445],[600,428],[548,418],[500,440],[440,470],[370,483],[320,465],[302,430],[320,390],[350,345],[368,310],[355,280],[305,232]],
+// Ombre
+[[40,145],[100,122],[135,125],[175,160],[212,162],[210,195],[185,220],[150,225],[100,225],[70,245],[44,275],[32,215]],
+// Ondine
+[[755,98],[870,98],[925,120],[975,160],[975,230],[962,290],[955,340],[915,347],[872,340],[850,318],[850,280],[870,245],[870,195],[840,160],[790,130],[755,108]],
+// ile sud
+[[298,545],[375,542],[480,530],[560,505],[610,498],[680,515],[755,540],[790,610],[792,670],[760,740],[715,782],[640,785],[560,785],[525,800],[485,830],[458,842],[445,800],[430,740],[400,700],[355,670],[318,630],[295,590]],
+// ilots
+[[170,480],[230,458],[250,485],[230,510],[185,517],[170,500]],
+[[828,522],[860,478],[878,490],[895,530],[890,550],[860,548]],[[893,485],[908,482],[905,497]],
+[[112,800],[150,745],[185,760],[220,790],[210,815],[160,817]]];
+const land=shapes.map(p=>sm(rough(rough(p)))).join('');
+
+const mt=(x,y,w,h,c1,c2,snow)=>`<path d="M${x-w/2},${y}L${x},${y-h}L${x+w/2},${y}Z" fill="${c1}"/><path d="M${x},${y-h}L${x+w/2},${y}L${x+w*.08},${y}Z" fill="${c2}"/>`+(snow?`<path d="M${x-w*.17},${y-h*.66}L${x},${y-h}L${x+w*.17},${y-h*.66}L${x+w*.04},${y-h*.6}L${x-w*.06},${y-h*.7}Z" fill="#fbfdff"/>`:'');
+const pts=(cx,cy,rx,ry,n)=>{const o=[];for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r());o.push([cx+Math.cos(a)*d*rx,cy+Math.sin(a)*d*ry])}return o.sort((a,b)=>a[1]-b[1])};
+const range=(cx,cy,rx,ry,n,w,h,c1,c2,snow)=>pts(cx,cy,rx,ry,n).map(([x,y])=>{const k=.7+r()*.5;return mt(x,y,w*k,h*k,c1,c2,snow)}).join('');
+const trees=(cx,cy,rx,ry,n,c1,c2,pine)=>pts(cx,cy,rx,ry,n).map(([x,y])=>pine?`<path d="M${x-4},${y}L${x},${y-11}L${x+4},${y}Z" fill="${c1}"/><path d="M${x},${y-11}L${x+4},${y}L${x+1},${y}Z" fill="${c2}"/>`:`<circle cx="${x+1.2}" cy="${y+1.6}" r="5" fill="#0003"/><circle cx="${x}" cy="${y}" r="5" fill="${c1}"/><circle cx="${x-1.4}" cy="${y-1.4}" r="2.4" fill="${c2}"/>`).join('');
+const town=(x,y,roof)=>[[-10,0],[2,-5],[10,3],[-2,7]].map(([dx,dy])=>{const a=x+dx,b=y+dy;return`<rect x="${a-4}" y="${b-4}" width="8" height="7" fill="#f2e6cf" stroke="#3b2f22" stroke-width=".7"/><path d="M${a-6},${b-3}L${a},${b-9}L${a+6},${b-3}Z" fill="${roof}" stroke="#3b2f22" stroke-width=".7"/>`}).join('');
+const castle=(x,y,wall,roof,sc=1)=>`<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="2" cy="16" rx="34" ry="7" fill="#0003"/><rect x="-26" y="-6" width="52" height="22" fill="${wall}" stroke="#2a2a33" stroke-width="1"/>`+[-26,-9,9,26].map((t,i)=>`<rect x="${t-6}" y="${i%3?-26:-18}" width="12" height="${i%3?42:34}" fill="${wall}" stroke="#2a2a33" stroke-width="1"/><path d="M${t-8},${i%3?-26:-18}L${t},${i%3?-42:-32}L${t+8},${i%3?-26:-18}Z" fill="${roof}" stroke="#2a2a33" stroke-width="1"/>`).join('')+`<rect x="-5" y="4" width="10" height="12" rx="5" fill="#3a2b20"/></g>`;
+const lbl=(t,x,y,sz,c='r')=>`<text class="${c}" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${t}</text>`;
+const port=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="8" fill="#fffbea" stroke="#1c1a17" stroke-width="1.4"/><path d="M0,-4.5v9M-3.5,2q3.5,4.5 7,0M-2.5,-2.5h5" fill="none" stroke="#1c1a17" stroke-width="1.4"/></g>`;
+
+let g='';
+g+=`<defs><radialGradient id="sea" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#3f86c8"/><stop offset="1" stop-color="#1d4f8c"/></radialGradient>
+<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+<path id="land" d="${land}"/><clipPath id="lc"><use href="#land"/></clipPath></defs>`;
+g+=`<rect width="1000" height="860" fill="url(#sea)"/>`;
+for(let i=0;i<70;i++){const x=r()*1000,y=r()*860;g+=`<path d="M${x},${y}q5,-3 10,0t10,0" fill="none" stroke="#ffffff22" stroke-width="1.4"/>`}
+// routes maritimes
+g+=`<g fill="none" stroke="#fffbea" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round"><path d="M316,470C280,505 262,560 298,610"/><path d="M757,422C768,455 760,490 714,515"/><path d="M757,422C790,390 815,360 848,345"/></g>`;
+g+=`<use href="#land" fill="none" stroke="#6fb3dc" stroke-width="16" stroke-linejoin="round" opacity=".55"/>`;
+g+=`<use href="#land" fill="none" stroke="#e8d9a8" stroke-width="6" stroke-linejoin="round"/>`;
+g+=`<use href="#land" fill="#79ad55"/>`;
+g+=`<g clip-path="url(#lc)"><g filter="url(#blur)">`;
+[['#2f6b3a',480,185,110,55],['#55704c',690,195,70,70],['#cfd5dc',770,205,24,30],['#b5cc72',590,310,95,80],['#56679a',400,405,105,65],['#5a4277',120,185,100,70],['#e6eef5',900,220,90,130],['#e2c27a',440,585,175,55],['#e2c27a',330,600,40,40],['#76707e',690,640,105,140],['#6b3b2c',480,690,105,48],['#8a8070',485,770,65,40]].forEach(b=>g+=`<ellipse cx="${b[1]}" cy="${b[2]}" rx="${b[3]}" ry="${b[4]}" fill="${b[0]}"/>`);
+g+=`</g>`;
+// racines
+['M495,150C470,190 430,200 380,215','M500,150C510,200 540,240 580,250','M505,148C560,170 620,190 660,200','M495,152C450,230 420,300 400,350','M490,150C420,170 360,200 330,250'].forEach(d=>g+=`<path d="${d}" fill="none" stroke="#6b4f2a" stroke-width="4" stroke-linecap="round" opacity=".5"/>`);
+g+=`<path d="M520,170C540,230 520,300 560,360S600,420 600,428" fill="none" stroke="#4f9ad6" stroke-width="4" stroke-linecap="round"/>`;
+pts(690,195,60,60,12).forEach(([x,y])=>g+=`<ellipse cx="${x}" cy="${y}" rx="${6+r()*8}" ry="${3+r()*4}" fill="#4c7f76" stroke="#2f5348" stroke-width="1"/>`);
+pts(440,585,150,40,22).forEach(([x,y])=>g+=`<path d="M${x-10},${y}q10,-7 20,0" fill="none" stroke="#b8924a" stroke-width="1.8"/>`);
+pts(720,700,60,60,8).forEach(([x,y])=>g+=`<rect x="${x-10}" y="${y-5}" width="20" height="10" fill="#8c8576" stroke="#5c5648" stroke-width="1" transform="rotate(-12 ${x} ${y})"/>`);
+g+=`<path d="M470,662C450,690 440,710 420,725M478,662C500,690 520,705 545,712" fill="none" stroke="#ff8a1e" stroke-width="3.5" stroke-linecap="round"/>`;
+g+=trees(480,200,100,40,60,'#25572f','#3f7f43');
+g+=trees(690,200,65,65,40,'#2c4a33','#40654a');
+g+=trees(335,270,35,60,14,'#3d7a3a','#5d9a4c');
+g+=trees(680,380,60,40,14,'#3d7a3a','#5d9a4c');
+g+=trees(405,410,95,55,24,'#3f4f7e','#9fb0d8');
+g+=trees(905,230,70,110,40,'#2f5b46','#e8f0f5',1);
+g+=trees(205,485,30,20,6,'#3d7a3a','#5d9a4c')+trees(170,790,40,22,8,'#3d7a3a','#5d9a4c')+trees(862,520,22,20,5,'#3d7a3a','#5d9a4c');
+g+=range(120,180,75,45,12,40,44,'#6a5390','#3e2c5a');
+g+=range(905,200,55,100,10,38,42,'#c8d6e3','#8ea4ba',1);
+g+=range(772,215,14,18,4,24,28,'#d9dde2','#9aa3ad');
+g+=range(470,690,100,38,14,38,40,'#5a3a30','#33201a');
+g+=range(485,770,60,35,13,38,42,'#9a8f7c','#625946',1);
+g+=`</g>`;
+// volcan principal
+g+=`<path d="M430,700L478,632Q490,624 502,632L552,700Z" fill="#4a2a22"/><path d="M490,628Q502,632 502,632L552,700L496,700Z" fill="#2e1913"/><ellipse cx="490" cy="631" rx="13" ry="4.5" fill="#ff7a12"/><path d="M482,628q-5,-22 8,-36q-3,18 10,34" fill="#9a8f86" opacity=".7"/>`;
+// arbre mana, couronne au-dessus de la mer
+g+=`<ellipse cx="497" cy="152" rx="40" ry="8" fill="#0004"/><path d="M482,152L488,90L506,90L514,152Z" fill="#5b3d22"/><path d="M499,90L514,152L504,152Z" fill="#3e2915"/>`;
+g+=`<ellipse cx="495" cy="90" rx="190" ry="32" fill="#0003"/>`;
+[[495,52,58],[420,62,46],[570,60,46],[355,70,34],[640,66,36],[460,30,38],[535,28,38],[495,85,40],[400,90,28],[595,90,30]].forEach(([x,y,R])=>g+=`<circle cx="${x}" cy="${y}" r="${R}" fill="#3f8a3c"/><circle cx="${x-R*.3}" cy="${y-R*.3}" r="${R*.5}" fill="#68b04f"/>`);
+// pierre demi-lune
+g+=`<ellipse cx="402" cy="422" rx="22" ry="5" fill="#0004"/><path d="M400,382A20,20 0 0,0 400,422A26,26 0 0,1 400,382Z" fill="#e8ebf2" stroke="#5a6070" stroke-width="1.4"/><circle cx="407" cy="402" r="5" fill="#3f6fd0" stroke="#1e2f60"/>`;
+g+=castle(590,300,'#e9e4d8','#2f5fb0',.9);
+g+=castle(650,615,'#6c6672','#8c2a22',.9);
+g+=castle(768,190,'#eef0f2','#4aa5a0',.45);
+g+=`<path d="M735,160q12,-8 24,0t24,0M738,282q12,-8 24,0t24,0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`;
+g+=`<path d="M108,175a12,15 0 0,1 24,0v12h-24Z" fill="#1d1330" stroke="#b79be0" stroke-width="2"/>`;
+g+=town(445,225,'#6a8a3a')+town(915,310,'#3c6fa0')+town(465,822,'#b0522c')+town(320,602,'#c08a3a')+town(442,410,'#4f5f9a')+`<g transform="translate(733 407) scale(.7)">${town(0,0,'#2f7f8a')}</g>`;
+g+=`<path d="M470,812C480,790 490,760 488,735M480,820C540,800 600,760 650,735" fill="none" stroke="#5b3d22" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+g+=port(316,468)+port(299,612)+port(757,422)+port(714,516)+port(850,342);
+g+=`<g transform="translate(70 640)"><circle r="30" fill="#ffffff22" stroke="#fffbea" stroke-width="1.5"/><path d="M0,-26L6,0L0,26L-6,0Z" fill="#fffbea"/><path d="M0,-26L6,0L0,0Z" fill="#c43d2b"/><text x="0" y="-34" font-size="14" text-anchor="middle" class="r">N</text></g>`;
+g+=lbl('Arbre Mana',495,20,22)+lbl('Dryade',420,190,17)+lbl('Village caché',445,245,12,'s')
++lbl('Sylphide',690,135,17)+lbl('Falaises du vent',752,240,12,'s')
++lbl('Lumina',590,355,20)+lbl('Village de la Lune',448,433,12,'s')+lbl('Plateau de la Lune',410,462,15)+lbl('Port de la Lune',262,472,12,'s')
++lbl('Île d\'Ombre',120,255,17)+lbl('Sanctuaire',120,200,12,'s')
++lbl('Île d\'Ondine',905,85,17)+lbl('Village d\'Ondine',905,330,12,'s')+lbl('Port d\'Ondine',852,365,12,'s')+lbl('Port sud-est',770,445,12,'s')
++lbl('Désert',470,575,18)+lbl('Village du sable',330,630,12,'s')
++lbl('Empire',705,690,19)+lbl('Port impérial',700,540,12,'s')
++lbl('Volcan',420,665,16)+lbl('Monts de Gnome',540,770,14)+lbl('Village du héros',465,857,12,'s');
+document.getElementById('map').innerHTML=g;
+}
+</script>
