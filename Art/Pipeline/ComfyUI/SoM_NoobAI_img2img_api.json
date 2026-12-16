@@ -1,0 +1,133 @@
+{
+ "prompt": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "NoobAI-XL-Vpred-v1.0.safetensors"
+   }
+  },
+  "2": {
+   "class_type": "ModelSamplingDiscrete",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "sampling": "v_prediction",
+    "zsnr": true
+   }
+  },
+  "3": {
+   "class_type": "RescaleCFG",
+   "inputs": {
+    "model": [
+     "2",
+     0
+    ],
+    "multiplier": 0.7
+   }
+  },
+  "4": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "input.png"
+   }
+  },
+  "5": {
+   "class_type": "ImageScale",
+   "inputs": {
+    "image": [
+     "4",
+     0
+    ],
+    "upscale_method": "lanczos",
+    "width": 1216,
+    "height": 1048,
+    "crop": "disabled"
+   }
+  },
+  "6": {
+   "class_type": "VAEEncode",
+   "inputs": {
+    "pixels": [
+     "5",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "7": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "clip": [
+     "1",
+     1
+    ],
+    "text": "masterpiece, best quality, very aesthetic, no humans, scenery, fantasy world map, map, from above, painterly, detailed, ocean, waves, islands, coastline, cliffs, beach, forest, giant tree, castle, village, mountains, snow, volcano, lava, desert, swamp"
+   }
+  },
+  "8": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "clip": [
+     "1",
+     1
+    ],
+    "text": "text, letters, english text, watermark, signature, ship, boat, worst quality, low quality, lowres, blurry, jpeg artifacts, flat colors, vector art"
+   }
+  },
+  "9": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "3",
+     0
+    ],
+    "positive": [
+     "7",
+     0
+    ],
+    "negative": [
+     "8",
+     0
+    ],
+    "latent_image": [
+     "6",
+     0
+    ],
+    "seed": 1234,
+    "steps": 28,
+    "cfg": 5.0,
+    "sampler_name": "euler",
+    "scheduler": "normal",
+    "denoise": 0.5
+   }
+  },
+  "10": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "9",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "11": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "10",
+     0
+    ],
+    "filename_prefix": "img/noob_img2img"
+   }
+  }
+ }
+}
