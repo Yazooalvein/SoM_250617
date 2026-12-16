@@ -48,3 +48,9 @@ Branch(bIsActivated)
 - FountainID hardcode None dans UI_FountainMenu.Se reposer -> passer via variable widget C2
 - Se reposer : PurgeCorruption non branche -> corriger avant ENEMY-Base
 - Se reposer : respawn ennemis stub -> MAP-C1Level
+
+## Mise a jour 16/12/2026 -- MAP-C1Level
+
+- FountainID : Instance Editable (renseigner sur chaque fontaine posee : Fountain_C1_Depart, Fountain_C1_Boss1)
+- OnPlayerInteract : 1re activation -> allume la lumiere + GameMode.**ActivateFountain**(FountainID) (save sans soin ni reapparition) ; ensuite -> CreateWidget UI_FountainMenu avec FountainID (Expose on Spawn)
+- Dette resolue : FountainID hardcode None dans UI_FountainMenu

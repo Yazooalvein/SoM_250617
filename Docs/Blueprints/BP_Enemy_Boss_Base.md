@@ -61,3 +61,8 @@
 - ReceiveBeginPlay (branche non vaincu) : s'abonne a BP_SoM_GameMode.OnGameLoaded -> HandleGameLoaded
 - HandleGameLoaded : IsBossDefeated(BossID) -> DestroyActor (la save de Reprendre est appliquee apres le BeginPlay du boss)
 - Gotcha : une ecriture DSL globale avait supprime la boite de commentaire de KillMeNow, remise
+
+## Mise a jour 16/12/2026 -- MAP-C1Level
+
+- DeathMontage remonte dans BP_Enemy_Base (Boss1 garde AM_Boss1_Death) ; KillMeNow = bIsDead, StopPattern, EndEncounter, MarkBossDefeated, puis parent (qui joue le montage de mort)
+- MarkBossDefeated declenche WorldState.OnBossDefeated -> Fountain_C1_Boss1 apparait

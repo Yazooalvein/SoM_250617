@@ -158,8 +158,8 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Degats hero** : BP_Weapon_Base.TryDealDamage = Attaque x WeaponCoeff (DT_Weapons) x crit (ChanceCritique + ChanceCrit arme, plafond 75 %, x(1+DamageCrit/100)) x bonus coup parfait ; une touche par cible et par coup (TouchedActors)
 - **Essence** : BP_EssenceDrop = drop passif au sol, MORT HERO ; BP_EssenceOrb = drop actif qui vole, MORT ENNEMI -- ne pas confondre
 - **Interfaces** : BPI_Lockable (ciblage), BPI_Saveable (save, SaveSystem.md), BPI_Interactable (PC.OnInteract, jamais de cast sur type concret)
-- **Save / chargement** : GameMode = HasSave / LoadGame / DeleteSave / ApplyLoadedSave (seul chemin, lancement + mort, LoadData REMPLACE l'etat) + dispatcher OnGameLoaded ; ecriture = OnFountainRest ; page d'accueil L_MainMenu (BP_SoM_GameMode_Menu, UI_MainMenu, UI_ConfirmDialog) ; BP_SoM_GameInstance.LaunchIntent traverse OpenLevel -- SaveSystem.md
-- **Fontaine** : BP_FountainComponent + UI_FountainMenu (1re interaction = activation/save sans menu, ensuite mini-menu) ; GameMode.OnFountainRest soigne et purge AVANT d'ecrire la save
+- **Save / chargement** : GameMode = HasSave / LoadGame / DeleteSave / ApplyLoadedSave (seul chemin, lancement + mort, LoadData REMPLACE l'etat) + dispatcher OnGameLoaded ; ecriture = ActivateFountain (1re activation) / OnFountainRest (repos) ; dispatcher OnWorldReset (repos, mort, Reprendre) ; page d'accueil L_MainMenu (BP_SoM_GameMode_Menu, UI_MainMenu, UI_ConfirmDialog) ; BP_SoM_GameInstance.LaunchIntent traverse OpenLevel -- SaveSystem.md
+- **Fontaine** (feu Dark Souls) : BP_FountainComponent + UI_FountainMenu ; 1re interaction = ActivateFountain (save sans soin ni reapparition), ensuite mini-menu ; Se reposer = OnFountainRest (soin + purge + OnWorldReset AVANT la save) ; FountainID par instance, passe au menu ; fontaine contextuelle = BP_Fountain_Actor.RequiredBossID (cachee tant que le boss n'est pas vaincu, WorldState.OnBossDefeated)
 - **Mort/respawn** : HC.OnPlayerDeath -> PC.OnHeroDied (drop Essence, fade, restauration stats, GameMode.ApplyLoadedSave)
 - **Corruption** : phase 1 plafond 50 / phase 2 plafond 100 -- Combat_StatusEffects.md
 - **Hero 3D** : Mesh = SKM_Manny_Simple INVISIBLE (porte ABP_Manny_Platforming, pas ABP_Unarmed) ; visuel = composant HeroVisual (SK_Hero, retarget RTG_Manny_To_Hero) ; armes attachees a HeroVisual/HandGrip_R ; Rotation Rate Z = -1
@@ -171,8 +171,9 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Armes** : ligne DT_Weapons + BP enfant de BP_Weapon_Base (RowName) ; visuel = WeaponMesh (SkeletalMesh) ou WeaponStaticMesh (StaticMesh, ex. BP_Weapon_Axe) -- DT_Weapons.Mesh n'est pas lu ; ramassage = BP_WeaponPickup (BPI_Interactable, AddWeapon, deblocage radial, UI_TutorialMessage)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
 - **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base)
-- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_EnemyBase) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController)
+- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_<Mob>) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController) ; nouveau mob = parametrage de BP_Enemy_Base (AttackMontage / HitMontage / DeathMontage, coup au contact AN_EnemyContactHit -> DoContactHit) ; poses via BP_EnemySpawnPoint (recree sur OnWorldReset) ; mob C1 = BP_Enemy_Lapyn
 - **Boss** : BP_Enemy_Boss_Base (rencontre, phases, reset a la mort du heros, UI_BossBar) + BP_BossPatternComponent (Patterns sur le CDO de l'enfant) + BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents ; boss vaincus dans BP_WorldStateComponent (HC, BPI_Saveable) ; combat tutoriel = SetStatBounds(HealthCurrent, 1, Max) + soin BP_NPC_Pretresse ; carte de test /Game/Maps/Test/L_Boss1Test
+- **Carte C1** : /Game/Maps/L_C1_Zone01 (blocs, ouverte par le menu via GameInstance.GameplayMap) : depart + Fountain_C1_Depart -> 3 Spawn_Lapyn + hache -> arene Boss1 + Pretresse + Fountain_C1_Boss1 (post-boss)
 - **Pipeline art** : conventions et import scripte dans ART_Pipeline.md ; suivi ART_Pipeline_Session.md ; materiau maitre /Game/Art/Materials/M_Master_PBR + MI_<Asset> ; pilote Lapyn dans /Game/Art/Mobs/Lapyn/
 - **UE5.9** : migre le 15/12/2026 (sauvegarde 5.7 : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15) ; asset sauve en 5.9 = illisible en 5.7
 
@@ -197,16 +198,23 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] UI-RadialRefacto (points 1-10) VALIDE PIE (16/12/2026)
 - [x] SYS-FixSaveMagie VALIDE PIE (16/12/2026) -- save/load de la magie remis dans le bon sens, deites debloquees, niveaux, talents, raccourcis sauvegardes
 - [x] SYS-LoadGame VALIDE PIE (16/12/2026) -- page d'accueil (Nouvelle partie / Reprendre / Effacer), chargement au lancement, rechargement apres mort = etat sauve, arme equipee restituee
+- [x] MAP-C1Level VALIDE PIE (16/12/2026) -- L_C1_Zone01, Lapyn jouable, reapparition des ennemis (BP_EnemySpawnPoint), activation = save / repos = soin + reapparition, fontaine post-boss
+- [x] **CYCLE 1 COMPLET (16/12/2026)** -- jouable de bout en bout
 
 ## Jalon en cours
 
-Aucun -- prochain : **MAP-C1Level**
+Aucun -- C1 COMPLET. Prochaine session : **planification C2** (som-jalon-design ou session design)
 
-## Prochains jalons C1 (dans l'ordre recommande)
+## Prochaine session -- planification C2
 
-1. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
+1. Choisir l'ordre des jalons C2 (Roadmap_Gameplay.md, section CYCLE 2) ; candidats en tete :
+   - **ANIM-Pass1** : roulade en lock-on (direction d'input), rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col du heros, ANIM-DeathMontage
+   - **ENEMY-Types** : 2-3 mobs (pipeline art comme Lapyn + parametrage BP_Enemy_Base), resistances elementaires
+   - **SYS-StatusEffects** ou **MAGIC-TreeModule** (systemes deja designes)
+2. Decider si la vraie zone (MAP-Zone1) passe avant ou apres les nouveaux ennemis
+3. Purger les dettes C1 de reglage a l'oeil (section ci-dessous) au fil des jalons
 
-Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
+Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle par point d'apparition
 
 ## Dettes techniques
 
@@ -215,14 +223,11 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Hache1H a affiner a l'oeil** : boite de frappe et position sur le socket HandGrip_R (BP_Weapon_Axe)
 - **Timings a affiner a l'oeil** : fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique
 
-### C1 -- avant ou pendant MAP-C1Level
-- **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick
+### C1 -- reglages restants (a l'oeil, au fil des jalons C2)
+- **Lapyn** : pas de son ni de VFX, equilibrage (degats, portee, vitesse)
+- **L_C1_Zone01** : geometrie placeholder (rectangles) -> vraie zone MAP-Zone1 (C2)
 - **Boss1 polish** : equilibrage Fauche (heros immobile : 100 PV en ~15 s)
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
-- **Boss vaincu sans save** : reapparait au rechargement -> save auto post-boss (MAP-C1Level)
-- **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
-- **Chargement : heros place exactement a la transform de la fontaine** (pas de decalage) -> verifier dans MAP-C1Level
-- **GameInstance.GameplayMap = L_Boss1Test** -> pointer sur le niveau C1 (MAP-C1Level)
 
 ### Nettoyage opportuniste (quand on touche le BP)
 - **CanAttack dans ComboManager** : jamais mis a false -> clarifier ou supprimer
@@ -237,12 +242,10 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Calibrage couts purge Corruption** -> SESSION-Economie
 - **ANIM-DeathMontage** -> ANIM-Pass1 (C2)
 - **Mob porteur Essence** -> C2
-- **CollectFountainTransform prend index 0** -- filtrage par FountainID -> C2
 - **CollectSaveData recree la save a chaque fontaine** : ActivatedFountains ne garde que la derniere -> C2
 - **MAGIC-TreeModule** -> reporte C2
 - **Calibrage EssenceDrop par niveau ennemi** (DT_Prog_*) -> SESSION-Economie
 - **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item C2
-- **UI_FountainMenu FountainID hardcode None** -> passer via variable widget C2
 - **UI_FountainMenu Menu Inventaire stub vide** -> jalon dedie C2
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority C2
 - **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + talents C2
@@ -262,6 +265,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - Combo : InitComboTree ne garde que les lignes dont WeaponID = arme courante -> une nouvelle arme a besoin de sa table DT_Combo_* (ou de lignes a son ID)
 - Composant herite regle pour un enfant : get_object_for_blueprint(data, enfant), jamais get_object (ecrit le template du parent -> tous les enfants changent)
 - DSL : Write efface les boites de commentaire des entrees non reecrites du graphe -> modification ciblee = Read + Edit (scope graphe)
+- Expose on Spawn : un SpawnActor avec une classe de base passe la valeur de la BASE pour chaque variable exposee (ecrase l'enfant) -> n'exposer que ce que le spawner fournit
 - Save : LoadData REMPLACE l'etat (SET / Clear), jamais d'ajout ; un acteur du niveau qui lit la save a son BeginPlay s'abonne aussi a GameMode.OnGameLoaded
 - DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
@@ -284,4 +288,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 16/12/2026 (SYS-LoadGame VALIDE PIE ; prochain : MAP-C1Level)*
+*Derniere mise a jour : 16/12/2026 (MAP-C1Level VALIDE PIE -- C1 COMPLET ; prochain : planification C2)*

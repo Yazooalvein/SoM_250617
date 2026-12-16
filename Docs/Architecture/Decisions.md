@@ -67,7 +67,8 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 |---|---|
 | Changer l'arme equipee | ComboManager.EquipWeapon(WeaponID, WeaponLevel) |
 | Modifier une stat | AttributeSet.SetStatValue(StatName, Value) |
-| Declencher une save | GameMode.OnFountainRest(FountainID) |
+| Declencher une save | GameMode.ActivateFountain(FountainID) (1re activation) / OnFountainRest(FountainID) (repos) |
+| Remettre le monde a zero (ennemis normaux) | GameMode.OnWorldReset (dispatcher, envoye par OnFountainRest et ApplyLoadedSave) |
 | Lire / appliquer / effacer la save | GameMode.LoadGame / ApplyLoadedSave / DeleteSave (HasSave pour tester) |
 | Lancer un sort | MagicComponent.CastSpell(SpellID) |
 | Ajouter une arme connue | InventoryComponent.AddWeapon(WeaponID) |
@@ -84,6 +85,34 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 **Ne pas faire** : Sauvegarder une Map complexe qui est une vue calculee depuis une DataTable.
 
 ---
+
+## MONDE / ENNEMIS -- carte C1 (16/12/2026, MAP-C1Level)
+
+### [16/12/2026] Fontaine = feu Dark Souls
+- Premiere activation : point de reprise + save (ActivateFountain), sans soin ni reapparition
+- Se reposer (menu) : soin, purge, reapparition des ennemis normaux, save (OnFountainRest)
+- Mort et Reprendre rechargent la save et remettent aussi les ennemis a zero (ApplyLoadedSave -> OnWorldReset)
+
+### [16/12/2026] Ennemis normaux poses via BP_EnemySpawnPoint
+- Le point possede l'ennemi (EnemyClass, EnemyLevel) et le recree sur GameMode.OnWorldReset ; aucun etat d'ennemi normal dans la save
+- Boss hors de ce systeme : etat dans WorldState.DefeatedBossIDs
+- BP_Enemy_Base : AutoPossessAI = Placed in World or Spawned ; EnemyLevel Expose on Spawn
+
+### [16/12/2026] Nouveau mob = parametrage de BP_Enemy_Base
+- AttackMontage / HitMontage / DeathMontage + AN_EnemyContactHit (DoContactHit, cone 120 deg) ; table DT_Prog_<Mob> ; pas de logique dupliquee
+- Sans AttackMontage : chemin historique a l'epee (Knight)
+
+### [16/12/2026] Fontaine contextuelle par RequiredBossID
+- Une fontaine posee peut dependre d'un boss (cachee tant qu'il n'est pas vaincu) ; WorldState.OnBossDefeated la reveille
+- Sert de save post-boss (plus de save automatique a la mort du boss)
+
+### [16/12/2026] GOTCHA -- Expose on Spawn avec une classe de base
+- SpawnActor dont la classe est une variable de type BP_Enemy_Base passe la valeur de la BASE pour chaque variable Expose on Spawn -> ecrase les valeurs de l'enfant (AttackRadius 200 au lieu de 150). N'exposer que ce que le spawner fournit
+
+### [16/12/2026] GOTCHA -- outils MCP
+- DSL Edit qui ajoute une entree au graphe repasse par une reconstruction complete (avertissement "full-rebuild path") -> verifier les boites de commentaire du graphe apres coup
+- Python : pas de spawn d'acteur dans le monde PIE depuis l'editeur ; poser l'acteur dans le niveau editeur puis lancer la PIE
+- Python : les variables de composant non Instance Editable refusent set_editor_property sur une instance placee
 
 ## SAVE -- chargement au lancement (16/12/2026, SYS-LoadGame)
 

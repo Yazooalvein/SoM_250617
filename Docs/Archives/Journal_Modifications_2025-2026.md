@@ -2,6 +2,29 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 16/12/2026 -- COMBAT-Hache1H -- VALIDE PIE
+
+#### Hache a une main -- PIE (Claude Code)
+- Art : SM_Hache1H + T_Hache1H_BC/N/ORM + MI_Hache1H importes dans /Game/Art/Weapons/Hache1H (commit 'content: art Hache1H')
+- BP_Weapon_Base : composant WeaponStaticMesh (vide, sans collision) pour les armes en StaticMesh (option A du design, Hache1H_Design.md)
+- BP_Weapon_Axe (copie de Sword, RowName Axe_01) : SM_Hache1H, boite de frappe sur le fer (Z -75) ; PIE : hache en main dans l'axe de l'epee, boite a ~46 cm de la main
+- DT_Weapons.Axe_01 rempli : Type Sword (posture epee en C1), Level 1, coeff 1.3, vitesse 1.0, Damage 7, crit 60 / 0.15, combo DT_Combo_Axe, Idle_Sword_1H
+- DT_Combo_Axe : copie de DT_Combo_Sword (WeaponID Axe_01, memes montages et enchainements) -- base du combo propre a la hache en C2
+- HC : bRadialUnlocked renomme (espace final retire, PC et BP_Debug_UnlockDeity suivent) ; DiscoveredWeapons par defaut = Sword_01, 2HSword_01
+- BP_WeaponPickup generique (BPI_Interactable) + UI_TutorialMessage (bandeau 5 s) ; pose dans L_Boss1Test devant le depart
+- PIE : IA_Interact simule -> pickup detruit, Axe_01 ajoute, radial debloque et ouvert en categorie Armes (epee, epee 2M, hache), message affiche
+- Bug resolu (retour Nico) : hache sans attaque ni posture -- cause : InitComboTree ne garde que les etapes dont WeaponID = arme courante (DT_Combo_Sword = Sword_01) et ABP_Manny_Platforming.WeaponType ne gere pas Axe ; fix : DT_Combo_Axe + Type Sword ; PIE : attaque legere -> AM_Light_Sword_1, etape Light1
+- Bug resolu (retour Nico, existait avant) : radial toujours en surbrillance sur la 1re arme -- cause : UI_Radial_Main.Construct refaisait SetSelected(index == 0) apres PopulateWeaponSlots ; fix : SetSelected(index == SelectedIndex) ; PIE : hache equipee -> seul le slot Axe_01 en surbrillance
+- Piege : DataTable export/fill JSON perd les TMap a cle enum (NextSteps vides) -> utiliser DataTableToolset.SetRows (valeur = nom d'etape direct)
+- Bug resolu : boite de frappe de la hache du mauvais cote -- cause : WeaponMesh herite (pitch 180, Z -30) sert de reference ; fix : mesure en PIE puis boite a Z -75
+
+#### Dettes restantes
+- Hache : boite de frappe et position sur le socket HandGrip_R a affiner a l'oeil
+- Saves existantes : LoadData ajoute les armes deja sauvegardees (une vieille save peut contenir Axe_01) -> effacer la save de test si le pickup n'apparait pas
+
+#### Etat final
+Hache ramassable et utilisable (posture + combo epee), radial debloque au ramassage avec tutoriel, surbrillance du radial corrigee ; valide en jeu par Nico.
+
 ### 16/12/2026 -- Motion Warping + rotations boss/heros -- VALIDE PIE
 
 #### Rotations -- PIE

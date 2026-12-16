@@ -47,7 +47,7 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 | BeginPlay | Bind OnPlayerDeath ; DMIs ; **EnemyStats.InitStats(EnemyLevel)** ; barre de vie a 100 % cachee ; EquipWeapon ; bind OnLockOnActivated/Deactivated du lock-on du hero |
 | ReceiveDamage | Si vivant : HealthCurrent -= max(1, Degats - Defense x 0.5) via SetStatValue ; barre de vie ; PV <= 0 -> KillMeNow, sinon barre visible + timer + knockback 400 |
 | KillMeNow | bIsDead ; OnLockableTargetDied ; camera shake ; spawn BP_EssenceOrb avec EssenceDropValue = stat EssenceDrop ; detruit l'arme si IsValid(SpawnedWeapon) (16/12 : le boss n'a pas d'arme) ; SetLifeSpan 0.1 ; branche drop objet (0.5) vide |
-| Tick | DrawDebugSphere(AttackRadius) + DrawDebugString "Nv X  PV a/b" (DEBUG, a retirer avant MAP-C1Level) |
+| Tick | Supprime (16/12/2026, debug retire) |
 | PerformAttack | Rotation vers la cible, montage AM_Enemy_Light_Sword_1, son |
 | EquipWeapon / Enable- / DisableWeaponCollision | Spawn + attache de l'arme si IsValidClass(WeaponClass) ; collision QueryOnly / NoCollision |
 | OnSelfLocked / OnSelfUnlocked / UpdateHealthBarVisibility / OnHealthBarFadeTimerExpired | Barre de vie selon le lock |
@@ -76,7 +76,6 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 
 ## Dettes actives
 
-- DrawDebugString + DrawDebugSphere dans le Tick -> avant MAP-C1Level
 - Drop objet : branche RandomFloat > 0.5 vide, chance hardcodee -> DT_Item C2
 - TriggerHitFlash + HitFlashDMIs : code mort -> nettoyage C2
 - EnemyLevel regle a la main par instance -> SYS-ZoneLevel
@@ -105,3 +104,14 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 - Modifier un composant herite pour un enfant : get_object_for_blueprint(data, enfant) (surcharge propre). get_object() renvoie le template de BP_Enemy_Base : le 16/12, Knight et tous les ennemis avaient pris SK_Boss1 / ABP_Boss1 / DT_Prog_Boss1 (corrige, valeurs d'origine remises : SKM_Manny_Simple, ABP_Unarmed, Z -90, DT_Prog_EnemyBase).
 
 - 16/12/2026 : override materiau M_Mannequin du composant SkeletalMesh supprime (masquait les materiaux des modeles enfants, ex. Boss1) -- ne pas remettre d'override au niveau de la base
+
+## Mise a jour 16/12/2026 -- MAP-C1Level (Lapyn)
+
+- Variables : AttackMontage, HitMontage, DeathMontage (cat. Animation, vides par defaut ; DeathMontage remonte de BP_Enemy_Boss_Base), ContactHitRange 150 / ContactDamageMul 1.0 (cat. Combat)
+- PerformAttack : AttackMontage valide -> montage puis bIsAttacking = false ; sinon montage d'epee historique (Knight)
+- DoContactHit (nouvelle fonction) : heros a moins de ContactHitRange et devant (dot >= 0.5) -> BPI_TakeDamage.ReceiveDamage(Attaque x ContactDamageMul) ; appelee par AN_EnemyContactHit
+- ReceiveDamage : HitMontage joue si l'ennemi survit (avant le recul)
+- KillMeNow : DeathMontage valide -> DetachFromControllerPendingDestroy, capsule ignore Pawn, montage + 0.3 s, puis orbe et destruction
+- EnemyLevel : Expose on Spawn (BP_EnemySpawnPoint) ; AttackRadius n'est PLUS Expose on Spawn (la valeur de la base ecrasait celle de l'enfant)
+- CDO : AutoPossessAI = Placed in World or Spawned
+- Gotcha : un SpawnActor avec la classe BP_Enemy_Base passe les valeurs de la BASE pour toute variable Expose on Spawn -> n'exposer que ce que le spawner fournit vraiment

@@ -63,3 +63,8 @@ Aucune variable Blueprint declaree.
 - Pas de variable FountainID dans le widget -- OnFountainRest recu avec None (dette confirmee)
 - SetInputModeGameOnly sur les deux boutons assure le retour propre au gameplay
 - IMC_Menu priority=1 a l'ouverture, IMC_Gameplay priority=0 a la fermeture -- ordre correct
+
+## Mise a jour 16/12/2026 -- MAP-C1Level
+
+- Variable **FountainID** (Name, Instance Editable + Expose on Spawn) : renseignee par BP_FountainComponent a la creation
+- Btn_SeReposer : GameMode.OnFountainRest(FountainID) (soin, purge, reapparition des ennemis, save) -- plus de None code en dur

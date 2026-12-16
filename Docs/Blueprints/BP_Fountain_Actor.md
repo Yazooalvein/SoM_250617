@@ -64,3 +64,10 @@
 - PointLight colors : bleu = inactive/idle, orange = activee (repos possible)
 - Tick dead code a nettoyer (GetComponentByClass orphelin) -- faible priorite
 - La logique metier (bIsActivated, save, UI) est entierement dans BP_FountainComponent
+
+## Mise a jour 16/12/2026 -- MAP-C1Level (fontaine contextuelle)
+
+- Variable **RequiredBossID** (Name, Instance Editable, defaut None) : si renseignee, la fontaine reste cachee et sans collision tant que ce boss n'est pas vaincu
+- BeginPlay (si RequiredBossID != None) : bind GameMode.OnGameLoaded -> RefreshAvailability, bind WorldState.OnBossDefeated -> HandleBossDefeated, RefreshAvailability
+- RefreshAvailability : IsBossDefeated(RequiredBossID) -> SetActorHiddenInGame(non vaincu) + SetActorEnableCollision(vaincu)
+- Usage : Fountain_C1_Boss1 (RequiredBossID = Boss1_Mante) au centre de l'arene de L_C1_Zone01

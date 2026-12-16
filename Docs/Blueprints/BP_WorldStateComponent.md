@@ -28,3 +28,7 @@
 - Variable UnlockedFeatures (Array of Name), sauvegardee dans BP_SaveGame_SoM.UnlockedFeatures (SaveData/LoadData)
 - UnlockFeature(FeatureID) = seul point d'ecriture ; IsFeatureUnlocked(FeatureID) (pure)
 - Usage : "Radial" (debloque par BP_WeaponPickup de la hache et BP_Debug_UnlockDeity ; lu par PC.OpenRadial)
+
+## Mise a jour 16/12/2026 -- MAP-C1Level
+
+- Dispatcher **OnBossDefeated(BossID)** : envoye par MarkBossDefeated ; ecoute par BP_Fountain_Actor (fontaine contextuelle)

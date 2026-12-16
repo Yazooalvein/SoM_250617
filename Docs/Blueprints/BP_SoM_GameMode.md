@@ -47,11 +47,17 @@
 
 ## Dettes actives
 
-- `CollectFountainTransform` prend index 0 -> filtrage par FountainID a faire C2
 - `CollectSaveData` cree une save neuve a chaque fontaine : ActivatedFountains ne garde que la derniere -> C2
 - SET HP/ST/MP de ApplyFountainEffects = doublon avec la restauration de OnHeroDied -> nettoyage C2
 
 ## Notes techniques
 
 - PlayerControllerClass = BP_SoM_PlayerController (regle permanente)
-- OnFountainRest = UNIQUE point d'entree pour toute save -- ne jamais appeler SaveGameToSlot ailleurs
+- Ecriture de la save : ActivateFountain (premiere activation) ou OnFountainRest (repos) -- ne jamais appeler SaveGameToSlot ailleurs
+
+## Mise a jour 16/12/2026 -- MAP-C1Level
+
+- Dispatcher **OnWorldReset** : envoye par OnFountainRest (apres ApplyFountainEffects) et ApplyLoadedSave (avant OnGameLoaded) ; ecoute par BP_EnemySpawnPoint
+- **ActivateFountain(FountainID)** : CollectSaveData + CollectFountainTransform + WriteSave, SANS soin ni reapparition (premiere activation, BP_FountainComponent)
+- **OnFountainRest(FountainID)** : ApplyFountainEffects -> OnWorldReset -> CollectSaveData -> CollectFountainTransform -> WriteSave (repos via UI_FountainMenu)
+- **CollectFountainTransform** : premiere fontaine par defaut, puis celle dont le FountainComponent porte FountainID (dette index 0 resolue)

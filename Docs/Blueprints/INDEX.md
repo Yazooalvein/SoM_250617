@@ -18,7 +18,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 |---|---|---|---|---|
 | BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-16/12/2026 partiels) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) | PERIME -- regenerer depuis le graphe |
 | BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 16/12/2026 | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) | A JOUR |
-| BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 16/12/2026 | SYS-LoadGame (HasSave, LoadGame, DeleteSave, ApplyLoadedSave, OnGameLoaded) | A JOUR |
+| BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 16/12/2026 | SYS-LoadGame (HasSave, LoadGame, DeleteSave, ApplyLoadedSave, OnGameLoaded) ; MAP-C1Level (OnWorldReset, ActivateFountain, CollectFountainTransform par ID) | A JOUR |
 | BP_SoM_GameInstance (+ E_SoM_LaunchIntent, BP_SoM_GameMode_Menu) | [BP_SoM_GameInstance.md](BP_SoM_GameInstance.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | UI_MainMenu + UI_ConfirmDialog | [UI_MainMenu.md](UI_MainMenu.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 (+15-16/12/2026 partiels) | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) | A JOUR |
@@ -32,14 +32,16 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (UnlockFeature) ; SYS-LoadGame (OnGameLoaded) | A JOUR |
 | UI_TutorialMessage | [UI_TutorialMessage.md](UI_TutorialMessage.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (temps reel) | A JOUR |
 | BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 16/12/2026 | UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) ; UI-RadialRefacto (UnlockedFeatures) ; SYS-FixSaveMagie | A JOUR |
-| BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
-| BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
-| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 16/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau (override M_Mannequin retire) | A JOUR |
-| BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; SYS-LoadGame (OnGameLoaded) | A JOUR |
+| BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 16/12/2026 | UI-FountainMenu ; MAP-C1Level (RequiredBossID) | A JOUR |
+| BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 16/12/2026 | UI-FountainMenu ; MAP-C1Level (ActivateFountain, FountainID par instance) | A JOUR |
+| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 16/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau ; MAP-C1Level (montages, DoContactHit, debug retire) | A JOUR |
+| BP_Enemy_Lapyn (+ ABP_Lapyn, AM_Lapyn_*, DT_Prog_Lapyn, AN_EnemyContactHit) | [BP_Enemy_Lapyn.md](BP_Enemy_Lapyn.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
+| BP_EnemySpawnPoint | [BP_EnemySpawnPoint.md](BP_EnemySpawnPoint.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
+| BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; SYS-LoadGame (OnGameLoaded) ; MAP-C1Level (DeathMontage remonte) | A JOUR |
 | BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_BossPatternComponent (+ BTTask_RunBossPattern, BT_Boss1, AN_BossEvent) | [BP_BossPatternComponent.md](BP_BossPatternComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
-| BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) | A JOUR |
+| BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) ; MAP-C1Level (OnBossDefeated) | A JOUR |
 | BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
@@ -55,7 +57,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
 | UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 16/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) | A JOUR |
 | UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 16/12/2026 | UI-RadialRefacto (fiche regeneree) | A JOUR |
-| UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
+| UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 16/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) | A JOUR |
 
 ---
 

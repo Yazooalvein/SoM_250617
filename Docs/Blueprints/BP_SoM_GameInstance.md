@@ -11,7 +11,7 @@
 | Nom | Type | Notes |
 |---|---|---|
 | LaunchIntent | E_SoM_LaunchIntent | None / NewGame / Continue (noms internes NewEnumerator0/1/2) -- choix du menu, lu et remis a None par BP_SoM_GameMode.ReceiveBeginPlay |
-| GameplayMap | Name | Niveau ouvert par le menu : L_Boss1Test (passera au niveau C1 avec MAP-C1Level) |
+| GameplayMap | Name | Niveau ouvert par le menu : L_C1_Zone01 (16/12/2026, MAP-C1Level) |
 
 ## Intentions et gotchas
 

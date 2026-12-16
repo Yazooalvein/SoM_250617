@@ -127,6 +127,7 @@ C4 — Alpha Test
 | COMBAT-PerfectHit | ✅ VALIDE PIE | 15/12/2026 | ANS_PerfectWindow, vitesse 1.4 + degats x1.3, cible visuelle -- bonus en stats/talents C2 |
 | COMBAT-DegatsCritique + QA-NettoyagePreBoss1 | ✅ VALIDE PIE | 15/12/2026 | Attaque x CoeffArme x crit plafonne 75 %, anti multi-touche, coups lourds/2H touchent, logs nettoyes |
 | ENEMY-Boss1 | ✅ VALIDE PIE | 16/12/2026 | Mante de quartz : BP_BossPatternComponent + BT_Boss1, 3 patterns (Eclats en phase 2), plancher PV + soin de la Pretresse, boss vaincu sauvegarde -- carte L_Boss1Test |
+| MAP-C1Level | ✅ VALIDE PIE | 16/12/2026 | L_C1_Zone01 (blocs) : depart + fontaine -> 3 Lapyn (BP_EnemySpawnPoint) + hache -> arene Boss1 + fontaine post-boss ; Lapyn jouable ; activation = save, repos = soin + reapparition |
 | SYS-LoadGame | ✅ VALIDE PIE | 16/12/2026 | Page d'accueil L_MainMenu (Nouvelle partie / Reprendre / Effacer), GameMode.ApplyLoadedSave seul chemin de chargement (lancement + mort), LoadData remplace l'etat, arme equipee restituee |
 
 ### Jalons restants C1
@@ -135,9 +136,11 @@ C4 — Alpha Test
 |---|---|---|---|---|
 | COMBAT-Hache1H ✅ VALIDE PIE 16/12/2026 | COMBAT | Hache a une main : ligne DT_Weapons, mesh, ramassage (BPI_Interactable -> Inventory.AddWeapon), deblocage radial (bRadialUnlocked) + tuto | POC : montages de l'epee 1M reutilises -- combo propre C2 | ENEMY-Boss1 ✅ |
 | SYS-LoadGame ✅ VALIDE PIE 16/12/2026 | SYS | Charger la save au lancement (GameMode : LoadGameFromSlot -> LoadData sur tous les BPI_Saveable -> heros a la derniere fontaine) + choix minimal Continuer / Nouvelle partie ; au rechargement apres mort, repartir de l'etat sauve (pas d'ajout sur l'etat courant) | Aujourd'hui la save est ecrite mais jamais relue au lancement | SYS-FixSaveMagie ✅ |
-| MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → fosse + couloir (squelette, hache) → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 ✅, COMBAT-Hache1H ✅, SYS-LoadGame ✅ |
+| MAP-C1Level ✅ VALIDE PIE 16/12/2026 | MAP | Mini map couloir : spawn → mobs → fontaine → fosse + couloir (squelette, hache) → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 ✅, COMBAT-Hache1H ✅, SYS-LoadGame ✅ |
 
 **Critere de completion C1 :** la MAP-C1Level est jouable de bout en bout -- spawn, combattre, mourir, respawn a la fontaine, tuer le boss. Tout en placeholder, tout fonctionnel.
+
+**C1 COMPLET (16/12/2026)** : critere atteint sur L_C1_Zone01, valide en jeu par Nico.
 
 ---
 
@@ -279,6 +282,7 @@ C4 — Alpha Test
 ---
 
 ## Historique
+- MAJ 16/12/2026 : MAP-C1Level VALIDE PIE -- C1 COMPLET
 
 - Creation : 11/05/2026
 - Refonte complete : 14/05/2026
