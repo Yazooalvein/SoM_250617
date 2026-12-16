@@ -103,3 +103,5 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 ## Gotcha 16/12/2026 -- reglages des enfants
 
 - Modifier un composant herite pour un enfant : get_object_for_blueprint(data, enfant) (surcharge propre). get_object() renvoie le template de BP_Enemy_Base : le 16/12, Knight et tous les ennemis avaient pris SK_Boss1 / ABP_Boss1 / DT_Prog_Boss1 (corrige, valeurs d'origine remises : SKM_Manny_Simple, ABP_Unarmed, Z -90, DT_Prog_EnemyBase).
+
+- 16/12/2026 : override materiau M_Mannequin du composant SkeletalMesh supprime (masquait les materiaux des modeles enfants, ex. Boss1) -- ne pas remettre d'override au niveau de la base

@@ -6,6 +6,12 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 16/12/2026 -- Fix materiau ennemis -- PIE
+
+#### Materiaux ennemis -- corrige (Claude Code)
+- Bug resolu : Boss1 (et Knight) gris sur L_Boss1Test (cause : BP_Enemy_Base.SkeletalMesh avait un override M_Mannequin herite par tous les enfants, masquant MI_Boss1) -> override supprime dans BP_Enemy_Base ; chaque ennemi affiche les materiaux de son modele
+- Verifie : plus aucun override sur les BP ennemis ; instance du boss dans L_Boss1Test = MI_Boss1
+
 ### 16/12/2026 -- SYS-FixSaveMagie -- PIE
 
 #### Sauvegarde de la magie -- PIE (Claude Code)

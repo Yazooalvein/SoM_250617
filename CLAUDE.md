@@ -198,11 +198,12 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 
 ## Jalon en cours
 
-Aucun -- prochain : **MAP-C1Level**
+Aucun -- prochain : **SYS-LoadGame** puis **MAP-C1Level**
 
 ## Prochains jalons C1 (dans l'ordre recommande)
 
-1. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
+1. **SYS-LoadGame** : charger la save au lancement (aujourd'hui ecrite par la fontaine mais jamais relue au demarrage ; relue seulement a la mort), LoadData sur tous les BPI_Saveable, heros a la derniere fontaine, Continuer / Nouvelle partie minimal ; rechargement apres mort = etat sauve (LoadData ajoute aujourd'hui sans effacer, ex. deites)
+2. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
 
@@ -277,4 +278,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 16/12/2026 (COMBAT-Hache1H VALIDE PIE ; prochain : MAP-C1Level)*
+*Derniere mise a jour : 16/12/2026 (UI-RadialRefacto, SYS-FixSaveMagie, fix materiau ennemis ; prochain : SYS-LoadGame puis MAP-C1Level)*
