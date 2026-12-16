@@ -30,7 +30,7 @@
 
 ## IA associee
 
-- **BTTask_RunBossPattern** (/Game/Characters/Enemies/Boss/AI/) : TargetKey ; SelectPattern(distance) ; tourne le boss vers la cible ; bind OnPatternEnded -> FinishExecute(true) ; abort -> StopPattern + FinishAbort
+- **BTTask_RunBossPattern** (/Game/Characters/Enemies/Boss/AI/) : TargetKey ; SelectPattern(distance) ; echec si la cible est a plus de MaxFacingAngle (25 deg, editable) de la face du boss -> le BT passe au MoveTo pendant que le boss pivote (focus IA) ; SetAttackTurning(true) pendant le pattern, false a la fin / abort ; bind OnPatternEnded -> FinishExecute(true) ; abort -> StopPattern + FinishAbort
 - **BT_Boss1** (BB_Enemy_Base) : Selector [ Sequence(HasAggro, abort both) -> Selector [ RunBossPattern -> Wait 0.6 | MoveTo TargetActor r250 ] | Wait 1 ]
 - **AN_BossEvent** (AnimNotify, EventName) -> BPI_BossEvents.HandleBossEvent sur le proprietaire du mesh
 
@@ -41,4 +41,4 @@
 
 ## Dettes actives
 
-- Rotation instantanee vers la cible dans BTTask_RunBossPattern -> rotation progressive
+- Aucune

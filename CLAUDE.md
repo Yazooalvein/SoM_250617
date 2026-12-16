@@ -165,6 +165,7 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Camera** : SpringArm 350, Z 60, Lag 8 ; IA_Look dans le PC
 - **Inputs** : IMC_Gameplay / Radial / Menu / Dialogue / Cutscene ; source unique Content/Input/InputActions/
 - **Magie** : BP_MagicComponent, deite C1 = Lumina ; icone des sorts = FSoM_SpellData.Icon (DT_Spells)
+- **Motion Warping** (plugin, 16/12) : heros en lock-on = RotateTowardLockTarget pose la cible AttackTarget, piste Warp (30 % du montage) sur les montages d'attaque, bUseControllerRotationYaw coupe pendant l'attaque (retabli par ResetCombo). Ennemis : PAS de Motion Warping (anims sur le composant SkeletalMesh secondaire, pas de root motion) -> boss = focus IA + RotationRate (TurnRate 120 hors attaque, AttackTurnRate 25 pendant un pattern via SetAttackTurning ; pattern lance seulement face au heros, MaxFacingAngle 25 dans BTTask_RunBossPattern)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
 - **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base)
 - **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_EnemyBase) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController)
@@ -208,7 +209,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ### C1 -- avant ou pendant MAP-C1Level
 - **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick
-- **Boss1 polish** : rotation instantanee vers le heros avant chaque pattern (BTTask_RunBossPattern) -> rotation progressive ; equilibrage Fauche (heros immobile : 100 PV en ~15 s)
+- **Boss1 polish** : equilibrage Fauche (heros immobile : 100 PV en ~15 s)
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
 - **Boss vaincu sans save** : reapparait au rechargement -> save auto post-boss (MAP-C1Level)
 - **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
@@ -217,7 +218,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **CanAttack dans ComboManager** : jamais mis a false -> clarifier ou supprimer
 
 ### C2 et plus
-- **Roll en lock-on** -> ANIM-Pass1 (C2)
+- **Roll en lock-on** : la roulade part vers la camera, pas vers la direction d'input de deplacement (signale 16/12) -> ANIM-Pass1 (C2)
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1 (C2)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1 (C2)
 - **Radial curseur position initiale a l'ouverture** -> UI-RadialRefacto (C2)
@@ -246,6 +247,8 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - GOTCHA CRITIQUE : guard HealthMax dans SetStatValue = SET natif direct, jamais FMin(Value, HealthCurrent) (-> HealthMax = 0)
 - Composants : NE PAS stocker AttributeSetRef en variable -- GetOwner -> Cast dynamiquement
 - Lock-On : GetComponentByClass(BP_CombatLockOnComponent) sur GetPlayerCharacter(0), PAS GetPlayerController(0)
+- Ennemis : BP_AIController_Enemy_Base.OnPossess force bOrientRotationToMovement + RotationRate 540 -> tout reglage de rotation d'un ennemi se fait apres la possession (ex. Boss.StartEncounter)
+- Python : unreal.Rotator(roll, pitch, yaw) en positionnel -> toujours nommer les arguments
 - Composant herite regle pour un enfant : get_object_for_blueprint(data, enfant), jamais get_object (ecrit le template du parent -> tous les enfants changent)
 - DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord

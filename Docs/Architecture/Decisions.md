@@ -434,6 +434,13 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ---
 
+### [16/12/2026] Rotations de combat -- Motion Warping (heros) / focus IA (ennemis)
+**Decision** : plugin MotionWarping active. Heros en lock-on : rotation vers la cible pendant une piste Warp des montages d'attaque. Ennemis et boss : focus IA + RotationRate.
+**Raison** : Motion Warping exige du root motion sur le Mesh du Character ; les ennemis animent un composant SkeletalMesh secondaire (heritage BP_Enemy_Base). Basculer les ennemis sur le Mesh natif = chantier a part.
+**Consequences** : toute rotation d'ennemi se regle apres la possession (l'AIController force orient-to-movement 540).
+
+---
+
 ## ASSETS & PIPELINE
 
 ### [15/12/2026] Hero : modele separe du squelette d'animation (Manny invisible + HeroVisual)

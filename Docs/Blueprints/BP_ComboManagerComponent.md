@@ -72,3 +72,9 @@
 
 - Variable LastCritHitTime (float, -100) : ecrite par BP_Weapon_Base sur critique, lue par UI_PerfectHitCue
 - NextStepID et AnimToPlay supprimees
+
+## Ajouts 16/12/2026 -- Motion Warping
+
+- RotateTowardLockTarget : si cible de lock-on -> owner.bUseControllerRotationYaw = false + MotionWarping.AddOrUpdateWarpTargetFromLocation("AttackTarget", cible) ; sinon RemoveWarpTarget. La rotation se fait pendant la piste Warp (AnimNotifyState_MotionWarping, rotation seule, 0 -> 30 % du montage) des 7 montages d'attaque.
+- ResetCombo : si lock-on actif -> bUseControllerRotationYaw = true (le heros suit de nouveau la camera).
+- Verifie en PIE : heros tourne de 90 a 0 deg en ~0.4 s vers la cible au lieu d'un claquement.

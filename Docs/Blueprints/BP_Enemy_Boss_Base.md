@@ -19,6 +19,7 @@
 | Phase2Threshold | float (0.5) | Ratio PV sous lequel on passe en phase 2 |
 | DeathMontage | AnimMontage | Joue en entier avant parent.KillMeNow |
 | Patterns | Array S_BossPattern | Donnees des patterns, sur le CDO de l'enfant (voir gotchas) |
+| TurnRate / AttackTurnRate | float (120 / 25) | Rotation (deg/s) vers le heros hors attaque / pendant un pattern |
 | Phase / bEncounterActive / HomeTransform / EncounterHero / BossBar | etat | BossBar = UI_BossBar en cours |
 | CDO | | KnockbackStrength 0, bUseOverheadHealthBar false |
 
@@ -31,9 +32,10 @@
 | OnPhaseChanged(NewPhase) | Crochet vide pour les enfants |
 | KillMeNow | bIsDead, StopPattern, EndEncounter, MarkBossDefeated(BossID), montage de mort, Delay(duree), parent.KillMeNow (orbe d'Essence, destruction) |
 | OnPlayerDied | parent ; StopPattern, EndEncounter, PV au max (SetStatValue), phase 1, retour a HomeTransform |
-| StartEncounter(Hero) | Garde ; RegisterTarget sur l'AIController ; plancher PV si bHeroCannotDie ; cree UI_BossBar (BossActor = self) |
-| EndEncounter | Garde ; leve le plancher ; ClearTarget ; retire la barre |
+| StartEncounter(Hero) | Garde ; RegisterTarget + SetFocus(hero) sur l'AIController ; rotation vers le focus a TurnRate (bOrientRotationToMovement false, bUseControllerDesiredRotation true) ; plancher PV si bHeroCannotDie ; cree UI_BossBar (BossActor = self) |
+| EndEncounter | Garde ; leve le plancher ; ClearTarget + ClearFocus ; retire la barre |
 | SetHeroHealthFloor(bEnable) | HC.AttributeSetRef.SetStatBounds(HealthCurrent, 1 ou 0, HealthMax) |
+| SetAttackTurning(bAttacking) | RotationRate = AttackTurnRate ou TurnRate ; appele par BTTask_RunBossPattern (debut, fin, abort du pattern) |
 | GetWorldState | GetComponentByClass(BP_WorldStateComponent) sur le hero |
 
 ---
@@ -43,6 +45,7 @@
 - Le boss ne s'active pas a la vue : StartEncounter vient de BP_BossArenaTrigger ou du premier coup recu.
 - Patterns est une variable d'acteur passee a Init : les modifications des templates de composants herites via SubobjectDataSubsystem ne s'appliquaient pas au runtime (Patterns vide).
 - Reglages propres a un enfant (maillage, table de progression) : toujours via get_object_for_blueprint(data, enfant). get_object() renvoie le template du parent -> le 16/12 tous les ennemis avaient pris le maillage du boss (corrige).
+- Rotation : focus IA + RotationRate, pas Motion Warping (les anims ennemies tournent sur le composant SkeletalMesh secondaire : aucun root motion, donc aucun warp). Les reglages sont poses dans StartEncounter car l'AIController force orient-to-movement 540 deg/s a la possession.
 - La mort du heros est impossible pendant un combat tutoriel grace au plancher SetStatBounds ; reset complet a la mort pour les autres boss.
 
 ## Dependances
@@ -52,5 +55,4 @@
 
 ## Dettes actives
 
-- Rotation instantanee vers le heros avant chaque pattern (BTTask_RunBossPattern) -> rotation progressive
 - Boss tue sans save puis rechargement : reapparait (normal tant qu'il n'y a pas de save auto post-boss)
