@@ -16,28 +16,28 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-16/12/2026 partiels) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) | PERIME -- regenerer depuis le graphe |
-| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 08/06/2026 (+15/12/2026 partiel) | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) | A JOUR |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-16/12/2026 partiels) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) | PERIME -- regenerer depuis le graphe |
+| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 16/12/2026 | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 (+15-16/12/2026 partiels) | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) | A JOUR |
 | BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 15/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
-| BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 05/06/2026 | Audit global | A JOUR |
+| BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 16/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; SYS-FixSaveMagie | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_EssenceDrop | [BP_EssenceDrop.md](BP_EssenceDrop.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
 | BP_EssenceOrb | [BP_EssenceOrb.md](BP_EssenceOrb.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
-| BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 16/12/2026 | COMBAT-Hache1H | A JOUR |
-| UI_TutorialMessage | [UI_TutorialMessage.md](UI_TutorialMessage.md) | 16/12/2026 | COMBAT-Hache1H | A JOUR |
-| BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 07/06/2026 (+16/12/2026) | UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) | A JOUR |
+| BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (UnlockFeature) | A JOUR |
+| UI_TutorialMessage | [UI_TutorialMessage.md](UI_TutorialMessage.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (temps reel) | A JOUR |
+| BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 16/12/2026 | UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) ; UI-RadialRefacto (UnlockedFeatures) ; SYS-FixSaveMagie | A JOUR |
 | BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
-| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 16/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 | A JOUR |
+| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 16/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau (override M_Mannequin retire) | A JOUR |
 | BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_BossPatternComponent (+ BTTask_RunBossPattern, BT_Boss1, AN_BossEvent) | [BP_BossPatternComponent.md](BP_BossPatternComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
-| BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
+| BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) | A JOUR |
 | BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
@@ -51,8 +51,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | UI_HUD_Main | [UI_HUD_Main.md](UI_HUD_Main.md) | 05/06/2026 (+15/12/2026 partiel) | HUD-LockOnTarget / HUD-Quickslots | A JOUR |
 | UI_TargetFrame | [UI_TargetFrame.md](UI_TargetFrame.md) | 15/12/2026 | HUD-LockOnTarget (cree) | A JOUR |
 | UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
-| UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 15/12/2026 | HUD-Quickslots (cree) | A JOUR |
-| UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 05/06/2026 | Audit global | A JOUR |
+| UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 16/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) | A JOUR |
+| UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 16/12/2026 | UI-RadialRefacto (fiche regeneree) | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
 
 ---
@@ -123,7 +123,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | 6 | BP_Enemy_Knight | `EnableWeaponCollision_0` et `EnableWeaponCollision` coexistent | CLOS 15/12/2026 : doublons fusionnes | -- |
 | 7 | BP_SaveGame_SoM | Variable `CurrentSaveGame` auto-referentielle dans le SaveGame | A verifier | Avant prochain SYS-Save |
 | 8 | UI_HUD_Main | `PlayerCharacterRef` de type vide (vestige debug) | Faible | UI-HUDPolish C4 |
-| 9 | BP_SaveGame_SoM | `SpellUsageCounters` type FName au lieu de TMap<FName,int32> -- probablement vide/inutilise | Moyen | Avant MAGIC-TreeModule C2 |
+| 9 | BP_SaveGame_SoM | ~~`SpellUsageCounters` type FName~~ CLOS 16/12/2026 (SYS-FixSaveMagie) : bien une Map Name->Integer, ecrite/lue par BP_MagicComponent | -- | -- |
 | 10 | BP_Fountain_Actor | Event Tick : dead code (GetComponentByClass orphelin deconnecte) | Faible | Nettoyage C2 |
 | 11 | BP_SoM_PlayerController | InitializeSystems contient DebugPrintVar (macro debug) | CLOS 15/12/2026 : retire | -- |
 

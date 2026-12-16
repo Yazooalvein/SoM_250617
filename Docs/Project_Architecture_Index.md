@@ -13,12 +13,12 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 15/12/2026 -- allege |
+| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 16/12/2026 -- prochain : SYS-LoadGame puis MAP-C1Level |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
-| Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 14/12/2026 |
-| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 15/12/2026 -- ~5 dernieres entrees |
-| Journal archive | Docs/Archives/Journal_Modifications_2025-2026.md | Entrees 2025 -> 14/12/2026 |
-| Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 14/12/2026 |
+| Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 16/12/2026 |
+| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 16/12/2026 -- ~5 dernieres entrees |
+| Journal archive | Docs/Archives/Journal_Modifications_2025-2026.md | Entrees 2025 -> 16/12/2026 (Boss1 et avant) |
+| Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 16/12/2026 (UI-RadialRefacto, SYS-LoadGame ajoute) |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
 | Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 16/12/2026 (Mapmonde refaite, fosse + premier boss Acte 1) |
 | Mappemonde | Docs/Lore/ (Mappemonde_SoM.png, _sans_texte.png, _plan.html, ebauche) | Cree 16/12/2026 |
@@ -33,7 +33,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Decisions architecturales & Patterns | Decisions.md | Mis a jour 15/12/2026 |
 | Reference systemes (detail + gotchas, ex-CLAUDE.md) | Systemes_Reference.md | Cree 15/12/2026 |
 | Index inputs & controles | Input_Architecture.md | Mis a jour 21/05 |
-| Radial Menu | RadialMenu_Architecture.md | Mis a jour 21/05 |
+| Radial Menu | RadialMenu_Architecture.md | Mis a jour 16/12/2026 (UI-RadialRefacto VALIDE PIE) |
 | Magic System | Magic_System.md | POC valide |
 | Magic Progression | Magic_Progression.md | Design 26/05 |
 | Weapons System | Weapons_System_Architecture.md | Stable |
@@ -43,7 +43,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Stats & Progression design | Stats_Progression.md | Mis a jour 29/05/2026 |
 | Effets statut & Corruption | Combat_StatusEffects.md | Mis a jour 29/05/2026 |
 | Economie & Drops | Economy_Drops.md | Design valide 28/05 |
-| Save System & Fontaine de Fee | SaveSystem.md | VALIDE PIE 03/06/2026 |
+| Save System & Fontaine de Fee | SaveSystem.md | VALIDE PIE 03/06/2026 ; magie corrigee 16/12/2026 ; chargement au lancement = SYS-LoadGame (a faire) |
 | Combat System | Combat_Architecture.md | Stable |
 | Damage & Collision | Damage_Collision_Architecture.md | Stable |
 | Lock-On | LockOn_Architecture.md | Stable |
@@ -144,3 +144,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 15/12/2026 : ajout ART_Pipeline_Map.html (carte mentale du pipeline art)
 - MAJ 14/12/2026 : ajout ART_Pipeline.md (conventions export Blender -> UE5.7) + ART_Pipeline_Session.md (suivi de mise en place)
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET
+- MAJ 16/12/2026 : UI-RadialRefacto + SYS-FixSaveMagie VALIDES PIE, fix materiau ennemis, jalon SYS-LoadGame ajoute (prochain), journal archive jusqu'a ENEMY-Boss1
