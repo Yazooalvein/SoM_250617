@@ -129,6 +129,7 @@ C4 — Alpha Test
 | ENEMY-Boss1 | ✅ VALIDE PIE | 16/12/2026 | Mante de quartz : BP_BossPatternComponent + BT_Boss1, 3 patterns (Eclats en phase 2), plancher PV + soin de la Pretresse, boss vaincu sauvegarde -- carte L_Boss1Test |
 | MAP-C1Level | ✅ VALIDE PIE | 16/12/2026 | L_C1_Zone01 (blocs) : depart + fontaine -> 3 Lapyn (BP_EnemySpawnPoint) + hache -> arene Boss1 + fontaine post-boss ; Lapyn jouable ; activation = save, repos = soin + reapparition |
 | SYS-LoadGame | ✅ VALIDE PIE | 16/12/2026 | Page d'accueil L_MainMenu (Nouvelle partie / Reprendre / Effacer), GameMode.ApplyLoadedSave seul chemin de chargement (lancement + mort), LoadData remplace l'etat, arme equipee restituee |
+| QA-DettesC1 | ✅ VALIDE PIE | 17/12/2026 | CanAttack supprime (attaque bloquee en roulade/dash), roulade lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 tires (bug de boucle) + tete chercheuse, Fauche 3.2 s |
 
 ### Jalons restants C1
 
@@ -151,7 +152,9 @@ C4 — Alpha Test
 | Jalon | Contenu |
 |---|---|
 | MAGIC-TreeModule | Arbre talents Lumina, deblocage sorts via noeuds. Effets placeholder en C1, vrais effets en C2. |
-| ANIM-Pass1 | Rename ABP_Manny_Platforming -> ABP_Hero. Roll fonctionnel en lock-on (LaunchCharacter + animation visuelle). |
+| HUD-LockOutline | Surbrillance du contour de la cible verrouillee (CustomDepth/Stencil + post-process camera, BPI_Lockable.GetLockMesh) a la place du point de lock. Prochain jalon. |
+| ANIM-Pass1 | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage (roulade en lock-on corrigee le 17/12 en QA-DettesC1). Nouvelles animations heros (locomotion, armes, degainer/rengainer) a rediscuter. |
+| COMBAT-ArmesTuning | Affinage des armes a l'oeil : hache (boite de frappe, HandGrip_R), fenetres coup parfait, reperes de collision lourds/2H, taux de critique |
 | COMBAT-BowPOC | Arc basique, 1 type de tir |
 | COMBAT-WeaponSwitching | Switch epee/arc via Radial en combat |
 | COMBAT-SFX | Sons placeholder combat |

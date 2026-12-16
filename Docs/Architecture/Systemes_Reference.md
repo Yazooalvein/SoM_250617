@@ -156,7 +156,7 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 
 ### Combat -- VALIDE PIE (29/05/2026)
 - BP_ComboManagerComponent : TMap<Name, FComboStep>, InitComboTree, HandleAttack, EquipWeapon
-- CanAttack : source unique ComboManager
+- Blocage des attaques : HC.IA_Attack_Light/Heavy testent not (Is Rolling or Is Dashing) -- CanAttack supprime le 17/12/2026 (toujours true)
 
 ### Armes -- VALIDE PIE (31/05/2026)
 - DT_Combo_Sword : Start -> Light1 -> Light2 + Heavy1
@@ -198,6 +198,7 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 - ABP_Manny_Platforming = ABP du HERO (pas ABP_Unarmed)
 - SwitchCooldown = dans BP_CombatLockOnComponent UNIQUEMENT
 - Lecture Blueprint : BlueprintDslToolset.Read (parametre assetPath, scope = nom de graphe/fonction) -- remplace l'export T3D
+- DSL : (range stop) est exclusif -> parcourir un tableau = (range (Array_Length X)) ; (range (- Length 1)) saute le dernier element (bug des Eclats 17/12/2026). Une condition de Tick qui coupe tout pendant la roulade coupe aussi le HUD (point de lock fige, 17/12/2026)
 - AnimGraph via MCP UE5.9 : AnimBlueprintDslToolset (ecriture transactionnelle) ; l'ancien add_state UnrealClaude produisait des shells corrompus -- tester sur copie d'abord
 - IA_Look dans PC (pas HeroCharacter)
 - LevelMin = 0 dans DT_Combo

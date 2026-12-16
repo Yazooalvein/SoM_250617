@@ -13,10 +13,10 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 16/12/2026 -- MAP-C1Level VALIDE PIE, C1 COMPLET, prochain : planification C2 |
+| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- QA-DettesC1 VALIDE PIE, prochain : HUD-LockOutline |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
-| Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 16/12/2026 |
-| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 16/12/2026 -- ~5 dernieres entrees |
+| Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 17/12/2026 |
+| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 17/12/2026 -- ~5 dernieres entrees |
 | Journal archive | Docs/Archives/Journal_Modifications_2025-2026.md | Entrees 2025 -> 16/12/2026 (Boss1 et avant) |
 | Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 16/12/2026 (MAP-C1Level VALIDE PIE, C1 COMPLET) |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
@@ -113,7 +113,9 @@ A mettre a jour a chaque creation ou modification de document.
 | COMBAT-PerfectHit | ✅ VALIDE PIE (15/12/2026) | ANS_PerfectWindow, UI_PerfectHitCue, bonus propre distinct du critique -- voir Decisions.md |
 | COMBAT-DegatsCritique + QA-NettoyagePreBoss1 | ✅ VALIDE PIE (15/12/2026) | degats sur stats, critique plafonne, nettoyage debug -- voir Decisions.md |
 | ENEMY-Boss1 | ✅ VALIDE PIE (16/12/2026) | patterns par composant, combat tutoriel, boss vaincu sauvegarde -- voir Decisions.md |
-| MAP-C1Level | A faire | geometrie BSP/kit C1 |
+| MAP-C1Level | ✅ VALIDE PIE (16/12/2026) | L_C1_Zone01 en blocs, BP_EnemySpawnPoint, fontaines -- voir Decisions.md |
+| QA-DettesC1 | ✅ VALIDE PIE (17/12/2026) | CanAttack supprime, roulade lock-on, point de lock pendant l'esquive, Eclats Boss1 -- voir Decisions.md |
+| HUD-LockOutline | A faire (prochain) | contour de la cible verrouillee a la place du point -- voir Decisions.md |
 
 ---
 

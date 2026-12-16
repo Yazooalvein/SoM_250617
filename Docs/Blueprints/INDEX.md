@@ -16,13 +16,13 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-16/12/2026 partiels) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) | PERIME -- regenerer depuis le graphe |
-| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 16/12/2026 | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) | A JOUR |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-16/12/2026 partiels) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) | PERIME -- regenerer depuis le graphe |
+| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 17/12/2026 | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) ; QA-DettesC1 (Tick : point de lock pendant l'esquive) | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 16/12/2026 | SYS-LoadGame (HasSave, LoadGame, DeleteSave, ApplyLoadedSave, OnGameLoaded) ; MAP-C1Level (OnWorldReset, ActivateFountain, CollectFountainTransform par ID) | A JOUR |
 | BP_SoM_GameInstance (+ E_SoM_LaunchIntent, BP_SoM_GameMode_Menu) | [BP_SoM_GameInstance.md](BP_SoM_GameInstance.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | UI_MainMenu + UI_ConfirmDialog | [UI_MainMenu.md](UI_MainMenu.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 (+15-16/12/2026 partiels) | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) | A JOUR |
-| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 16/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) | A JOUR |
+| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 17/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) ; QA-DettesC1 (CanAttack supprime) | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 16/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 16/12/2026 | Audit global ; SYS-LoadGame (LoadData remplace) | A JOUR |
@@ -38,8 +38,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_Enemy_Lapyn (+ ABP_Lapyn, AM_Lapyn_*, DT_Prog_Lapyn, AN_EnemyContactHit) | [BP_Enemy_Lapyn.md](BP_Enemy_Lapyn.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_EnemySpawnPoint | [BP_EnemySpawnPoint.md](BP_EnemySpawnPoint.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; SYS-LoadGame (OnGameLoaded) ; MAP-C1Level (DeathMontage remonte) | A JOUR |
-| BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
-| BP_BossPatternComponent (+ BTTask_RunBossPattern, BT_Boss1, AN_BossEvent) | [BP_BossPatternComponent.md](BP_BossPatternComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
+| BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (Fauche 3.2, Eclats hauteur + tete chercheuse) | A JOUR |
+| BP_BossPatternComponent (+ BTTask_RunBossPattern, BT_Boss1, AN_BossEvent) | [BP_BossPatternComponent.md](BP_BossPatternComponent.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (boucle SelectPattern) | A JOUR |
 | BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
 | BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) ; MAP-C1Level (OnBossDefeated) | A JOUR |
 | BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |

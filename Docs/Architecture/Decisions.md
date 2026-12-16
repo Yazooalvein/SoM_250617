@@ -86,6 +86,30 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ---
 
+## QA -- purge des dettes C1 (17/12/2026, QA-DettesC1)
+
+### [17/12/2026] CanAttack supprime -- l'attaque se bloque sur l'etat reel du heros
+**Contexte** : ComboManager.CanAttack valait toujours true (aucun SET false) ; l'intention d'origine etait d'empecher l'attaque pendant les esquives. Une attaque pendant la roulade coupait le montage de roulade avant OnCompleted (Is Rolling / bIsInvincible restaient a true).
+**Decision** : variable supprimee ; HC.IA_Attack_Light/Heavy testent not (Is Rolling or Is Dashing).
+**Raison** : un drapeau jamais tenu a jour ment ; l'etat d'esquive existe deja sur le heros.
+**Consequences** : un futur etat bloquant (etourdi, cast...) s'ajoute a cette condition ou passe par un etat centralise (SYS-StatusEffects).
+
+### [17/12/2026] Point de lock -> surbrillance du contour (HUD-LockOutline, a faire)
+**Contexte** : le point de lock (24 px bleu clair) est quasi invisible sur le Boss1 (tete verte et claire) ; un reglage par ennemi (LockDotOffset, couleur) ne tient pas pour les futurs designs.
+**Decision** : remplacer le point par un contour de la cible : CustomDepth/Stencil active sur les meshes renvoyes par BPI_Lockable.GetLockMesh (tableau de composants) + materiau post-process pose une fois sur la camera du heros. Widget du point garde masque le temps de valider.
+**Raison** : se base sur la silhouette, aucun reglage par ennemi ; remplace aussi le dernier cast BP_Enemy_Base du PC (dette GetLockMesh).
+**Consequences** : reglage projet Custom Depth-Stencil Pass = Enabled with Stencil ; un ennemi en plusieurs meshes renvoie tous ses composants.
+
+### [17/12/2026] Boss1 -- Eclats tete chercheuse puis ligne droite
+**Decision** : BP_Boss1_Shard suit le heros pendant HomingDuration (0.5 s, acceleration 3000) puis file tout droit ; depart a la hauteur du centre du heros.
+**Raison** : menace lisible a distance mais esquivable (pas de suivi permanent).
+
+### [17/12/2026] GOTCHA -- DSL : (range stop) est exclusif
+**Contexte** : SelectPattern ecrit (range (- Length 1)) -> ForLoop jusqu'a Length - 2 ; le dernier pattern (Eclats) n'etait jamais candidat.
+**Regle** : parcourir un tableau = (range (Array_Length X)) ou (for item array) ; verifier le LastIndex reel (GetNodeInfos) en cas de doute.
+
+---
+
 ## MONDE / ENNEMIS -- carte C1 (16/12/2026, MAP-C1Level)
 
 ### [16/12/2026] Fontaine = feu Dark Souls

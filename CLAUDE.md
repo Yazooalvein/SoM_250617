@@ -170,7 +170,8 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Radial** : PC.OpenRadial si WorldState.IsFeatureUnlocked("Radial") (sauvegarde), ralenti RadialTimeDilation 0.15 ; UI_Radial_Main recoit HeroRef, noms = DT_Weapons.DisplayName ; un cran par appui (IMC_Radial) ; raccourcis = MagicComponent.Quickslots (source unique) -- RadialMenu_Architecture.md
 - **Armes** : ligne DT_Weapons + BP enfant de BP_Weapon_Base (RowName) ; visuel = WeaponMesh (SkeletalMesh) ou WeaponStaticMesh (StaticMesh, ex. BP_Weapon_Axe) -- DT_Weapons.Mesh n'est pas lu ; ramassage = BP_WeaponPickup (BPI_Interactable, AddWeapon, deblocage radial, UI_TutorialMessage)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
-- **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base)
+- **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base) ; point mis a jour a chaque image dans PC.Tick (roulade comprise), rotation camera coupee pendant l'esquive
+- **Attaque** : HC.IA_Attack_Light/Heavy bloquees pendant roulade/dash (Is Rolling / Is Dashing) ; plus de CanAttack
 - **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_<Mob>) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController) ; nouveau mob = parametrage de BP_Enemy_Base (AttackMontage / HitMontage / DeathMontage, coup au contact AN_EnemyContactHit -> DoContactHit) ; poses via BP_EnemySpawnPoint (recree sur OnWorldReset) ; mob C1 = BP_Enemy_Lapyn
 - **Boss** : BP_Enemy_Boss_Base (rencontre, phases, reset a la mort du heros, UI_BossBar) + BP_BossPatternComponent (Patterns sur le CDO de l'enfant) + BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents ; boss vaincus dans BP_WorldStateComponent (HC, BPI_Saveable) ; combat tutoriel = SetStatBounds(HealthCurrent, 1, Max) + soin BP_NPC_Pretresse ; carte de test /Game/Maps/Test/L_Boss1Test
 - **Carte C1** : /Game/Maps/L_C1_Zone01 (blocs, ouverte par le menu via GameInstance.GameplayMap) : depart + Fountain_C1_Depart -> 3 Spawn_Lapyn + hache -> arene Boss1 + Pretresse + Fountain_C1_Boss1 (post-boss)
@@ -200,40 +201,34 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] SYS-LoadGame VALIDE PIE (16/12/2026) -- page d'accueil (Nouvelle partie / Reprendre / Effacer), chargement au lancement, rechargement apres mort = etat sauve, arme equipee restituee
 - [x] MAP-C1Level VALIDE PIE (16/12/2026) -- L_C1_Zone01, Lapyn jouable, reapparition des ennemis (BP_EnemySpawnPoint), activation = save / repos = soin + reapparition, fontaine post-boss
 - [x] **CYCLE 1 COMPLET (16/12/2026)** -- jouable de bout en bout
+- [x] QA-DettesC1 VALIDE PIE (17/12/2026) -- CanAttack supprime (attaque bloquee pendant roulade/dash), roulade en lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 enfin tires (bug de boucle) + tete chercheuse, Fauche 3.2 s
 
 ## Jalon en cours
 
-Aucun -- C1 COMPLET. Prochaine session : **planification C2** (som-jalon-design ou session design)
+Aucun. Prochain : **HUD-LockOutline** (som-jalon-design d'abord)
 
-## Prochaine session -- planification C2
+## Prochaine session
 
-1. Choisir l'ordre des jalons C2 (Roadmap_Gameplay.md, section CYCLE 2) ; candidats en tete :
-   - **ANIM-Pass1** : roulade en lock-on (direction d'input), rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col du heros, ANIM-DeathMontage
-   - **ENEMY-Types** : 2-3 mobs (pipeline art comme Lapyn + parametrage BP_Enemy_Base), resistances elementaires
-   - **SYS-StatusEffects** ou **MAGIC-TreeModule** (systemes deja designes)
-2. Decider si la vraie zone (MAP-Zone1) passe avant ou apres les nouveaux ennemis
-3. Purger les dettes C1 de reglage a l'oeil (section ci-dessous) au fil des jalons
+1. **HUD-LockOutline** : remplacer le point de lock par une surbrillance du contour de la cible (CustomDepth/Stencil + materiau post-process sur la camera du heros, BPI_Lockable.GetLockMesh -> tableau de composants, aucun reglage par ennemi) ; widget du point garde masque le temps de valider. Cause du besoin : point quasi invisible sur le Boss1 (3 x 4 px bleu clair sur la tete verte)
+2. Puis planification C2 (Roadmap_Gameplay.md, section CYCLE 2) : ANIM-Pass1 (rename ABP_Hero, tete/col, DeathMontage), ENEMY-Types, SYS-StatusEffects / MAGIC-TreeModule, MAP-Zone1
+3. Nouvelles animations du heros (locomotion, epee 1H / hache 1H / epee 2H, degainer/rengainer) : souhait de Nico, a rediscuter (source : Mixamo recommande, Claude Code retarget + montages)
 
-Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle par point d'apparition
+Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux ; equilibrage Lapyn a ce moment) ; aujourd'hui EnemyLevel est regle par point d'apparition. **COMBAT-ArmesTuning** (jalon dedie) : affinage des armes (hache, timings)
 
 ## Dettes techniques
 
-### C1 -- suivi
-- **Saut corrige le 15/12 (StopJumping dans Canceled/Completed)** : a confirmer en jeu en debut de session (simple, maintenu, double, mural)
-- **Hache1H a affiner a l'oeil** : boite de frappe et position sur le socket HandGrip_R (BP_Weapon_Axe)
-- **Timings a affiner a l'oeil** : fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique
-
-### C1 -- reglages restants (a l'oeil, au fil des jalons C2)
-- **Lapyn** : pas de son ni de VFX, equilibrage (degats, portee, vitesse)
+### C1 -- reglages restants (a l'oeil, jalons dedies)
+- **COMBAT-ArmesTuning** : Hache1H (boite de frappe, position sur HandGrip_R), fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique -- a refaire si nouvelles animations
+- **Lapyn** : pas de son ni de VFX ; equilibrage -> SYS-ZoneLevel
 - **L_C1_Zone01** : geometrie placeholder (rectangles) -> vraie zone MAP-Zone1 (C2)
-- **Boss1 polish** : equilibrage Fauche (heros immobile : 100 PV en ~15 s)
+- **Boss1 polish** : Eclats (HomingDuration 0.5 / HomingAcceleration 3000) et Fauche (3.2 s) a affiner a l'oeil
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
 
 ### Nettoyage opportuniste (quand on touche le BP)
-- **CanAttack dans ComboManager** : jamais mis a false -> clarifier ou supprimer
+- **IA_Dodge : LastAxisX/Y jamais remis a zero** au relachement du stick (IA_Move Triggered seulement) -> la roulade peut partir dans la derniere direction tenue
+- **Montage de roulade sans OnInterrupted** : si un autre montage la coupe, Is Rolling / bIsInvincible restent a true (les attaques sont desormais bloquees pendant la roulade, risque residuel)
 
 ### C2 et plus
-- **Roll en lock-on** : la roulade part vers la camera, pas vers la direction d'input de deplacement (signale 16/12) -> ANIM-Pass1 (C2)
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1 (C2)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1 (C2)
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2)
@@ -268,6 +263,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - Expose on Spawn : un SpawnActor avec une classe de base passe la valeur de la BASE pour chaque variable exposee (ecrase l'enfant) -> n'exposer que ce que le spawner fournit
 - Save : LoadData REMPLACE l'etat (SET / Clear), jamais d'ajout ; un acteur du niveau qui lit la save a son BeginPlay s'abonne aussi a GameMode.OnGameLoaded
 - DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
+- DSL : (range stop) est EXCLUSIF -> (range (Array_Length X)) parcourt tout le tableau ; (range (- Length 1)) saute le dernier element (bug des Eclats 17/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
 - Git : si conflit LFS -> git checkout origin/main -- Docs/ + commit + push --force-with-lease
 
@@ -288,4 +284,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 16/12/2026 (MAP-C1Level VALIDE PIE -- C1 COMPLET ; prochain : planification C2)*
+*Derniere mise a jour : 17/12/2026 (QA-DettesC1 VALIDE PIE ; prochain : HUD-LockOutline)*

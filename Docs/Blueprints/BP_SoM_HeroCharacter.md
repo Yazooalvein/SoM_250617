@@ -78,3 +78,9 @@
 - Composant WorldState (BP_WorldStateComponent, BPI_Saveable) : boss vaincus.
 - Fin de ReceiveBeginPlay : si CurrentWeapon invalide -> EquipWeapon("Sword_01") (arme de depart ; le radial reste verrouille tant que WorldState n'a pas "Radial", debloque au ramassage de la hache -> COMBAT-Hache1H).
 - L'Edit DSL de BeginPlay a reconstruit tout l'EventGraph (full-rebuild) : saut, esquive, attaques et lock-on reverifies en jeu par Nico le 16/12.
+
+## 17/12/2026 -- QA-DettesC1 (partiel, fiche toujours PERIME)
+
+- IA_Attack_Light / IA_Attack_Heavy (Started) : HandleAttack seulement si not (Is Rolling or Is Dashing) ; avant : Branch sur ComboManager.CanAttack (toujours true, supprime).
+- IA_Dodge (roulade au sol) : orientation vers la direction d'input (camera + LastAxisX/Y) si VSize >= 0.1 (avant : < 0.1, condition inversee -> roulade vers la camera en lock-on).
+- Dettes : LastAxisX/Y jamais remis a zero au relachement du stick ; montage de roulade sans OnInterrupted (Is Rolling / bIsInvincible restent a true s'il est coupe).

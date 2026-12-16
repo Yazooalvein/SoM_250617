@@ -6,6 +6,36 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 17/12/2026 -- QA-DettesC1 (purge des dettes C1) -- VALIDE PIE
+
+#### Combat heros -- VALIDE PIE (Nico)
+- Saut confirme en jeu (simple, maintenu, double, mural) : dette du 15/12 close
+- CanAttack supprime (toujours true, jamais mis a false) : variable retiree de BP_ComboManagerComponent (EquipWeapon, ResetCombo, HandleAttack) ; HC.IA_Attack_Light/Heavy bloquees si Is Rolling ou Is Dashing
+- Bug resolu : une attaque pendant la roulade coupait le montage de roulade avant OnCompleted -> Is Rolling / bIsInvincible pouvaient rester a true ; fix = attaques bloquees pendant roulade/dash
+- Bug resolu : roulade en lock-on vers la camera ; cause = condition inversee dans IA_Dodge (orientation vers l'input seulement si VSize < 0.1) ; fix = >= 0.1
+
+#### Lock-on -- VALIDE PIE (Nico)
+- Bug resolu : point de lock fige a l'ecran pendant la roulade puis revenant sur la cible ; cause = PC.ReceiveTick sautait UpdateLockOnUIIndicator pendant roulade/dash (meme condition que la rotation camera) ; fix = point mis a jour a chaque image, seule la rotation camera reste coupee pendant l'esquive
+- Point de lock du Boss1 "invisible" : affiche et bien place (verifie en PIE), mais 3 x 4 px bleu clair sur la tete verte -> remplace par une surbrillance du contour (HUD-LockOutline, prochain jalon)
+
+#### Boss1 -- VALIDE PIE (Nico)
+- Fauche : cooldown 2.5 -> 3.2 s (essai a 4 s trop lent)
+- Bug resolu : Eclats jamais lances ; cause = boucle de BP_BossPatternComponent.SelectPattern bornee a Length - 2 (DSL (range (- Length 1)) alors que range est exclusif) -> le dernier pattern n'etait jamais candidat ; fix = (range Length) ; PIE phase 2 : 300 -> Fauche, 500/800 -> Bond ou Eclats, 1300 -> Eclats
+- Eclats a hauteur du heros : SpawnShard part devant le boss (+150) a la hauteur du centre du heros (avant : centre du boss + 50, au-dessus de la tete)
+- Eclats tete chercheuse : BP_Boss1_Shard.HomingDuration 0.5 s / HomingAcceleration 3000, puis trajectoire droite (esquivable) ; PIE : eclat lance a +20 deg ramene de ~500 a ~125 du heros, z = 92
+
+#### Decisions
+- Nouvelles animations du heros : reportees, a rediscuter (Mixamo recommande)
+- Affinage des armes (hache, timings) -> jalon dedie COMBAT-ArmesTuning ; equilibrage Lapyn -> SYS-ZoneLevel
+
+#### Dettes restantes
+- IA_Dodge : LastAxisX/Y non remis a zero au relachement du stick -> nettoyage opportuniste
+- Montage de roulade sans OnInterrupted -> nettoyage opportuniste
+- Eclats et Fauche a affiner a l'oeil
+
+#### Etat final
+Dettes C1 purgees ou reaffectees a des jalons ; prochain : HUD-LockOutline.
+
 ### 16/12/2026 -- MAP-C1Level + Lapyn jouable -- VALIDE PIE (C1 COMPLET)
 
 #### Lapyn ennemi jouable -- VALIDE PIE (Nico)
@@ -83,22 +113,3 @@ Le jeu demarre sur une page d'accueil, Reprendre restitue la partie sauvee et la
 
 #### Etat final
 Progression magique sauvegardee correctement ; dette levee avant MAP-C1Level.
-
-### 16/12/2026 -- UI-RadialRefacto (10 points de l audit du radial) -- VALIDE PIE
-
-#### Radial -- PIE (Claude Code)
-- Deblocage sauvegarde : BP_WorldStateComponent.UnlockedFeatures + UnlockFeature/IsFeatureUnlocked, BP_SaveGame_SoM.UnlockedFeatures ; HC.bRadialUnlocked supprime (PC.OpenRadial, BP_WeaponPickup, BP_Debug_UnlockDeity rebranches)
-- Noms affichables : FWeaponData.DisplayName (Epee courte, Epee a deux mains, Hachette, Dague) ; description "Puissance x / Vitesse x" ; categorie en clair (Armes / Magie / Sorts)
-- Nettoyage UI_Radial_Main : slots generes une fois (avant : a chaque arme dans la boucle + encore dans Construct), angle decimal unique (GetAnglePerSlot), SnapToSelected / RefreshSelection, DebugPrintVar retires, noms internes de RadialMode documentes
-- Ralenti : existait deja (0.15) -> variable PC.RadialTimeDilation ; UI_TutorialMessage compte en temps reel (un Delay durait ~33 s sous ralenti)
-- Decouplage : le PC passe HeroRef au widget (plus de GetPlayerPawn dans le radial)
-- Manette : IMC_Radial un cran par appui (InputTriggerPressed sur stick, croix, boutons ; avant : le stick tournait a chaque image) + croix gauche/droite ; pas de selection par angle de stick (la roue tourne sous le stick)
-- Souris recentree a l'ouverture ; raccourcis rapides = BP_MagicComponent.Quickslots (source unique, Get/SetQuickslotSpell) ; PC.QuickslotUp/Left/Right et MagicComponent.QuickslotSlots supprimes ; UI_QuickslotIcon lit la magie
-- PIE : radial verrouille avant ramassage, debloque apres (UnlockedFeatures = Radial), ouvert en ralenti 0.15 sur l'arme equipee, noms et description corrects, D / stick / croix = 1 cran, validation -> arme equipee + vitesse 1.0 ; icones HUD Up/Left/Right = Lumina_Heal/Attack/Buff
-
-#### Dettes restantes
-- BP_MagicComponent : SaveData et LoadData inverses (constate, non corrige) ; Quickslots non sauvegardes
-- Sauvegarde/rechargement de UnlockedFeatures non teste en jeu (code symetrique de DefeatedBossIDs)
-
-#### Etat final
-Radial nettoye et coherent ; valide en jeu par Nico.

@@ -2,7 +2,7 @@
 
 **Path UE5 :** `/Game/Systems/Combo/BP_ComboManagerComponent`
 **Parent :** ActorComponent
-**Dernier snapshot :** 15/12/2026 -- COMBAT-PerfectHit
+**Dernier snapshot :** 17/12/2026 -- QA-DettesC1 (CanAttack supprime)
 
 ---
 
@@ -13,7 +13,6 @@
 | CurrentWeaponID | FName | Source unique arme equipee |
 | CurrentWeaponLevel | int32 | |
 | CurrentStepID | FName | Etape combo courante ("Start" = debut de chaine) |
-| CanAttack | bool | Jamais mis a false aujourd'hui |
 | bIsInComboWindow | bool | |
 | bIsAttacking | bool | Coup en cours, fenetre d'enchainement pas encore ouverte (cat. Combo/File) |
 | bHasBufferedInput | bool | Un appui attend dans la file |
@@ -36,7 +35,7 @@
 |---|---|---|---|
 | EquipWeapon | WeaponID:FName, WeaponLevel:int32 | -- | SET CurrentWeaponID -- point d'entree unique |
 | InitComboTree | WeaponData:FWeaponData | -- | Peuple ComboStepMap depuis DT_Combo |
-| HandleAttack | AttackType:EAttackInputType | -- | bIsAttacking + fenetre parfaite (sans appui en file avant) -> coup parfait immediat ; bIsAttacking -> met en file ; sinon etape suivante ; fin de chaine -> ResetCombo + relance depuis Start |
+| HandleAttack | AttackType:EAttackInputType | -- | bIsAttacking + fenetre parfaite (sans appui en file avant) -> coup parfait immediat ; bIsAttacking -> met en file ; sinon etape suivante ; fin de chaine -> ResetCombo + relance depuis Start ; le blocage pendant roulade/dash est fait par le heros avant l'appel |
 | PlayAttackMontage | StepID:FName | -- | bIsAttacking = true, CurrentPlayRate = 1.25 ou PerfectHitPlayRate, bCurrentHitPerfect = bNextHitPerfect, timer ResetCombo = longueur / CurrentPlayRate |
 | OpenPerfectWindow | Duration:float | Appele par ANS_PerfectWindow (debut) : ouvre la fenetre, note bBufferedBeforeWindow, duree / CurrentPlayRate |
 | ClosePerfectWindow | -- | Fin de ANS_PerfectWindow |
@@ -64,7 +63,6 @@
 ## Dettes actives
 
 - `NextStepID` et `AnimToPlay` non utilises -> supprimer jalon nettoyage
-- `CanAttack` jamais mis a false : a clarifier ou supprimer
 - Bonus coup parfait en variables (pas en stats) -> talents C2
 - LevelMin = 0 dans DT_Combo (regle permanente)
 
@@ -78,3 +76,7 @@
 - RotateTowardLockTarget : si cible de lock-on -> owner.bUseControllerRotationYaw = false + MotionWarping.AddOrUpdateWarpTargetFromLocation("AttackTarget", cible) ; sinon RemoveWarpTarget. La rotation se fait pendant la piste Warp (AnimNotifyState_MotionWarping, rotation seule, 0 -> 30 % du montage) des 7 montages d'attaque.
 - ResetCombo : si lock-on actif -> bUseControllerRotationYaw = true (le heros suit de nouveau la camera).
 - Verifie en PIE : heros tourne de 90 a 0 deg en ~0.4 s vers la cible au lieu d'un claquement.
+
+## 17/12/2026 -- QA-DettesC1
+
+- Variable CanAttack supprimee (toujours true) : retiree de EquipWeapon, ResetCombo et HandleAttack (le `elif CanAttack` devient `else`). Le heros bloque IA_Attack_Light/Heavy pendant roulade/dash (Is Rolling / Is Dashing).

@@ -86,3 +86,8 @@
 ## Mise a jour 16/12/2026 -- SYS-LoadGame
 - OnHeroDied : apres la restauration HP/ST/MP et bIsDead = false, appelle GameMode.ApplyLoadedSave (meme chemin que Reprendre : remplace l'etat, heros a la fontaine ou au PlayerStart) au lieu de sa propre boucle LoadData
 - Boites de commentaire du EventGraph remises apres une ecriture DSL (voir gotcha CLAUDE.md)
+
+## 17/12/2026 -- QA-DettesC1
+
+- ReceiveTick : si lock actif + composant valide + widget valide -> UpdateLockOnUIIndicator a chaque image (roulade et dash compris) ; puis, hors roulade/dash seulement, UpdateLockOnRotation + compteur LookIdleTime. Avant : tout etait saute pendant l'esquive -> point de lock fige a l'ecran puis revenant sur la cible.
+- UpdateLockOnUIIndicator (etat reel) : IsValid(cible) -> not IsDeadOrDestroyed -> GetLockDotLocation -> ProjectWorldToScreen -> SetPositionInViewport (-12, -12), Visible / Hidden. Point 24 px quasi invisible sur le Boss1 -> HUD-LockOutline.
