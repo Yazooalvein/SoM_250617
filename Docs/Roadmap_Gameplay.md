@@ -132,8 +132,8 @@ C4 — Alpha Test
 
 | Jalon | Prefixe | Contenu | Mode POC C1 | Dependances |
 |---|---|---|---|---|
-| COMBAT-Hache1H | COMBAT | Hache a une main : ligne DT_Weapons, mesh, ramassage (BPI_Interactable -> Inventory.AddWeapon), deblocage radial (bRadialUnlocked) + tuto | POC : montages de l'epee 1M reutilises -- combo propre C2 | ENEMY-Boss1 ✅ |
-| MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → fosse + couloir (squelette, hache) → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 ✅, COMBAT-Hache1H |
+| COMBAT-Hache1H ✅ VALIDE PIE 16/12/2026 | COMBAT | Hache a une main : ligne DT_Weapons, mesh, ramassage (BPI_Interactable -> Inventory.AddWeapon), deblocage radial (bRadialUnlocked) + tuto | POC : montages de l'epee 1M reutilises -- combo propre C2 | ENEMY-Boss1 ✅ |
+| MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → fosse + couloir (squelette, hache) → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 ✅, COMBAT-Hache1H ✅ |
 
 **Critere de completion C1 :** la MAP-C1Level est jouable de bout en bout -- spawn, combattre, mourir, respawn a la fontaine, tuer le boss. Tout en placeholder, tout fonctionnel.
 

@@ -27,6 +27,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_EssenceDrop | [BP_EssenceDrop.md](BP_EssenceDrop.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
 | BP_EssenceOrb | [BP_EssenceOrb.md](BP_EssenceOrb.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
+| BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 16/12/2026 | COMBAT-Hache1H | A JOUR |
+| UI_TutorialMessage | [UI_TutorialMessage.md](UI_TutorialMessage.md) | 16/12/2026 | COMBAT-Hache1H | A JOUR |
 | BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 07/06/2026 (+16/12/2026) | UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) | A JOUR |
 | BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
@@ -40,7 +42,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 16/12/2026 | ENEMY-Boss1 (BT du pion) | A JOUR |
-| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 15/12/2026 | COMBAT-PerfectHit ; COMBAT-DegatsCritique | A JOUR |
+| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 16/12/2026 | COMBAT-Hache1H (WeaponStaticMesh, BP_Weapon_Axe) | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |
@@ -70,7 +72,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | Blueprint | Raison |
 |---|---|
 | BP_Enemy_Sword01 | Arme physique ennemie -- pas de variables, overlap -> BPI_TakeDamage avec degats = stat Attaque du porteur (EnemyStats) |
-| BP_Weapon_Sword / BP_Weapon_2HSword | Sous-classes BP_Weapon_Base, variable unique RowName |
+| BP_Weapon_Sword / BP_Weapon_2HSword / BP_Weapon_Axe | Sous-classes BP_Weapon_Base, variable unique RowName (Axe : visuel WeaponStaticMesh) |
 | BP_SpellCategoryThresholds | Objet data seul, TMap<E_SpellCategory,int32> |
 | BP_ItemDrop | Stub C1 -- overlap -> DestroyActor, pas de logique inventaire. Documenter a ENEMY-Types C2 |
 | ANS_PerfectWindow | Notify state : Begin/End -> ComboManager.Open/ClosePerfectWindow (GetComponentByClass) |
@@ -113,7 +115,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | # | BP | Anomalie | Severite | Jalon cible |
 |---|---|---|---|---|
-| 1 | BP_SoM_HeroCharacter | `bRadialUnlocked` a un espace trailing dans le nom | Moyen | Prochain jalon touchant HC |
+| 1 | BP_SoM_HeroCharacter | ~~`bRadialUnlocked` a un espace trailing dans le nom~~ RESOLU 16/12/2026 (COMBAT-Hache1H) | -- | -- |
 | 2 | BP_AttributeSet_Base | `StaminaCurrent` encore en variable native en plus de StatValues | Faible | SYS-Cleanup C2 |
 | 3 | BP_AttributeSet_Base | `EssenceValue` et `Corruption` dupliques : native ET StatValues | Faible | SYS-Cleanup C2 |
 | 4 | BP_Enemy_Base | `WeaponClass` hardcode en BP_Enemy_Sword01_C* | CLOS 15/12/2026 : les ennemis ne changent pas d'arme, chaque type regle sa WeaponClass | -- |

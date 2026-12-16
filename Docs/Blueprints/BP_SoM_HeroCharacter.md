@@ -18,7 +18,7 @@
 | bIsInvincible | bool | Default | |
 | OnPlayerDeath | Dispatcher | Default | Binde par PC.BeginPlay |
 | LastAxisX / LastAxisY | double | Default | Dernier input mouvement |
-| bRadialUnlocked | bool | Default | ⚠️ espace trailing dans le nom -- attention FName |
+| bRadialUnlocked | bool | Default | Renomme le 16/12/2026 (espace final retire) ; mis a true par BP_WeaponPickup (hache) et BP_Debug_UnlockDeity ; lu par PC.OpenRadial |
 | DashMontage | AnimMontage* | Dash | |
 | RollMontage | AnimMontage* | Dash | |
 | Has Dashed / Has Rolled / Has Jumped | bool | Dash/Jump | Runtime flags |
@@ -60,8 +60,7 @@
 
 ## Dettes actives
 
-- `bRadialUnlocked` espace trailing -> corriger FName avant tout usage conditionnel
-- `DiscoveredWeapons` par defaut via Details panel HC -> migrer vers BeginPlay C2
+- `DiscoveredWeapons` par defaut via Details panel HC (Sword_01, 2HSword_01 depuis le 16/12 ; Axe_01 vient du ramassage) -> migrer vers BeginPlay C2
 - `EquipWeapon` spawn physique = point d'entree unique OK
 
 ## Ajouts 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer

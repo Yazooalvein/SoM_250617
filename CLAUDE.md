@@ -166,6 +166,7 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Inputs** : IMC_Gameplay / Radial / Menu / Dialogue / Cutscene ; source unique Content/Input/InputActions/
 - **Magie** : BP_MagicComponent, deite C1 = Lumina ; icone des sorts = FSoM_SpellData.Icon (DT_Spells)
 - **Motion Warping** (plugin, 16/12) : heros en lock-on = RotateTowardLockTarget pose la cible AttackTarget, piste Warp (30 % du montage) sur les montages d'attaque, bUseControllerRotationYaw coupe pendant l'attaque (retabli par ResetCombo). Ennemis : PAS de Motion Warping (anims sur le composant SkeletalMesh secondaire, pas de root motion) -> boss = focus IA + RotationRate (TurnRate 120 hors attaque, AttackTurnRate 25 pendant un pattern via SetAttackTurning ; pattern lance seulement face au heros, MaxFacingAngle 25 dans BTTask_RunBossPattern)
+- **Armes** : ligne DT_Weapons + BP enfant de BP_Weapon_Base (RowName) ; visuel = WeaponMesh (SkeletalMesh) ou WeaponStaticMesh (StaticMesh, ex. BP_Weapon_Axe) -- DT_Weapons.Mesh n'est pas lu ; ramassage = BP_WeaponPickup (BPI_Interactable, AddWeapon, deblocage radial, UI_TutorialMessage)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
 - **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base)
 - **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_EnemyBase) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController)
@@ -189,15 +190,16 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] COMBAT-PerfectHit VALIDE PIE (15/12/2026) -- ANS_PerfectWindow, coup suivant immediat a 1.4 + degats x1.3, cible UI_PerfectHitCue, anti-matraquage
 - [x] COMBAT-DegatsCritique + QA-NettoyagePreBoss1 VALIDE PIE (15/12/2026) -- degats = Attaque x CoeffArme x crit (plafond 75 %), anti multi-touche, coups lourds/2H qui touchent, logs propres
 - [x] ENEMY-Boss1 VALIDE PIE (16/12/2026) -- Mante de quartz (3 patterns, phase 2), combat tutoriel sans mort + soin de la Pretresse, boss vaincu sauvegarde, epee de depart equipee
+- [x] COMBAT-Rotations (Motion Warping heros, rotation boss) VALIDE PIE (16/12/2026)
+- [x] COMBAT-Hache1H VALIDE PIE (16/12/2026) -- hache StaticMesh (WeaponStaticMesh), DT_Combo_Axe, BP_WeaponPickup + UI_TutorialMessage, deblocage radial, surbrillance radial corrigee
 
 ## Jalon en cours
 
-Aucun -- prochain : **COMBAT-Hache1H** (art pret : C:\AI\Blender\Hache1H\export\SM_Hache1H.fbx, a importer ; ramassage -> Inventory.AddWeapon + bRadialUnlocked)
+Aucun -- prochain : **MAP-C1Level**
 
 ## Prochains jalons C1 (dans l'ordre recommande)
 
-1. **COMBAT-Hache1H** : hache a une main (DT_Weapons, SM_Hache1H.fbx pret, ramassage, deblocage radial + tuto)
-2. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
+1. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
 
@@ -205,6 +207,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ### C1 -- suivi
 - **Saut corrige le 15/12 (StopJumping dans Canceled/Completed)** : a confirmer en jeu en debut de session (simple, maintenu, double, mural)
+- **Hache1H a affiner a l'oeil** : boite de frappe et position sur le socket HandGrip_R (BP_Weapon_Axe)
 - **Timings a affiner a l'oeil** : fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique
 
 ### C1 -- avant ou pendant MAP-C1Level
@@ -249,6 +252,8 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - Lock-On : GetComponentByClass(BP_CombatLockOnComponent) sur GetPlayerCharacter(0), PAS GetPlayerController(0)
 - Ennemis : BP_AIController_Enemy_Base.OnPossess force bOrientRotationToMovement + RotationRate 540 -> tout reglage de rotation d'un ennemi se fait apres la possession (ex. Boss.StartEncounter)
 - Python : unreal.Rotator(roll, pitch, yaw) en positionnel -> toujours nommer les arguments
+- DataTable : export_to_json_string / fill_from_json_string perd les TMap a cle enum (ex. FComboStep.NextSteps) -> modifier des lignes avec EditorToolset.DataTableToolset.SetRows
+- Combo : InitComboTree ne garde que les lignes dont WeaponID = arme courante -> une nouvelle arme a besoin de sa table DT_Combo_* (ou de lignes a son ID)
 - Composant herite regle pour un enfant : get_object_for_blueprint(data, enfant), jamais get_object (ecrit le template du parent -> tous les enfants changent)
 - DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
@@ -271,4 +276,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 16/12/2026 (ENEMY-Boss1 VALIDE PIE ; prochain : COMBAT-Hache1H)*
+*Derniere mise a jour : 16/12/2026 (COMBAT-Hache1H VALIDE PIE ; prochain : MAP-C1Level)*

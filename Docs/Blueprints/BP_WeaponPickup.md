@@ -1,0 +1,38 @@
+# BP_WeaponPickup -- Snapshot
+
+**Path UE5 :** `/Game/Weapons/Pickups/BP_WeaponPickup`
+**Parent :** Actor
+**Interfaces :** BPI_Interactable
+**Role :** Arme posee au sol, ramassee par interaction : ajoute l'arme a l'inventaire, peut debloquer le radial et afficher un message de tutoriel.
+**Dernier snapshot :** 16/12/2026 -- COMBAT-Hache1H
+
+---
+
+## Composants
+| Nom | Type | Notes |
+|---|---|---|
+| PickupRange | SphereComponent | Rayon 120, profil Trigger -- c'est ce que PC.IA_Interact trouve (GetOverlappingActors du heros) |
+| PickupMesh | StaticMeshComponent | Sans collision, pitch 90, Z +20 ; maillage regle par le Construction Script |
+
+## Variables (toutes Instance Editable, categorie Pickup)
+| Nom | Type | Defaut |
+|---|---|---|
+| WeaponRowName | Name | Axe_01 |
+| PickupStaticMesh | StaticMesh | SM_Hache1H |
+| TutorialMessage | Text | "Nouvelle arme ! Ouvre le menu radial pour changer d'arme a tout moment." (vide = pas de message) |
+| bUnlockRadial | bool | true |
+
+## Graphe
+- UserConstructionScript : PickupMesh.SetStaticMesh(PickupStaticMesh)
+- BeginPlay : si WeaponRowName deja dans Inventory.GetWeapons -> DestroyActor (deja ramasse, persiste via DiscoveredWeapons)
+- BPI_Interactable.Interact(Instigator PC) : Inventory.AddWeapon ; si bUnlockRadial -> HC.bRadialUnlocked = true ; si message -> UI_TutorialMessage (Message) AddToViewport ; si bUnlockRadial -> PC.OpenRadial ; DestroyActor
+
+## Intentions et gotchas
+- Generique : toute arme se pose avec ce BP en changeant WeaponRowName + PickupStaticMesh (arme en StaticMesh uniquement pour l'instant)
+- BeginPlay lit l'inventaire : si LoadData de la save arrive apres BeginPlay, un pickup deja ramasse pourrait reapparaitre une fois (non observe ; a surveiller en MAP-C1Level)
+- Le radial reste ouvert apres le ramassage (le joueur choisit l'arme, ou ferme avec Annuler)
+
+## Dependances
+**Appelle :** BP_InventoryComponent.AddWeapon/GetWeapons, HC.bRadialUnlocked, UI_TutorialMessage, BP_SoM_PlayerController.OpenRadial
+**Appele par :** BP_SoM_PlayerController (IA_Interact -> BPI_Interactable.Interact)
+**Place dans :** L_Boss1Test (Pickup_Hache1H, x=300 devant le PlayerStart)

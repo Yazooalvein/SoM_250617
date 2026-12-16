@@ -3,7 +3,7 @@
 **Path UE5 :** `/Game/UI/Widgets/RadialMenu/UI_Radial_Main`
 **Parent :** UserWidget
 **Noeuds totaux :** 234
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Dernier snapshot :** 05/06/2026 -- Audit global (+16/12/2026 partiel COMBAT-Hache1H)
 
 ---
 
@@ -39,6 +39,8 @@
 **Gere par :** BP_SoM_PlayerController (OpenRadial, CloseRadial, ValidateRadial)
 
 ## Notes techniques
+
+- 16/12/2026 : Construct appelle PopulateWeaponSlots (qui place SelectedIndex sur l'arme equipee) puis GenerateSlots, puis SetSelected(index == SelectedIndex) -- avant : index == 0, la 1re arme restait toujours en surbrillance
 
 - ERadialMode : 3 valeurs -- Weapons / Deity / Spell
 - RadialContainer size = 0.01x0.01 pour pivot quasi-point (fix drift rotation)

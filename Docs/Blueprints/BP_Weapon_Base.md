@@ -11,6 +11,7 @@
 
 | Nom | Type | Notes |
 |---|---|---|
+| WeaponStaticMesh | StaticMeshComponent | Vide par defaut, sans collision ; visuel des armes en StaticMesh (pipeline art SM_) -- 16/12/2026 COMBAT-Hache1H |
 | WeaponCollisionBox | BoxComponent | Collision de frappe (QueryOnly pendant l'attaque) |
 | bCanDealDamage | bool | Fenetre de frappe ouverte |
 | TouchedActors | TArray<Actor*> | Anti-multi-hit, vide a chaque EnableWeaponCollision |
@@ -27,7 +28,9 @@
 
 ## Sous-classes
 
-- **BP_Weapon_Sword** / **BP_Weapon_2HSword** : variable unique `RowName (FName)` -- identifiant DT_Weapons
+- **BP_Weapon_Sword** / **BP_Weapon_2HSword** : variable unique `RowName (FName)` -- identifiant DT_Weapons ; visuel = WeaponMesh (SkeletalMesh)
+- **BP_Weapon_Axe** (16/12/2026, copie de Sword) : RowName Axe_01 ; WeaponMesh vide, WeaponStaticMesh = SM_Hache1H ; WeaponCollisionBox 6x14x10 a Z -75 (sur le fer, ~46 cm de la main en PIE)
+- Le visuel ne vient PAS de DT_Weapons.Mesh (champ SkeletalMesh informatif) : chaque enfant regle son composant
 
 ## Intentions et gotchas
 

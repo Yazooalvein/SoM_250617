@@ -59,6 +59,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Pipeline art 3D (export Blender -> UE5.7) | ART_Pipeline.md | Cree 14/12/2026 (extrait du doc ART-Pipeline claude.ai) |
 | Pipeline art 3D -- suivi de mise en place (tests, decisions, journal) | ART_Pipeline_Session.md | Cree 14/12/2026 -- tenu par Claude Code |
 | ENEMY-Boss1 -- fiche de design (boss, patterns, combat tutoriel) | Boss1_Design.md | Cree 16/12/2026 -- implemente, VALIDE PIE 16/12/2026 |
+| COMBAT-Hache1H -- fiche de design (arme StaticMesh, ramassage, deblocage radial) | Hache1H_Design.md | Cree 16/12/2026 -- implemente, VALIDE PIE 16/12/2026 |
 | Pipeline art 3D -- carte mentale (HTML, a ouvrir dans un navigateur) | ART_Pipeline_Map.html | Cree 15/12/2026 -- etat au 15/12/2026 (phases 1-2 OK, T09/T10 OK) |
 | Gameplay de base | BasicGameplay_Architecture.md | Stable |
 | Audio | (a creer -- AUDIO-C1SFX) | Pas commence |
