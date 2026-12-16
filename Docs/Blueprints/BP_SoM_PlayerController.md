@@ -82,3 +82,7 @@
 ## Mise a jour 16/12/2026 -- UI-RadialRefacto
 - OpenRadial : condition WorldState.IsFeatureUnlocked("Radial") ; regle HeroRef + MagicComponentRef du widget avant AddToViewport ; ralenti SetGlobalTimeDilation(RadialTimeDilation = 0.15, variable categorie Radial) ; souris recentree (GetViewportSize / SetMouseLocation)
 - IA_Quickslot_Up/Left/Right : CastSpell(MagicComponent.GetQuickslotSpell("Up"/"Left"/"Right")) ; variables QuickslotUp/Left/Right supprimees
+
+## Mise a jour 16/12/2026 -- SYS-LoadGame
+- OnHeroDied : apres la restauration HP/ST/MP et bIsDead = false, appelle GameMode.ApplyLoadedSave (meme chemin que Reprendre : remplace l'etat, heros a la fontaine ou au PlayerStart) au lieu de sa propre boucle LoadData
+- Boites de commentaire du EventGraph remises apres une ecriture DSL (voir gotcha CLAUDE.md)

@@ -56,3 +56,8 @@
 ## Dettes actives
 
 - Boss tue sans save puis rechargement : reapparait (normal tant qu'il n'y a pas de save auto post-boss)
+
+## Mise a jour 16/12/2026 -- SYS-LoadGame
+- ReceiveBeginPlay (branche non vaincu) : s'abonne a BP_SoM_GameMode.OnGameLoaded -> HandleGameLoaded
+- HandleGameLoaded : IsBossDefeated(BossID) -> DestroyActor (la save de Reprendre est appliquee apres le BeginPlay du boss)
+- Gotcha : une ecriture DSL globale avait supprime la boite de commentaire de KillMeNow, remise

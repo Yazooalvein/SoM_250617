@@ -3,7 +3,7 @@
 **Path UE5 :** `/Game/Systems/Inventory/BP_InventoryComponent`
 **Parent :** ActorComponent
 **Noeuds totaux :** 16
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Dernier snapshot :** 16/12/2026 -- SYS-LoadGame
 
 ---
 
@@ -24,7 +24,7 @@
 
 **Appelle :** --
 **Appele par :** BP_SoM_HeroCharacter (EquipWeapon -> AddWeapon), UI_Radial_Main (GetWeapons pour slots)
-**BPI_Saveable :** oui -- DiscoveredWeapons sauvegarde/charge
+**BPI_Saveable :** oui -- SaveData ecrit DiscoveredWeapons ; LoadData REMPLACE DiscoveredWeapons par la liste de la save (16/12/2026 ; avant : Array_Add -> doublons a chaque mort)
 
 ## Dettes actives
 

@@ -61,3 +61,7 @@
 - SaveData : LockedDeities, SpellUsageCounts (-> SpellUsageCounters), cles de UnlockedSpells (-> UnlockedDeities), SpellLevels, TalentPoints, Quickslots
 - LoadData : relit les memes champs ; Quickslots seulement si la save en contient (anciennes saves -> defauts gardes) ; UnlockDeity pour chaque deite de UnlockedDeities uniquement
 - PIE : aller-retour save -> composant vierge -> load OK (Lumina + ses 4 sorts, 3 points de talent, raccourci Up modifie)
+
+## Mise a jour 16/12/2026 -- SYS-LoadGame
+- LoadData remplace l'etat : Map_Clear(UnlockedSpells) avant UnlockDeity pour chaque deite de la save (rechargement apres mort = etat sauve)
+- Une save anterieure au 16/12 (sans UnlockedDeities) rend un heros sans deite : effacer la save

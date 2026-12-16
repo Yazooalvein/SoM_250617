@@ -6,6 +6,35 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 16/12/2026 -- SYS-LoadGame (page d'accueil, chargement au lancement) -- VALIDE PIE
+
+#### Page d'accueil -- VALIDE PIE (Nico)
+- L_MainMenu = carte de demarrage du jeu (GameDefaultMap ; l'editeur demarre toujours sur NewMap) ; GameMode BP_SoM_GameMode_Menu (enfant de BP_SoM_GameMode, pas de heros, PC moteur)
+- UI_MainMenu : Nouvelle partie / Reprendre / Effacer la sauvegarde ; Reprendre et Effacer grises sans save ; focus clavier/manette
+- UI_ConfirmDialog reutilisable (Oui/Non, focus sur Non, dispatcher OnAnswered) : Nouvelle partie avec save existante et Effacer demandent confirmation
+- BP_SoM_GameInstance (GameInstanceClass du projet) + E_SoM_LaunchIntent : l'intention du menu traverse OpenLevel ; GameplayMap = L_Boss1Test en attendant MAP-C1Level
+
+#### Chargement -- VALIDE PIE (Nico)
+- BP_SoM_GameMode : HasSave / LoadGame / DeleteSave = points d'entree uniques ; ApplyLoadedSave = seul chemin de chargement (lancement + mort) ; dispatcher OnGameLoaded
+- Reprendre : le GameMode charge une image apres le BeginPlay de tous les acteurs (fondu noir), applique la save, heros a la fontaine
+- PC.OnHeroDied appelle GameMode.ApplyLoadedSave (plus de boucle LoadData en double)
+- BP_Enemy_Boss_Base et BP_WeaponPickup se reverifient sur OnGameLoaded (boss vaincu / arme deja ramassee disparaissent)
+- L_Boss1Test : fontaine Fountain_Test_Depart posee a cote du PlayerStart (la carte n'en avait pas)
+- PIE Nico : ramassage de la hache et mort du boss sauvegardes et restitues par Reprendre ; arme equipee restituee
+
+#### Bugs resolus
+- Rechargement apres mort cumulatif : cause = Inventory.LoadData faisait Array_Add (doublons) et Magic.LoadData gardait les deites debloquees depuis la save ; fix = SET de DiscoveredWeapons, Map_Clear(UnlockedSpells) avant UnlockDeity ; PIE : deux chargements de suite -> Sword, 2HSword, Axe, Dagger sans doublon
+- Reprise toujours avec l'epee : cause = ComboManager.LoadData n'appelait que ComboManager.EquipWeapon (combo seul, pas de spawn ni de posture) ; fix = GetOwner -> HC.EquipWeapon(CurrentWeaponID de la save) si != None
+- Piege outil : BlueprintDslToolset.Write supprime les boites de commentaire des entrees non reecrites du meme graphe -> commentaires remis sur PC, Boss_Base, Magic ; utiliser Edit (scope graphe) pour les modifications ciblees
+
+#### Dettes restantes
+- Heros place exactement a la transform de la fontaine au chargement (pas de decalage) -> a surveiller en MAP-C1Level
+- Saves anterieures au 16/12 sans UnlockedDeities -> heros sans deite au chargement (effacer la save)
+- CollectSaveData recree la save a chaque fontaine : ActivatedFountains ne garde que la derniere -> C2
+
+#### Etat final
+Le jeu demarre sur une page d'accueil, Reprendre restitue la partie sauvee et la mort recharge l'etat sauve ; prochain : MAP-C1Level.
+
 ### 16/12/2026 -- Fix materiau ennemis -- PIE
 
 #### Materiaux ennemis -- corrige (Claude Code)
@@ -64,18 +93,3 @@ Radial nettoye et coherent ; valide en jeu par Nico.
 
 #### Etat final
 Hache ramassable et utilisable (posture + combo epee), radial debloque au ramassage avec tutoriel, surbrillance du radial corrigee ; valide en jeu par Nico.
-
-### 16/12/2026 -- Motion Warping + rotations boss/heros -- VALIDE PIE
-
-#### Rotations -- PIE
-- Plugin MotionWarping active (.uproject) ; composant MotionWarping sur HC
-- Heros : RotateTowardLockTarget -> cible Motion Warping AttackTarget + piste Warp (rotation seule, 30 % du montage) sur les 7 montages d'attaque ; camera non suivie pendant l'attaque, retablie par ResetCombo ; PIE : 90 -> 0 deg en ~0.4 s
-- Boss : focus IA sur le heros (StartEncounter/EndEncounter) ; rotation 120 deg/s hors attaque, 25 deg/s pendant un pattern (SetAttackTurning, appele par BTTask_RunBossPattern) ; pattern lance seulement si le heros est a moins de 25 deg de sa face ; essais 150 (trop rapide) puis 90/15 (trop lent) sur retours de Nico ; PIE : demi-tour en ~1.2 s puis Fauche lancee a ~23 deg
-- Essai abandonne : Motion Warping sur le boss -- cause : les anims ennemies tournent sur un composant SkeletalMesh secondaire (pas le Mesh du Character) donc aucun root motion ; changements annules (root motion des clips, pistes Warp, composant)
-- Bug resolu : reglages de rotation du boss ignores -- cause : BP_AIController_Enemy_Base.OnPossess force orient-to-movement 540 deg/s ; fix : reglages poses dans StartEncounter
-
-#### Dettes restantes
-- Roulade en lock-on : part vers la camera au lieu de la direction d'input de deplacement -> ANIM-Pass1 (C2)
-
-#### Etat final
-Boss et heros pivotent progressivement, valide en jeu par Nico ; prochain : COMBAT-Hache1H.

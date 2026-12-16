@@ -59,7 +59,7 @@
 
 **Appelle :** BP_CombatLockOnComponent, DT_Combo_Sword
 **Appele par :** BP_SoM_HeroCharacter (EquipWeapon, HandleAttack, CancelCombo sur IA_Dodge), AN_ComboWindow (OnComboWindow), ANS_PerfectWindow (Open/ClosePerfectWindow) ; lu par BP_Weapon_Base et UI_PerfectHitCue
-**BPI_Saveable :** oui -- SaveData/LoadData implementes
+**BPI_Saveable :** oui -- SaveData ecrit CurrentWeaponID/Level ; LoadData : si CurrentWeaponID de la save != None -> GetOwner -> cast HC -> HC.EquipWeapon(ID) (spawn, main, combo, posture ; 16/12/2026, avant : combo seul, l'epee de depart restait en main). CurrentWeaponLevel de la save non relu (niveau = DT_Weapons en C1)
 
 ## Dettes actives
 

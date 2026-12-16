@@ -158,8 +158,9 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Degats hero** : BP_Weapon_Base.TryDealDamage = Attaque x WeaponCoeff (DT_Weapons) x crit (ChanceCritique + ChanceCrit arme, plafond 75 %, x(1+DamageCrit/100)) x bonus coup parfait ; une touche par cible et par coup (TouchedActors)
 - **Essence** : BP_EssenceDrop = drop passif au sol, MORT HERO ; BP_EssenceOrb = drop actif qui vole, MORT ENNEMI -- ne pas confondre
 - **Interfaces** : BPI_Lockable (ciblage), BPI_Saveable (save, SaveSystem.md), BPI_Interactable (PC.OnInteract, jamais de cast sur type concret)
+- **Save / chargement** : GameMode = HasSave / LoadGame / DeleteSave / ApplyLoadedSave (seul chemin, lancement + mort, LoadData REMPLACE l'etat) + dispatcher OnGameLoaded ; ecriture = OnFountainRest ; page d'accueil L_MainMenu (BP_SoM_GameMode_Menu, UI_MainMenu, UI_ConfirmDialog) ; BP_SoM_GameInstance.LaunchIntent traverse OpenLevel -- SaveSystem.md
 - **Fontaine** : BP_FountainComponent + UI_FountainMenu (1re interaction = activation/save sans menu, ensuite mini-menu) ; GameMode.OnFountainRest soigne et purge AVANT d'ecrire la save
-- **Mort/respawn** : HC.OnPlayerDeath -> PC.OnHeroDied (drop Essence, fade, restauration stats, fontaine ou PlayerStart)
+- **Mort/respawn** : HC.OnPlayerDeath -> PC.OnHeroDied (drop Essence, fade, restauration stats, GameMode.ApplyLoadedSave)
 - **Corruption** : phase 1 plafond 50 / phase 2 plafond 100 -- Combat_StatusEffects.md
 - **Hero 3D** : Mesh = SKM_Manny_Simple INVISIBLE (porte ABP_Manny_Platforming, pas ABP_Unarmed) ; visuel = composant HeroVisual (SK_Hero, retarget RTG_Manny_To_Hero) ; armes attachees a HeroVisual/HandGrip_R ; Rotation Rate Z = -1
 - **Camera** : SpringArm 350, Z 60, Lag 8 ; IA_Look dans le PC
@@ -195,15 +196,15 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] COMBAT-Hache1H VALIDE PIE (16/12/2026) -- hache StaticMesh (WeaponStaticMesh), DT_Combo_Axe, BP_WeaponPickup + UI_TutorialMessage, deblocage radial, surbrillance radial corrigee
 - [x] UI-RadialRefacto (points 1-10) VALIDE PIE (16/12/2026)
 - [x] SYS-FixSaveMagie VALIDE PIE (16/12/2026) -- save/load de la magie remis dans le bon sens, deites debloquees, niveaux, talents, raccourcis sauvegardes
+- [x] SYS-LoadGame VALIDE PIE (16/12/2026) -- page d'accueil (Nouvelle partie / Reprendre / Effacer), chargement au lancement, rechargement apres mort = etat sauve, arme equipee restituee
 
 ## Jalon en cours
 
-Aucun -- prochain : **SYS-LoadGame** puis **MAP-C1Level**
+Aucun -- prochain : **MAP-C1Level**
 
 ## Prochains jalons C1 (dans l'ordre recommande)
 
-1. **SYS-LoadGame** : charger la save au lancement (aujourd'hui ecrite par la fontaine mais jamais relue au demarrage ; relue seulement a la mort), LoadData sur tous les BPI_Saveable, heros a la derniere fontaine, Continuer / Nouvelle partie minimal ; rechargement apres mort = etat sauve (LoadData ajoute aujourd'hui sans effacer, ex. deites)
-2. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
+1. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
 
@@ -220,6 +221,8 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
 - **Boss vaincu sans save** : reapparait au rechargement -> save auto post-boss (MAP-C1Level)
 - **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
+- **Chargement : heros place exactement a la transform de la fontaine** (pas de decalage) -> verifier dans MAP-C1Level
+- **GameInstance.GameplayMap = L_Boss1Test** -> pointer sur le niveau C1 (MAP-C1Level)
 
 ### Nettoyage opportuniste (quand on touche le BP)
 - **CanAttack dans ComboManager** : jamais mis a false -> clarifier ou supprimer
@@ -235,6 +238,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **ANIM-DeathMontage** -> ANIM-Pass1 (C2)
 - **Mob porteur Essence** -> C2
 - **CollectFountainTransform prend index 0** -- filtrage par FountainID -> C2
+- **CollectSaveData recree la save a chaque fontaine** : ActivatedFountains ne garde que la derniere -> C2
 - **MAGIC-TreeModule** -> reporte C2
 - **Calibrage EssenceDrop par niveau ennemi** (DT_Prog_*) -> SESSION-Economie
 - **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item C2
@@ -257,6 +261,8 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - DataTable : export_to_json_string / fill_from_json_string perd les TMap a cle enum (ex. FComboStep.NextSteps) -> modifier des lignes avec EditorToolset.DataTableToolset.SetRows
 - Combo : InitComboTree ne garde que les lignes dont WeaponID = arme courante -> une nouvelle arme a besoin de sa table DT_Combo_* (ou de lignes a son ID)
 - Composant herite regle pour un enfant : get_object_for_blueprint(data, enfant), jamais get_object (ecrit le template du parent -> tous les enfants changent)
+- DSL : Write efface les boites de commentaire des entrees non reecrites du graphe -> modification ciblee = Read + Edit (scope graphe)
+- Save : LoadData REMPLACE l'etat (SET / Clear), jamais d'ajout ; un acteur du niveau qui lit la save a son BeginPlay s'abonne aussi a GameMode.OnGameLoaded
 - DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
 - Git : si conflit LFS -> git checkout origin/main -- Docs/ + commit + push --force-with-lease
@@ -278,4 +284,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 16/12/2026 (UI-RadialRefacto, SYS-FixSaveMagie, fix materiau ennemis ; prochain : SYS-LoadGame puis MAP-C1Level)*
+*Derniere mise a jour : 16/12/2026 (SYS-LoadGame VALIDE PIE ; prochain : MAP-C1Level)*

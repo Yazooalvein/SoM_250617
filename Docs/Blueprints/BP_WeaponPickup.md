@@ -4,7 +4,7 @@
 **Parent :** Actor
 **Interfaces :** BPI_Interactable
 **Role :** Arme posee au sol, ramassee par interaction : ajoute l'arme a l'inventaire, peut debloquer le radial et afficher un message de tutoriel.
-**Dernier snapshot :** 16/12/2026 -- COMBAT-Hache1H
+**Dernier snapshot :** 16/12/2026 -- COMBAT-Hache1H ; SYS-LoadGame
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## Intentions et gotchas
 - Generique : toute arme se pose avec ce BP en changeant WeaponRowName + PickupStaticMesh (arme en StaticMesh uniquement pour l'instant)
-- BeginPlay lit l'inventaire : si LoadData de la save arrive apres BeginPlay, un pickup deja ramasse pourrait reapparaitre une fois (non observe ; a surveiller en MAP-C1Level)
+- BeginPlay : s'abonne a BP_SoM_GameMode.OnGameLoaded puis appelle CheckAlreadyPicked ; CheckAlreadyPicked : arme deja dans l'inventaire -> DestroyActor (16/12/2026 SYS-LoadGame : la save de Reprendre est appliquee apres BeginPlay)
 - Le radial reste ouvert apres le ramassage (le joueur choisit l'arme, ou ferme avec Annuler)
 
 ## Dependances

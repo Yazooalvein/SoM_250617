@@ -2,6 +2,21 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 16/12/2026 -- Motion Warping + rotations boss/heros -- VALIDE PIE
+
+#### Rotations -- PIE
+- Plugin MotionWarping active (.uproject) ; composant MotionWarping sur HC
+- Heros : RotateTowardLockTarget -> cible Motion Warping AttackTarget + piste Warp (rotation seule, 30 % du montage) sur les 7 montages d'attaque ; camera non suivie pendant l'attaque, retablie par ResetCombo ; PIE : 90 -> 0 deg en ~0.4 s
+- Boss : focus IA sur le heros (StartEncounter/EndEncounter) ; rotation 120 deg/s hors attaque, 25 deg/s pendant un pattern (SetAttackTurning, appele par BTTask_RunBossPattern) ; pattern lance seulement si le heros est a moins de 25 deg de sa face ; essais 150 (trop rapide) puis 90/15 (trop lent) sur retours de Nico ; PIE : demi-tour en ~1.2 s puis Fauche lancee a ~23 deg
+- Essai abandonne : Motion Warping sur le boss -- cause : les anims ennemies tournent sur un composant SkeletalMesh secondaire (pas le Mesh du Character) donc aucun root motion ; changements annules (root motion des clips, pistes Warp, composant)
+- Bug resolu : reglages de rotation du boss ignores -- cause : BP_AIController_Enemy_Base.OnPossess force orient-to-movement 540 deg/s ; fix : reglages poses dans StartEncounter
+
+#### Dettes restantes
+- Roulade en lock-on : part vers la camera au lieu de la direction d'input de deplacement -> ANIM-Pass1 (C2)
+
+#### Etat final
+Boss et heros pivotent progressivement, valide en jeu par Nico ; prochain : COMBAT-Hache1H.
+
 ### 16/12/2026 -- ENEMY-Boss1 -- VALIDE PIE
 
 #### Boss Mante de quartz -- VALIDE PIE (carte L_Boss1Test, Nico)

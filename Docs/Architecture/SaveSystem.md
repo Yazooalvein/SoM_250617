@@ -1,5 +1,5 @@
 # SaveSystem -- Shadow of Mana
-# Derniere mise a jour : 03/06/2026
+# Derniere mise a jour : 16/12/2026 (SYS-LoadGame)
 
 ---
 
@@ -119,8 +119,8 @@ BPI_Saveable
 Systemes qui implementent BPI_Saveable :
 | Composant | SaveData ecrit | LoadData reconstruit |
 |---|---|---|
-| BP_InventoryComponent | DiscoveredWeapons | ForEachLoop AddWeapon |
-| BP_ComboManagerComponent | CurrentWeaponID + CurrentWeaponLevel | EquipWeapon(ID, Level) -> InitComboTree |
+| BP_InventoryComponent | DiscoveredWeapons | SET DiscoveredWeapons (remplace, 16/12/2026) |
+| BP_ComboManagerComponent | CurrentWeaponID + CurrentWeaponLevel | si ID != None : HC.EquipWeapon(ID) -- spawn, main, combo, posture (16/12/2026) |
 | BP_MagicComponent | LockedDeities, SpellUsageCounts, UnlockedDeities (cles de UnlockedSpells), SpellLevels, TalentPoints, Quickslots | SET + UnlockDeity pour chaque deite de UnlockedDeities (corrige 16/12/2026 : Save/Load etaient inverses) |
 | BP_AttributeSet_Base | EssenceValue | SET EssenceValue |
 | BP_WorldStateComponent (HC, 16/12/2026) | DefeatedBossIDs | SET DefeatedBossIDs -- un boss vaincu se detruit a son BeginPlay |
@@ -200,21 +200,32 @@ ActorBeginOverlap BP_Fountain_Actor
            SaveGameToSlot(CurrentSaveGame, CurrentSlotName, 0)
 ```
 
-### Flux de chargement (mort) -- C1
+### Flux de chargement -- lancement et mort (SYS-LoadGame, 16/12/2026)
 
 ```
+Ecran titre L_MainMenu (BP_SoM_GameMode_Menu, UI_MainMenu)
+  Nouvelle partie : save existante -> UI_ConfirmDialog -> GameMode.DeleteSave ; LaunchIntent = NewGame ; OpenLevel(GameplayMap)
+  Reprendre (grise sans save) : LaunchIntent = Continue ; OpenLevel(GameplayMap)
+  Effacer (grise sans save) : UI_ConfirmDialog -> GameMode.DeleteSave
+
+BP_SoM_GameMode.ReceiveBeginPlay (niveau de jeu)
+  LaunchIntent == Continue -> LaunchIntent = None, fondu noir, Delay 0.1
+    -> LoadGame()            : LoadGameFromSlot(CurrentSlotName) -> CurrentSaveGame
+    -> ApplyLoadedSave()     : seul chemin de chargement
+         LoadData(CurrentSaveGame) sur tous les BPI_Saveable du heros (REMPLACE l'etat)
+         heros a LastFountainTransform (PlayerStart si pas de save)
+         OnGameLoaded -> BP_Enemy_Boss_Base / BP_WeaponPickup se reverifient
+    -> fondu retour
+  Pas d'intention (PIE lancee directement sur une carte) : rien, comme avant
+
 OnHeroDied (BP_SoM_PlayerController)
-  -> SpawnActor(BP_EssenceDrop) -> SET EssenceValue
-  -> SetStatValue(EssenceValue, 0)
-  -> CameraFade(0->1, noir)
-  -> Delay(1.5s)
-  -> SetStatValue(HP/ST/MP = Max), SET bIsDead=false
-  -> GetGameMode -> Cast -> GET CurrentSaveGame -> IsValid ?
-      TRUE  : GetComponentsByInterface(BPI_Saveable) -> ForEachLoop LoadData
-              -> SetActorLocation(BreakTransform(LastFountainTransform).Location)
-      FALSE : GetActorOfClass(PlayerStart) -> TeleportTo HC
-  -> CameraFade(1->0, retour) -> EnableInput
+  -> drop Essence, fondu, Delay 1.5, HP/ST/MP = Max, bIsDead = false
+  -> GameMode.ApplyLoadedSave()   (meme chemin que Reprendre)
+  -> fondu retour, EnableInput
 ```
+
+Points d'entree uniques : HasSave / LoadGame / DeleteSave / ApplyLoadedSave (GameMode) ; ecriture = OnFountainRest.
+La GameInstance (BP_SoM_GameInstance) ne porte que LaunchIntent + GameplayMap, aucune donnee de jeu.
 
 ---
 
@@ -256,6 +267,9 @@ Fountain_A2_PostBoss_General
 | SetStatValue HP/ST/MP dans OnHeroDied ET AttributeSet.LoadData (doublon) | C2 |
 | Animation "reveil a la Fontaine" | C2 |
 | Respawn ennemis normaux a la Fontaine | MAP-C1Level |
+| CollectSaveData recree la save a chaque fontaine (ActivatedFountains = derniere seulement) | C2 |
+| Heros place exactement a la transform de la fontaine au chargement (pas de decalage) | MAP-C1Level |
+| Plusieurs emplacements de save, menu pause, options | plus tard |
 | HeroLevel non incremente (variable presente, logique absente) | C2 |
 | QuestComponent, ForgeComponent (BPI_Saveable a implementer) | C3/C4 |
 
@@ -265,3 +279,4 @@ Fountain_A2_PostBoss_General
 
 - Creation : 31/05/2026 -- session SaveDesign complete (DESIGN VALIDE)
 - MAJ 03/06/2026 -- SYS-SaveGame VALIDE PIE : architecture BPI_Saveable implementee, flux complets documentes, dettes C2 listees
+- MAJ 16/12/2026 -- SYS-LoadGame VALIDE PIE : page d'accueil, chargement au lancement, LoadData remplace l'etat, arme equipee restituee

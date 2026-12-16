@@ -68,6 +68,7 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 | Changer l'arme equipee | ComboManager.EquipWeapon(WeaponID, WeaponLevel) |
 | Modifier une stat | AttributeSet.SetStatValue(StatName, Value) |
 | Declencher une save | GameMode.OnFountainRest(FountainID) |
+| Lire / appliquer / effacer la save | GameMode.LoadGame / ApplyLoadedSave / DeleteSave (HasSave pour tester) |
 | Lancer un sort | MagicComponent.CastSpell(SpellID) |
 | Ajouter une arme connue | InventoryComponent.AddWeapon(WeaponID) |
 | Interagir avec un Actor | BPI_Interactable.Interact(Instigator) |
@@ -83,6 +84,25 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 **Ne pas faire** : Sauvegarder une Map complexe qui est une vue calculee depuis une DataTable.
 
 ---
+
+## SAVE -- chargement au lancement (16/12/2026, SYS-LoadGame)
+
+### [16/12/2026] Page d'accueil = niveau dedie L_MainMenu
+- Option A retenue : L_MainMenu (BP_SoM_GameMode_Menu, enfant du GameMode : herite HasSave/DeleteSave) puis OpenLevel du niveau de jeu
+- L'intention (Nouvelle partie / Reprendre) traverse OpenLevel dans BP_SoM_GameInstance.LaunchIntent ; la GameInstance ne porte aucune donnee de jeu
+- Raison : le monde ne tourne pas derriere le menu ; evolue vers 3 emplacements et ecran titre sans refonte
+
+### [16/12/2026] LoadData REMPLACE l'etat, un seul chemin de chargement
+- LoadData de chaque BPI_Saveable remet le composant dans l'etat de la save (SET, Map_Clear avant reconstruction) -- jamais d'ajout sur l'etat courant
+- GameMode.ApplyLoadedSave = seul chemin (lancement + mort) ; l'arme equipee est restituee par HC.EquipWeapon (spawn + posture), pas par ComboManager.EquipWeapon seul
+
+### [16/12/2026] Acteurs du niveau dependants de la save -> OnGameLoaded
+- La save de Reprendre est appliquee une image apres les BeginPlay : un acteur qui lit l'etat sauve a son BeginPlay (boss vaincu, pickup ramasse) s'abonne aussi a GameMode.OnGameLoaded et refait sa verification
+- Futur : respawn des ennemis a la fontaine, coffres, portes -> meme abonnement
+
+### [16/12/2026] GOTCHA -- DSL Write efface les commentaires des entrees non reecrites
+- BlueprintDslToolset.Write (upsert) supprime les boites de commentaire des entrees du meme graphe absentes du texte ecrit
+- Modification ciblee : Read du graphe + Edit (scope graphe) ; reserver Write aux graphes neufs ou reecrits en entier
 
 ## COMBAT / HUD -- file des coups et cible (15/12/2026)
 
