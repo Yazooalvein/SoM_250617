@@ -6,6 +6,34 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 16/12/2026 -- ENEMY-Boss1 -- VALIDE PIE
+
+#### Boss Mante de quartz -- VALIDE PIE (carte L_Boss1Test, Nico)
+- Import art : SK_Boss1 + 7 clips dans /Game/Art/Mobs/Boss1 ; ABP_Boss1 (Idle/Walk par vitesse + slot) ; 5 montages AM_Boss1_* avec AN_BossEvent (piste "Boss")
+- BP_Enemy_Base parametre : KnockbackStrength, bUseOverheadHealthBar, BehaviorTree (lance par BP_AIController_Enemy_Base), EquipWeapon garde par IsValidClass
+- BP_Enemy_Boss_Base : rencontre (StartEncounter/EndEncounter), phase 2 a 50 % PV, mort jouee jusqu'au bout, reset complet a la mort du heros, barre UI_BossBar
+- BP_BossPatternComponent + S_BossPattern + BTTask_RunBossPattern + BT_Boss1 : choix de pattern par portee / phase / cooldown / poids
+- BP_Enemy_Boss1 : Fauche (cone), Bond sismique (LaunchCharacter + impact), Eclats en phase 2 (3 BP_Boss1_Shard) ; degats par AnimNotify via BPI_BossEvents
+- SetStatBounds (BP_AttributeSet_Base) : plancher de PV du heros a 1 pendant le combat tutoriel
+- BP_NPC_Pretresse : soin a <= 10 % PV, 50 % de HealthMax via BP_Spell_Heal, applique a 20 % d'un montage placeholder, halo NS_Heal_Halo, cooldown 8 s
+- BP_WorldStateComponent (HC, BPI_Saveable) + BP_SaveGame_SoM.DefeatedBossIDs : boss vaincu non respawn apres save
+- BP_BossArenaTrigger ; carte de test /Game/Maps/Test/L_Boss1Test (NewMap non touchee)
+- HC : epee une main (Sword_01) equipee au BeginPlay si aucune arme
+- Bug resolu : tous les ennemis avaient le maillage / la table du boss -- cause : reglages de BP_Enemy_Boss1 ecrits sur les templates de BP_Enemy_Base (get_object au lieu de get_object_for_blueprint) ; fix : valeurs d'origine remises sur la base, surcharges propres a Boss1
+- Bug resolu : Patterns vide au runtime -- cause : template de composant herite modifie sans effet ; fix : Patterns en variable d'acteur passee a Init
+- Bug resolu : montage de mort coupe -- cause : abort tardif de la tache BT -> StopPattern -> Montage_Stop de tous les montages ; fix : garde bIsRunning dans StopPattern
+- Bug resolu : Accessed None SpawnedWeapon a la mort du boss (sans arme) ; fix : IsValid avant DestroyActor dans BP_Enemy_Base
+- Bug resolu : boss immobile -- navmesh de la carte de test incomplete ; fix : RebuildNavigation
+
+#### Dettes restantes
+- Rotation instantanee du boss vers le heros avant chaque pattern -> rotation progressive (ENEMY-Boss1 polish / C2)
+- Placeholders : eclats (cone), animation + VFX de soin, modele de la Pretresse
+- Equilibrage Fauche (heros immobile : 100 PV en ~15 s)
+- Boss vaincu puis rechargement sans save : reapparait (pas de save auto post-boss en C1)
+
+#### Etat final
+Le combat Boss1 est jouable de bout en bout dans L_Boss1Test ; prochain jalon COMBAT-Hache1H (ramassage -> deblocage radial).
+
 ### 16/12/2026 -- ENEMY-Boss1 (design valide + art) + COMBAT-Hache1H (art) -- DESIGN / ART
 
 #### ENEMY-Boss1 : fiche de design -- DESIGN valide par Nico
@@ -108,21 +136,3 @@ Lore coherent sur les 9 points de la revue ; la mappemonde reste le prochain cha
 
 #### Etat final
 Degats du hero branches sur ses stats avec critique plafonne, toutes les attaques touchent une seule fois, logs propres : ENEMY-Boss1 peut etre equilibre.
-
-### 15/12/2026 -- COMBAT-PerfectHit -- VALIDE PIE
-
-#### Coup parfait -- VALIDE PIE
-- Nouveau notify state ANS_PerfectWindow (/Game/Weapons/Animation/) : Begin -> ComboManager.OpenPerfectWindow(TotalDuration), End -> ClosePerfectWindow (GetComponentByClass, sans cast)
-- Fenetre de 0.2 s (temps montage, ~0.16 s reelles) qui finit sur ComboWindow, posee dans les 5 coups legers ; reglable a la main par montage
-- ComboManager.HandleAttack : appui dans la fenetre sans appui deja en file (anti-matraquage, bBufferedBeforeWindow) -> le coup suivant part tout de suite, en coup parfait
-- Coup parfait : vitesse PerfectHitPlayRate (1.4 au lieu de 1.25) + degats x PerfectHitDamageMultiplier (1.3) appliques dans BP_Weapon_Base.TryDealDamage via bCurrentHitPerfect
-- Bonus propre au coup parfait, distinct du critique (decision Nico) : d'autres types de bonus (vitesse, soin...) pourront s'y brancher
-- Nouveau widget UI_PerfectHitCue (/Game/UI/Widgets/PerfectHit/) dans UI_HUD_Main (centre, Y -120) : cercle blanc qui se retrecit sur un cercle dore pendant la fenetre + "Parfait !" 0.5 s ; texture T_UI_Ring (source Art/Source/UI/)
-
-#### Dettes restantes
-- Bonus du coup parfait en variables du ComboManager (pas encore en stats GetStatValue) -> talents C2
-- Stat Attaque du hero absente des degats de l'arme (seul DT_Weapons.Damage compte) -> SESSION-Equilibrage / avant ENEMY-Boss1 si besoin
-- Pas de son ni d'effet visuel de coup parfait (texte seul) -> AUDIO / VFX plus tard
-
-#### Etat final
-Le combat a son coup parfait : fenetre courte, cible visuelle, enchainement plus rapide et bonus de degats. Prochain jalon : ENEMY-Boss1.

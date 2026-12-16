@@ -123,6 +123,7 @@ Systemes qui implementent BPI_Saveable :
 | BP_ComboManagerComponent | CurrentWeaponID + CurrentWeaponLevel | EquipWeapon(ID, Level) -> InitComboTree |
 | BP_MagicComponent | LockedDeities + SpellUsageCounts | SET + UnlockDeity depuis DT_Deities |
 | BP_AttributeSet_Base | EssenceValue | SET EssenceValue |
+| BP_WorldStateComponent (HC, 16/12/2026) | DefeatedBossIDs | SET DefeatedBossIDs -- un boss vaincu se detruit a son BeginPlay |
 | BP_QuestComponent (C4) | NarrativeFlags | -- |
 | BP_ForgeComponent (C3) | WeaponLevels | -- |
 

@@ -1,4 +1,4 @@
-# ENEMY-Boss1 -- Fiche de design (questions et section 9 validees par Nico le 16/12/2026 ; reste a verifier dans le graphe)
+# ENEMY-Boss1 -- Fiche de design (validee par Nico le 16/12/2026 ; implementee et VALIDE PIE le 16/12/2026 -- etat reel : Docs/Blueprints/BP_Enemy_Boss_Base.md, BP_Enemy_Boss1.md, BP_BossPatternComponent.md)
 
 Redigee le 16/12/2026 par Claude Code en autonomie (Nico absent, editeur UE ferme). Aucun Blueprint touche. A valider ou corriger avant tout code (protocole som-jalon-design, etape 4).
 
@@ -119,10 +119,11 @@ Questions d'origine :
 - Pendant le combat, la Pretresse lance un soin si les PV du heros tombent a 10 % ou moins. **Pas de mort possible** dans ce combat (tutoriel de boss).
 
 ### Proposition
-1. **Pas de mort : plancher de PV** pendant la rencontre. `StartEncounter` met le minimum de HealthCurrent a 1 (StatMinValues de BP_AttributeSet_Base, deja borne par le FClamp du guard Default de SetStatValue) ; la fin de la rencontre le remet a 0. Le chemin de mort (HC.OnPlayerDeath) n'est pas touche.
-   - A verifier dans le graphe : que la mort se declenche bien sur HealthCurrent <= 0 apres SetStatValue, et ajouter une fonction `SetStatMin(StatName, Value)` dans l'AttributeSet (seul point d'ecriture des bornes, a noter dans Decisions.md).
-   - Reutilisable pour l'eveil d'Ombre (heros mis a terre puis releve) : plancher + evenement scripte au lieu de la mort.
-   - Reglage par boss : `bHeroCannotDie` (bool) sur BP_Enemy_Boss_Base, true pour Boss1.
+1. **Pas de mort : bornes de PV pendant la rencontre** (valide par Nico le 16/12, apres lecture du graphe).
+   - Graphe reel : HC.ReceiveDamage fait SetStatValue(HealthCurrent, PV - degats), relit les PV et, si <= 0, bIsDead + AM_Death + OnPlayerDeath. SetStatValue borne une stat entre StatMinValues et StatMaxValues **seulement si son max est different de 0** ; HealthCurrent n'est pas dans DT_StatList (max 0) -> jamais bornee. Un min seul ne suffit donc pas.
+   - Nouvelle fonction `BP_AttributeSet_Base.SetStatBounds(StatName, Min, Max)` : seul point d'ecriture des bornes (a noter dans Decisions.md).
+   - `StartEncounter` (si `bHeroCannotDie`, true pour Boss1) : SetStatBounds(HealthCurrent, 1, HealthMax) -> le heros ne passe jamais sous 1 PV et un soin ne depasse pas HealthMax. Fin de rencontre : SetStatBounds(HealthCurrent, 0, 0) = retour a l'etat actuel. ReceiveDamage et la mort ne sont pas touches.
+   - Reutilisable pour l'eveil d'Ombre (heros mis a terre puis releve).
 2. **Soin de la Pretresse** : `BP_NPC_Pretresse` simple (pas encore d'IA de compagnon, prevue en NAR- plus tard). Placee au bord de l'arene, non ciblable, le boss l'ignore. Elle ecoute `OnStatChanged` du heros ; si HealthCurrent <= 10 % de HealthMax et soin pret : animation de sort (placeholder), effet visuel, `SetStatValue(HealthCurrent, +50 % HealthMax)`, temps de recharge 8 s. Active entre StartEncounter et la fin du combat.
    - **Valide par Nico (16/12)** : soin 50 % ; la Pretresse utilise **le sort de soin que le heros possede deja** (meme ligne DT_Spells, pas de sort a part). Animation placeholder sur la Pretresse, soin applique a **20 % de l'animation** (AnimNotify), effet visuel autour du heros : halo lumineux ou petite pluie d'etoiles (Niagara simple).
 3. **Hache a une main** : elle n'existe pas encore (Stats_Progression.md : "Hache (futur)", coeff 1.6 / vitesse 0.6, valeurs a revoir pour une hache a une main). C1 :

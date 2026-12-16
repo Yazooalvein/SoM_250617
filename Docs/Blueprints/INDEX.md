@@ -16,10 +16,10 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15/12/2026 partiel) | Audit global ; ART-Hero (composants, EquipWeapon) | PERIME -- regenerer depuis le graphe avant ENEMY-Base |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-16/12/2026 partiels) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) | PERIME -- regenerer depuis le graphe |
 | BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 08/06/2026 (+15/12/2026 partiel) | COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 15/12/2026 | ENEMY-Base | A JOUR |
-| BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
+| BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 05/06/2026 (+15-16/12/2026 partiels) | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) | A JOUR |
 | BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 15/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 05/06/2026 | Audit global | A JOUR |
@@ -27,13 +27,19 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_EssenceDrop | [BP_EssenceDrop.md](BP_EssenceDrop.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
 | BP_EssenceOrb | [BP_EssenceOrb.md](BP_EssenceOrb.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
-| BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
+| BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 07/06/2026 (+16/12/2026) | UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) | A JOUR |
 | BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 07/06/2026 | UI-FountainMenu | A JOUR |
-| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 15/12/2026 | ENEMY-Base ; HUD-LockOnTarget | A JOUR |
+| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 16/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 | A JOUR |
+| BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
+| BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
+| BP_BossPatternComponent (+ BTTask_RunBossPattern, BT_Boss1, AN_BossEvent) | [BP_BossPatternComponent.md](BP_BossPatternComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
+| BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
+| BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
+| BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
-| BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 05/06/2026 | Audit global | A JOUR |
+| BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 16/12/2026 | ENEMY-Boss1 (BT du pion) | A JOUR |
 | BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 15/12/2026 | COMBAT-PerfectHit ; COMBAT-DegatsCritique | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |

@@ -1,5 +1,7 @@
 # Architecture Technique — IA des Ennemis
 
+> **PARTIELLEMENT PERIME (16/12/2026)** : les ennemis utilisent maintenant un Behavior Tree (BP_Enemy_Base.BehaviorTree, lance par BP_AIController_Enemy_Base a la possession). Boss : BT_Boss1 + BP_BossPatternComponent. Etat reel : Docs/Blueprints/BP_AIController_Enemy_Base.md et BP_BossPatternComponent.md.
+
 ---
 
 ## 🎯 Objectif

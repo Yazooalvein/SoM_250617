@@ -126,14 +126,14 @@ C4 — Alpha Test
 | COMBAT-InputBuffer | ✅ VALIDE PIE | 15/12/2026 | file d'un coup, AN_ComboWindow, esquive annule |
 | COMBAT-PerfectHit | ✅ VALIDE PIE | 15/12/2026 | ANS_PerfectWindow, vitesse 1.4 + degats x1.3, cible visuelle -- bonus en stats/talents C2 |
 | COMBAT-DegatsCritique + QA-NettoyagePreBoss1 | ✅ VALIDE PIE | 15/12/2026 | Attaque x CoeffArme x crit plafonne 75 %, anti multi-touche, coups lourds/2H touchent, logs nettoyes |
+| ENEMY-Boss1 | ✅ VALIDE PIE | 16/12/2026 | Mante de quartz : BP_BossPatternComponent + BT_Boss1, 3 patterns (Eclats en phase 2), plancher PV + soin de la Pretresse, boss vaincu sauvegarde -- carte L_Boss1Test |
 
 ### Jalons restants C1
 
 | Jalon | Prefixe | Contenu | Mode POC C1 | Dependances |
 |---|---|---|---|---|
-| ENEMY-Boss1 | ENEMY | 1 boss (Mante de quartz), 2 patterns + sort en phase 2, combat tuto sans mort + soin de la Pretresse | POC : design dans Docs/Architecture/Boss1_Design.md -- patterns enrichis C2 | ENEMY-Base ✅ |
-| COMBAT-Hache1H | COMBAT | Hache a une main : ligne DT_Weapons, mesh, ramassage (BPI_Interactable -> Inventory.AddWeapon), tuto radial | POC : montages de l'epee 1M reutilises -- combo propre C2 | ENEMY-Boss1 |
-| MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → fosse + couloir (squelette, hache) → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1, COMBAT-Hache1H |
+| COMBAT-Hache1H | COMBAT | Hache a une main : ligne DT_Weapons, mesh, ramassage (BPI_Interactable -> Inventory.AddWeapon), deblocage radial (bRadialUnlocked) + tuto | POC : montages de l'epee 1M reutilises -- combo propre C2 | ENEMY-Boss1 ✅ |
+| MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → fosse + couloir (squelette, hache) → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 ✅, COMBAT-Hache1H |
 
 **Critere de completion C1 :** la MAP-C1Level est jouable de bout en bout -- spawn, combattre, mourir, respawn a la fontaine, tuer le boss. Tout en placeholder, tout fonctionnel.
 

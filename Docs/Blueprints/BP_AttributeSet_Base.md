@@ -65,3 +65,8 @@
 - Prints retires dans SetStatValue (SetStatValue called for, EssenceValue Guard / changed) ; alerte "GetStatValue key not find" conservee
 - Nouvelles lignes DT_StatList chargees par InitStats : Attaque, ChanceCritique
 - Pas de LoadData dans l'AttributeSet (seul SaveData) : la restauration HP/ST/MP a la mort est faite par PC.OnHeroDied
+
+## Ajouts 16/12/2026 -- ENEMY-Boss1
+
+- SetStatBounds(StatName, Min, Max) : UNIQUE point d'ecriture de StatMinValues / StatMaxValues (Map_Add). Le clamp de SetStatValue lit ces bornes.
+- Usage : plancher de PV du heros a 1 pendant un combat tutoriel (BP_Enemy_Boss_Base.SetHeroHealthFloor), remis a 0 a la fin de la rencontre.

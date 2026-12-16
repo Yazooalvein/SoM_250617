@@ -1,33 +1,35 @@
 # BP_AIController_Enemy_Base -- Snapshot
 
-**Path UE5 :** `/Game/IA/Controllers/BP_AIController_Enemy_Base`
+**Path UE5 :** `/Game/Characters/Enemies/AI/BP_AIController_Enemy_Base`
 **Parent :** AIController
-**Noeuds totaux :** 52
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Dernier snapshot :** 16/12/2026 -- ENEMY-Boss1
 
 ---
 
-## Variables
+## Variables (regenerees depuis le graphe)
 
 | Nom | Type | Notes |
 |---|---|---|
 | CurrentTarget | Actor* | |
 | ControlledEnemy | BP_Enemy_Base_C* | |
-| HasAggro / TargetActor / HomeLocation | FName | Cles Blackboard |
-| AggroRadius / AttackRadius / LoseAggroRadius | double | |
-| LoseAggroDelay | double | |
+| HasAggro / TargetActor / HomeLocation | FName | Cles Blackboard (BB_Enemy_Base) |
+| AggroRadius / AttackRadius / LoseAggroRadius / LoseAggroDelay | double | |
 | LoseAggroTimerHandle | TimerHandle | |
 | HomeLoc | Vector | Position de repos |
 | TargetNone | Object* | Valeur null BB |
+| Blackboard Component / As BP Platforming Character | refs | |
 
-## Fonctions
+## Fonctions / events
 
-| Nom | Inputs | Outputs | Notes |
-|---|---|---|---|
-| InitBlackboardKeys | Pawn:Actor* | -- | Initialise les cles BB |
-| ClearTarget | -- | -- | |
+| Nom | Notes |
+|---|---|
+| OnPossess | Lance le BehaviorTree du pion (BP_Enemy_Base.BehaviorTree) -- 16/12 : avant, BT fixe |
+| InitBlackboardKeys(Pawn) | Initialise les cles BB |
+| RegisterTarget(Target) | Aggro : TargetActor + HasAggro (appele par PawnSensing ou BP_Enemy_Boss_Base.StartEncounter) |
+| ClearTarget / LoseAggro | Fin d'aggro (mort du heros, fin de rencontre boss) |
 
 ## Dependances
 
-**Appelle :** BP_Enemy_Base (ControlledEnemy)
-**Utilise :** BehaviorTree BB -- HasAggro, TargetActor, HomeLocation
+**Appelle :** BP_Enemy_Base (ControlledEnemy, BehaviorTree)
+**Appele par :** BP_Enemy_Base (PawnSensing, OnPlayerDied), BP_Enemy_Boss_Base (StartEncounter / EndEncounter)
+**Utilise :** BB_Enemy_Base -- HasAggro, TargetActor, HomeLocation, IsInAttackRange, SelfActor

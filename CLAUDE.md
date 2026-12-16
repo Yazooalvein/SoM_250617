@@ -167,7 +167,8 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Magie** : BP_MagicComponent, deite C1 = Lumina ; icone des sorts = FSoM_SpellData.Icon (DT_Spells)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
 - **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base)
-- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_EnemyBase) ; degats recus = max(1, Degats - Defense x 0.5)
+- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_EnemyBase) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController)
+- **Boss** : BP_Enemy_Boss_Base (rencontre, phases, reset a la mort du heros, UI_BossBar) + BP_BossPatternComponent (Patterns sur le CDO de l'enfant) + BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents ; boss vaincus dans BP_WorldStateComponent (HC, BPI_Saveable) ; combat tutoriel = SetStatBounds(HealthCurrent, 1, Max) + soin BP_NPC_Pretresse ; carte de test /Game/Maps/Test/L_Boss1Test
 - **Pipeline art** : conventions et import scripte dans ART_Pipeline.md ; suivi ART_Pipeline_Session.md ; materiau maitre /Game/Art/Materials/M_Master_PBR + MI_<Asset> ; pilote Lapyn dans /Game/Art/Mobs/Lapyn/
 - **UE5.9** : migre le 15/12/2026 (sauvegarde 5.7 : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15) ; asset sauve en 5.9 = illisible en 5.7
 
@@ -186,16 +187,16 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] COMBAT-InputBuffer VALIDE PIE (15/12/2026) -- file d'un coup, AN_ComboWindow a 65 % des coups legers, esquive = CancelCombo
 - [x] COMBAT-PerfectHit VALIDE PIE (15/12/2026) -- ANS_PerfectWindow, coup suivant immediat a 1.4 + degats x1.3, cible UI_PerfectHitCue, anti-matraquage
 - [x] COMBAT-DegatsCritique + QA-NettoyagePreBoss1 VALIDE PIE (15/12/2026) -- degats = Attaque x CoeffArme x crit (plafond 75 %), anti multi-touche, coups lourds/2H qui touchent, logs propres
+- [x] ENEMY-Boss1 VALIDE PIE (16/12/2026) -- Mante de quartz (3 patterns, phase 2), combat tutoriel sans mort + soin de la Pretresse, boss vaincu sauvegarde, epee de depart equipee
 
 ## Jalon en cours
 
-Aucun -- prochain : **ENEMY-Boss1** (design valide : Docs/Architecture/Boss1_Design.md ; art pret : SK_Boss1.fbx + 7 clips dans C:\AI\Blender\Boss1\export\, a importer)
+Aucun -- prochain : **COMBAT-Hache1H** (art pret : C:\AI\Blender\Hache1H\export\SM_Hache1H.fbx, a importer ; ramassage -> Inventory.AddWeapon + bRadialUnlocked)
 
 ## Prochains jalons C1 (dans l'ordre recommande)
 
-1. **ENEMY-Boss1** : Mante de quartz, 2 patterns + sort en phase 2, combat tuto sans mort + soin de la Pretresse (Boss1_Design.md)
-2. **COMBAT-Hache1H** : hache a une main (DT_Weapons, SM_Hache1H.fbx pret, ramassage, tuto radial)
-3. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss
+1. **COMBAT-Hache1H** : hache a une main (DT_Weapons, SM_Hache1H.fbx pret, ramassage, deblocage radial + tuto)
+2. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss (BP_BossArenaTrigger + BP_NPC_Pretresse)
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
 
@@ -206,7 +207,10 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Timings a affiner a l'oeil** : fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique
 
 ### C1 -- avant ou pendant MAP-C1Level
-- **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick (garde pour regler le boss)
+- **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick
+- **Boss1 polish** : rotation instantanee vers le heros avant chaque pattern (BTTask_RunBossPattern) -> rotation progressive ; equilibrage Fauche (heros immobile : 100 PV en ~15 s)
+- **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
+- **Boss vaincu sans save** : reapparait au rechargement -> save auto post-boss (MAP-C1Level)
 - **UI_FountainMenu Se reposer : respawn ennemis stub** -> MAP-C1Level
 
 ### Nettoyage opportuniste (quand on touche le BP)
@@ -242,6 +246,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - GOTCHA CRITIQUE : guard HealthMax dans SetStatValue = SET natif direct, jamais FMin(Value, HealthCurrent) (-> HealthMax = 0)
 - Composants : NE PAS stocker AttributeSetRef en variable -- GetOwner -> Cast dynamiquement
 - Lock-On : GetComponentByClass(BP_CombatLockOnComponent) sur GetPlayerCharacter(0), PAS GetPlayerController(0)
+- Composant herite regle pour un enfant : get_object_for_blueprint(data, enfant), jamais get_object (ecrit le template du parent -> tous les enfants changent)
 - DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
 - Git : si conflit LFS -> git checkout origin/main -- Docs/ + commit + push --force-with-lease
@@ -263,4 +268,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 16/12/2026 (design ENEMY-Boss1 valide, art Boss1 + Hache1H en FBX ; prochain : ENEMY-Boss1)*
+*Derniere mise a jour : 16/12/2026 (ENEMY-Boss1 VALIDE PIE ; prochain : COMBAT-Hache1H)*

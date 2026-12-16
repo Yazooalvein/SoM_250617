@@ -3,8 +3,8 @@
 **Role** : Classe de base de tous les ennemis : stats (via BP_EnemyStatsComponent), degats recus, mort et drops, lock-on, barre de vie, arme.
 **Path UE5** : /Game/Characters/Enemies/Blueprints/BP_Enemy_Base
 **Type** : Character Blueprint
-**Enfants** : BP_Enemy_Knight (EventGraph vide, herite tout)
-**Jalon** : ENEMY-Base (15/12/2026)
+**Enfants** : BP_Enemy_Knight (EventGraph vide, herite tout), BP_Enemy_Boss_Base -> BP_Enemy_Boss1
+**Jalon** : ENEMY-Base (15/12/2026) ; ENEMY-Boss1 (16/12/2026, parametrage)
 
 ---
 
@@ -31,6 +31,10 @@
 | bIsAttacking / bHasAlreadyHit / AttackRadius | bool / bool / float | Attaque (BTTask_PerformAttack) |
 | HitFlashDMIs | Array MID | Vestige Hit Flash (ABANDONNE) |
 | As BP Platforming Character / As BP AIController Enemy Base | refs | Cache PawnSensing |
+| KnockbackStrength | float (400) | Recul au coup recu ; 0 pour les boss (16/12) |
+| bUseOverheadHealthBar | bool (true) | false pour les boss (barre UI_BossBar a la place) |
+| BehaviorTree | BehaviorTree | Lance par BP_AIController_Enemy_Base a la possession (BT_Boss1 pour le boss) |
+| EnemyName / LockDotOffset | Text / float | Lus par BPI_Lockable (cadre cible, barre de boss) |
 
 CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 
@@ -42,10 +46,10 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 |---|---|
 | BeginPlay | Bind OnPlayerDeath ; DMIs ; **EnemyStats.InitStats(EnemyLevel)** ; barre de vie a 100 % cachee ; EquipWeapon ; bind OnLockOnActivated/Deactivated du lock-on du hero |
 | ReceiveDamage | Si vivant : HealthCurrent -= max(1, Degats - Defense x 0.5) via SetStatValue ; barre de vie ; PV <= 0 -> KillMeNow, sinon barre visible + timer + knockback 400 |
-| KillMeNow | bIsDead ; OnLockableTargetDied ; camera shake ; spawn BP_EssenceOrb avec EssenceDropValue = stat EssenceDrop ; detruit l'arme ; SetLifeSpan 0.1 ; branche drop objet (0.5) vide |
+| KillMeNow | bIsDead ; OnLockableTargetDied ; camera shake ; spawn BP_EssenceOrb avec EssenceDropValue = stat EssenceDrop ; detruit l'arme si IsValid(SpawnedWeapon) (16/12 : le boss n'a pas d'arme) ; SetLifeSpan 0.1 ; branche drop objet (0.5) vide |
 | Tick | DrawDebugSphere(AttackRadius) + DrawDebugString "Nv X  PV a/b" (DEBUG, a retirer avant MAP-C1Level) |
 | PerformAttack | Rotation vers la cible, montage AM_Enemy_Light_Sword_1, son |
-| EquipWeapon / Enable- / DisableWeaponCollision | Spawn + attache de l'arme ; collision QueryOnly / NoCollision |
+| EquipWeapon / Enable- / DisableWeaponCollision | Spawn + attache de l'arme si IsValidClass(WeaponClass) ; collision QueryOnly / NoCollision |
 | OnSelfLocked / OnSelfUnlocked / UpdateHealthBarVisibility / OnHealthBarFadeTimerExpired | Barre de vie selon le lock |
 | OnPlayerDied | AIController.LoseAggro |
 | PawnSensing OnSeePawn | AIController.RegisterTarget(hero) |
@@ -93,3 +97,9 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 ## Ajouts 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1
 
 - EquipWeapon : GetSocketTransform(HandGrip_R) sur SkeletalMesh (modele visible) et plus sur Mesh (CharacterMesh0 vide) -> fin des warnings HandGrip_R
+
+---
+
+## Gotcha 16/12/2026 -- reglages des enfants
+
+- Modifier un composant herite pour un enfant : get_object_for_blueprint(data, enfant) (surcharge propre). get_object() renvoie le template de BP_Enemy_Base : le 16/12, Knight et tous les ennemis avaient pris SK_Boss1 / ABP_Boss1 / DT_Prog_Boss1 (corrige, valeurs d'origine remises : SKM_Manny_Simple, ABP_Unarmed, Z -90, DT_Prog_EnemyBase).

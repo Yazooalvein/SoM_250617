@@ -41,3 +41,7 @@
 - **CurrentSaveGame** : auto-reference BP_SaveGame_SoM dans un BP_SaveGame_SoM -- origine inconnue, probablement vestige. Ne pas utiliser.
 - EssenceValue : int64 dans le SaveGame, double dans StatValues -- conversion a la serialisation.
 - ActivatedFountains : TArray\<FName\> de FountainID -- peuple par BP_FountainComponent.SaveData.
+
+## Ajouts 16/12/2026 -- ENEMY-Boss1
+
+- DefeatedBossIDs (Array Name, categorie Progression monde) : ecrit / lu par BP_WorldStateComponent (BPI_Saveable).

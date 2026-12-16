@@ -51,14 +51,14 @@ A mettre a jour a chaque creation ou modification de document.
 | UI globale | UI_Architecture.md | A mettre a jour |
 | Menus globaux | UI_GlobalMenu.md | A mettre a jour |
 | IA globale | AI_Architecture.md | Stable |
-| IA ennemis | Enemy_AI_Behavior.md | Stable |
+| IA ennemis | Enemy_AI_Behavior.md | Partiel -- BT par ennemi depuis 16/12 (voir BP_AIController_Enemy_Base.md, BP_BossPatternComponent.md) |
 | Ennemi melee | Enemy_MeleeAttack_Architecture.md | Stable |
 | Ennemi health bar | Enemy_HealthBar_Architecture.md | Stable |
 | Ennemi weapon collision | Enemy_WeaponCollision_And_Damage.md | Stable |
 | Animation weapon | Animation_WeaponIntegration.md | Stable |
 | Pipeline art 3D (export Blender -> UE5.7) | ART_Pipeline.md | Cree 14/12/2026 (extrait du doc ART-Pipeline claude.ai) |
 | Pipeline art 3D -- suivi de mise en place (tests, decisions, journal) | ART_Pipeline_Session.md | Cree 14/12/2026 -- tenu par Claude Code |
-| ENEMY-Boss1 -- fiche de design (boss, patterns, combat tutoriel) | Boss1_Design.md | Cree 16/12/2026 -- validee par Nico |
+| ENEMY-Boss1 -- fiche de design (boss, patterns, combat tutoriel) | Boss1_Design.md | Cree 16/12/2026 -- implemente, VALIDE PIE 16/12/2026 |
 | Pipeline art 3D -- carte mentale (HTML, a ouvrir dans un navigateur) | ART_Pipeline_Map.html | Cree 15/12/2026 -- etat au 15/12/2026 (phases 1-2 OK, T09/T10 OK) |
 | Gameplay de base | BasicGameplay_Architecture.md | Stable |
 | Audio | (a creer -- AUDIO-C1SFX) | Pas commence |
@@ -111,7 +111,7 @@ A mettre a jour a chaque creation ou modification de document.
 | COMBAT-InputBuffer | ✅ VALIDE PIE (15/12/2026) | file d'un coup, AN_ComboWindow -- voir Decisions.md |
 | COMBAT-PerfectHit | ✅ VALIDE PIE (15/12/2026) | ANS_PerfectWindow, UI_PerfectHitCue, bonus propre distinct du critique -- voir Decisions.md |
 | COMBAT-DegatsCritique + QA-NettoyagePreBoss1 | ✅ VALIDE PIE (15/12/2026) | degats sur stats, critique plafonne, nettoyage debug -- voir Decisions.md |
-| ENEMY-Boss1 | A faire | saut + magie placeholder C1 |
+| ENEMY-Boss1 | ✅ VALIDE PIE (16/12/2026) | patterns par composant, combat tutoriel, boss vaincu sauvegarde -- voir Decisions.md |
 | MAP-C1Level | A faire | geometrie BSP/kit C1 |
 
 ---

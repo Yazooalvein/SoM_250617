@@ -16,7 +16,7 @@ Ces regles s'appliquent a TOUT nouveau systeme. Les lire avant de concevoir quoi
 SaveData() ecrit dans BP_SaveGame_SoM. LoadData() reconstruit l'etat depuis les donnees sauvegardees.
 Le GameMode itere sur GetComponentsByInterface(BPI_Saveable) -- il ne connait pas les details.
 **Raison** : Decouplage total. Ajouter un nouveau systeme = implementer l'interface, zero modification du GameMode.
-**Systemes actuels** : BP_InventoryComponent, BP_ComboManagerComponent, BP_MagicComponent, BP_AttributeSet_Base, BP_FountainComponent
+**Systemes actuels** : BP_InventoryComponent, BP_ComboManagerComponent, BP_MagicComponent, BP_AttributeSet_Base, BP_FountainComponent, BP_WorldStateComponent
 **Systemes futurs** : BP_QuestComponent (C4), BP_ForgeComponent (C3), BP_CorruptionComponent si etat persistant
 **Ne pas faire** : Collecter les donnees directement dans GameMode.OnFountainRest par type concret.
 
@@ -48,13 +48,15 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 | Etat activation Fontaine | BP_FountainComponent.bIsActivated |
 | Etat lock-on | BP_CombatLockOnComponent |
 | Stats ennemi | BP_EnemyStatsComponent (sur chaque ennemi) |
+| Boss vaincus (etat du monde) | BP_WorldStateComponent.DefeatedBossIDs (sur HC) |
+| Bornes min/max des stats | BP_AttributeSet_Base.SetStatBounds (seul point d'ecriture) |
 **Ne pas faire** : Stocker CurrentWeaponID a la fois dans HC et dans ComboManager.
 
 ### [PERMANENT] Extensibilite par interface Blueprint
 **Regle** : Des qu'un comportement va concerner plusieurs systemes heterogenes, creer une interface Blueprint.
 Ne pas brancher en dur sur des types concrets quand une interface suffit.
 **Raison** : Un nouveau systeme = implementer l'interface, pas modifier tous les appelants.
-**Interfaces actuelles** : BPI_Saveable, BPI_Interactable, BPI_Lockable
+**Interfaces actuelles** : BPI_Saveable, BPI_Interactable, BPI_Lockable, BPI_BossEvents
 **Interfaces futures probables** : BPI_Damageable, BPI_StatusEffectable
 **Ne pas faire** : Switch sur des types concrets pour appeler des comportements communs.
 
@@ -406,6 +408,32 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ---
 
+## BOSS
+
+### [16/12/2026] Patterns de boss -- composant + BT minimal
+**Contexte** : ENEMY-Boss1, les boss suivants doivent reutiliser la logique.
+**Decision** : BP_BossPatternComponent (Patterns S_BossPattern : portee, cooldown, poids, phase min, montage) choisit et joue les patterns ; le BT du boss se reduit a RunBossPattern sinon MoveTo. Les donnees des patterns vivent sur le CDO de l'enfant (BP_Enemy_Boss1.Patterns) et passent par Init.
+**Raison** : un nouveau boss = un enfant + une liste de patterns + ses montages, aucun nouveau BT complexe.
+**Consequences** : les templates de composants herites ne sont pas fiables pour porter des donnees d'enfant (Patterns vide au runtime) -> variables d'acteur.
+
+### [16/12/2026] Degats de boss par AnimNotify -- AN_BossEvent + BPI_BossEvents
+**Decision** : les montages portent des AN_BossEvent (EventName) ; le notify appelle BPI_BossEvents.HandleBossEvent sur le proprietaire, l'enfant aiguille (SweepHit, LeapImpact, SpawnShards...).
+**Raison** : timing des degats regle dans le montage, sans collision d'arme ni cast vers un boss concret.
+
+### [16/12/2026] Combat tutoriel sans mort -- SetStatBounds
+**Decision** : bHeroCannotDie sur le boss -> SetStatBounds(HealthCurrent, 1, HealthMax) pendant la rencontre, (0, 0) a la fin. SetStatBounds = seul point d'ecriture des bornes.
+**Raison** : ni ReceiveDamage ni la mort du heros ne sont modifies ; le soin de la Pretresse reste borne par HealthMax.
+
+### [16/12/2026] Boss vaincus -- BP_WorldStateComponent sur HC
+**Decision** : DefeatedBossIDs dans un composant BPI_Saveable sur HC (delta sauvegarde) ; un boss se detruit a son BeginPlay s'il est deja vaincu ; MarkBossDefeated a sa mort.
+**Raison** : etat du monde hors HC (pattern « etat metier jamais dans HC ») et extensible (coffres, portes, flags).
+**Consequences** : un boss tue sans save reapparait au rechargement (pas de save auto post-boss en C1).
+
+### [16/12/2026] Rencontre de boss -- reset complet a la mort du heros
+**Decision** : OnPlayerDied -> StopPattern, EndEncounter, PV au max, phase 1, retour a HomeTransform. Essence du boss en BP_EssenceOrb, loot au sol comme les autres ennemis.
+
+---
+
 ## ASSETS & PIPELINE
 
 ### [15/12/2026] Hero : modele separe du squelette d'animation (Manny invisible + HeroVisual)
@@ -427,6 +455,7 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ## Historique
 
+- 16/12/2026 : section BOSS (patterns, AN_BossEvent, SetStatBounds, WorldState, reset), source unique + interfaces mises a jour
 - Creation : 21/05/2026
 - 08/06/2026 : section LOCK-ON BPI_Lockable, gotchas SelectInitialTarget, HandleTargetDeath, GetComponentByClass
 - 07/06/2026 : section INTERACTION BPI_Interactable, SetInputModeUIOnly, feedback PointLight

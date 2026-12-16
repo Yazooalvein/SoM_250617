@@ -73,3 +73,9 @@
 
 - Prints retires (DIAG ReceiveDamage, OnLockOnActivated_Handler, SHAKE, InitAttributesFromDatatable)
 - IA_Jump : StopJumping dans Canceled ET Completed (avant : instruction apres les blocs de pins, recablee par une reconstruction -> saut casse)
+
+## Ajouts 16/12/2026 -- ENEMY-Boss1
+
+- Composant WorldState (BP_WorldStateComponent, BPI_Saveable) : boss vaincus.
+- Fin de ReceiveBeginPlay : si CurrentWeapon invalide -> EquipWeapon("Sword_01") (arme de depart ; le radial reste verrouille par bRadialUnlocked, debloque au ramassage de la hache -> COMBAT-Hache1H).
+- L'Edit DSL de BeginPlay a reconstruit tout l'EventGraph (full-rebuild) : saut, esquive, attaques et lock-on reverifies en jeu par Nico le 16/12.

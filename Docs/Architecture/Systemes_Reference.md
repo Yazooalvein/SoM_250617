@@ -73,9 +73,16 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 ### Save System -- VALIDE PIE (03/06/2026)
 - BPI_Saveable : interface SaveData(SaveGame) + LoadData(SaveGame) -- Content/Systems/Save/
 - BP_SaveGame_SoM : conteneur pur, extends SaveGame. Variables : ActivatedFountains (TArray<FName>) ajoutee UI-FountainMenu
-- BPI_Saveable sur : BP_InventoryComponent, BP_ComboManagerComponent, BP_MagicComponent, BP_AttributeSet_Base, BP_FountainComponent
+- BPI_Saveable sur : BP_InventoryComponent, BP_ComboManagerComponent, BP_MagicComponent, BP_AttributeSet_Base, BP_FountainComponent, BP_WorldStateComponent (boss vaincus, 16/12/2026)
 - HP/ST/MP non persistees -- restaurees a max au load via GetStatValue(Max)
 - Voir Docs/Architecture/SaveSystem.md
+
+### Boss -- ENEMY-Boss1 VALIDE PIE (16/12/2026)
+- BP_Enemy_Boss_Base (enfant de BP_Enemy_Base) : StartEncounter (trigger d'arene ou 1er coup) / EndEncounter, phase 2 a Phase2Threshold, mort = montage complet puis parent.KillMeNow, reset complet a OnPlayerDied
+- BP_BossPatternComponent : Patterns (S_BossPattern) passes par Init depuis la variable d'acteur ; BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents.HandleBossEvent
+- Combat tutoriel : bHeroCannotDie -> SetStatBounds(HealthCurrent, 1, HealthMax) ; BP_NPC_Pretresse soigne via BP_Spell_Heal
+- Gotcha : reglage d'un composant herite pour un enfant = get_object_for_blueprint(data, enfant), jamais get_object (ecrit sur le parent)
+- Gotcha : StopPattern garde par bIsRunning, sinon l'abort BT tardif coupe le montage de mort
 
 ### Interaction -- BPI_Interactable -- VALIDE PIE (07/06/2026)
 - BPI_Interactable : interface Interact(Instigator: BP_SoM_PlayerController) -- Content/Systems/

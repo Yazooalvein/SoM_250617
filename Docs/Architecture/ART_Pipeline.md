@@ -31,7 +31,7 @@ Rappel : les assets IA sont des placeholders de prototype. Un éventuel produit 
 | --- | --- | --- |
 | Prop | 500 à 3 000 | 1024 px |
 | Mob (Lapyn) | 5 000 à 10 000 | 2048 px |
-| Boss (Mantis) | 15 000 à 30 000 | 2048 px |
+| Boss | 15 000 à 30 000 | 2048 px |
 | Héros | 20 000 à 40 000 | 2048 à 4096 px |
 
 ## Routage des tâches
