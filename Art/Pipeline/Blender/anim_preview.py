@@ -25,13 +25,15 @@ W = 480
 sc.render.resolution_x = sc.render.resolution_y = W
 sc.render.fps = spec.get("fps", 30)
 # sol
-bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
+# "apercu_echelle" (spec, defaut 1) : cadrage prevu pour une creature d'environ 1 m (Lapyn) ; ex. 4 pour un boss de 4 m
+K = spec.get("apercu_echelle", 1.0)
+bpy.ops.mesh.primitive_plane_add(size=6 * K, location=(0, 0, 0))
 sol = bpy.context.active_object; sol.name = "_sol_apercu"
 ms = bpy.data.materials.new("_sol"); ms.diffuse_color = (0.32, 0.33, 0.35, 1); sol.data.materials.append(ms)
 cd = bpy.data.cameras.new("_cam"); cd.lens = 50
 cam = bpy.data.objects.new("_cam", cd); sc.collection.objects.link(cam); sc.camera = cam
-cam.location = Vector((-2.3, -3.5, 1.15))
-cam.rotation_euler = (Vector((0, -0.35, 0.4)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+cam.location = Vector((-2.3, -3.5, 1.15)) * K
+cam.rotation_euler = (Vector((0, -0.35, 0.4)) * K - cam.location).to_track_quat("-Z", "Y").to_euler()
 
 def chiffres(px, n, x0, y0, t=5):
     # numero de frame en blocs 3x5 (pas de police necessaire)

@@ -1,0 +1,479 @@
+{
+ "_doc": "Clips du Boss1 (POC C1) pour Art/Pipeline/Blender/anim_build.py. 30 i/s, sur place. Membres orientes vers le bas : pli + = vers l'arriere, ecart + = vers l'interieur (signes inverses des oreilles de Lapyn). evenements = frames a reporter en AnimNotify dans UE (voir Docs/Architecture/Boss1_Design.md).",
+ "armature": "Armature_Boss1",
+ "mesh": "SK_Boss1",
+ "fps": 30,
+ "sol": true,
+ "apercu_echelle": 2.3,
+ "corps": "body",
+ "masse": "body",
+ "chaines": {
+  "bras": {
+   "os_l": [
+    "upperarm_l",
+    "forearm_l"
+   ],
+   "os_r": [
+    "upperarm_r",
+    "forearm_r"
+   ],
+   "repartition": [
+    0.75,
+    0.25
+   ],
+   "suivi": {
+    "raideur": 180,
+    "amorti": 12,
+    "gain": 60,
+    "gain_haut": 1.0,
+    "gain_avant": 1.0,
+    "gain_tangage": 0.2
+   }
+  },
+  "jambes": {
+   "os_l": [
+    "thigh_l",
+    "calf_l"
+   ],
+   "os_r": [
+    "thigh_r",
+    "calf_r"
+   ],
+   "repartition": [
+    1.0,
+    -0.4
+   ]
+  }
+ },
+ "simples": {
+  "torse": "chest",
+  "tete": "head",
+  "cape": "cape"
+ },
+ "suivis_simples": {
+  "cape": {
+   "raideur": 140,
+   "amorti": 9,
+   "gain": 120,
+   "gain_haut": 1.0
+  }
+ },
+ "clips": [
+  {
+   "nom": "A_Boss1_Idle",
+   "frames": 60,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.0,
+     "torse.pli": 0,
+     "bras.pli": 0,
+     "bras.ecart": 0,
+     "tete.pli": 0
+    },
+    {
+     "f": 30,
+     "haut": -0.04,
+     "torse.pli": 3,
+     "bras.pli": -4,
+     "bras.ecart": -3,
+     "tete.pli": 4
+    },
+    {
+     "f": 60,
+     "haut": 0.0,
+     "torse.pli": 0,
+     "bras.pli": 0,
+     "bras.ecart": 0,
+     "tete.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Boss1_Walk",
+   "frames": 40,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.0,
+     "roulis": -3,
+     "jambes.pli_l": -24,
+     "jambes.pli_r": 18,
+     "bras.pli_l": 8,
+     "bras.pli_r": -8,
+     "torse.lacet": -4
+    },
+    {
+     "f": 10,
+     "haut": 0.08,
+     "roulis": 0,
+     "jambes.pli_l": -4,
+     "jambes.pli_r": -2,
+     "bras.pli_l": 0,
+     "bras.pli_r": 0,
+     "torse.lacet": 0
+    },
+    {
+     "f": 20,
+     "haut": 0.0,
+     "roulis": 3,
+     "jambes.pli_l": 18,
+     "jambes.pli_r": -24,
+     "bras.pli_l": -8,
+     "bras.pli_r": 8,
+     "torse.lacet": 4
+    },
+    {
+     "f": 30,
+     "haut": 0.08,
+     "roulis": 0,
+     "jambes.pli_l": -2,
+     "jambes.pli_r": -4,
+     "bras.pli_l": 0,
+     "bras.pli_r": 0,
+     "torse.lacet": 0
+    },
+    {
+     "f": 40,
+     "haut": 0.0,
+     "roulis": -3,
+     "jambes.pli_l": -24,
+     "jambes.pli_r": 18,
+     "bras.pli_l": 8,
+     "bras.pli_r": -8,
+     "torse.lacet": -4
+    }
+   ]
+  },
+  {
+   "nom": "A_Boss1_Sweep",
+   "frames": 54,
+   "evenements": {
+    "armee_debut": 0,
+    "collision_debut": 25,
+    "collision_fin": 33,
+    "fin": 54
+   },
+   "cles": [
+    {
+     "f": 0,
+     "tangage": 0,
+     "torse.lacet": 0,
+     "bras.pli": 0,
+     "bras.ecart": 0,
+     "tete.pli": 0,
+     "cape.pli": 0
+    },
+    {
+     "f": 22,
+     "tangage": 0,
+     "torse.lacet": 38,
+     "torse.pli": -6,
+     "bras.pli": 35,
+     "bras.ecart": -45,
+     "tete.pli": -6,
+     "interp": "sortie",
+     "cape.pli": 12
+    },
+    {
+     "f": 25,
+     "tangage": 0,
+     "torse.lacet": 40,
+     "torse.pli": -6,
+     "bras.pli": 38,
+     "bras.ecart": -48,
+     "tete.pli": -6,
+     "cape.pli": 12
+    },
+    {
+     "f": 31,
+     "tangage": 8,
+     "torse.lacet": -50,
+     "torse.pli": 10,
+     "bras.pli": -55,
+     "bras.ecart": -25,
+     "tete.pli": 6,
+     "interp": "entree",
+     "cape.pli": 12
+    },
+    {
+     "f": 38,
+     "tangage": 6,
+     "torse.lacet": -48,
+     "torse.pli": 8,
+     "bras.pli": -50,
+     "bras.ecart": -20,
+     "tete.pli": 4,
+     "interp": "sortie",
+     "cape.pli": 12
+    },
+    {
+     "f": 54,
+     "tangage": 0,
+     "torse.lacet": 0,
+     "torse.pli": 0,
+     "bras.pli": 0,
+     "bras.ecart": 0,
+     "tete.pli": 0,
+     "cape.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Boss1_Leap",
+   "frames": 66,
+   "evenements": {
+    "decollage": 18,
+    "impact": 42,
+    "fin": 66
+   },
+   "repartition": {
+    "jambes": [
+     1.0,
+     -1.7
+    ]
+   },
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.0,
+     "tangage": 0,
+     "jambes.pli": 0,
+     "bras.ecart": 0,
+     "bras.pli": 0
+    },
+    {
+     "f": 16,
+     "haut": 0.0,
+     "tangage": 12,
+     "jambes.pli": -35,
+     "bras.ecart": -20,
+     "bras.pli": 30,
+     "tete.pli": -8,
+     "interp": "sortie"
+    },
+    {
+     "f": 18,
+     "haut": 0.05,
+     "tangage": 10,
+     "jambes.pli": -30,
+     "bras.ecart": -20,
+     "bras.pli": 30
+    },
+    {
+     "f": 30,
+     "haut": 1.6,
+     "tangage": -8,
+     "jambes.pli": -10,
+     "bras.ecart": -55,
+     "bras.pli": -40,
+     "tete.pli": 6,
+     "interp": "sortie"
+    },
+    {
+     "f": 34,
+     "haut": 1.7,
+     "tangage": -6,
+     "jambes.pli": -12,
+     "bras.ecart": -60,
+     "bras.pli": -60
+    },
+    {
+     "f": 42,
+     "haut": 0.0,
+     "tangage": 14,
+     "jambes.pli": -30,
+     "bras.ecart": -15,
+     "bras.pli": -70,
+     "tete.pli": 10,
+     "interp": "entree"
+    },
+    {
+     "f": 48,
+     "haut": 0.0,
+     "tangage": 10,
+     "jambes.pli": -26,
+     "bras.ecart": -12,
+     "bras.pli": -60,
+     "interp": "sortie"
+    },
+    {
+     "f": 66,
+     "haut": 0.0,
+     "tangage": 0,
+     "jambes.pli": 0,
+     "bras.ecart": 0,
+     "bras.pli": 0,
+     "tete.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Boss1_Cast",
+   "frames": 48,
+   "evenements": {
+    "lancer": 30,
+    "fin": 48
+   },
+   "cles": [
+    {
+     "f": 0,
+     "torse.pli": 0,
+     "bras.pli": 0,
+     "bras.ecart": 0,
+     "tete.pli": 0,
+     "tangage": 0
+    },
+    {
+     "f": 22,
+     "torse.pli": -12,
+     "bras.pli": -95,
+     "bras.ecart": -35,
+     "tete.pli": -12,
+     "tangage": 0,
+     "cape.pli": 8,
+     "interp": "sortie"
+    },
+    {
+     "f": 30,
+     "torse.pli": 10,
+     "bras.pli": -60,
+     "bras.ecart": -10,
+     "tete.pli": 8,
+     "tangage": 6,
+     "interp": "entree"
+    },
+    {
+     "f": 48,
+     "torse.pli": 0,
+     "bras.pli": 0,
+     "bras.ecart": 0,
+     "tete.pli": 0,
+     "tangage": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Boss1_Hit",
+   "frames": 18,
+   "cles": [
+    {
+     "f": 0,
+     "tangage": 0,
+     "avant": 0,
+     "torse.pli": 0,
+     "tete.pli": 0
+    },
+    {
+     "f": 4,
+     "tangage": 0,
+     "avant": -0.12,
+     "cape.pli": 18,
+     "torse.pli": -10,
+     "tete.pli": -12,
+     "bras.pli": 12,
+     "interp": "sortie"
+    },
+    {
+     "f": 18,
+     "tangage": 0,
+     "avant": 0,
+     "torse.pli": 0,
+     "tete.pli": 0,
+     "bras.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Boss1_Death",
+   "frames": 80,
+   "evenements": {
+    "au_sol": 52
+   },
+   "repartition": {
+    "jambes": [
+     1.0,
+     -1.6
+    ]
+   },
+   "cles": [
+    {
+     "f": 0,
+     "tangage": 0,
+     "haut": 0,
+     "roulis": 0,
+     "torse.pli": 0,
+     "bras.pli": 0,
+     "jambes.pli": 0,
+     "tete.pli": 0
+    },
+    {
+     "f": 10,
+     "tangage": 0,
+     "avant": -0.15,
+     "cape.pli": 22,
+     "torse.pli": -14,
+     "bras.pli": 20,
+     "bras.ecart": -20,
+     "tete.pli": -20,
+     "interp": "sortie"
+    },
+    {
+     "f": 26,
+     "tangage": 4,
+     "avant": -0.1,
+     "roulis": 6,
+     "jambes.pli": -40,
+     "torse.pli": 10,
+     "bras.pli": -10,
+     "bras.ecart": -10,
+     "tete.pli": 10,
+     "cape.pli": 0
+    },
+    {
+     "f": 52,
+     "tangage": 62,
+     "avant": 0.6,
+     "roulis": 10,
+     "haut": -1.0,
+     "jambes.pli": -60,
+     "torse.pli": 20,
+     "bras.pli": 35,
+     "bras.ecart": -75,
+     "tete.pli": 20,
+     "interp": "entree",
+     "cape.pli": -25
+    },
+    {
+     "f": 58,
+     "tangage": 58,
+     "avant": 0.6,
+     "roulis": 10,
+     "haut": -0.95,
+     "jambes.pli": -58,
+     "torse.pli": 18,
+     "bras.pli": 32,
+     "bras.ecart": -72,
+     "tete.pli": 18,
+     "interp": "sortie",
+     "cape.pli": -25
+    },
+    {
+     "f": 80,
+     "tangage": 62,
+     "avant": 0.6,
+     "roulis": 10,
+     "haut": -1.0,
+     "jambes.pli": -60,
+     "torse.pli": 20,
+     "bras.pli": 35,
+     "bras.ecart": -75,
+     "tete.pli": 24,
+     "cape.pli": -25
+    }
+   ]
+  }
+ ]
+}

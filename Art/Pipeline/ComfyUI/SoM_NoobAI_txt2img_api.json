@@ -1,0 +1,109 @@
+{
+ "prompt": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "NoobAI-XL-Vpred-v1.0.safetensors"
+   }
+  },
+  "2": {
+   "class_type": "ModelSamplingDiscrete",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "sampling": "v_prediction",
+    "zsnr": true
+   }
+  },
+  "3": {
+   "class_type": "RescaleCFG",
+   "inputs": {
+    "model": [
+     "2",
+     0
+    ],
+    "multiplier": 0.7
+   }
+  },
+  "7": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "clip": [
+     "1",
+     1
+    ],
+    "text": "masterpiece, best quality, very aesthetic, no humans, monster, giant praying mantis, insect, kaiju, quartz crystals growing on its carapace, pale grey stone armor, faint purple glow in the cracks, two huge scythe arms, four legs, full body, standing, three-quarter view, white background, simple background, creature concept art, game monster design, clean silhouette"
+   }
+  },
+  "8": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "clip": [
+     "1",
+     1
+    ],
+    "text": "text, watermark, signature, cropped, out of frame, multiple views, human, girl, boy, worst quality, low quality, lowres, blurry, jpeg artifacts, background scenery"
+   }
+  },
+  "9": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "3",
+     0
+    ],
+    "positive": [
+     "7",
+     0
+    ],
+    "negative": [
+     "8",
+     0
+    ],
+    "latent_image": [
+     "12",
+     0
+    ],
+    "seed": 1234,
+    "steps": 28,
+    "cfg": 5.0,
+    "sampler_name": "euler",
+    "scheduler": "normal",
+    "denoise": 1.0
+   }
+  },
+  "10": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "9",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "11": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "10",
+     0
+    ],
+    "filename_prefix": "img/noob_txt2img"
+   }
+  },
+  "12": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 4
+   }
+  }
+ }
+}
