@@ -64,6 +64,7 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 > ⚠️ A reprendre avec la nouvelle carte (SESSION-ZonesA1) : port inutilisable, lieu de l'eveil d'Ombre, sortie de l'ile sud (Empire ou volcan + desert).
 
 1. **Village du heros** (pointe sud, territoire Gnome) -- point de depart
+1b. **Fosse et gardienne** (decision Nico 16/12/2026) : juste apres la sortie du village, a l'entree des monts, le heros et la Pretresse tombent dans une fosse profonde (la Suivante est separee d'eux). Ils remontent un couloir ; juste avant l'arene, pres d'un squelette (un aventurier mort avant eux), le heros trouve une hache a une main (tuto : menu radial, changement d'arme a la volee). Arene : la Mante de quartz, gardienne corrompue (premier boss, tutoriel : la Pretresse soigne le heros a 10 % de PV, pas de mort possible). Detail : Docs/Architecture/Boss1_Design.md
 2. Montee vers le **village des Gnomes**, dans la montagne
 3. Descente dans les **grottes** -- rencontre Forgeron, Garcon Loup, Colosse -- deblocage Gnome
 4. Passage par la region du **volcan** (Athanor)

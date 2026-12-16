@@ -6,6 +6,33 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 16/12/2026 -- ENEMY-Boss1 (design valide + art) + COMBAT-Hache1H (art) -- DESIGN / ART
+
+#### ENEMY-Boss1 : fiche de design -- DESIGN valide par Nico
+- Docs/Architecture/Boss1_Design.md : Mante de quartz (concept A), BP_Enemy_Boss_Base + BP_Enemy_Boss1 + BP_BossPatternComponent + BT_Boss1 minimal, Fauche / Bond sismique / Eclats (phase 2 a 50 % PV), UI_BossBar, BP_WorldStateComponent sur HC (BPI_Saveable, DefeatedBossIDs)
+- Reponses Nico : Essence en BP_EssenceOrb + loot au sol ; reset complet a la mort du heros (boss suivants) ; decisions a ecrire dans Decisions.md a la validation du jalon
+- Combat tutoriel : heros et Pretresse tombent dans une fosse (sans la Suivante), couloir, hache a une main pres d'un squelette, arene. Pas de mort possible (plancher de PV a 1 pendant la rencontre, a verifier dans le graphe) ; la Pretresse lance le sort de soin du heros (50 %) a 10 % PV, applique a 20 % d'une animation placeholder, halo ou pluie d'etoiles
+- Roadmap : nouveau jalon COMBAT-Hache1H juste apres ENEMY-Boss1 ; MAP-C1Level inclut fosse + couloir ; boss = orbe (et non sol)
+- Lore : scene fosse + gardienne ajoutee au parcours Acte 1
+
+#### Art Boss1 -- ART (hors UE, a importer)
+- Concept Qwen sur toile blanche (NoobAI ecarte pour les creatures), TRELLIS.2, low 24 998 tris, textures 2048, QA game PASS
+- Rig scripte 14 os + 7 clips (Idle, Walk, Sweep, Leap, Cast, Hit, Death) via anims_boss1.json, evenements pour les AnimNotify
+- Export C:\AI\Blender\Boss1\export\SK_Boss1.fbx (reimport verifie) ; anim_preview.py : cle apercu_echelle
+- Bug resolu : tangage arriere -> carapace dans le sol, corps souleve par la correction de sol ; fix = pencher le torse et relever la cape
+
+#### Art Hache1H -- ART (hors UE, a importer)
+- Concept Qwen (hachette a une lame), TRELLIS.2, 70 cm, low 3 000 tris, textures 1024, QA game PASS
+- Pivot a la poignee (z 0,16 m) pour le socket HandGrip_R ; export C:\AI\Blender\Hache1H\export\SM_Hache1H.fbx (reimport verifie)
+
+#### Dettes restantes
+- Import UE de SK_Boss1 et SM_Hache1H (editeur ferme) -> ENEMY-Boss1 / COMBAT-Hache1H
+- Fiches Enemy_AI_Behavior.md et BP_AIController_Enemy_Base.md perimees (BT reel) -> a regenerer en debut d'ENEMY-Boss1
+- Couverture UV de la hache 21 % -> resserrer si floue en jeu
+
+#### Etat final
+Boss1 et la hache existent en FBX, la fiche du boss est validee : prochain jalon ENEMY-Boss1 dans l'editeur, puis COMBAT-Hache1H.
+
 ### 16/12/2026 -- SESSION-Mappemonde -- DESIGN
 
 #### Nouvelle mappemonde -- DESIGN (validee par Nico, placeholder)
@@ -99,37 +126,3 @@ Degats du hero branches sur ses stats avec critique plafonne, toutes les attaque
 
 #### Etat final
 Le combat a son coup parfait : fenetre courte, cible visuelle, enchainement plus rapide et bonus de degats. Prochain jalon : ENEMY-Boss1.
-
-### 15/12/2026 -- HUD-LockOnTarget + HUD-Quickslots + COMBAT-InputBuffer -- VALIDE PIE
-
-#### Point de lock lumineux -- VALIDE PIE
-- UI_LockOnIndicator : croix remplacee par T_UI_LockDot (point lumineux 24x24, teinte bleu clair)
-- BPI_Lockable.GetLockDotLocation ; BP_Enemy_Base : centre capsule + LockDotOffset (Float, 30 cm, Instance Editable, cat. LockOn)
-- PC.UpdateLockOnUIIndicator : cast BP_Enemy_Base + socket supprimes, projette GetLockDotLocation (dans IsValid + not dead) ; la camera vise toujours l'acteur (UpdateLockOnRotation inchange)
-
-#### Cadre cible en haut au centre -- VALIDE PIE
-- BPI_Lockable.GetTargetInfo (DisplayName, Level, HealthPercent) ; BP_Enemy_Base : EnemyName (Text, Instance Editable) ; Knight = "Chevalier"
-- Nouveau widget UI_TargetFrame (/Game/UI/Widgets/Target/) : nom + "Nv X" + barre PV, Tick lit la cible du LockOn ; ajoute a UI_HUD_Main (ancre haut centre)
-- Mini barre PV de l'ennemi masquee quand il est la cible verrouillee (UpdateHealthBarVisibility, appelee aussi par ReceiveDamage)
-
-#### Icones quickslots avec cooldown -- VALIDE PIE
-- FSoM_SpellData : champ Icon (Texture2D) ; DT_Spells : icones Lumina Heal/Attack/Buff/Debuff (T_Icon_Lumina_*, sources Art/Source/UI/)
-- Nouveau widget UI_QuickslotIcon (/Game/UI/Widgets/Quickslot/) : SlotKey Up/Left/Right, icone + voile BottomToTop + secondes restantes (MagicComponent.SpellCooldowns)
-- UI_HUD_Main : 3 quickslots en bas a droite ; lit PC.QuickslotUp/Left/Right
-
-#### File des coups (style Dark Souls) -- VALIDE PIE
-- ComboManager : bIsAttacking / bHasBufferedInput / BufferedInput ; HandleAttack met en file pendant un coup (1 appui, le dernier gagne)
-- Nouveau notify AN_ComboWindow -> ComboManager.OnComboWindow (via GetComponentByClass sur le porteur, sans cast) : lance le coup en file
-- Repere a 65 % des 5 coups legers (AM_Light_Sword_1/2, AM_2HSword_Light1/2/3) ; coups lourds sans repere : enchainement en fin de montage (ResetCombo)
-- Fin de chaine : un appui relance un nouvel enchainement depuis Start
-- Esquive (IA_Dodge acceptee) : CancelCombo + DisableWeaponCollision de l'arme
-- Timer ResetCombo = longueur / 1.25 (vitesse reelle du montage) ; print "Reseting !" retire
-- Bug resolu : erreurs "pending kill" / Accessed None sur BP_Enemy_Base.EnableWeaponCollision a la sortie de PIE. Cause : notify d'attaque ennemi apres destruction de SpawnedWeapon. Fix : IsValid(SpawnedWeapon) dans Enable/DisableWeaponCollision
-
-#### Dettes restantes
-- Quickslots en double : PC.QuickslotUp/Left/Right vs MagicComponent.QuickslotSlots (le HUD lit le PC) -> UI-RadialRefacto (C2)
-- Coups lourds (AM_Heavy_Sword_1, AM_2HSword_Heavy1) et AM_2HSword_Light2/3 sans notify EnableCollision : pas de degats -> ANIM-Pass1 (C2)
-- Position exacte de ComboWindow vs DisableCollision non verifiee par script : ajuster a l'oeil dans les montages
-
-#### Etat final
-Le lock affiche un point et un cadre cible, les sorts rapides montrent leur cooldown, les coups s'enchainent sans se couper : prochain jalon COMBAT-PerfectHit.

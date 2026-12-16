@@ -189,12 +189,13 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 
 ## Jalon en cours
 
-Aucun -- prochain : **ENEMY-Boss1**
+Aucun -- prochain : **ENEMY-Boss1** (design valide : Docs/Architecture/Boss1_Design.md ; art pret : SK_Boss1.fbx + 7 clips dans C:\AI\Blender\Boss1\export\, a importer)
 
 ## Prochains jalons C1 (dans l'ordre recommande)
 
-1. **ENEMY-Boss1** : 1 boss, 1-2 patterns
-2. **MAP-C1Level** : couloir -> mobs -> fontaine -> arene boss
+1. **ENEMY-Boss1** : Mante de quartz, 2 patterns + sort en phase 2, combat tuto sans mort + soin de la Pretresse (Boss1_Design.md)
+2. **COMBAT-Hache1H** : hache a une main (DT_Weapons, SM_Hache1H.fbx pret, ramassage, tuto radial)
+3. **MAP-C1Level** : couloir -> mobs -> fontaine -> fosse + couloir (squelette, hache) -> arene boss
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux) ; aujourd'hui EnemyLevel est regle a la main par instance
 
@@ -262,4 +263,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 16/12/2026 (SESSION-Mappemonde : carte dans Docs/Lore/ ; prochain : ENEMY-Boss1)*
+*Derniere mise a jour : 16/12/2026 (design ENEMY-Boss1 valide, art Boss1 + Hache1H en FBX ; prochain : ENEMY-Boss1)*

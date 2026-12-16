@@ -20,7 +20,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Journal archive | Docs/Archives/Journal_Modifications_2025-2026.md | Entrees 2025 -> 14/12/2026 |
 | Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 14/12/2026 |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
-| Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 16/12/2026 (Mapmonde refaite) |
+| Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 16/12/2026 (Mapmonde refaite, fosse + premier boss Acte 1) |
 | Mappemonde | Docs/Lore/ (Mappemonde_SoM.png, _sans_texte.png, _plan.html, ebauche) | Cree 16/12/2026 |
 | Sessions UnrealClaude (archive) | Docs/Archives/Session_UnrealClaude.md | Fige le 15/12/2026 -- agent retire |
 
@@ -58,6 +58,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Animation weapon | Animation_WeaponIntegration.md | Stable |
 | Pipeline art 3D (export Blender -> UE5.7) | ART_Pipeline.md | Cree 14/12/2026 (extrait du doc ART-Pipeline claude.ai) |
 | Pipeline art 3D -- suivi de mise en place (tests, decisions, journal) | ART_Pipeline_Session.md | Cree 14/12/2026 -- tenu par Claude Code |
+| ENEMY-Boss1 -- fiche de design (boss, patterns, combat tutoriel) | Boss1_Design.md | Cree 16/12/2026 -- validee par Nico |
 | Pipeline art 3D -- carte mentale (HTML, a ouvrir dans un navigateur) | ART_Pipeline_Map.html | Cree 15/12/2026 -- etat au 15/12/2026 (phases 1-2 OK, T09/T10 OK) |
 | Gameplay de base | BasicGameplay_Architecture.md | Stable |
 | Audio | (a creer -- AUDIO-C1SFX) | Pas commence |

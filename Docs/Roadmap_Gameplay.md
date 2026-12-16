@@ -131,8 +131,9 @@ C4 — Alpha Test
 
 | Jalon | Prefixe | Contenu | Mode POC C1 | Dependances |
 |---|---|---|---|---|
-| ENEMY-Boss1 | ENEMY | 1 boss, 1-2 patterns simples | POC : gros mob avec saut + magie placeholder -- patterns enrichis C2 | ENEMY-Base ✅ |
-| MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1 |
+| ENEMY-Boss1 | ENEMY | 1 boss (Mante de quartz), 2 patterns + sort en phase 2, combat tuto sans mort + soin de la Pretresse | POC : design dans Docs/Architecture/Boss1_Design.md -- patterns enrichis C2 | ENEMY-Base ✅ |
+| COMBAT-Hache1H | COMBAT | Hache a une main : ligne DT_Weapons, mesh, ramassage (BPI_Interactable -> Inventory.AddWeapon), tuto radial | POC : montages de l'epee 1M reutilises -- combo propre C2 | ENEMY-Boss1 |
+| MAP-C1Level | MAP | Mini map couloir : spawn → mobs → fontaine → fosse + couloir (squelette, hache) → arene boss | POC : geometrie BSP ou kit, assets placeholder -- vraie zone C2 | UI-FountainMenu ✅, ENEMY-Boss1, COMBAT-Hache1H |
 
 **Critere de completion C1 :** la MAP-C1Level est jouable de bout en bout -- spawn, combattre, mourir, respawn a la fontaine, tuer le boss. Tout en placeholder, tout fonctionnel.
 
@@ -264,7 +265,7 @@ C4 — Alpha Test
 | StatusEffects : quand implementer ? | -- | ✅ Resolu : C2 (SYS-StatusEffects) |
 | SaveDesign : spec Fontaine de Fee | DESIGN-SaveDesign | ✅ Resolu : voir SaveSystem.md |
 | Slots de save | DESIGN-SaveDesign | ✅ Resolu : multi-slots inter-parties, 1 slot par partie |
-| Essence au sol vs mob porteur | DESIGN-SaveDesign | ✅ Resolu : environnement=sol C1, mob porteur C2, boss=sol |
+| Essence au sol vs mob porteur | DESIGN-SaveDesign | ✅ Resolu : environnement=sol C1, mob porteur C2, boss=orbe BP_EssenceOrb + loot au sol (Nico 16/12/2026) |
 | PurgeCorruption semantique | SYS-CorruptionSystem | ✅ Resolu : remet a 0 (pas soustraction) -- CostAmount = futur cout Essence |
 | EssenceValue : perte mort + recuperation | SYS-EssenceMana | ✅ Resolu VALIDE PIE (02/06/2026) -- POC C1 |
 | MAGIC-TreeModule : perimetre C1 ? | -- | ✅ Resolu : reporte C2 -- Lumina 4 sorts suffit pour POC C1 |
