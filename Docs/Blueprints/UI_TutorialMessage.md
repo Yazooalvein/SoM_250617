@@ -13,7 +13,8 @@ Root (CanvasPanel) > MessageBorder (Border noir 60 %, ancre 0.5/0.78, auto-size,
 | Message | Text | Expose on Spawn + Instance Editable ; a regler avant AddToViewport |
 
 ## Graphe
-- Construct : MessageText.SetText(Message) -> Delay 5 -> RemoveFromParent
+- Construct : MessageText.SetText(Message) ; TimeLeft = DisplaySeconds (5)
+- Tick : TimeLeft -= InDeltaTime (temps reel UI) ; <= 0 -> RemoveFromParent (un Delay durait ~33 s sous le ralenti 0.15 du radial)
 
 ## Dependances
 **Cree par :** BP_WeaponPickup.Interact

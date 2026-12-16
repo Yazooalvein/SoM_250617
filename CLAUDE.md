@@ -166,6 +166,7 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Inputs** : IMC_Gameplay / Radial / Menu / Dialogue / Cutscene ; source unique Content/Input/InputActions/
 - **Magie** : BP_MagicComponent, deite C1 = Lumina ; icone des sorts = FSoM_SpellData.Icon (DT_Spells)
 - **Motion Warping** (plugin, 16/12) : heros en lock-on = RotateTowardLockTarget pose la cible AttackTarget, piste Warp (30 % du montage) sur les montages d'attaque, bUseControllerRotationYaw coupe pendant l'attaque (retabli par ResetCombo). Ennemis : PAS de Motion Warping (anims sur le composant SkeletalMesh secondaire, pas de root motion) -> boss = focus IA + RotationRate (TurnRate 120 hors attaque, AttackTurnRate 25 pendant un pattern via SetAttackTurning ; pattern lance seulement face au heros, MaxFacingAngle 25 dans BTTask_RunBossPattern)
+- **Radial** : PC.OpenRadial si WorldState.IsFeatureUnlocked("Radial") (sauvegarde), ralenti RadialTimeDilation 0.15 ; UI_Radial_Main recoit HeroRef, noms = DT_Weapons.DisplayName ; un cran par appui (IMC_Radial) ; raccourcis = MagicComponent.Quickslots (source unique) -- RadialMenu_Architecture.md
 - **Armes** : ligne DT_Weapons + BP enfant de BP_Weapon_Base (RowName) ; visuel = WeaponMesh (SkeletalMesh) ou WeaponStaticMesh (StaticMesh, ex. BP_Weapon_Axe) -- DT_Weapons.Mesh n'est pas lu ; ramassage = BP_WeaponPickup (BPI_Interactable, AddWeapon, deblocage radial, UI_TutorialMessage)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
 - **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base)
@@ -192,6 +193,7 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] ENEMY-Boss1 VALIDE PIE (16/12/2026) -- Mante de quartz (3 patterns, phase 2), combat tutoriel sans mort + soin de la Pretresse, boss vaincu sauvegarde, epee de depart equipee
 - [x] COMBAT-Rotations (Motion Warping heros, rotation boss) VALIDE PIE (16/12/2026)
 - [x] COMBAT-Hache1H VALIDE PIE (16/12/2026) -- hache StaticMesh (WeaponStaticMesh), DT_Combo_Axe, BP_WeaponPickup + UI_TutorialMessage, deblocage radial, surbrillance radial corrigee
+- [x] UI-RadialRefacto (points 1-10) VALIDE PIE (16/12/2026)
 
 ## Jalon en cours
 
@@ -211,6 +213,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Timings a affiner a l'oeil** : fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique
 
 ### C1 -- avant ou pendant MAP-C1Level
+- **BP_MagicComponent SaveData/LoadData inverses** (constate 16/12) : deites et compteurs de sorts mal sauvegardes ; Quickslots pas sauvegardes -> corriger avant MAP-C1Level
 - **Debug a retirer** : DrawDebugString (Nv/PV) + DrawDebugSphere dans BP_Enemy_Base.Tick
 - **Boss1 polish** : equilibrage Fauche (heros immobile : 100 PV en ~15 s)
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
@@ -224,7 +227,6 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Roll en lock-on** : la roulade part vers la camera, pas vers la direction d'input de deplacement (signale 16/12) -> ANIM-Pass1 (C2)
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1 (C2)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1 (C2)
-- **Radial curseur position initiale a l'ouverture** -> UI-RadialRefacto (C2)
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2)
 - **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay (C2)
 - **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
@@ -238,7 +240,6 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **UI_FountainMenu FountainID hardcode None** -> passer via variable widget C2
 - **UI_FountainMenu Menu Inventaire stub vide** -> jalon dedie C2
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority C2
-- **Quickslots en double** : PC.QuickslotUp/Left/Right vs MagicComponent.QuickslotSlots (le HUD lit le PC) -> UI-RadialRefacto (C2)
 - **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + talents C2
 
 ---

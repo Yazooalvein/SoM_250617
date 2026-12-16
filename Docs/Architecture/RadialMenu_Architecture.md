@@ -250,3 +250,11 @@ Remove IMC_Radial -> Add IMC_Gameplay (priority 0)
 - MAJ architecture Magie + analyse SwitchCategory T3D : 21/05/2026
 - MAJ decisions C1-RadialMagie actees : 23/05/2026
 - MAJ C1-RadialMagie VALIDE PIE : 25/05/2026 -- architecture finale ValidateRadial, UnlockDeity, ERadialMode 3 valeurs
+
+## Etat au 16/12/2026 (UI-RadialRefacto)
+- Ouverture : PC.OpenRadial si BP_WorldStateComponent.IsFeatureUnlocked("Radial") (sauvegarde) ; ralenti SetGlobalTimeDilation(PC.RadialTimeDilation = 0.15), pas de pause ; souris recentree ; HeroRef + MagicComponentRef passes au widget
+- Donnees armes : DT_Weapons.DisplayName (nom), WeaponCoeff / AttackSpeed (description) ; selection initiale = arme equipee
+- Controles : un cran par appui (IMC_Radial, InputTriggerPressed) -- Q/D, stick gauche X, croix gauche/droite ; categorie Z/S, stick gauche Y ; valider E / A ; annuler C / B
+- Raccourcis rapides : BP_MagicComponent.Quickslots (source unique) ; assignation depuis le radial = C2
+- Detail : Docs/Blueprints/UI_Radial_Main.md
+

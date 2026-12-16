@@ -33,3 +33,6 @@
 - Lit PC.Quickslot* alors que MagicComponent a aussi QuickslotSlots (doublon) -> UI-RadialRefacto C2
 
 *Dernier snapshot : 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer (cree)*
+
+## Mise a jour 16/12/2026
+- GetSlotSpellID lit BP_MagicComponent.GetQuickslotSpell(SlotKey) via le pion proprietaire (plus le PlayerController)

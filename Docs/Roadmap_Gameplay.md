@@ -159,7 +159,7 @@ C4 — Alpha Test
 | ANIM-DeathMontage | AnimMontage mort reelle heros |
 | MAP-Zone1 | Premiere vraie zone (territoire Gnome ou village heros) |
 | MAGIC-Deities2-3 | Luna + Gnome deblocables, sorts placeholder |
-| UI-RadialRefacto | Refonte curseur Radial, position initiale correcte |
+| UI-RadialRefacto ✅ VALIDE PIE 16/12/2026 | Radial : deblocage sauvegarde, noms affichables, nettoyage, ralenti reglable, decouplage, un cran par appui, souris centree, raccourcis source unique |
 | UI-FountainMenu-Polish | Polish UI mini-menu Fontaine : icones, navigation fluide, animations |
 | ART-Enemies | Meshes ennemis basiques |
 

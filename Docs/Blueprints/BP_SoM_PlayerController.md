@@ -78,3 +78,7 @@
 - `QuickslotUp/Left/Right` lus par UI_QuickslotIcon (defauts Lumina_Heal / Attack / Buff) -- doublon avec MagicComponent.QuickslotSlots (dette C2)
 
 *Dernier snapshot : 08/06/2026 -- COMBAT-LockOnRefacto (+15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer partiel)*
+
+## Mise a jour 16/12/2026 -- UI-RadialRefacto
+- OpenRadial : condition WorldState.IsFeatureUnlocked("Radial") ; regle HeroRef + MagicComponentRef du widget avant AddToViewport ; ralenti SetGlobalTimeDilation(RadialTimeDilation = 0.15, variable categorie Radial) ; souris recentree (GetViewportSize / SetMouseLocation)
+- IA_Quickslot_Up/Left/Right : CastSpell(MagicComponent.GetQuickslotSpell("Up"/"Left"/"Right")) ; variables QuickslotUp/Left/Right supprimees

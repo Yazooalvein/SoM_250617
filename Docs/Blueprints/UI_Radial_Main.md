@@ -1,48 +1,39 @@
 # UI_Radial_Main -- Snapshot
 
 **Path UE5 :** `/Game/UI/Widgets/RadialMenu/UI_Radial_Main`
-**Parent :** UserWidget
-**Noeuds totaux :** 234
-**Dernier snapshot :** 05/06/2026 -- Audit global (+16/12/2026 partiel COMBAT-Hache1H)
+**Role :** Menu radial (anneau facon Secret of Mana) : armes, ecoles de magie, sorts. Ouvert/ferme par BP_SoM_PlayerController.
+**Dernier snapshot :** 16/12/2026 -- UI-RadialRefacto (points 1-10)
 
----
-
-## Variables
-
+## Variables cles
 | Nom | Type | Notes |
 |---|---|---|
-| CurrentCategory | ERadialMode | Mode actuel (Weapons/Magic/etc.) |
-| SelectedIndex | int32 | Slot selectionne |
-| SlotWidgets | TArray<UI_RadialSlot_C*> | |
-| SlotDataList | TArray<FSoM_RadialSlotData> | |
-| RadialRadius | double | |
-| TargetRotation / CurrentRotation / RotationSpeed / InterpSpeed | double | Animation rotation |
-| CurrentMagicSchool | FName | Ecole active |
-| MagicComponentRef | BP_MagicComponent_C* | |
+| HeroRef | BP_SoM_HeroCharacter | Expose on Spawn ; regle par PC.OpenRadial avant AddToViewport (le widget ne cherche plus le pion lui-meme) |
+| MagicComponentRef | BP_MagicComponent | Regle par PC.OpenRadial |
+| SlotDataList / SlotWidgets | FSoM_RadialSlotData[] / UI_RadialSlot[] | Donnees et widgets des emplacements |
+| SelectedIndex, TargetRotation, CurrentRotation, InterpSpeed, RadialRadius | | Roue : la selection est toujours ramenee en haut |
+| CurrentCategory | RadialMode | NewEnumerator0 = Armes, 1 = Ecoles de magie, 2 = Sorts (noms internes figes d'un enum Blueprint ; documente en commentaire dans Construct) |
 
 ## Fonctions
-
 | Nom | Notes |
 |---|---|
-| GenerateSlots | Cree les UI_RadialSlot |
-| UpdateCenterInfo | |
-| UpdateSelection(AxisValue:double) | Navigation stick |
-| PopulateWeaponSlots | Lit InventoryComponent.GetWeapons() |
-| SwitchCategory(Direction:int32) | Change Weapons/Magic |
-| ValidateSelectedWeapon | |
-| PopulateMagicSchools | Lit DT_Deities |
-| PopulateMagicSpells(SchoolID:FName) | Lit DT_Spells |
+| Construct | PopulateWeaponSlots seulement |
+| Tick | Interpole CurrentRotation -> TargetRotation (InDeltaTime UI = temps reel, fluide pendant le ralenti) |
+| PopulateWeaponSlots | Inventaire de HeroRef -> slots (SlotID, DisplayName de DT_Weapons ou ID si vide, Description "Puissance xC   Vitesse xV", icone, StatA/B/C = coeff/vitesse/niveau) ; SelectedIndex = arme equipee ; GenerateSlots + SnapToSelected UNE fois |
+| PopulateMagicSchools / PopulateMagicSpells | idem pour la magie, selection sur 0 |
+| GenerateSlots | Cree les UI_RadialSlot autour du cercle (angle decimal) |
+| GetAnglePerSlot (pure) | 360 / nombre de slots (decimal) -- source unique de l'angle |
+| SnapToSelected | Rotation immediate sur SelectedIndex + RefreshSelection |
+| RefreshSelection | SetSelected sur chaque slot + UpdateCenterInfo |
+| UpdateSelection(AxisValue) | +/- 1 cran, rotation animee |
+| SwitchCategory | Armes <-> Magie (si au moins une deite) |
+| UpdateCenterInfo | Nom, description, categorie en clair (Armes / Magie / Sorts) |
+| ValidateSelectedWeapon | HeroRef.EquipWeapon + PC.CloseRadial |
+
+## Intentions et gotchas
+- Bug corrige 16/12 : la 1re arme restait en surbrillance (Construct refaisait SetSelected(index == 0)) ; les slots etaient regeneres a chaque arme dans la boucle
+- Selection pas a pas (fidele a l'anneau de SoM) : pas de selection par angle de stick (la roue tourne sous le stick) ; IMC_Radial = un cran par appui (InputTriggerPressed) au clavier, stick, croix
+- DebugPrintVar n'est plus appelee (fonction conservee)
 
 ## Dependances
-
-**Appelle :** BP_InventoryComponent.GetWeapons(), BP_MagicComponent, DT_Deities, DT_Spells
-**Gere par :** BP_SoM_PlayerController (OpenRadial, CloseRadial, ValidateRadial)
-
-## Notes techniques
-
-- 16/12/2026 : Construct appelle PopulateWeaponSlots (qui place SelectedIndex sur l'arme equipee) puis GenerateSlots, puis SetSelected(index == SelectedIndex) -- avant : index == 0, la 1re arme restait toujours en surbrillance
-
-- ERadialMode : 3 valeurs -- Weapons / Deity / Spell
-- RadialContainer size = 0.01x0.01 pour pivot quasi-point (fix drift rotation)
-- Time Dilation 0.2 (slow-mo radial)
-- Radial curseur position initiale incorrecte a l'ouverture -> UI-RadialRefacto C2
+**Ouvert par :** BP_SoM_PlayerController.OpenRadial (deblocage WorldState.IsFeatureUnlocked("Radial"), ralenti RadialTimeDilation, souris centree)
+**Lit :** HeroRef (InventoryComponent, ComboManagerComponent), DT_Weapons (DisplayName, WeaponCoeff, AttackSpeed), MagicComponentRef

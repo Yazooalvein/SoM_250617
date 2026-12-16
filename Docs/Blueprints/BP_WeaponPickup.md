@@ -25,7 +25,7 @@
 ## Graphe
 - UserConstructionScript : PickupMesh.SetStaticMesh(PickupStaticMesh)
 - BeginPlay : si WeaponRowName deja dans Inventory.GetWeapons -> DestroyActor (deja ramasse, persiste via DiscoveredWeapons)
-- BPI_Interactable.Interact(Instigator PC) : Inventory.AddWeapon ; si bUnlockRadial -> HC.bRadialUnlocked = true ; si message -> UI_TutorialMessage (Message) AddToViewport ; si bUnlockRadial -> PC.OpenRadial ; DestroyActor
+- BPI_Interactable.Interact(Instigator PC) : Inventory.AddWeapon ; si bUnlockRadial -> HC.WorldState.UnlockFeature("Radial") (sauvegarde) ; si message -> UI_TutorialMessage (Message) AddToViewport ; si bUnlockRadial -> PC.OpenRadial ; DestroyActor
 
 ## Intentions et gotchas
 - Generique : toute arme se pose avec ce BP en changeant WeaponRowName + PickupStaticMesh (arme en StaticMesh uniquement pour l'instant)
@@ -33,6 +33,6 @@
 - Le radial reste ouvert apres le ramassage (le joueur choisit l'arme, ou ferme avec Annuler)
 
 ## Dependances
-**Appelle :** BP_InventoryComponent.AddWeapon/GetWeapons, HC.bRadialUnlocked, UI_TutorialMessage, BP_SoM_PlayerController.OpenRadial
+**Appelle :** BP_InventoryComponent.AddWeapon/GetWeapons, BP_WorldStateComponent.UnlockFeature, UI_TutorialMessage, BP_SoM_PlayerController.OpenRadial
 **Appele par :** BP_SoM_PlayerController (IA_Interact -> BPI_Interactable.Interact)
 **Place dans :** L_Boss1Test (Pickup_Hache1H, x=300 devant le PlayerStart)

@@ -45,3 +45,6 @@
 ## Ajouts 16/12/2026 -- ENEMY-Boss1
 
 - DefeatedBossIDs (Array Name, categorie Progression monde) : ecrit / lu par BP_WorldStateComponent (BPI_Saveable).
+
+## Mise a jour 16/12/2026
+- UnlockedFeatures (Array of Name) : fonctions de jeu debloquees (ecrit/lu par BP_WorldStateComponent)

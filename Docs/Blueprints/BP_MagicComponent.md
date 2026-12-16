@@ -51,3 +51,8 @@
 - DT_Deities BaseSpells : [0=Attack, 1=Heal, 2=Buff, 3=Debuff]
 - Deite C1 : Lumina uniquement
 - Sauvegarde : LockedDeities (delta) -- UnlockedSpells reconstruit depuis DT_Deities au load
+
+## Mise a jour 16/12/2026 -- UI-RadialRefacto
+- Quickslots (Map Name -> Name, defaut Up=Lumina_Heal, Left=Lumina_Attack, Right=Lumina_Buff) = SOURCE UNIQUE des raccourcis ; GetQuickslotSpell(SlotKey) (pure) / SetQuickslotSpell(SlotKey, SpellID) (seul point d'ecriture, assignation depuis le radial en C2)
+- QuickslotSlots (vide, inutilise) supprime
+- BUG CONSTATE (non corrige) : SaveData et LoadData sont inverses (LoadData ecrit le composant dans la save, SaveData relit la save) -> deites verrouillees / compteurs de sorts mal sauvegardes ; Quickslots pas encore sauvegardes
