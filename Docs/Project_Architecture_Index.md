@@ -13,7 +13,7 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- QA-DettesC1 VALIDE PIE, prochain : HUD-LockOutline |
+| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- HUD-LockOutline VALIDE PIE, prochain : planification C2 |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
 | Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 17/12/2026 |
 | Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 17/12/2026 -- ~5 dernieres entrees |
@@ -115,7 +115,7 @@ A mettre a jour a chaque creation ou modification de document.
 | ENEMY-Boss1 | ✅ VALIDE PIE (16/12/2026) | patterns par composant, combat tutoriel, boss vaincu sauvegarde -- voir Decisions.md |
 | MAP-C1Level | ✅ VALIDE PIE (16/12/2026) | L_C1_Zone01 en blocs, BP_EnemySpawnPoint, fontaines -- voir Decisions.md |
 | QA-DettesC1 | ✅ VALIDE PIE (17/12/2026) | CanAttack supprime, roulade lock-on, point de lock pendant l'esquive, Eclats Boss1 -- voir Decisions.md |
-| HUD-LockOutline | A faire (prochain) | contour de la cible verrouillee a la place du point -- voir Decisions.md |
+| HUD-LockOutline | ✅ VALIDE PIE (17/12/2026) | halo de la cible verrouillee (GetLockMeshes, stencil, masquage par profondeur) -- voir Decisions.md |
 
 ---
 

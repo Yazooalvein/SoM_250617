@@ -34,7 +34,7 @@
 
 ## Dettes actives
 
-- **GetLockMesh() -> SceneComponent** : a ajouter en C2 pour eliminer le Cast BP_Enemy_Base dans UpdateLockOnUIIndicator du PC
+- ~~GetLockMesh()~~ : fait le 17/12/2026 sous le nom GetLockMeshes (HUD-LockOutline). Le cast BP_Enemy_Base du PC avait deja disparu le 15/12 (GetLockDotLocation)
 - **OnLockableTargetDied -> HandleTargetDeath** : binding a implementer proprement (callback mort cible -> BP_CombatLockOnComponent.HandleTargetDeath)
 
 ---
@@ -55,3 +55,15 @@
 - Gotcha : toujours appeler ces messages APRES IsValid + IsDeadOrDestroyed (sinon erreurs pending kill)
 
 *Dernier snapshot : 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer*
+
+## Ajouts 17/12/2026 -- HUD-LockOutline
+
+| Fonction | Sorties | Notes |
+|---|---|---|
+| GetLockMeshes | Meshes:Array<PrimitiveComponent>, StencilValue:int32 | Meshes a entourer du halo de lock + categorie de halo. Appele par PC.SetLockHighlight |
+
+- Convention de stencil (CustomDepth) : 0 = rien, **1 = ennemi** (halo rouge sombre), **2 = autre lockable** (couleur OtherColor) ; une nouvelle categorie = nouvelle valeur + couleur dans M_PP_LockHalo
+- Implementeurs : BP_Enemy_Base (meshes visibles de l'ennemi + de son arme, stencil 1) ; un futur lockable non ennemi renvoie ses meshes + 2
+- GetLockSocketName : n'est plus lu par le PC (point de lock = GetLockDotLocation) -- a verifier avant suppression
+
+*Dernier snapshot : 17/12/2026 -- HUD-LockOutline*

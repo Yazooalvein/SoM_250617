@@ -99,5 +99,14 @@ Décrire l’architecture technique et l’intégration du système LockOn :
 
 - Création : 19/06/2025
 - Mise à jour : 19/06/2025 (import Shadow of Mana, pipeline LockOn, gestion du pitch normalisé/clampé)
+- Mise à jour : 17/12/2026 (HUD-LockOutline : halo de la cible a la place du point, voir section dediee)
 
 ---
+
+## Halo de la cible verrouillee -- HUD-LockOutline (17/12/2026, VALIDE PIE)
+
+- Remplace le point de lock (widget conserve mais masque, PC.bShowLockDot)
+- Chaine : BP_CombatLockOnComponent.OnLockOnActivated / OnLockOnDeactivated -> PC.RefreshLockHighlight / ClearLockHighlight -> SetLockHighlight(Target) -> BPI_Lockable.GetLockMeshes -> SetRenderCustomDepth + SetCustomDepthStencilValue
+- Stencil : 1 = ennemi (EnemyColor rouge sombre), 2 = autre lockable (OtherColor)
+- Rendu : M_PP_LockHalo (Custom HLSL) sur FollowCamera ; halo flou hors silhouette, masque la ou la scene est plus proche que la cible (DepthBias 50) -> heros, armes, sorts, PNJ et murs masquent le halo
+- Reglages a l'oeil : MI_PP_LockHalo (EnemyColor, OtherColor, Radius 6, StepPx 2, Intensity 2.5, DepthBias 50)

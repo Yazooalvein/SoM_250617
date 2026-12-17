@@ -6,6 +6,31 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 17/12/2026 -- HUD-LockOutline (halo de la cible verrouillee) -- VALIDE PIE
+
+#### Halo de lock -- VALIDE PIE (Nico)
+- Le point de lock (quasi invisible sur le Boss1) est remplace par un halo flou rouge sombre autour de la silhouette de la cible ; independant de la taille du mob/boss, aucun reglage par ennemi
+- BPI_Lockable.GetLockMeshes -> Meshes + StencilValue ; convention stencil 1 = ennemi (rouge sombre), 2 = autre lockable (autre couleur, provisoire bleu)
+- BP_Enemy_Base.GetLockMeshes : SkeletalMesh + StaticMesh visibles de l'ennemi et de son arme, stencil 1 (herite par Lapyn, Knight, Boss1)
+- PC : SetLockHighlight (CustomDepth + stencil), RefreshLockHighlight / ClearLockHighlight branches sur OnLockOnActivated / OnLockOnDeactivated (InitializeSystems), HighlightedTarget retient la cible allumee
+- Materiau M_PP_LockHalo + MI_PP_LockHalo (/Game/VFX/PostProcess), post-process apres tonemapping sur FollowCamera ; r.CustomDepth=3 dans DefaultEngine.ini
+- Masquage par profondeur : le halo n'est pas dessine la ou la scene est plus proche que la cible (DepthBias 50) -> heros, armes, sorts, PNJ, objets et murs masquent le halo
+- Point de lock masque (PC.bShowLockDot = false), widget conserve
+- PIE (L_C1_Zone01) : lock, changement de cible gauche/droite, mort de la cible (re-selection) et delock -> seule la cible courante a le halo
+
+#### Bugs resolus
+- Halo visible par-dessus le heros : cause = le materiau ne connaissait que la silhouette de la cible (stencil) ; essai heros en stencil 3 puis abandon (chaque arme/sort/PNJ aurait du etre tague) ; fix = test de profondeur SceneDepth vs CustomDepth dans le materiau
+
+#### Documentation
+- Dette "cast BP_Enemy_Base dans UpdateLockOnUIIndicator / GetLockMesh" fermee dans 4 docs : le cast n'existait plus depuis le 15/12 (GetLockDotLocation)
+
+#### Dettes restantes
+- Widget du point de lock a supprimer : ReceiveTick (UpdateLockOnRotation) et IA_SwitchTarget testent IsValid(LockOnIndicatorWidgetRef) -> basculer sur bisLockOnActive d'abord -> nettoyage opportuniste
+- Couleur OtherColor (lockables non ennemis) provisoire -> au premier lockable non ennemi
+
+#### Etat final
+Cible verrouillee lisible sur tous les ennemis (halo par silhouette, masque par ce qui est devant) ; prochain : planification C2.
+
 ### 17/12/2026 -- QA-DettesC1 (purge des dettes C1) -- VALIDE PIE
 
 #### Combat heros -- VALIDE PIE (Nico)
@@ -96,20 +121,3 @@ C1 jouable de bout en bout sur L_C1_Zone01 : depart, Lapyn, fontaine, hache, bos
 
 #### Etat final
 Le jeu demarre sur une page d'accueil, Reprendre restitue la partie sauvee et la mort recharge l'etat sauve ; prochain : MAP-C1Level.
-
-### 16/12/2026 -- Fix materiau ennemis -- PIE
-
-#### Materiaux ennemis -- corrige (Claude Code)
-- Bug resolu : Boss1 (et Knight) gris sur L_Boss1Test (cause : BP_Enemy_Base.SkeletalMesh avait un override M_Mannequin herite par tous les enfants, masquant MI_Boss1) -> override supprime dans BP_Enemy_Base ; chaque ennemi affiche les materiaux de son modele
-- Verifie : plus aucun override sur les BP ennemis ; instance du boss dans L_Boss1Test = MI_Boss1
-
-### 16/12/2026 -- SYS-FixSaveMagie -- PIE
-
-#### Sauvegarde de la magie -- PIE (Claude Code)
-- Bug resolu : BP_MagicComponent.SaveData et LoadData etaient inverses (cause : evenements BPI_Saveable cables a l'envers) -> la save n'etait jamais ecrite et le chargement ecrasait la save avec l'etat courant
-- Bug resolu : LoadData debloquait toutes les deites de DT_Deities non verrouillees (cause : pas de liste des deites debloquees dans la save) -> ajout de BP_SaveGame_SoM.UnlockedDeities
-- Save completee : UnlockedDeities, SpellLevels, TalentPoints, Quickslots ; anciennes saves sans raccourcis -> defauts gardes
-- PIE : save dans un emplacement de test, PIE neuve, load -> Lumina (4 sorts), 3 points de talent, raccourci Up modifie restaures ; emplacement de test supprime
-
-#### Etat final
-Progression magique sauvegardee correctement ; dette levee avant MAP-C1Level.

@@ -130,6 +130,7 @@ C4 — Alpha Test
 | MAP-C1Level | ✅ VALIDE PIE | 16/12/2026 | L_C1_Zone01 (blocs) : depart + fontaine -> 3 Lapyn (BP_EnemySpawnPoint) + hache -> arene Boss1 + fontaine post-boss ; Lapyn jouable ; activation = save, repos = soin + reapparition |
 | SYS-LoadGame | ✅ VALIDE PIE | 16/12/2026 | Page d'accueil L_MainMenu (Nouvelle partie / Reprendre / Effacer), GameMode.ApplyLoadedSave seul chemin de chargement (lancement + mort), LoadData remplace l'etat, arme equipee restituee |
 | QA-DettesC1 | ✅ VALIDE PIE | 17/12/2026 | CanAttack supprime (attaque bloquee en roulade/dash), roulade lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 tires (bug de boucle) + tete chercheuse, Fauche 3.2 s |
+| HUD-LockOutline | ✅ VALIDE PIE | 17/12/2026 | Halo flou rouge sombre autour de la cible verrouillee (BPI_Lockable.GetLockMeshes + stencil, post-process MI_PP_LockHalo), masque par tout ce qui est devant (profondeur), point de lock masque |
 
 ### Jalons restants C1
 
@@ -152,7 +153,6 @@ C4 — Alpha Test
 | Jalon | Contenu |
 |---|---|
 | MAGIC-TreeModule | Arbre talents Lumina, deblocage sorts via noeuds. Effets placeholder en C1, vrais effets en C2. |
-| HUD-LockOutline | Surbrillance du contour de la cible verrouillee (CustomDepth/Stencil + post-process camera, BPI_Lockable.GetLockMesh) a la place du point de lock. Prochain jalon. |
 | ANIM-Pass1 | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage (roulade en lock-on corrigee le 17/12 en QA-DettesC1). Nouvelles animations heros (locomotion, armes, degainer/rengainer) a rediscuter. |
 | COMBAT-ArmesTuning | Affinage des armes a l'oeil : hache (boite de frappe, HandGrip_R), fenetres coup parfait, reperes de collision lourds/2H, taux de critique |
 | COMBAT-BowPOC | Arc basique, 1 type de tir |

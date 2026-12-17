@@ -2,6 +2,23 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 16/12/2026 -- Fix materiau ennemis -- PIE
+
+#### Materiaux ennemis -- corrige (Claude Code)
+- Bug resolu : Boss1 (et Knight) gris sur L_Boss1Test (cause : BP_Enemy_Base.SkeletalMesh avait un override M_Mannequin herite par tous les enfants, masquant MI_Boss1) -> override supprime dans BP_Enemy_Base ; chaque ennemi affiche les materiaux de son modele
+- Verifie : plus aucun override sur les BP ennemis ; instance du boss dans L_Boss1Test = MI_Boss1
+
+### 16/12/2026 -- SYS-FixSaveMagie -- PIE
+
+#### Sauvegarde de la magie -- PIE (Claude Code)
+- Bug resolu : BP_MagicComponent.SaveData et LoadData etaient inverses (cause : evenements BPI_Saveable cables a l'envers) -> la save n'etait jamais ecrite et le chargement ecrasait la save avec l'etat courant
+- Bug resolu : LoadData debloquait toutes les deites de DT_Deities non verrouillees (cause : pas de liste des deites debloquees dans la save) -> ajout de BP_SaveGame_SoM.UnlockedDeities
+- Save completee : UnlockedDeities, SpellLevels, TalentPoints, Quickslots ; anciennes saves sans raccourcis -> defauts gardes
+- PIE : save dans un emplacement de test, PIE neuve, load -> Lumina (4 sorts), 3 points de talent, raccourci Up modifie restaures ; emplacement de test supprime
+
+#### Etat final
+Progression magique sauvegardee correctement ; dette levee avant MAP-C1Level.
+
 ### 16/12/2026 -- UI-RadialRefacto (10 points de l audit du radial) -- VALIDE PIE
 
 #### Radial -- PIE (Claude Code)

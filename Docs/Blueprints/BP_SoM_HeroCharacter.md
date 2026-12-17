@@ -84,3 +84,7 @@
 - IA_Attack_Light / IA_Attack_Heavy (Started) : HandleAttack seulement si not (Is Rolling or Is Dashing) ; avant : Branch sur ComboManager.CanAttack (toujours true, supprime).
 - IA_Dodge (roulade au sol) : orientation vers la direction d'input (camera + LastAxisX/Y) si VSize >= 0.1 (avant : < 0.1, condition inversee -> roulade vers la camera en lock-on).
 - Dettes : LastAxisX/Y jamais remis a zero au relachement du stick ; montage de roulade sans OnInterrupted (Is Rolling / bIsInvincible restent a true s'il est coupe).
+
+## 17/12/2026 -- HUD-LockOutline
+- FollowCamera : PostProcessSettings.WeightedBlendables = MI_PP_LockHalo (poids 1), PostProcessBlendWeight 1 -- halo de la cible verrouillee
+- HeroVisual : PAS de CustomDepth (essai stencil 3 abandonne : le masquage du halo se fait par profondeur dans le materiau)

@@ -170,7 +170,7 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Radial** : PC.OpenRadial si WorldState.IsFeatureUnlocked("Radial") (sauvegarde), ralenti RadialTimeDilation 0.15 ; UI_Radial_Main recoit HeroRef, noms = DT_Weapons.DisplayName ; un cran par appui (IMC_Radial) ; raccourcis = MagicComponent.Quickslots (source unique) -- RadialMenu_Architecture.md
 - **Armes** : ligne DT_Weapons + BP enfant de BP_Weapon_Base (RowName) ; visuel = WeaponMesh (SkeletalMesh) ou WeaponStaticMesh (StaticMesh, ex. BP_Weapon_Axe) -- DT_Weapons.Mesh n'est pas lu ; ramassage = BP_WeaponPickup (BPI_Interactable, AddWeapon, deblocage radial, UI_TutorialMessage)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
-- **HUD cible** : BPI_Lockable.GetTargetInfo / GetLockDotLocation -> UI_TargetFrame + point de lock (aucun cast sur BP_Enemy_Base) ; point mis a jour a chaque image dans PC.Tick (roulade comprise), rotation camera coupee pendant l'esquive
+- **HUD cible** : BPI_Lockable.GetTargetInfo -> UI_TargetFrame (aucun cast sur BP_Enemy_Base) ; cible verrouillee = halo (HUD-LockOutline) : BPI_Lockable.GetLockMeshes (stencil 1 ennemi / 2 autre) -> PC.SetLockHighlight sur OnLockOnActivated/Deactivated, post-process MI_PP_LockHalo sur FollowCamera, masque par profondeur (tout ce qui est devant, murs compris) ; point de lock masque (PC.bShowLockDot) ; rotation camera coupee pendant l'esquive
 - **Attaque** : HC.IA_Attack_Light/Heavy bloquees pendant roulade/dash (Is Rolling / Is Dashing) ; plus de CanAttack
 - **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_<Mob>) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController) ; nouveau mob = parametrage de BP_Enemy_Base (AttackMontage / HitMontage / DeathMontage, coup au contact AN_EnemyContactHit -> DoContactHit) ; poses via BP_EnemySpawnPoint (recree sur OnWorldReset) ; mob C1 = BP_Enemy_Lapyn
 - **Boss** : BP_Enemy_Boss_Base (rencontre, phases, reset a la mort du heros, UI_BossBar) + BP_BossPatternComponent (Patterns sur le CDO de l'enfant) + BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents ; boss vaincus dans BP_WorldStateComponent (HC, BPI_Saveable) ; combat tutoriel = SetStatBounds(HealthCurrent, 1, Max) + soin BP_NPC_Pretresse ; carte de test /Game/Maps/Test/L_Boss1Test
@@ -202,16 +202,16 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] MAP-C1Level VALIDE PIE (16/12/2026) -- L_C1_Zone01, Lapyn jouable, reapparition des ennemis (BP_EnemySpawnPoint), activation = save / repos = soin + reapparition, fontaine post-boss
 - [x] **CYCLE 1 COMPLET (16/12/2026)** -- jouable de bout en bout
 - [x] QA-DettesC1 VALIDE PIE (17/12/2026) -- CanAttack supprime (attaque bloquee pendant roulade/dash), roulade en lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 enfin tires (bug de boucle) + tete chercheuse, Fauche 3.2 s
+- [x] HUD-LockOutline VALIDE PIE (17/12/2026) -- halo flou rouge sombre autour de la cible verrouillee (GetLockMeshes + stencil, M_PP_LockHalo), masque par profondeur, point de lock masque
 
 ## Jalon en cours
 
-Aucun. Prochain : **HUD-LockOutline** (som-jalon-design d'abord)
+Aucun. Prochain : **planification C2** (Roadmap_Gameplay.md, section CYCLE 2)
 
 ## Prochaine session
 
-1. **HUD-LockOutline** : remplacer le point de lock par une surbrillance du contour de la cible (CustomDepth/Stencil + materiau post-process sur la camera du heros, BPI_Lockable.GetLockMesh -> tableau de composants, aucun reglage par ennemi) ; widget du point garde masque le temps de valider. Cause du besoin : point quasi invisible sur le Boss1 (3 x 4 px bleu clair sur la tete verte)
-2. Puis planification C2 (Roadmap_Gameplay.md, section CYCLE 2) : ANIM-Pass1 (rename ABP_Hero, tete/col, DeathMontage), ENEMY-Types, SYS-StatusEffects / MAGIC-TreeModule, MAP-Zone1
-3. Nouvelles animations du heros (locomotion, epee 1H / hache 1H / epee 2H, degainer/rengainer) : souhait de Nico, a rediscuter (source : Mixamo recommande, Claude Code retarget + montages)
+1. Planification C2 (Roadmap_Gameplay.md, section CYCLE 2) : ANIM-Pass1 (rename ABP_Hero, tete/col, DeathMontage), ENEMY-Types, SYS-StatusEffects / MAGIC-TreeModule, MAP-Zone1
+2. Nouvelles animations du heros (locomotion, epee 1H / hache 1H / epee 2H, degainer/rengainer) : souhait de Nico, a rediscuter (source : Mixamo recommande, Claude Code retarget + montages)
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux ; equilibrage Lapyn a ce moment) ; aujourd'hui EnemyLevel est regle par point d'apparition. **COMBAT-ArmesTuning** (jalon dedie) : affinage des armes (hache, timings)
 
@@ -226,6 +226,7 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ### Nettoyage opportuniste (quand on touche le BP)
 - **IA_Dodge : LastAxisX/Y jamais remis a zero** au relachement du stick (IA_Move Triggered seulement) -> la roulade peut partir dans la derniere direction tenue
+- **Widget du point de lock masque mais conserve** : PC.ReceiveTick (UpdateLockOnRotation) et IA_SwitchTarget testent IsValid(LockOnIndicatorWidgetRef) -> basculer sur bisLockOnActive avant de supprimer le widget
 - **Montage de roulade sans OnInterrupted** : si un autre montage la coupe, Is Rolling / bIsInvincible restent a true (les attaques sont desormais bloquees pendant la roulade, risque residuel)
 
 ### C2 et plus
@@ -284,4 +285,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 17/12/2026 (QA-DettesC1 VALIDE PIE ; prochain : HUD-LockOutline)*
+*Derniere mise a jour : 17/12/2026 (HUD-LockOutline VALIDE PIE ; prochain : planification C2)*

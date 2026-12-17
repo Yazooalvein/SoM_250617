@@ -68,7 +68,10 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 - GOTCHA : HandleTargetDeath NE DOIT PAS etre appele depuis SelectInitialTarget directement -- uniquement depuis OnLockableTargetDied
 - GOTCHA : OnSelfUnlocked DOIT etre binde dans .then de Branch(IsValid(LockOnComp)), en serie avec OnSelfLocked -- jamais dans .else
 - GOTCHA : SwitchLockOnTarget -- OnLockOnDeactivated DOIT etre appele AVANT Set CurrentTarget sinon l'ancienne cible ne recoit pas l'event
-- Dette C2 : GetLockMesh() a ajouter dans BPI_Lockable pour eliminer le Cast BP_Enemy_Base dans UpdateLockOnUIIndicator
+- ~~Dette GetLockMesh / cast BP_Enemy_Base~~ : cast supprime 15/12/2026 ; GetLockMeshes ajoute 17/12/2026
+- Halo de lock (HUD-LockOutline, 17/12/2026) : BPI_Lockable.GetLockMeshes (meshes + stencil 1 ennemi / 2 autre) -> PC.SetLockHighlight (CustomDepth + stencil) sur OnLockOnActivated/Deactivated, HighlightedTarget ; post-process MI_PP_LockHalo sur FollowCamera ; halo masque par profondeur (tout ce qui est devant, murs compris) ; point de lock masque (bShowLockDot)
+- GOTCHA : HandleTargetDeath (re-selection apres mort) envoie OnLockOnActivated SANS OnLockOnDeactivated -> tout ce qui s'allume sur la cible doit memoriser la cible precedente pour l'eteindre
+- GOTCHA materiau Custom : SceneTextureLookup(uv, id) ne marche que si un noeud SceneTexture du meme id est present et cable dans le graphe (entree factice x 0) ; ids : 1 SceneDepth, 13 CustomDepth, 25 CustomStencil
 
 ### Save System -- VALIDE PIE (03/06/2026)
 - BPI_Saveable : interface SaveData(SaveGame) + LoadData(SaveGame) -- Content/Systems/Save/

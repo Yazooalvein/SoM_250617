@@ -12,7 +12,7 @@
 
 | Interface | Implementation |
 |---|---|
-| BPI_Lockable | GetLockSocketName -> "HeadLock" ; IsDeadOrDestroyed -> bIsDead OR IsActorBeingDestroyed ; OnLockableTargetDied -> OnDeath |
+| BPI_Lockable | GetLockMeshes -> meshes visibles + arme, stencil 1 (17/12/2026) ; GetLockSocketName -> "HeadLock" ; IsDeadOrDestroyed -> bIsDead OR IsActorBeingDestroyed ; OnLockableTargetDied -> OnDeath |
 | BPI_TakeDamage | ReceiveDamage(DamageAmount, Instigator, Causer) |
 
 ---
@@ -115,3 +115,10 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 - EnemyLevel : Expose on Spawn (BP_EnemySpawnPoint) ; AttackRadius n'est PLUS Expose on Spawn (la valeur de la base ecrasait celle de l'enfant)
 - CDO : AutoPossessAI = Placed in World or Spawned
 - Gotcha : un SpawnActor avec la classe BP_Enemy_Base passe les valeurs de la BASE pour toute variable Expose on Spawn -> n'exposer que ce que le spawner fournit vraiment
+
+## 17/12/2026 -- HUD-LockOutline (VALIDE PIE)
+- `GetLockMeshes` (BPI_Lockable) : SkeletalMeshComponent + StaticMeshComponent visibles (SceneComponent.IsVisible) de l'ennemi, puis ceux de SpawnedWeapon si valide ; StencilValue = 1 (ennemi). La barre de vie (WidgetComponent) n'est pas incluse
+- Herite tel quel par Lapyn, Knight et Boss1 : aucun reglage par ennemi ; un enfant aux meshes particuliers peut surcharger GetLockMeshes
+- LockDotOffset ne sert plus qu'au point de lock masque (bShowLockDot du PC)
+
+*Dernier snapshot : 17/12/2026 -- HUD-LockOutline*

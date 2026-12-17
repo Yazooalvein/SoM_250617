@@ -61,7 +61,8 @@
 
 ## Dettes actives
 
-- Cast BP_Enemy_Base dans UpdateLockOnUIIndicator pour GET SkeletalMesh : dernier cast concret residuel -> migrer vers BPI_Lockable.GetLockMesh() en C2
+- ~~Cast BP_Enemy_Base dans UpdateLockOnUIIndicator~~ : n'existe plus depuis le 15/12/2026 (GetLockDotLocation)
+- Widget du point de lock (UI_LockOnIndicator) masque mais conserve : ReceiveTick (UpdateLockOnRotation) et IA_SwitchTarget testent IsValid(LockOnIndicatorWidgetRef) -> a basculer sur bisLockOnActive avant de supprimer le widget (nettoyage opportuniste)
 - DebugPrintVar dans InitializeSystems -> avant MAP-C1Level
 
 ---
@@ -91,3 +92,14 @@
 
 - ReceiveTick : si lock actif + composant valide + widget valide -> UpdateLockOnUIIndicator a chaque image (roulade et dash compris) ; puis, hors roulade/dash seulement, UpdateLockOnRotation + compteur LookIdleTime. Avant : tout etait saute pendant l'esquive -> point de lock fige a l'ecran puis revenant sur la cible.
 - UpdateLockOnUIIndicator (etat reel) : IsValid(cible) -> not IsDeadOrDestroyed -> GetLockDotLocation -> ProjectWorldToScreen -> SetPositionInViewport (-12, -12), Visible / Hidden. Point 24 px quasi invisible sur le Boss1 -> HUD-LockOutline.
+
+## 17/12/2026 -- HUD-LockOutline (VALIDE PIE)
+- Variables (cat. LockOn) : `HighlightedTarget` (Actor, cible dont le halo est allume -- etat visuel, la cible reste dans BP_CombatLockOnComponent) ; `bShowLockDot` (bool, false -- reaffiche l'ancien point)
+- `SetLockHighlight(Target, bEnable)` : si IsValid + DoesImplementInterface(BPI_Lockable) -> GetLockMeshes -> pour chaque mesh valide SetRenderCustomDepth(bEnable) + SetCustomDepthStencilValue(bEnable ? StencilValue : 0)
+- `RefreshLockHighlight` (sur OnLockOnActivated : activation, changement de cible, re-selection apres mort) : eteint HighlightedTarget s'il differe de CurrentTarget, allume CurrentTarget, HighlightedTarget = CurrentTarget
+- `ClearLockHighlight` (sur OnLockOnDeactivated) : eteint HighlightedTarget, le remet a null
+- `InitializeSystems` : 2 bindings de plus (OnLockOnActivated -> RefreshLockHighlight, OnLockOnDeactivated -> ClearLockHighlight), a cote de Show/HideLockOnIndicator
+- `UpdateLockOnUIIndicator` : point Visible seulement si projection OK **et** bShowLockDot
+- Gotcha : HandleTargetDeath envoie OnLockOnActivated sans Deactivated -> c'est HighlightedTarget qui permet d'eteindre la cible mourante (pas OnSelfUnlocked cote ennemi)
+
+*Dernier snapshot : 17/12/2026 -- HUD-LockOutline*

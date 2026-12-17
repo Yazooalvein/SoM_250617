@@ -94,11 +94,17 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 **Raison** : un drapeau jamais tenu a jour ment ; l'etat d'esquive existe deja sur le heros.
 **Consequences** : un futur etat bloquant (etourdi, cast...) s'ajoute a cette condition ou passe par un etat centralise (SYS-StatusEffects).
 
-### [17/12/2026] Point de lock -> surbrillance du contour (HUD-LockOutline, a faire)
+### [17/12/2026] Point de lock -> halo de la cible (HUD-LockOutline, VALIDE PIE)
 **Contexte** : le point de lock (24 px bleu clair) est quasi invisible sur le Boss1 (tete verte et claire) ; un reglage par ennemi (LockDotOffset, couleur) ne tient pas pour les futurs designs.
-**Decision** : remplacer le point par un contour de la cible : CustomDepth/Stencil active sur les meshes renvoyes par BPI_Lockable.GetLockMesh (tableau de composants) + materiau post-process pose une fois sur la camera du heros. Widget du point garde masque le temps de valider.
-**Raison** : se base sur la silhouette, aucun reglage par ennemi ; remplace aussi le dernier cast BP_Enemy_Base du PC (dette GetLockMesh).
-**Consequences** : reglage projet Custom Depth-Stencil Pass = Enabled with Stencil ; un ennemi en plusieurs meshes renvoie tous ses composants.
+**Decision** :
+- Halo flou autour de la silhouette (pas un trait net) : M_PP_LockHalo / MI_PP_LockHalo (/Game/VFX/PostProcess), post-process apres tonemapping pose une fois sur FollowCamera ; r.CustomDepth=3 (stencil)
+- La cible fournit ses meshes + une valeur de stencil : BPI_Lockable.GetLockMeshes ; **stencil 1 = ennemi (rouge sombre), 2 = autre lockable (autre couleur)**
+- Le PC pilote (option B) : RefreshLockHighlight / ClearLockHighlight sur OnLockOnActivated / OnLockOnDeactivated, HighlightedTarget retient la cible allumee. Option A ecartee (chaque ennemi s'allume dans OnSelfLocked) : HandleTargetDeath n'envoie pas Deactivated -> halo reste sur la cible mourante, et chaque nouveau lockable devrait recabler
+- **Masquage par profondeur** : le halo n'est pas dessine la ou la scene est plus proche de la camera que la cible (SceneDepth + DepthBias < CustomDepth de la cible). Tout ce qui est devant masque : heros, armes, sorts, PNJ, objets, **murs compris** (plus de halo a travers les murs)
+- Point de lock garde masque (bShowLockDot)
+**Raison** : se base sur la silhouette -> aucun reglage par ennemi et independant de l'echelle du mob/boss ; masquage automatique pour tout objet futur.
+**Ecarte** : taguer les objets qui masquent (heros en stencil 3 essaye puis retire) -> chaque arme, sort, PNJ aurait du etre tague, oubli garanti.
+**Consequences** : un nouveau lockable implemente GetLockMeshes, rien d'autre ; reglages a l'oeil dans MI_PP_LockHalo (EnemyColor, OtherColor, Radius, StepPx, Intensity, DepthBias 50 cm).
 
 ### [17/12/2026] Boss1 -- Eclats tete chercheuse puis ligne droite
 **Decision** : BP_Boss1_Shard suit le heros pendant HomingDuration (0.5 s, acceleration 3000) puis file tout droit ; depart a la hauteur du centre du heros.
@@ -292,7 +298,7 @@ Reference : Docs/Architecture/ART_Pipeline.md. Suivi : Docs/Architecture/ART_Pip
 **Raison** : Le composant lock-on ne connait plus BP_Enemy_Base. Tout Actor futur (boss, piege, vehicule) peut etre lockable en implementant BPI_Lockable.
 **Consequences** :
 - BP_Enemy_Base implemente BPI_Lockable des C1
-- GetLockMesh() a ajouter en C2 pour eliminer le dernier Cast BP_Enemy_Base dans UpdateLockOnUIIndicator
+- ~~GetLockMesh() pour eliminer le Cast BP_Enemy_Base~~ : cast supprime le 15/12/2026 (GetLockDotLocation) ; GetLockMeshes ajoute le 17/12/2026 pour le halo (HUD-LockOutline)
 - HandleTargetDeath doit etre declenche uniquement depuis OnLockableTargetDied (pas depuis SelectInitialTarget)
 
 ### [08/06/2026] GOTCHA -- SelectInitialTarget -- bIsDead doit etre inverse
