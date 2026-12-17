@@ -13,7 +13,7 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- HUD-LockOutline VALIDE PIE, prochain : planification C2 |
+| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- ART-Mobs VALIDE PIE, prochain : ENEMY-Types |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
 | Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 17/12/2026 |
 | Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 17/12/2026 -- ~5 dernieres entrees |
@@ -116,6 +116,7 @@ A mettre a jour a chaque creation ou modification de document.
 | MAP-C1Level | ✅ VALIDE PIE (16/12/2026) | L_C1_Zone01 en blocs, BP_EnemySpawnPoint, fontaines -- voir Decisions.md |
 | QA-DettesC1 | ✅ VALIDE PIE (17/12/2026) | CanAttack supprime, roulade lock-on, point de lock pendant l'esquive, Eclats Boss1 -- voir Decisions.md |
 | HUD-LockOutline | ✅ VALIDE PIE (17/12/2026) | halo de la cible verrouillee (GetLockMeshes, stencil, masquage par profondeur) -- voir Decisions.md |
+| ART-Mobs (Sporgnon + Dardelle) | ✅ VALIDE PIE (17/12/2026) | mobs C2 generes par le pipeline art, BP_Enemy_Sporgnon / BP_Enemy_Dardelle, L_MobsTest -- voir ART_Pipeline_Session.md |
 
 ---
 

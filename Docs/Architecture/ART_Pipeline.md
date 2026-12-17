@@ -106,4 +106,5 @@ Enchaîné par Claude Code dans un seul script `execute_python` via le MCP UE5.9
 3. Réglages : N = Flip Green Channel + `TC_NORMALMAP` + sRGB off ; ORM = sRGB off + `TC_MASKS`.
 4. Renommage des clips `SK_<Armature>_A_*` → `A_*` (`AssetTools.rename_assets`).
 5. `MI_<NomAsset>` créée sous `M_Master_PBR`, assignée au slot avec `SkeletalMeshToolset.SetMaterial`.
+   - Piège (17/12/2026) : supprimer le matériau créé par l'import **après** l'assignation remet le slot sur `WorldGridMaterial`. Supprimer d'abord les matériaux importés, puis assigner la MI avec `SetMaterial` (un `set_editor_property('materials', ...)` en Python ne tient pas).
 6. Sauvegarde, puis capture `EditorAppToolset.CaptureAssetImage` pour le contrôle visuel.

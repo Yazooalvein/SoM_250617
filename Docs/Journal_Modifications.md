@@ -6,6 +6,33 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 17/12/2026 -- ART-Mobs Sporgnon + Dardelle (gen3d A a Z) -- VALIDE PIE (Nico)
+
+#### Contexte
+- Demande Nico : deux nouveaux mobs dans l'esprit des references Secret of Mana (champignon, abeille), pipeline Lapyn complet sans validation intermediaire
+- Designs ORIGINAUX (pas de copie des sprites ni des noms SoM d'origine) : **Sporgnon** (champignon trapu, chapeau bleu-vert a pois creme, air grognon, 2 pieds-racines) et **Dardelle** (guepe dodue volante, yeux ambre, abdomen raye ocre/brun, dard ivoire, 4 ailes) -- noms renommables
+
+#### Art (detail : ART_Pipeline_Session.md)
+- Concepts Qwen-Image-Edit 2511 sur toile blanche (3 graines chacun, s42 retenue) -> TRELLIS.2 (155 s / 72 s) -> nettoyage high/low (8 000 / 9 000 tris), UV, bake OptiX 2048 (BC, N, ORM), QA game PASS
+- Rigs par script, poids par zones (deterministes) : Sporgnon 6 os (body_squash, cap, foot_l/r), Dardelle 7 os (thorax, head, abdomen, wing_l/r) ; rig_check unreal PASS
+- 5 clips chacun (anim_build.py) : Sporgnon Idle / Walk / Attack_Headbutt (impact f19) / Hit / Death ; Dardelle Idle / Fly / Attack_Sting (impact f22) / Hit / Death ; vol stationnaire de Dardelle dans les clips (canal haut 0,55 m), chute au sol a la mort
+
+#### UE5.9 (par script MCP, sans validation intermediaire)
+- /Game/Art/Mobs/Sporgnon/ et /Dardelle/ : SK, squelette, A_* (5), T_*_BC/N/ORM, MI_* (M_Master_PBR), ABP_* (copie d'ABP_Lapyn, squelette remplace, Idle/Walk ou Idle/Fly), AM_* (Headbutt/Sting avec AN_EnemyContactHit piste Enemy, Hit, Death sans auto blend out)
+- DT_Prog_Sporgnon (PV 70/90/115, Attaque 5/6/8, Defense 1/2/3) ; DT_Prog_Dardelle (PV 40/52/68, Attaque 6/7/9, Defense 0/0/1)
+- BP_Enemy_Sporgnon / BP_Enemy_Dardelle : copies de BP_Enemy_Lapyn (aucun BP existant modifie) ; reglages dans Docs/Blueprints/BP_Enemy_Sporgnon.md et BP_Enemy_Dardelle.md
+- Carte de test /Game/Maps/Test/L_MobsTest (copie de L_C1_Zone01) + Spawn_Sporgnon_Test et Spawn_Dardelle_Test dans la salle de depart ; L_C1_Zone01 non modifiee
+
+#### PIE (Claude, sans joueur)
+- Les deux mobs apparaissent, poursuivent le heros et jouent leur montage d'attaque ; heros immobile tue puis reapparition (OnWorldReset) ; aucune erreur Blueprint dans le log
+
+#### Bug resolu
+- Textures absentes en jeu : la suppression du materiau cree par l'import avait remis le slot sur WorldGridMaterial ; MI_Sporgnon / MI_Dardelle reassignees par SkeletalMeshToolset.SetMaterial (piege note dans ART_Pipeline.md)
+
+#### A faire (Nico)
+- Valider en jeu dans L_MobsTest : orientation, taille, lisibilite, portee des coups (AttackRadius / ContactHitRange), vitesse, equilibrage
+- Decider ou placer les mobs (MAP-Zone1, C2) ; pas de son ni de VFX
+
 ### 17/12/2026 -- HUD-LockOutline (halo de la cible verrouillee) -- VALIDE PIE
 
 #### Halo de lock -- VALIDE PIE (Nico)

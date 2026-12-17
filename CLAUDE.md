@@ -172,7 +172,7 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
 - **HUD cible** : BPI_Lockable.GetTargetInfo -> UI_TargetFrame (aucun cast sur BP_Enemy_Base) ; cible verrouillee = halo (HUD-LockOutline) : BPI_Lockable.GetLockMeshes (stencil 1 ennemi / 2 autre) -> PC.SetLockHighlight sur OnLockOnActivated/Deactivated, post-process MI_PP_LockHalo sur FollowCamera, masque par profondeur (tout ce qui est devant, murs compris) ; point de lock masque (PC.bShowLockDot) ; rotation camera coupee pendant l'esquive
 - **Attaque** : HC.IA_Attack_Light/Heavy bloquees pendant roulade/dash (Is Rolling / Is Dashing) ; plus de CanAttack
-- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_<Mob>) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController) ; nouveau mob = parametrage de BP_Enemy_Base (AttackMontage / HitMontage / DeathMontage, coup au contact AN_EnemyContactHit -> DoContactHit) ; poses via BP_EnemySpawnPoint (recree sur OnWorldReset) ; mob C1 = BP_Enemy_Lapyn
+- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_<Mob>) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController) ; nouveau mob = parametrage de BP_Enemy_Base (AttackMontage / HitMontage / DeathMontage, coup au contact AN_EnemyContactHit -> DoContactHit) ; poses via BP_EnemySpawnPoint (recree sur OnWorldReset) ; mob C1 = BP_Enemy_Lapyn ; mobs C2 en test = BP_Enemy_Sporgnon, BP_Enemy_Dardelle (vol visuel, capsule haute)
 - **Boss** : BP_Enemy_Boss_Base (rencontre, phases, reset a la mort du heros, UI_BossBar) + BP_BossPatternComponent (Patterns sur le CDO de l'enfant) + BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents ; boss vaincus dans BP_WorldStateComponent (HC, BPI_Saveable) ; combat tutoriel = SetStatBounds(HealthCurrent, 1, Max) + soin BP_NPC_Pretresse ; carte de test /Game/Maps/Test/L_Boss1Test
 - **Carte C1** : /Game/Maps/L_C1_Zone01 (blocs, ouverte par le menu via GameInstance.GameplayMap) : depart + Fountain_C1_Depart -> 3 Spawn_Lapyn + hache -> arene Boss1 + Pretresse + Fountain_C1_Boss1 (post-boss)
 - **Pipeline art** : conventions et import scripte dans ART_Pipeline.md ; suivi ART_Pipeline_Session.md ; materiau maitre /Game/Art/Materials/M_Master_PBR + MI_<Asset> ; pilote Lapyn dans /Game/Art/Mobs/Lapyn/
@@ -203,10 +203,11 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] **CYCLE 1 COMPLET (16/12/2026)** -- jouable de bout en bout
 - [x] QA-DettesC1 VALIDE PIE (17/12/2026) -- CanAttack supprime (attaque bloquee pendant roulade/dash), roulade en lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 enfin tires (bug de boucle) + tete chercheuse, Fauche 3.2 s
 - [x] HUD-LockOutline VALIDE PIE (17/12/2026) -- halo flou rouge sombre autour de la cible verrouillee (GetLockMeshes + stencil, M_PP_LockHalo), masque par profondeur, point de lock masque
+- [x] ART-Mobs VALIDE PIE (17/12/2026) -- Sporgnon (champignon) + Dardelle (guepe) generes de A a Z, BP_Enemy_Sporgnon / BP_Enemy_Dardelle, carte /Game/Maps/Test/L_MobsTest
 
 ## Jalon en cours
 
-Aucun. Prochain : **planification C2** (Roadmap_Gameplay.md, section CYCLE 2)
+**ENEMY-Types** (C2, demarre 17/12/2026) : phase de design (som-jalon-design) -- plusieurs attaques par mob (Sporgnon : nuage de spores ; Dardelle : dard a tete chercheuse), vrai vol de Dardelle (mode Flying + composant d'altitude).
 
 ## Prochaine session
 
@@ -285,4 +286,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 17/12/2026 (HUD-LockOutline VALIDE PIE ; prochain : planification C2)*
+*Derniere mise a jour : 17/12/2026 (ART-Mobs VALIDE PIE ; en cours : ENEMY-Types)*

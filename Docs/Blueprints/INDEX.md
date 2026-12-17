@@ -36,6 +36,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 16/12/2026 | UI-FountainMenu ; MAP-C1Level (ActivateFountain, FountainID par instance) | A JOUR |
 | BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 17/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau ; MAP-C1Level (montages, DoContactHit, debug retire) ; HUD-LockOutline (GetLockMeshes) | A JOUR |
 | BP_Enemy_Lapyn (+ ABP_Lapyn, AM_Lapyn_*, DT_Prog_Lapyn, AN_EnemyContactHit) | [BP_Enemy_Lapyn.md](BP_Enemy_Lapyn.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
+| BP_Enemy_Sporgnon (+ ABP_Sporgnon, AM_Sporgnon_*, DT_Prog_Sporgnon) | [BP_Enemy_Sporgnon.md](BP_Enemy_Sporgnon.md) | 17/12/2026 | ART-Mobs (cree) | A JOUR |
+| BP_Enemy_Dardelle (+ ABP_Dardelle, AM_Dardelle_*, DT_Prog_Dardelle) | [BP_Enemy_Dardelle.md](BP_Enemy_Dardelle.md) | 17/12/2026 | ART-Mobs (cree) | A JOUR |
 | BP_EnemySpawnPoint | [BP_EnemySpawnPoint.md](BP_EnemySpawnPoint.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 16/12/2026 | ENEMY-Boss1 (cree) ; SYS-LoadGame (OnGameLoaded) ; MAP-C1Level (DeathMontage remonte) | A JOUR |
 | BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (Fauche 3.2, Eclats hauteur + tete chercheuse) | A JOUR |

@@ -551,3 +551,15 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - 29/05/2026 : ComboManager, InventoryComponent, TenaciteEtat
 - 23/05/2026 : IMC, dialogues, ennemis sans WeaponClass
 - 25/05/2026 : ERadialMode, SwitchCategory, bug Make FSoM_DeitySpells
+
+### [17/12/2026] Mobs inspires de Secret of Mana -- designs et noms originaux
+**Contexte** : ART-Mobs -- Nico fournit des references Mushboom et Buzz Bee (sprites Secret of Mana).
+**Decision** : on reprend l'archetype (champignon, guepe), jamais le design, le sprite ni le nom d'origine : Sporgnon et Dardelle. Meme regle que Lapyn.
+**Raison** : SoM est un hommage, pas une copie ; les noms et designs de Square Enix ne doivent pas apparaitre dans le projet.
+**Consequences** : prompts de concept decrits en propres termes (Art/Source/<Mob>/concept_prompt.txt), sans citer la licence.
+
+### [17/12/2026] Rig des creatures simples -- poids par zones plutot que chaleur
+**Contexte** : ART-Mobs -- Dardelle a des ailes fines, mal gerees par le skinning par chaleur (ARMATURE_AUTO).
+**Decision** : pour une creature simple a pieces rigides, poids poses par rampes en hauteur/profondeur dans t11_02_rig.py (deterministes), rig_check unreal obligatoire.
+**Raison** : resultat previsible, pas d'echec de chaleur sur les surfaces minces, rejouable.
+**Consequences** : les seuils des rampes viennent de l'analyse par tranches du mesh ; la chaleur reste possible pour des formes organiques continues (Boss1).

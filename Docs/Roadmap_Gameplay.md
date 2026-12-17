@@ -131,6 +131,7 @@ C4 — Alpha Test
 | SYS-LoadGame | ✅ VALIDE PIE | 16/12/2026 | Page d'accueil L_MainMenu (Nouvelle partie / Reprendre / Effacer), GameMode.ApplyLoadedSave seul chemin de chargement (lancement + mort), LoadData remplace l'etat, arme equipee restituee |
 | QA-DettesC1 | ✅ VALIDE PIE | 17/12/2026 | CanAttack supprime (attaque bloquee en roulade/dash), roulade lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 tires (bug de boucle) + tete chercheuse, Fauche 3.2 s |
 | HUD-LockOutline | ✅ VALIDE PIE | 17/12/2026 | Halo flou rouge sombre autour de la cible verrouillee (BPI_Lockable.GetLockMeshes + stencil, post-process MI_PP_LockHalo), masque par tout ce qui est devant (profondeur), point de lock masque |
+| ART-Mobs (Sporgnon + Dardelle) | ✅ VALIDE PIE | 17/12/2026 | Deux mobs C2 generes de A a Z (concept Qwen, TRELLIS.2, rig + 5 clips par script), BP_Enemy_Sporgnon / BP_Enemy_Dardelle (copies de Lapyn), carte de test L_MobsTest ; suite = ENEMY-Types (vrai vol, attaques specifiques) |
 
 ### Jalons restants C1
 
@@ -162,7 +163,7 @@ C4 — Alpha Test
 | SYS-StatusEffects | Quelques effets de base (Poison, Burn, Buff) testables en combat |
 | SYS-ForgeSystem | Forge draft -- upgrade arme niveau 1→2, materiaux drops |
 | SYS-EssenceMana-Full | Mob porteur Essence, destruction drop 2eme mort, calibrage valeurs |
-| ENEMY-Types | 2-3 types ennemis avec stats differentes, ResistanceElementaire |
+| ENEMY-Types | 2-3 types ennemis avec stats differentes, ResistanceElementaire ; plusieurs attaques par mob (Sporgnon : nuage de spores ; Dardelle : dard a tete chercheuse) ; vrai vol de Dardelle (BP_FlyingComponent) |
 | ENEMY-AI-Pass1 | Comportements ennemis enrichis (distance, patrol, aggro) |
 | ANIM-DeathMontage | AnimMontage mort reelle heros |
 | MAP-Zone1 | Premiere vraie zone (territoire Gnome ou village heros) |
