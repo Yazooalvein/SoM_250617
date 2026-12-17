@@ -278,6 +278,67 @@
      "pieds.ecart": 25
     }
    ]
+  },
+  {
+   "nom": "A_Sporgnon_Attack_Spores",
+   "frames": 48,
+   "evenements": {
+    "spores": 20
+   },
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "haut": 0,
+     "tangage": 0,
+     "chapeau.pli": 0,
+     "chapeau.lacet": 0,
+     "pieds.ecart": 0
+    },
+    {
+     "f": 14,
+     "ecrasement": 0.72,
+     "tangage": -6,
+     "chapeau.pli": -6,
+     "pieds.ecart": 12
+    },
+    {
+     "f": 20,
+     "ecrasement": 1.18,
+     "haut": 0.07,
+     "tangage": 4,
+     "chapeau.pli": 4,
+     "chapeau.lacet": 7,
+     "pieds.ecart": 0,
+     "interp": "entree"
+    },
+    {
+     "f": 23,
+     "chapeau.lacet": -6
+    },
+    {
+     "f": 26,
+     "ecrasement": 0.92,
+     "haut": 0,
+     "chapeau.lacet": 4,
+     "interp": "entree"
+    },
+    {
+     "f": 30,
+     "chapeau.lacet": -2
+    },
+    {
+     "f": 34,
+     "ecrasement": 1.04
+    },
+    {
+     "f": 48,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "chapeau.pli": 0,
+     "chapeau.lacet": 0
+    }
+   ]
   }
  ]
 }

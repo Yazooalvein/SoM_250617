@@ -1,12 +1,12 @@
 # Genere anims_dardelle.json (clips de Dardelle pour Art/Pipeline/Blender/anim_build.py).
 # Le battement d'ailes (cycle de 4 frames) est trop repetitif pour etre ecrit a la main : on genere les cles.
-# Vol stationnaire dans les clips : canal haut autour de HOVER (le repos du rig est au sol).
+# Vol : l'altitude est tenue en jeu par BP_FlyingComponent (ENEMY-Types) -> HOVER = 0, les clips restent autour de l'origine.
 # ailes.ecart : + = ailes vers l'exterieur et le bas, - = vers le haut.
 # abdomen.pli : + = dard ramene sous le corps vers l'avant ; tete.pli : + = nez vers le haut.
 # Usage : python gen_anims_dardelle.py   (ecrit anims_dardelle.json a cote)
 import json, math, os
 
-HOVER = 0.55
+HOVER = 0.0
 HAUT, BAS = -28, 34          # ecart des ailes en haut / en bas de battement
 
 
@@ -57,6 +57,14 @@ clips.append({"nom": "A_Dardelle_Attack_Sting", "frames": 46, "evenements": {"pi
      {"f": 28, "haut": HOVER - 0.08, "avant": 0.42, "tangage": 14, "abdomen.pli": 50},
      {"f": 46, "haut": HOVER, "avant": 0, "tangage": 4, "abdomen.pli": 0, "tete.pli": 0}],
     battement(0, 12), battement(14, 24, 2, 1.1), battement(26, 46))})
+# Attack_Shoot : abdomen ramene sous le corps, dard pointe vers l'avant, tir f20 (le dard part en projectile)
+clips.append({"nom": "A_Dardelle_Attack_Shoot", "frames": 40, "evenements": {"tir": 20}, "cles": fusion(
+    [{"f": 0, "haut": HOVER, "avant": 0, "tangage": 4, "abdomen.pli": 0, "tete.pli": 0},
+     {"f": 12, "haut": HOVER + 0.1, "avant": -0.05, "tangage": -8, "abdomen.pli": 85, "tete.pli": 10, "interp": "sortie"},
+     {"f": 20, "haut": HOVER + 0.12, "avant": -0.14, "tangage": -14, "abdomen.pli": 100, "tete.pli": 4, "interp": "entree"},
+     {"f": 25, "haut": HOVER + 0.06, "avant": -0.08, "tangage": -4, "abdomen.pli": 55},
+     {"f": 40, "haut": HOVER, "avant": 0, "tangage": 4, "abdomen.pli": 0, "tete.pli": 0}],
+    battement(0, 40))})
 # Hit : projete en arriere, ailes desordonnees
 clips.append({"nom": "A_Dardelle_Hit", "frames": 18, "cles": fusion(
     [{"f": 0, "haut": HOVER, "avant": 0, "tangage": 4, "roulis": 0, "tete.pli": 0, "abdomen.pli": 0},
@@ -75,7 +83,7 @@ clips.append({"nom": "A_Dardelle_Death", "frames": 50, "suivi": False, "cles": f
     [{"f": 18, "ailes.ecart": 10}, {"f": 30, "ailes.ecart": 55, "interp": "entree"}, {"f": 34, "ailes.ecart": 48}, {"f": 50, "ailes.ecart": 52}])})
 
 spec = {
-    "_doc": "Clips de Dardelle (mob guepe volante) pour Art/Pipeline/Blender/anim_build.py ; genere par gen_anims_dardelle.py (ne pas editer a la main). 30 i/s, sur place, vol stationnaire dans le canal haut. evenements = frames a reporter en AnimNotify dans UE (impact = AN_EnemyContactHit).",
+    "_doc": "Clips de Dardelle (mob guepe volante) pour Art/Pipeline/Blender/anim_build.py ; genere par gen_anims_dardelle.py (ne pas editer a la main). 30 i/s, sur place, altitude tenue en jeu (BP_FlyingComponent). evenements = frames a reporter en AnimNotify dans UE (impact = AN_EnemyContactHit).",
     "armature": "Armature_Dardelle", "mesh": "SK_Dardelle", "fps": 30, "sol": True,
     "corps": "body", "masse": "body",
     "chaines": {"ailes": {"os_l": ["wing_l"], "os_r": ["wing_r"], "repartition": [1.0]}},
