@@ -1,11 +1,11 @@
 # BP_Enemy_Boss_Base -- Snapshot
 
-**Role** : Classe de base des boss : rencontre (debut/fin), phases, patterns via BP_BossPatternComponent, barre de boss, mort jouee jusqu'au bout, reset a la mort du heros, boss vaincu sauvegarde.
+**Role** : Classe de base des boss : rencontre (debut/fin), phases, patterns via BP_EnemyPatternComponent, barre de boss, mort jouee jusqu'au bout, reset a la mort du heros, boss vaincu sauvegarde.
 **Path UE5** : /Game/Characters/Enemies/Boss/BP_Enemy_Boss_Base
 **Parent** : BP_Enemy_Base
 **Enfants** : BP_Enemy_Boss1
-**Interfaces** : BPI_BossEvents (HandleBossEvent, implemente par l'enfant) + celles de BP_Enemy_Base
-**Jalon** : ENEMY-Boss1 (16/12/2026, cree)
+**Interfaces** : BPI_EnemyEvents (HandleBossEvent, implemente par l'enfant ; ex-BPI_BossEvents, ENEMY-Types) + celles de BP_Enemy_Base
+**Jalon** : ENEMY-Boss1 (16/12/2026, cree) ; ENEMY-Types (17/12/2026, SetAttackTurning deplace dans BP_EnemyPatternComponent, renommages)
 
 ---
 
@@ -13,13 +13,13 @@
 
 | Nom | Type | Notes |
 |---|---|---|
-| BossPatterns | BP_BossPatternComponent | Choix et lecture des patterns |
+| BossPatterns | BP_EnemyPatternComponent | Choix et lecture des patterns ; AttackTurnRate 25 sur le template du composant |
 | BossID | Name | Instance Editable ; cle de DefeatedBossIDs |
 | bHeroCannotDie | bool (false) | Plancher de PV du heros a 1 pendant la rencontre (boss tutoriel) |
 | Phase2Threshold | float (0.5) | Ratio PV sous lequel on passe en phase 2 |
 | DeathMontage | AnimMontage | Joue en entier avant parent.KillMeNow |
-| Patterns | Array S_BossPattern | Donnees des patterns, sur le CDO de l'enfant (voir gotchas) |
-| TurnRate / AttackTurnRate | float (120 / 25) | Rotation (deg/s) vers le heros hors attaque / pendant un pattern |
+| Patterns | Array S_EnemyPattern | Donnees des patterns, sur le CDO de l'enfant (voir gotchas) |
+| TurnRate | float (120) | Rotation (deg/s) vers le heros hors attaque ; pendant un pattern : BossPatterns.AttackTurnRate (25) |
 | Phase / bEncounterActive / HomeTransform / EncounterHero / BossBar | etat | BossBar = UI_BossBar en cours |
 | CDO | | KnockbackStrength 0, bUseOverheadHealthBar false |
 
@@ -35,7 +35,6 @@
 | StartEncounter(Hero) | Garde ; RegisterTarget + SetFocus(hero) sur l'AIController ; rotation vers le focus a TurnRate (bOrientRotationToMovement false, bUseControllerDesiredRotation true) ; plancher PV si bHeroCannotDie ; cree UI_BossBar (BossActor = self) |
 | EndEncounter | Garde ; leve le plancher ; ClearTarget + ClearFocus ; retire la barre |
 | SetHeroHealthFloor(bEnable) | HC.AttributeSetRef.SetStatBounds(HealthCurrent, 1 ou 0, HealthMax) |
-| SetAttackTurning(bAttacking) | RotationRate = AttackTurnRate ou TurnRate ; appele par BTTask_RunBossPattern (debut, fin, abort du pattern) |
 | GetWorldState | GetComponentByClass(BP_WorldStateComponent) sur le hero |
 
 ---
@@ -50,8 +49,8 @@
 
 ## Dependances
 
-- **Utilise** : BP_BossPatternComponent, BP_WorldStateComponent (sur HC), BP_AIController_Enemy_Base, BP_AttributeSet_Base.SetStatBounds, UI_BossBar
-- **Appele par** : BP_BossArenaTrigger (StartEncounter), BP_NPC_Pretresse (lit bEncounterActive), AN_BossEvent (via BPI_BossEvents)
+- **Utilise** : BP_EnemyPatternComponent, BP_WorldStateComponent (sur HC), BP_AIController_Enemy_Base, BP_AttributeSet_Base.SetStatBounds, UI_BossBar
+- **Appele par** : BP_BossArenaTrigger (StartEncounter), BP_NPC_Pretresse (lit bEncounterActive), AN_EnemyEvent (via BPI_EnemyEvents)
 
 ## Dettes actives
 

@@ -13,7 +13,7 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- ART-Mobs VALIDE PIE, prochain : ENEMY-Types |
+| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- ENEMY-Types VALIDE PIE |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
 | Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 17/12/2026 |
 | Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 17/12/2026 -- ~5 dernieres entrees |

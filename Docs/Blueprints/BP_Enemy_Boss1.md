@@ -29,7 +29,7 @@ Patterns (CDO) :
 | SweepRange 420 / SweepDamageMul 1.0 | Fauche : distance 2D + cone (dot >= 0.5) |
 | LeapAirTime 0.8 / LeapMaxDistance 1200 / LeapImpactRadius 300 / LeapDamageMul 1.3 | Bond : LaunchCharacter vers le heros, degats de zone a l'impact + camera shake |
 | ShardDamageMul 0.8 | Eclats : 3 BP_Boss1_Shard (-20, 0, +20 degres) |
-| HandleBossEvent (BPI_BossEvents) | SweepHit / LeapTakeoff / LeapImpact / SpawnShards |
+| HandleBossEvent (BPI_EnemyEvents) | SweepHit / LeapTakeoff / LeapImpact / SpawnShards |
 | DamageHero(mult) / DoSweepHit / DoLeapTakeoff / DoLeapImpact | Degats = Attaque x mult via BPI_TakeDamage.ReceiveDamage |
 | SpawnShard(Yaw) | Eclat devant le boss (+150), a la hauteur du centre du heros (17/12), vise le heros + Yaw ; Damage = Attaque x ShardDamageMul |
 
@@ -37,7 +37,7 @@ Patterns (CDO) :
 
 ## Gotchas
 
-- Les degats sont appliques par AnimNotify (AN_BossEvent, piste "Boss" des montages) et non par collision d'arme.
+- Les degats sont appliques par AnimNotify (AN_EnemyEvent, piste "Boss" des montages) et non par collision d'arme.
 - Equilibrage : Fauche 3.2 s (17/12, essai a 4 s trop lent) ; Eclats en phase 2 a 400-1500 (jamais tires avant le 17/12 : bug de boucle de SelectPattern).
 
 ## Dettes actives

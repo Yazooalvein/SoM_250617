@@ -132,6 +132,7 @@ C4 — Alpha Test
 | QA-DettesC1 | ✅ VALIDE PIE | 17/12/2026 | CanAttack supprime (attaque bloquee en roulade/dash), roulade lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 tires (bug de boucle) + tete chercheuse, Fauche 3.2 s |
 | HUD-LockOutline | ✅ VALIDE PIE | 17/12/2026 | Halo flou rouge sombre autour de la cible verrouillee (BPI_Lockable.GetLockMeshes + stencil, post-process MI_PP_LockHalo), masque par tout ce qui est devant (profondeur), point de lock masque |
 | ART-Mobs (Sporgnon + Dardelle) | ✅ VALIDE PIE | 17/12/2026 | Deux mobs C2 generes de A a Z (concept Qwen, TRELLIS.2, rig + 5 clips par script), BP_Enemy_Sporgnon / BP_Enemy_Dardelle (copies de Lapyn), carte de test L_MobsTest ; suite = ENEMY-Types (vrai vol, attaques specifiques) |
+| ENEMY-Types (attaques des mobs + vol) | ✅ VALIDE PIE | 17/12/2026 | Systeme de patterns du boss generalise (BP_EnemyPatternComponent, BT_Enemy_Patterns) ; Sporgnon : coup de tete + nuage de spores (BP_SporeCloud) ; Dardelle : piqure + dard tire a tete chercheuse (BP_EnemyProjectile_Homing, os stinger masque puis repousse) + vrai vol (BP_FlyingComponent) ; Boss1 sans regression |
 
 ### Jalons restants C1
 

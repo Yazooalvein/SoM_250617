@@ -166,14 +166,15 @@ doc: Blueprints/[BP].md - snapshot [NomJalon]
 - **Camera** : SpringArm 350, Z 60, Lag 8 ; IA_Look dans le PC
 - **Inputs** : IMC_Gameplay / Radial / Menu / Dialogue / Cutscene ; source unique Content/Input/InputActions/
 - **Magie** : BP_MagicComponent, deite C1 = Lumina ; icone des sorts = FSoM_SpellData.Icon (DT_Spells)
-- **Motion Warping** (plugin, 16/12) : heros en lock-on = RotateTowardLockTarget pose la cible AttackTarget, piste Warp (30 % du montage) sur les montages d'attaque, bUseControllerRotationYaw coupe pendant l'attaque (retabli par ResetCombo). Ennemis : PAS de Motion Warping (anims sur le composant SkeletalMesh secondaire, pas de root motion) -> boss = focus IA + RotationRate (TurnRate 120 hors attaque, AttackTurnRate 25 pendant un pattern via SetAttackTurning ; pattern lance seulement face au heros, MaxFacingAngle 25 dans BTTask_RunBossPattern)
+- **Motion Warping** (plugin, 16/12) : heros en lock-on = RotateTowardLockTarget pose la cible AttackTarget, piste Warp (30 % du montage) sur les montages d'attaque, bUseControllerRotationYaw coupe pendant l'attaque (retabli par ResetCombo). Ennemis : PAS de Motion Warping (anims sur le composant SkeletalMesh secondaire, pas de root motion) -> boss = focus IA + RotationRate (TurnRate 120 hors attaque, AttackTurnRate 25 du composant de patterns pendant une attaque via SetAttackTurning ; attaque lancee seulement face au heros, MaxFacingAngle dans BTTask_RunEnemyPattern)
 - **Radial** : PC.OpenRadial si WorldState.IsFeatureUnlocked("Radial") (sauvegarde), ralenti RadialTimeDilation 0.15 ; UI_Radial_Main recoit HeroRef, noms = DT_Weapons.DisplayName ; un cran par appui (IMC_Radial) ; raccourcis = MagicComponent.Quickslots (source unique) -- RadialMenu_Architecture.md
 - **Armes** : ligne DT_Weapons + BP enfant de BP_Weapon_Base (RowName) ; visuel = WeaponMesh (SkeletalMesh) ou WeaponStaticMesh (StaticMesh, ex. BP_Weapon_Axe) -- DT_Weapons.Mesh n'est pas lu ; ramassage = BP_WeaponPickup (BPI_Interactable, AddWeapon, deblocage radial, UI_TutorialMessage)
 - **Combo** : file d'un coup dans ComboManager (bIsAttacking/BufferedInput), AN_ComboWindow -> OnComboWindow, esquive -> CancelCombo ; coup parfait = ANS_PerfectWindow -> bCurrentHitPerfect lu par BP_Weapon_Base (bonus propre, distinct du critique)
 - **HUD cible** : BPI_Lockable.GetTargetInfo -> UI_TargetFrame (aucun cast sur BP_Enemy_Base) ; cible verrouillee = halo (HUD-LockOutline) : BPI_Lockable.GetLockMeshes (stencil 1 ennemi / 2 autre) -> PC.SetLockHighlight sur OnLockOnActivated/Deactivated, post-process MI_PP_LockHalo sur FollowCamera, masque par profondeur (tout ce qui est devant, murs compris) ; point de lock masque (PC.bShowLockDot) ; rotation camera coupee pendant l'esquive
 - **Attaque** : HC.IA_Attack_Light/Heavy bloquees pendant roulade/dash (Is Rolling / Is Dashing) ; plus de CanAttack
-- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_<Mob>) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController) ; nouveau mob = parametrage de BP_Enemy_Base (AttackMontage / HitMontage / DeathMontage, coup au contact AN_EnemyContactHit -> DoContactHit) ; poses via BP_EnemySpawnPoint (recree sur OnWorldReset) ; mob C1 = BP_Enemy_Lapyn ; mobs C2 en test = BP_Enemy_Sporgnon, BP_Enemy_Dardelle (vol visuel, capsule haute)
-- **Boss** : BP_Enemy_Boss_Base (rencontre, phases, reset a la mort du heros, UI_BossBar) + BP_BossPatternComponent (Patterns sur le CDO de l'enfant) + BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents ; boss vaincus dans BP_WorldStateComponent (HC, BPI_Saveable) ; combat tutoriel = SetStatBounds(HealthCurrent, 1, Max) + soin BP_NPC_Pretresse ; carte de test /Game/Maps/Test/L_Boss1Test
+- **Attaques ennemies** (ENEMY-Types) : BP_EnemyPatternComponent (Patterns S_EnemyPattern sur le CDO de l'enfant, Init au BeginPlay) + BTTask_RunEnemyPattern ; evenements d'attaque = AN_EnemyEvent -> BPI_EnemyEvents.HandleBossEvent ; mobs = BT_Enemy_Patterns ; acteurs generiques BP_SporeCloud / BP_EnemyProjectile_Homing ; vol = BP_FlyingComponent (Flying + plan horizontal + altitude par rayon, Land a la mort)
+- **Ennemis** : stats dans BP_EnemyStatsComponent (GetStatValue/SetStatValue), InitStats(EnemyLevel) depuis une table de progression par type d'ennemi (DT_Prog_<Mob>) ; degats recus = max(1, Degats - Defense x 0.5) ; BehaviorTree par ennemi (lance par l'AIController) ; nouveau mob = parametrage de BP_Enemy_Base (AttackMontage / HitMontage / DeathMontage, coup au contact AN_EnemyContactHit -> DoContactHit) ; poses via BP_EnemySpawnPoint (recree sur OnWorldReset) ; mob C1 = BP_Enemy_Lapyn ; mobs C2 en test = BP_Enemy_Sporgnon (spores), BP_Enemy_Dardelle (vol, dard tire)
+- **Boss** : BP_Enemy_Boss_Base (rencontre, phases, reset a la mort du heros, UI_BossBar) + BP_EnemyPatternComponent (BossPatterns) ; boss vaincus dans BP_WorldStateComponent (HC, BPI_Saveable) ; combat tutoriel = SetStatBounds(HealthCurrent, 1, Max) + soin BP_NPC_Pretresse ; carte de test /Game/Maps/Test/L_Boss1Test
 - **Carte C1** : /Game/Maps/L_C1_Zone01 (blocs, ouverte par le menu via GameInstance.GameplayMap) : depart + Fountain_C1_Depart -> 3 Spawn_Lapyn + hache -> arene Boss1 + Pretresse + Fountain_C1_Boss1 (post-boss)
 - **Pipeline art** : conventions et import scripte dans ART_Pipeline.md ; suivi ART_Pipeline_Session.md ; materiau maitre /Game/Art/Materials/M_Master_PBR + MI_<Asset> ; pilote Lapyn dans /Game/Art/Mobs/Lapyn/
 - **UE5.9** : migre le 15/12/2026 (sauvegarde 5.7 : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15) ; asset sauve en 5.9 = illisible en 5.7
@@ -204,14 +205,15 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 - [x] QA-DettesC1 VALIDE PIE (17/12/2026) -- CanAttack supprime (attaque bloquee pendant roulade/dash), roulade en lock-on vers l'input, point de lock suivi pendant l'esquive, Eclats du Boss1 enfin tires (bug de boucle) + tete chercheuse, Fauche 3.2 s
 - [x] HUD-LockOutline VALIDE PIE (17/12/2026) -- halo flou rouge sombre autour de la cible verrouillee (GetLockMeshes + stencil, M_PP_LockHalo), masque par profondeur, point de lock masque
 - [x] ART-Mobs VALIDE PIE (17/12/2026) -- Sporgnon (champignon) + Dardelle (guepe) generes de A a Z, BP_Enemy_Sporgnon / BP_Enemy_Dardelle, carte /Game/Maps/Test/L_MobsTest
+- [x] ENEMY-Types VALIDE PIE (17/12/2026) -- patterns du boss generalises aux mobs (BP_EnemyPatternComponent, BT_Enemy_Patterns), Sporgnon nuage de spores, Dardelle dard tire a tete chercheuse + vrai vol (BP_FlyingComponent)
 
 ## Jalon en cours
 
-**ENEMY-Types** (C2, demarre 17/12/2026) : phase de design (som-jalon-design) -- plusieurs attaques par mob (Sporgnon : nuage de spores ; Dardelle : dard a tete chercheuse), vrai vol de Dardelle (mode Flying + composant d'altitude).
+Aucun -- prochain a choisir dans la planification C2 (ANIM-Pass1, SYS-StatusEffects / MAGIC-TreeModule, MAP-Zone1).
 
 ## Prochaine session
 
-1. Planification C2 (Roadmap_Gameplay.md, section CYCLE 2) : ANIM-Pass1 (rename ABP_Hero, tete/col, DeathMontage), ENEMY-Types, SYS-StatusEffects / MAGIC-TreeModule, MAP-Zone1
+1. Planification C2 (Roadmap_Gameplay.md, section CYCLE 2) : ANIM-Pass1 (rename ABP_Hero, tete/col, DeathMontage), SYS-StatusEffects (le nuage de spores l'attend : BP_SporeCloud.ApplyToTarget) / MAGIC-TreeModule, MAP-Zone1
 2. Nouvelles animations du heros (locomotion, epee 1H / hache 1H / epee 2H, degainer/rengainer) : souhait de Nico, a rediscuter (source : Mixamo recommande, Claude Code retarget + montages)
 
 Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux ; equilibrage Lapyn a ce moment) ; aujourd'hui EnemyLevel est regle par point d'apparition. **COMBAT-ArmesTuning** (jalon dedie) : affinage des armes (hache, timings)
@@ -228,6 +230,9 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 ### Nettoyage opportuniste (quand on touche le BP)
 - **IA_Dodge : LastAxisX/Y jamais remis a zero** au relachement du stick (IA_Move Triggered seulement) -> la roulade peut partir dans la derniere direction tenue
 - **Widget du point de lock masque mais conserve** : PC.ReceiveTick (UpdateLockOnRotation) et IA_SwitchTarget testent IsValid(LockOnIndicatorWidgetRef) -> basculer sur bisLockOnActive avant de supprimer le widget
+- **HandleBossEvent a renommer HandleEnemyEvent** (BPI_EnemyEvents) : RenameGraph laisse les evenements des implementeurs orphelins -> recreer les evenements de Boss1, Sporgnon, Dardelle
+- **BP_Boss1_Shard** -> migrer vers BP_EnemyProjectile_Homing (logique dupliquee)
+- **Focus IA garde apres perte d'aggro** (Dardelle revient en regardant le heros) -> ClearFocus dans BTService_CheckAggroDistance
 - **Montage de roulade sans OnInterrupted** : si un autre montage la coupe, Is Rolling / bIsInvincible restent a true (les attaques sont desormais bloquees pendant la roulade, risque residuel)
 
 ### C2 et plus
@@ -265,6 +270,8 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - Expose on Spawn : un SpawnActor avec une classe de base passe la valeur de la BASE pour chaque variable exposee (ecrase l'enfant) -> n'exposer que ce que le spawner fournit
 - Save : LoadData REMPLACE l'etat (SET / Clear), jamais d'ajout ; un acteur du niveau qui lit la save a son BeginPlay s'abonne aussi a GameMode.OnGameLoaded
 - DSL : sur HeroCharacter, Edit avec scope "EventGraph" ; une instruction ecrite apres des blocs de pins (:`Completed` ...) n'a pas de cablage fiable -> la mettre dans chaque bloc (bug du saut 15/12)
+- DSL : appel sur une autre cible = autant d'arguments que d'entrees non-self -> self implicite ; passer toutes les entrees (ex. bTeleport) ; sorties multiples = (.OutHit _x) / (.ReturnValue _x) ; surcharge d'un event custom du parent = (event `self.KillMeNow` ...)
+- Interfaces : RenameGraph d'une fonction d'interface laisse les evenements des implementeurs orphelins (Missing Event)
 - DSL : (range stop) est EXCLUSIF -> (range (Array_Length X)) parcourt tout le tableau ; (range (- Length 1)) saute le dernier element (bug des Eclats 17/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
 - Git : si conflit LFS -> git checkout origin/main -- Docs/ + commit + push --force-with-lease
@@ -286,4 +293,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 17/12/2026 (ART-Mobs VALIDE PIE ; en cours : ENEMY-Types)*
+*Derniere mise a jour : 17/12/2026 (ENEMY-Types VALIDE PIE)*

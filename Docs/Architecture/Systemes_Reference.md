@@ -82,7 +82,14 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 
 ### Boss -- ENEMY-Boss1 VALIDE PIE (16/12/2026)
 - BP_Enemy_Boss_Base (enfant de BP_Enemy_Base) : StartEncounter (trigger d'arene ou 1er coup) / EndEncounter, phase 2 a Phase2Threshold, mort = montage complet puis parent.KillMeNow, reset complet a OnPlayerDied
-- BP_BossPatternComponent : Patterns (S_BossPattern) passes par Init depuis la variable d'acteur ; BTTask_RunBossPattern ; degats par AN_BossEvent -> BPI_BossEvents.HandleBossEvent
+- BP_EnemyPatternComponent (ex-BP_BossPatternComponent, ENEMY-Types) : Patterns (S_EnemyPattern) passes par Init depuis la variable d'acteur ; BTTask_RunEnemyPattern ; degats par AN_EnemyEvent -> BPI_EnemyEvents.HandleBossEvent ; rotation reduite pendant l'attaque = AttackTurnRate du composant (25 pour le boss, -1 = inchange)
+
+### Mobs a plusieurs attaques -- ENEMY-Types VALIDE PIE (17/12/2026)
+- Meme systeme que le boss : composant EnemyPatterns + variable Patterns sur l'enfant, Init au BeginPlay, BPI_EnemyEvents implemente, BehaviorTree = BT_Enemy_Patterns (aggro, MoveTo par pas de 0.8 s, retour au point d'apparition)
+- Acteurs d'attaque generiques : BP_SporeCloud (ApplyToTarget = point unique, futur Poison), BP_EnemyProjectile_Homing
+- Vol : BP_FlyingComponent (Flying + contrainte de plan horizontal + altitude par rayon) ; Land a la mort
+- Gotcha DSL : un appel sur une autre cible avec autant d'arguments que d'entrees non-self prend self implicitement (ex. K2_SetWorldLocation capsule vec sweep -> passer aussi bTeleport) ; sorties multiples = (.OutHit _x) / (.ReturnValue _x)
+- Gotcha : RenameGraph sur une fonction d'interface laisse les evenements des implementeurs orphelins (Missing Event)
 - Combat tutoriel : bHeroCannotDie -> SetStatBounds(HealthCurrent, 1, HealthMax) ; BP_NPC_Pretresse soigne via BP_Spell_Heal
 - Gotcha : reglage d'un composant herite pour un enfant = get_object_for_blueprint(data, enfant), jamais get_object (ecrit sur le parent)
 - Gotcha : StopPattern garde par bIsRunning, sinon l'abort BT tardif coupe le montage de mort

@@ -56,7 +56,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 **Regle** : Des qu'un comportement va concerner plusieurs systemes heterogenes, creer une interface Blueprint.
 Ne pas brancher en dur sur des types concrets quand une interface suffit.
 **Raison** : Un nouveau systeme = implementer l'interface, pas modifier tous les appelants.
-**Interfaces actuelles** : BPI_Saveable, BPI_Interactable, BPI_Lockable, BPI_BossEvents
+**Interfaces actuelles** : BPI_Saveable, BPI_Interactable, BPI_Lockable, BPI_EnemyEvents (ex-BPI_BossEvents)
 **Interfaces futures probables** : BPI_Damageable, BPI_StatusEffectable
 **Ne pas faire** : Switch sur des types concrets pour appeler des comportements communs.
 
@@ -563,3 +563,15 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : pour une creature simple a pieces rigides, poids poses par rampes en hauteur/profondeur dans t11_02_rig.py (deterministes), rig_check unreal obligatoire.
 **Raison** : resultat previsible, pas d'echec de chaleur sur les surfaces minces, rejouable.
 **Consequences** : les seuils des rampes viennent de l'analyse par tranches du mesh ; la chaleur reste possible pour des formes organiques continues (Boss1).
+
+### [17/12/2026] Attaques des mobs -- systeme de patterns du boss generalise (ENEMY-Types)
+**Contexte** : ENEMY-Types -- Sporgnon (nuage de spores) et Dardelle (dard a tete chercheuse) ont besoin de plusieurs attaques ; le boss avait deja un systeme generique de patterns.
+**Decision** : Option B -- BP_BossPatternComponent devient BP_EnemyPatternComponent (et S_EnemyPattern, BTTask_RunEnemyPattern, AN_EnemyEvent, BPI_EnemyEvents) ; le BTTask ne caste plus vers le boss, la rotation pendant l'attaque passe dans le composant (AttackTurnRate, -1 = inchange) ; mobs = composant + Patterns + BT_Enemy_Patterns ; acteurs d'attaque generiques (BP_SporeCloud, BP_EnemyProjectile_Homing) ; vrai vol par BP_FlyingComponent.
+**Raison** : un seul systeme d'attaques pour boss et mobs, aucun code propre a un ennemi dans le composant ni dans le BT.
+**Consequences** : les degats a effet (spores) passent par ApplyToTarget, futur point d'entree de SYS-StatusEffects ; HandleBossEvent garde son nom (renommage repousse) ; BP_Boss1_Shard a migrer vers BP_EnemyProjectile_Homing.
+
+### [17/12/2026] Vol des ennemis -- altitude tenue par composant, pas par les clips
+**Contexte** : Dardelle volait visuellement (canal haut des clips) mais marchait au sol cote moteur.
+**Decision** : BP_FlyingComponent met le porteur en mode Flying avec contrainte de plan horizontal et tient l'altitude (rayon vers le sol + HoverHeight) ; les clips n'ont plus de vol stationnaire (HOVER = 0) ; a la mort Land -> Falling.
+**Raison** : capsule et hitbox a la vraie hauteur, NavMesh conserve pour les chemins, altitude reglable en jeu (pique, envol).
+**Consequences** : capsule de Dardelle 40/45 ; tout futur volant reutilise le composant ; le corps tombe seul a la mort (bRunPhysicsWithNoController).
