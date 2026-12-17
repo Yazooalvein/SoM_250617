@@ -209,21 +209,20 @@ Historique complet : Docs/Roadmap_Gameplay.md. Derniers :
 
 ## Jalon en cours
 
-Aucun -- prochain a choisir dans la planification C2 (ANIM-Pass1, SYS-StatusEffects / MAGIC-TreeModule, MAP-Zone1).
+CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc). Plan complet en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. Aucun jalon de code en cours.
 
 ## Prochaine session
 
-1. Planification C2 (Roadmap_Gameplay.md, section CYCLE 2) : ANIM-Pass1 (rename ABP_Hero, tete/col, DeathMontage), SYS-StatusEffects (le nuage de spores l'attend : BP_SporeCloud.ApplyToTarget) / MAGIC-TreeModule, MAP-Zone1
-2. Nouvelles animations du heros (locomotion, epee 1H / hache 1H / epee 2H, degainer/rengainer) : souhait de Nico, a rediscuter (source : Mixamo recommande, Claude Code retarget + montages)
-
-Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niveaux ; equilibrage Lapyn a ce moment) ; aujourd'hui EnemyLevel est regle par point d'apparition. **COMBAT-ArmesTuning** (jalon dedie) : affinage des armes (hache, timings)
+1. **SESSION-ZonesA1** (claude.ai, design) : les 6 zones C2, fontaines, mobs par zone, armes, forge cote montagne ; puis SESSION-ArmesMana, DESIGN-Items, SESSION-Economie (legere), SESSION-LoreDeites (Gnome)
+2. En parallele cote Claude Code, Phase 1 (som-jalon-design avant chaque jalon) : SYS-FixSaveFontaines, ANIM-Pass1-Tech, UI-PauseMenu, SYS-Items + UI-Inventory, SYS-Consumables, SYS-StatusEffects, SYS-WeaponXP
+3. Animations du heros : Nico cherche une source ou un outil pilotable par Claude -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
 
 ## Dettes techniques
 
 ### C1 -- reglages restants (a l'oeil, jalons dedies)
 - **COMBAT-ArmesTuning** : Hache1H (boite de frappe, position sur HandGrip_R), fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique -- a refaire si nouvelles animations
 - **Lapyn** : pas de son ni de VFX ; equilibrage -> SYS-ZoneLevel
-- **L_C1_Zone01** : geometrie placeholder (rectangles) -> vraie zone MAP-Zone1 (C2)
+- **L_C1_Zone01** : geometrie placeholder (rectangles) -> vraie region MAP-VillageExit (C2a)
 - **Boss1 polish** : Eclats (HomingDuration 0.5 / HomingAcceleration 3000) et Fauche (3.2 s) a affiner a l'oeil
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
 
@@ -236,21 +235,21 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 - **Montage de roulade sans OnInterrupted** : si un autre montage la coupe, Is Rolling / bIsInvincible restent a true (les attaques sont desormais bloquees pendant la roulade, risque residuel)
 
 ### C2 et plus
-- **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1 (C2)
-- **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1 (C2)
-- **BP_StatusEffectComponent** -> SYS-StatusEffects (C2)
-- **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay (C2)
+- **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
+- **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)
+- **BP_StatusEffectComponent** -> SYS-StatusEffects (C2, Phase 1)
+- **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay -> SYS-FixSaveFontaines (C2, Phase 1)
 - **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
 - **Calibrage couts purge Corruption** -> SESSION-Economie
-- **ANIM-DeathMontage** -> ANIM-Pass1 (C2)
-- **Mob porteur Essence** -> C2
-- **CollectSaveData recree la save a chaque fontaine** : ActivatedFountains ne garde que la derniere -> C2
-- **MAGIC-TreeModule** -> reporte C2
+- **ANIM-DeathMontage** -> ANIM-Pass1-Tech (C2, Phase 1)
+- **Mob porteur Essence** -> SYS-EssenceMana-Full (C2a)
+- **CollectSaveData recree la save a chaque fontaine** : ActivatedFountains ne garde que la derniere -> SYS-FixSaveFontaines (C2, Phase 1, avant MAP-VillageExit)
+- **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
 - **Calibrage EssenceDrop par niveau ennemi** (DT_Prog_*) -> SESSION-Economie
-- **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item C2
-- **UI_FountainMenu Menu Inventaire stub vide** -> jalon dedie C2
-- **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority C2
-- **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + talents C2
+- **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item, SYS-Items (C2, Phase 1)
+- **UI_FountainMenu Menu Inventaire stub vide** -> UI-Inventory (C2, Phase 1 ; meme ecran que le menu pause)
+- **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority (C2a)
+- **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + arbres de talents d'armes (SYS-TalentTree / FORGE-Draft, C2b)
 
 ---
 
@@ -293,4 +292,4 @@ Plus tard : **SYS-ZoneLevel** (niveau des ennemis fixe par la zone, range de niv
 
 ---
 
-*Derniere mise a jour : 17/12/2026 (ENEMY-Types VALIDE PIE)*
+*Derniere mise a jour : 17/12/2026 (planification C2)*

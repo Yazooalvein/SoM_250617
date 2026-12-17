@@ -13,12 +13,12 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- ENEMY-Types VALIDE PIE |
+| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- planification C2 |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
 | Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 17/12/2026 |
-| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 17/12/2026 -- ~5 dernieres entrees |
+| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 17/12/2026 (planification C2) -- 6 entrees, archivage au prochain passage |
 | Journal archive | Docs/Archives/Journal_Modifications_2025-2026.md | Entrees 2025 -> 16/12/2026 (Boss1 et avant) |
-| Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 16/12/2026 (MAP-C1Level VALIDE PIE, C1 COMPLET) |
+| Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 17/12/2026 (planification C2 : C2a Sortie du village / C2b Montagne de Gnome) |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
 | Lore | Docs/Lore_ShadowOfMana.md | Mis a jour 16/12/2026 (Mapmonde refaite, fosse + premier boss Acte 1) |
 | Mappemonde | Docs/Lore/ (Mappemonde_SoM.png, _sans_texte.png, _plan.html, ebauche) | Cree 16/12/2026 |
@@ -30,7 +30,7 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Module / Systeme | Fichier | Statut |
 |---|---|---|
-| Decisions architecturales & Patterns | Decisions.md | Mis a jour 15/12/2026 |
+| Decisions architecturales & Patterns | Decisions.md | Mis a jour 17/12/2026 (planification C2) |
 | Reference systemes (detail + gotchas, ex-CLAUDE.md) | Systemes_Reference.md | Cree 15/12/2026 |
 | Index inputs & controles | Input_Architecture.md | Mis a jour 21/05 |
 | Radial Menu | RadialMenu_Architecture.md | Mis a jour 16/12/2026 (UI-RadialRefacto VALIDE PIE) |
@@ -120,6 +120,16 @@ A mettre a jour a chaque creation ou modification de document.
 
 ---
 
+## Cycle 2 -- etat synthetique (17/12/2026)
+
+| Etape | Statut | Notes |
+|---|---|---|
+| Planification C2 | ✅ DESIGN (17/12/2026) | C2a Sortie du village / C2b Montagne de Gnome, 6 phases -- voir Roadmap_Gameplay.md et Decisions.md |
+| ENEMY-Types | ✅ VALIDE PIE (17/12/2026) | patterns generalises, Sporgnon, Dardelle, vol -- voir Decisions.md |
+| Phase 0 (design) | A faire | SESSION-ZonesA1 en premier |
+
+---
+
 ## Regles de mise a jour
 
 - Tout ajout de doc = ajouter ici
@@ -149,4 +159,5 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET
 - MAJ 16/12/2026 : MAP-C1Level VALIDE PIE -- C1 COMPLET (L_C1_Zone01, Lapyn, BP_EnemySpawnPoint, fontaine post-boss) ; fiches BP_Enemy_Lapyn et BP_EnemySpawnPoint creees
 - MAJ 16/12/2026 : SYS-LoadGame VALIDE PIE (page d'accueil, chargement au lancement, LoadData remplace l'etat) ; fiches BP_SoM_GameInstance et UI_MainMenu creees
+- MAJ 17/12/2026 : planification C2 (Roadmap, Decisions, CLAUDE.md, Journal) ; section Cycle 2
 - MAJ 16/12/2026 : UI-RadialRefacto + SYS-FixSaveMagie VALIDES PIE, fix materiau ennemis, jalon SYS-LoadGame ajoute (prochain), journal archive jusqu'a ENEMY-Boss1
