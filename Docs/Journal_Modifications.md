@@ -6,6 +6,29 @@ On garde ici les ~5 dernieres entrees ; les plus anciennes vont dans Docs/Archiv
 
 ## Entrees
 
+### 17/12/2026 -- Planification C2 (session claude.ai) -- DESIGN
+
+#### Structure du cycle -- DESIGN (valide par Nico)
+- C2 = deux regions jouables enchainees : C2a Sortie du village (2 zones de mobs + arene Boss1 ; armes + radial) puis C2b Montagne de Gnome (2 zones + arene Boss2 ; magie + ennemis de la montagne)
+- Deite de la montagne = Gnome ; ennemis de la montagne = loups sauvages (pas la Tribu Loup, reservee a l'Acte 2), taupes, blobs
+- Forge des C2, cote montagne (C2b) : gestion des armes, arbres de talents d'armes, consommables ; arc (COMBAT-BowPOC) en C2b avec la forge
+- Montee de niveau confirmee : depense d'Essence a la fontaine sur les 7 stats (SYS-LevelUp, C2a)
+- Consommables utilisables en combat dans le radial ET dans les quickslots
+- Menu pause + inventaire/objets poses des la Phase 1
+- Animations du heros : source non choisie (Nico cherche un outil ou plugin pilotable par Claude) -> ANIM-Pass1 scinde en ANIM-Pass1-Tech (Phase 1) et ANIM-Pass1-Hero (Phase 4), COMBAT-ArmesTuning apres
+
+#### Decisions d'architecture -- DESIGN
+- SYS-TalentTree generique : un seul systeme d'arbre (donnees + composant + widget) pour les armes et la magie
+- Emplacement generique sort-ou-objet pour radial et quickslots (aujourd'hui MagicComponent.Quickslots = sorts seuls) -> a trancher en som-jalon-design de SYS-Consumables
+- Menu pause = inventaire, equipement, stats, options ; les depenses (niveau, talents, forge) restent aux fontaines / forgeron (decision du 05/06/2026 precisee, pas annulee)
+- XP des armes comptee des C2a (SYS-WeaponXP), exploitee par la forge en C2b
+
+#### Reports
+- MAGIC-Luna -> C3 ; UI-FountainMenu-Polish -> C4 ; COMBAT-WeaponSwitching fusionne dans COMBAT-BowPOC ; ANIM-DeathMontage fusionne dans ANIM-Pass1-Tech ; ART-Enemies absorbe (mobs faits, Boss2 dans ENEMY-Boss2)
+
+#### Etat final
+Plan C2 en 6 phases dans Roadmap_Gameplay.md (C2a / C2b) ; prochain : SESSION-ZonesA1 (design) et Phase 1 cote Claude Code en parallele.
+
 ### 17/12/2026 -- ENEMY-Types (attaques specifiques des mobs + vrai vol de Dardelle) -- VALIDE PIE (Nico)
 
 #### Systeme de patterns generalise (Option B validee par Nico)

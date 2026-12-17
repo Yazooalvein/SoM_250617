@@ -148,30 +148,90 @@ C4 — Alpha Test
 
 ---
 
-## CYCLE 2 — Premiere zone jouable
+## CYCLE 2 — Premiere region jouable (sortie du village + montagne de Gnome)
 
-**Objectif :** une zone quasi complete, 2-3 armes (epee + arc + une autre), 2-3 deites, ennemis types avec resistances, forge draft, StatusEffects. On peut explorer, mourir, progresser.
+**Objectif :** deux regions enchainees, chacune jouable de bout en bout (planification du 17/12/2026).
+- **C2a — Sortie du village** (2 zones de mobs + arene Boss1) : armes + radial, montee de niveau, objets, inventaire
+- **C2b — Montagne de Gnome** (2 zones + arene Boss2) : magie Gnome, ennemis loups sauvages / taupes / blobs, forge + arbres de talents, arc
+
+**Ordre :** Phase 0 (design) et Phase 1 (socle) en parallele ; greybox de MAP-VillageExit des la fin de SESSION-ZonesA1 ; COMBAT-ArmesTuning toujours APRES ANIM-Pass1-Hero.
+
+### Phase 0 — Design (claude.ai)
 
 | Jalon | Contenu |
 |---|---|
-| MAGIC-TreeModule | Arbre talents Lumina, deblocage sorts via noeuds. Effets placeholder en C1, vrais effets en C2. |
-| ANIM-Pass1 | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage (roulade en lock-on corrigee le 17/12 en QA-DettesC1). Nouvelles animations heros (locomotion, armes, degainer/rengainer) a rediscuter. |
-| COMBAT-ArmesTuning | Affinage des armes a l'oeil : hache (boite de frappe, HandGrip_R), fenetres coup parfait, reperes de collision lourds/2H, taux de critique |
-| COMBAT-BowPOC | Arc basique, 1 type de tir |
-| COMBAT-WeaponSwitching | Switch epee/arc via Radial en combat |
-| COMBAT-SFX | Sons placeholder combat |
-| COMBAT-HitFeel-Full | Vibration gamepad, hitstop (complete le partiel C1) |
-| SYS-StatusEffects | Quelques effets de base (Poison, Burn, Buff) testables en combat |
-| SYS-ForgeSystem | Forge draft -- upgrade arme niveau 1→2, materiaux drops |
-| SYS-EssenceMana-Full | Mob porteur Essence, destruction drop 2eme mort, calibrage valeurs |
-| ENEMY-Types | 2-3 types ennemis avec stats differentes, ResistanceElementaire ; plusieurs attaques par mob (Sporgnon : nuage de spores ; Dardelle : dard a tete chercheuse) ; vrai vol de Dardelle (BP_FlyingComponent) |
-| ENEMY-AI-Pass1 | Comportements ennemis enrichis (distance, patrol, aggro) |
-| ANIM-DeathMontage | AnimMontage mort reelle heros |
-| MAP-Zone1 | Premiere vraie zone (territoire Gnome ou village heros) |
-| MAGIC-Deities2-3 | Luna + Gnome deblocables, sorts placeholder |
-| UI-RadialRefacto ✅ VALIDE PIE 16/12/2026 | Radial : deblocage sauvegarde, noms affichables, nettoyage, ralenti reglable, decouplage, un cran par appui, souris centree, raccourcis source unique |
-| UI-FountainMenu-Polish | Polish UI mini-menu Fontaine : icones, navigation fluide, animations |
-| ART-Enemies | Meshes ennemis basiques |
+| SESSION-ZonesA1 | Les 6 zones C2 : fontaines, mobs par zone, emplacement des armes, forge (montagne), lieu d'eveil |
+| SESSION-ArmesMana | Arbres de talents par arme (Combo vs Stat), paliers de niveau, materiaux |
+| DESIGN-Items | Liste des consommables, regles d'inventaire (piles, limites), usage en combat (radial + quickslots) |
+| SESSION-Economie (legere) | Couts de montee de niveau, forge, purge en fontaine, Essence par ennemi |
+| SESSION-LoreDeites (Gnome) | Liaison Gnome, cout en Essence, sorts |
+
+### Phase 1 — Socle UI et systemes
+
+| Jalon | Contenu |
+|---|---|
+| UI-PauseMenu | Menu pause a onglets (Inventaire / Equipement / Stats / Options), vraie pause, navigation manette ; consultation + objets uniquement, les depenses (niveau, talents, forge) restent aux fontaines / forgeron ; CommonUI ou UMG simple a trancher |
+| SYS-Items + UI-Inventory | DT_Item, drops de materiaux (fin de ItemDropChance code en dur), ramassage, inventaire sauvegarde ; le Menu Inventaire de la fontaine ouvre le meme ecran |
+| SYS-Consumables | Soin / mana / purge / antidote ; utilisables dans le radial ET les quickslots (emplacement generique sort-ou-objet) |
+| SYS-StatusEffects | Poison, Brulure, un buff ; typage elementaire des degats + ResistanceElementaire ; BP_SporeCloud.ApplyToTarget branche |
+| SYS-FixSaveFontaines | ActivatedFountains cumulatif (aujourd'hui seule la derniere fontaine est gardee) ; DiscoveredWeapons par defaut -> BeginPlay |
+| SYS-WeaponXP | XP d'arme a l'usage, comptee des C2a (exploitee par la forge en C2b) |
+| ANIM-Pass1-Tech | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage |
+
+### Phase 2 — C2a Sortie du village
+
+| Jalon | Contenu |
+|---|---|
+| MAP-VillageExit | L_C1_Zone01 -> vraie region (greybox puis habillage) : zone Lapyn, zone Sporgnon + Dardelle, arene de la Mante |
+| UI-InteractPriority | Priorite entre interactables superposees (avant d'en poser beaucoup) |
+| SYS-LevelUp | Depense d'Essence a la fontaine sur les 7 stats |
+| SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |
+| SYS-ZoneLevel | Niveau des ennemis par zone (range de niveaux), equilibrage des mobs |
+| **=> C2a jouable** | Village -> Mante dans une vraie region, avec progression et objets |
+
+### Phase 3 — C2b Montagne de Gnome
+
+| Jalon | Contenu |
+|---|---|
+| MAP-Mountain | 2 zones + arene Boss2 (greybox puis habillage) |
+| SYS-TalentTree | Systeme d'arbre generique (noeuds en DataTable + composant + widget), sert aux armes et a la magie |
+| MAGIC-TreeModule + MAGIC-Gnome | Arbres Lumina + Gnome, deblocage de Gnome |
+| FORGE-Draft + ART-NPC Forgeron | Forgeron de la montagne : amelioration niveau 1 -> 2, arbres de talents d'armes, fabrication de consommables |
+| COMBAT-BowPOC | Arc, tir sur la cible verrouillee ; le changement d'arme est deja assure par le radial (ex COMBAT-WeaponSwitching) |
+| ENEMY-Mountain | Loups sauvages, taupes, blobs (patterns, resistances) |
+| ENEMY-AI-Pass1 | Patrouilles, aggro, ClearFocus apres perte d'aggro |
+| ENEMY-Boss2 | Gardien de la montagne |
+| **=> C2b jouable** | Montagne -> Boss2, forge, magie Gnome, arc |
+
+### Phase 4 — Ressenti et habillage
+
+| Jalon | Contenu |
+|---|---|
+| ANIM-Pass1-Hero | Nouvelles animations du heros (locomotion, armes, degainer/rengainer) -- source a choisir |
+| COMBAT-ArmesTuning | APRES ANIM-Pass1-Hero : hache (boite de frappe, HandGrip_R), fenetres coup parfait, collisions lourds/2H, critique |
+| COMBAT-HitFeel-Full | Hitstop + vibrations manette (complete le partiel C1) |
+| FX-Pass1 | Niagara : impacts, nuage de spores, dard, sorts, orbe d'Essence, fontaine |
+| COMBAT-SFX + MUS-C2 | Sons de combat ; themes village / montagne / 2 boss (Suno) |
+| ART-EnvKit | Kit d'environnement pour habiller les zones (Fab/Megascans + PCG) |
+
+### Phase 5 — Cloture
+
+| Jalon | Contenu |
+|---|---|
+| QA-C2 | Partie complete C2a + C2b |
+| BUILD-C2Internal | Premier build packagé interne |
+
+### Deja faits / reportes
+
+| Jalon | Statut |
+|---|---|
+| ENEMY-Types | ✅ VALIDE PIE 17/12/2026 (patterns generalises, Sporgnon, Dardelle, vol) |
+| UI-RadialRefacto | ✅ VALIDE PIE 16/12/2026 |
+| ART-Enemies | Absorbe : Lapyn, Sporgnon, Dardelle faits ; Boss2 dans ENEMY-Boss2 |
+| COMBAT-WeaponSwitching | Fusionne dans COMBAT-BowPOC |
+| ANIM-DeathMontage | Fusionne dans ANIM-Pass1-Tech |
+| MAGIC-Deities2-3 | Gnome en C2b (MAGIC-Gnome) ; Luna -> C3 |
+| UI-FountainMenu-Polish | -> C4 (avec UI-Full) |
 
 ---
 
@@ -183,6 +243,7 @@ C4 — Alpha Test
 |---|---|
 | MAP-Hub | Ville hub niveau 1 (non reconstruite) |
 | MAP-Zone2+ | Zones supplementaires (Salamandre, Sylphide...) |
+| MAGIC-Luna | Luna deblocable (reportee de C2 le 17/12/2026) |
 | NAR-DialogueSystem | Systeme dialogue draft |
 | NAR-QuestSystem | Quetes draft (objectifs simples) |
 | NAR-Companions | Compagnons IA (mecanique a definir) |
@@ -239,7 +300,7 @@ C4 — Alpha Test
 | Cout Essence par niveau de deite | SESSION-LoreDeites | ❌ Ouvert |
 | Rituels de communion par deite | SESSION-LoreDeites | ❌ Ouvert |
 | Origine precise conflit Tribu Loup / DragonFolk | SESSION-ZonesA2 | ❌ Ouvert |
-| Structure zones acte 1 + placement Fontaines | SESSION-ZonesA1 | ❌ Ouvert |
+| Structure zones acte 1 + placement Fontaines | SESSION-ZonesA1 | 🔧 Cadre C2 fixe 17/12/2026 (village : 2 zones + Boss1 ; montagne : 2 zones + Boss2), detail ouvert |
 | Presence General avant boss A2 (Option A ou B) | SESSION lore A2 | ❌ En maturation |
 | Circonstances mort Oracle (moment : fin A3) | SESSION lore A3 | ❌ En maturation |
 | Mappemonde : ports, routes, Empire | SESSION-Mappemonde | ✅ Resolu 16/12/2026 |
@@ -248,7 +309,7 @@ C4 — Alpha Test
 | Histoire propre de Flammy | C3 | ❌ Ouvert |
 | Effet narratif Fee Corruption=100 | SESSION Lore Fee | ❌ Ouvert |
 | Aura visuelle Corruption >= 25 | ART ou C3 | ❌ Ouvert |
-| Valeurs ResistanceElementaire par type ennemi | ENEMY-Types (C2) | ❌ Ouvert |
+| Valeurs ResistanceElementaire par type ennemi | SYS-StatusEffects (C2) | ❌ Ouvert |
 | Types Armes Mana -- liste complete | SESSION-ArmesMana | ❌ Ouvert |
 | Nombre d'etapes evolution par arme | SESSION-ArmesMana | ❌ A calibrer |
 | Prerequis niveau pour equiper | FORGE-Full (C3) | ❌ Ouvert |
@@ -263,6 +324,10 @@ C4 — Alpha Test
 | Touchpad PS5 : carte, journal, autre ? | C3/C4 | ⏳ Reserve C3/C4 |
 | Vision ART Fontaine definitive | ART-Fontaine | ⏳ En maturation |
 | Menu pause : pause complete ? | -- | ✅ Resolu : pause complete |
+| Menu pause : contenu ? | UI-PauseMenu (C2) | ✅ Resolu 17/12/2026 : inventaire, equipement, stats, options ; depenses (niveau, talents, forge) aux fontaines / forgeron |
+| Ennemis de la montagne C2b | ENEMY-Mountain | ✅ Resolu 17/12/2026 : loups sauvages (pas la Tribu Loup, Acte 2), taupes, blobs |
+| Forge : quand et ou ? | FORGE-Draft | ✅ Resolu 17/12/2026 : des C2, cote montagne (C2b) |
+| Consommables en combat | SYS-Consumables | ✅ Resolu 17/12/2026 : radial ET quickslots |
 | Corruption 75 : depuis derniere purge ? | Combat_StatusEffects | ✅ Resolu : depuis derniere purge |
 | Garcon Loup : deite ? | Lore_ShadowOfMana | ✅ Resolu : sans deite, recoit Ondine |
 | Colosse : Gnome confirme ? | Lore_ShadowOfMana | ✅ Resolu : Gnome confirme |
@@ -287,6 +352,7 @@ C4 — Alpha Test
 ---
 
 ## Historique
+- MAJ 17/12/2026 : planification C2 -- C2a Sortie du village / C2b Montagne de Gnome, 6 phases
 - MAJ 16/12/2026 : MAP-C1Level VALIDE PIE -- C1 COMPLET
 
 - Creation : 11/05/2026
