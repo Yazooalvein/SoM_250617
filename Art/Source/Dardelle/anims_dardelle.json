@@ -1,0 +1,629 @@
+{
+ "_doc": "Clips de Dardelle (mob guepe volante) pour Art/Pipeline/Blender/anim_build.py ; genere par gen_anims_dardelle.py (ne pas editer a la main). 30 i/s, sur place, vol stationnaire dans le canal haut. evenements = frames a reporter en AnimNotify dans UE (impact = AN_EnemyContactHit).",
+ "armature": "Armature_Dardelle",
+ "mesh": "SK_Dardelle",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body",
+ "chaines": {
+  "ailes": {
+   "os_l": [
+    "wing_l"
+   ],
+   "os_r": [
+    "wing_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  }
+ },
+ "simples": {
+  "tete": "head",
+  "abdomen": "abdomen"
+ },
+ "suivis_simples": {
+  "abdomen": {
+   "raideur": 240,
+   "amorti": 10,
+   "gain": 120,
+   "gain_haut": 1.0
+  }
+ },
+ "clips": [
+  {
+   "nom": "A_Dardelle_Idle",
+   "frames": 60,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.55,
+     "tangage": 4,
+     "roulis": -2,
+     "tete.pli": 0,
+     "abdomen.pli": 0,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 2,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 4,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 6,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 8,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 10,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 12,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 14,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 15,
+     "haut": 0.59,
+     "tangage": 4
+    },
+    {
+     "f": 16,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 18,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 20,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 22,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 24,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 26,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 28,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 30,
+     "haut": 0.55,
+     "tangage": 4,
+     "roulis": 2,
+     "tete.pli": 4,
+     "abdomen.pli": 6,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 32,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 34,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 36,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 38,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 40,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 42,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 44,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 45,
+     "haut": 0.51,
+     "tangage": 4
+    },
+    {
+     "f": 46,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 48,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 50,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 52,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 54,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 56,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 58,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 60,
+     "haut": 0.55,
+     "tangage": 4,
+     "roulis": -2,
+     "tete.pli": 0,
+     "abdomen.pli": 0,
+     "ailes.ecart": -28.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Dardelle_Fly",
+   "frames": 40,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.55,
+     "tangage": 14,
+     "abdomen.pli": -6,
+     "tete.pli": 6,
+     "roulis": -4,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 2,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 4,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 5,
+     "haut": 0.6,
+     "tangage": 14
+    },
+    {
+     "f": 6,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 8,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 10,
+     "haut": 0.55,
+     "tangage": 14,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 12,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 14,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 15,
+     "haut": 0.5,
+     "tangage": 14
+    },
+    {
+     "f": 16,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 18,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 20,
+     "haut": 0.55,
+     "tangage": 14,
+     "abdomen.pli": -2,
+     "roulis": 4,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 22,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 24,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 25,
+     "haut": 0.6,
+     "tangage": 14
+    },
+    {
+     "f": 26,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 28,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 30,
+     "haut": 0.55,
+     "tangage": 14,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 32,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 34,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 35,
+     "haut": 0.5,
+     "tangage": 14
+    },
+    {
+     "f": 36,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 38,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 40,
+     "haut": 0.55,
+     "tangage": 14,
+     "abdomen.pli": -6,
+     "tete.pli": 6,
+     "roulis": -4,
+     "ailes.ecart": -28.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Dardelle_Attack_Sting",
+   "frames": 46,
+   "evenements": {
+    "piqure_impact": 22
+   },
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.55,
+     "avant": 0,
+     "tangage": 4,
+     "abdomen.pli": 0,
+     "tete.pli": 0,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 2,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 4,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 6,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 8,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 10,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 12,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 14,
+     "ailes.ecart": -30.8
+    },
+    {
+     "f": 15,
+     "haut": 0.75,
+     "avant": -0.15,
+     "tangage": -12,
+     "abdomen.pli": 25,
+     "tete.pli": 8,
+     "interp": "sortie",
+     "ailes.ecart": 37.4
+    },
+    {
+     "f": 16,
+     "ailes.ecart": -30.8
+    },
+    {
+     "f": 17,
+     "ailes.ecart": 37.4
+    },
+    {
+     "f": 18,
+     "ailes.ecart": -30.8
+    },
+    {
+     "f": 19,
+     "ailes.ecart": 37.4
+    },
+    {
+     "f": 20,
+     "ailes.ecart": -30.8
+    },
+    {
+     "f": 21,
+     "ailes.ecart": 37.4
+    },
+    {
+     "f": 22,
+     "haut": 0.43000000000000005,
+     "avant": 0.5,
+     "tangage": 22,
+     "abdomen.pli": 70,
+     "tete.pli": -6,
+     "interp": "entree",
+     "ailes.ecart": -30.8
+    },
+    {
+     "f": 23,
+     "ailes.ecart": 37.4
+    },
+    {
+     "f": 24,
+     "ailes.ecart": -30.8
+    },
+    {
+     "f": 26,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 28,
+     "haut": 0.47000000000000003,
+     "avant": 0.42,
+     "tangage": 14,
+     "abdomen.pli": 50,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 30,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 32,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 34,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 36,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 38,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 40,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 42,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 44,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 46,
+     "haut": 0.55,
+     "avant": 0,
+     "tangage": 4,
+     "abdomen.pli": 0,
+     "tete.pli": 0,
+     "ailes.ecart": -28.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Dardelle_Hit",
+   "frames": 18,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.55,
+     "avant": 0,
+     "tangage": 4,
+     "roulis": 0,
+     "tete.pli": 0,
+     "abdomen.pli": 0,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 2,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 3,
+     "haut": 0.47000000000000003,
+     "avant": -0.14,
+     "tangage": -16,
+     "roulis": 14,
+     "tete.pli": 14,
+     "abdomen.pli": -15,
+     "interp": "sortie"
+    },
+    {
+     "f": 4,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 6,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 8,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 10,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 12,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 14,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 16,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 18,
+     "haut": 0.55,
+     "avant": 0,
+     "tangage": 4,
+     "roulis": 0,
+     "tete.pli": 0,
+     "abdomen.pli": 0,
+     "ailes.ecart": 34.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Dardelle_Death",
+   "frames": 50,
+   "suivi": false,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.55,
+     "avant": 0,
+     "tangage": 4,
+     "roulis": 0,
+     "tete.pli": 0,
+     "abdomen.pli": 0,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 2,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 4,
+     "haut": 0.6100000000000001,
+     "avant": -0.12,
+     "tangage": -14,
+     "roulis": 10,
+     "tete.pli": 16,
+     "abdomen.pli": -12,
+     "interp": "sortie",
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 6,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 8,
+     "ailes.ecart": -28.0
+    },
+    {
+     "f": 10,
+     "ailes.ecart": 34.0
+    },
+    {
+     "f": 18,
+     "ailes.ecart": 10
+    },
+    {
+     "f": 26,
+     "haut": 0.0,
+     "avant": -0.18,
+     "tangage": 6,
+     "roulis": 70,
+     "tete.pli": -10,
+     "abdomen.pli": 25,
+     "interp": "entree"
+    },
+    {
+     "f": 30,
+     "ailes.ecart": 55,
+     "interp": "entree"
+    },
+    {
+     "f": 31,
+     "haut": 0.04,
+     "roulis": 64,
+     "interp": "sortie"
+    },
+    {
+     "f": 34,
+     "ailes.ecart": 48
+    },
+    {
+     "f": 36,
+     "haut": 0.0,
+     "roulis": 70,
+     "interp": "entree"
+    },
+    {
+     "f": 50,
+     "haut": 0.0,
+     "avant": -0.18,
+     "tangage": 6,
+     "roulis": 70,
+     "tete.pli": -12,
+     "abdomen.pli": 28,
+     "ailes.ecart": 52
+    }
+   ]
+  }
+ ]
+}

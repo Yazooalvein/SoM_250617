@@ -1,0 +1,283 @@
+{
+ "_doc": "Clips de Sporgnon (mob champignon) pour Art/Pipeline/Blender/anim_build.py. 30 i/s, sur place. evenements = frames a reporter en AnimNotify dans UE (impact = AN_EnemyContactHit).",
+ "armature": "Armature_Sporgnon",
+ "mesh": "SK_Sporgnon",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "pieds": {
+   "os_l": [
+    "foot_l"
+   ],
+   "os_r": [
+    "foot_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  }
+ },
+ "simples": {
+  "chapeau": "cap"
+ },
+ "suivis_simples": {
+  "chapeau": {
+   "raideur": 220,
+   "amorti": 9,
+   "gain": 160,
+   "gain_haut": 1.0
+  }
+ },
+ "clips": [
+  {
+   "nom": "A_Sporgnon_Idle",
+   "frames": 60,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "chapeau.pli": 0,
+     "chapeau.lacet": -3,
+     "roulis": 0
+    },
+    {
+     "f": 15,
+     "ecrasement": 0.96,
+     "roulis": 1.5
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "chapeau.pli": 3,
+     "chapeau.lacet": 3,
+     "roulis": 0
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.96,
+     "roulis": -1.5
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "chapeau.pli": 0,
+     "chapeau.lacet": -3,
+     "roulis": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Sporgnon_Walk",
+   "frames": 24,
+   "boucle": true,
+   "cles": [
+    {
+     "f": 0,
+     "roulis": -7,
+     "haut": 0.0,
+     "ecrasement": 0.95,
+     "tangage": 6,
+     "pieds.pli_l": 28,
+     "pieds.pli_r": -12
+    },
+    {
+     "f": 6,
+     "roulis": 0,
+     "haut": 0.05,
+     "ecrasement": 1.04,
+     "pieds.pli_l": 8,
+     "pieds.pli_r": 8,
+     "interp": "sortie"
+    },
+    {
+     "f": 12,
+     "roulis": 7,
+     "haut": 0.0,
+     "ecrasement": 0.95,
+     "tangage": 6,
+     "pieds.pli_l": -12,
+     "pieds.pli_r": 28,
+     "interp": "entree"
+    },
+    {
+     "f": 18,
+     "roulis": 0,
+     "haut": 0.05,
+     "ecrasement": 1.04,
+     "pieds.pli_l": 8,
+     "pieds.pli_r": 8,
+     "interp": "sortie"
+    },
+    {
+     "f": 24,
+     "roulis": -7,
+     "haut": 0.0,
+     "ecrasement": 0.95,
+     "tangage": 6,
+     "pieds.pli_l": 28,
+     "pieds.pli_r": -12,
+     "interp": "entree"
+    }
+   ]
+  },
+  {
+   "nom": "A_Sporgnon_Attack_Headbutt",
+   "frames": 42,
+   "evenements": {
+    "coup_impact": 19
+   },
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "avant": 0,
+     "haut": 0,
+     "chapeau.pli": 0,
+     "pieds.pli": 0
+    },
+    {
+     "f": 13,
+     "ecrasement": 0.8,
+     "tangage": -16,
+     "avant": -0.08,
+     "chapeau.pli": -12,
+     "pieds.pli": 10
+    },
+    {
+     "f": 16,
+     "ecrasement": 1.12,
+     "tangage": -4,
+     "avant": 0.05,
+     "haut": 0.08,
+     "interp": "entree"
+    },
+    {
+     "f": 19,
+     "ecrasement": 0.95,
+     "tangage": 28,
+     "avant": 0.38,
+     "haut": 0.02,
+     "chapeau.pli": 22,
+     "pieds.pli": -15,
+     "interp": "entree"
+    },
+    {
+     "f": 24,
+     "ecrasement": 0.9,
+     "tangage": 22,
+     "avant": 0.36,
+     "haut": 0.0,
+     "chapeau.pli": 12,
+     "pieds.pli": 0
+    },
+    {
+     "f": 42,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "avant": 0,
+     "haut": 0,
+     "chapeau.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Sporgnon_Hit",
+   "frames": 18,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "avant": 0,
+     "chapeau.pli": 0
+    },
+    {
+     "f": 3,
+     "ecrasement": 0.86,
+     "tangage": -14,
+     "avant": -0.1,
+     "chapeau.pli": -14,
+     "interp": "sortie"
+    },
+    {
+     "f": 8,
+     "ecrasement": 1.06,
+     "tangage": -4,
+     "avant": -0.07,
+     "chapeau.pli": 6
+    },
+    {
+     "f": 18,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "avant": 0,
+     "chapeau.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Sporgnon_Death",
+   "frames": 48,
+   "suivi": false,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "tangage": 0,
+     "roulis": 0,
+     "avant": 0,
+     "chapeau.pli": 0,
+     "chapeau.lacet": 0,
+     "haut": 0,
+     "pieds.ecart": 0
+    },
+    {
+     "f": 4,
+     "ecrasement": 0.88,
+     "tangage": -14,
+     "avant": -0.1,
+     "chapeau.pli": -12,
+     "interp": "sortie"
+    },
+    {
+     "f": 10,
+     "ecrasement": 1.1,
+     "tangage": -6,
+     "haut": 0.06,
+     "chapeau.pli": -4
+    },
+    {
+     "f": 26,
+     "ecrasement": 0.62,
+     "tangage": 10,
+     "roulis": 14,
+     "haut": 0,
+     "avant": -0.06,
+     "chapeau.pli": 26,
+     "chapeau.lacet": 12,
+     "pieds.ecart": 25,
+     "interp": "entree"
+    },
+    {
+     "f": 32,
+     "ecrasement": 0.7,
+     "chapeau.pli": 20
+    },
+    {
+     "f": 48,
+     "ecrasement": 0.66,
+     "tangage": 10,
+     "roulis": 14,
+     "avant": -0.06,
+     "chapeau.pli": 24,
+     "chapeau.lacet": 12,
+     "pieds.ecart": 25
+    }
+   ]
+  }
+ ]
+}
