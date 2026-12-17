@@ -86,6 +86,43 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ---
 
+## PLANIFICATION C2 (17/12/2026)
+
+### [17/12/2026] C2 = deux regions jouables : C2a village, C2b montagne de Gnome
+**Contexte** : la roadmap C2 visait « une zone quasi complete » avec une vingtaine de jalons sans ordre.
+**Decision** : C2a Sortie du village (2 zones de mobs + arene Boss1 : armes + radial, montee de niveau, objets) puis C2b Montagne de Gnome (2 zones + arene Boss2 : magie Gnome, forge, arc, ennemis de la montagne). Chaque region est un jalon jouable de bout en bout.
+**Raison** : deux points de validation jouables au lieu d'un ; C2a reutilise le contenu C1 (Lapyn, Sporgnon, Dardelle, Mante) dans une vraie region.
+**Consequences** : L_C1_Zone01 sert de base a MAP-VillageExit ; forge et arc absents de C2a ; Luna reportee en C3.
+
+### [17/12/2026] Ennemis de la montagne -- loups sauvages, taupes, blobs
+**Decision** : les loups de C2b sont des animaux sauvages, pas des membres de la Tribu Loup.
+**Raison** : la Tribu Loup et son conflit avec les DragonFolk sont reserves a l'Acte 2 (SESSION-ZonesA2).
+
+### [17/12/2026] Arbre de talents generique -- armes et magie
+**Decision** : un seul systeme d'arbre (SYS-TalentTree : noeuds en DataTable, composant de deblocage, widget d'arbre) sert les arbres d'armes (forge) et les arbres de deites (MAGIC-TreeModule).
+**Raison** : extensibilite par les donnees ; un nouvel arbre = un jeu de donnees, pas une nouvelle implementation.
+**Consequences** : architecture detaillee en som-jalon-design de SYS-TalentTree, avant MAGIC-TreeModule et FORGE-Draft ; les bonus de coup parfait (variables du ComboManager) migrent vers les arbres d'armes.
+
+### [17/12/2026] Consommables -- radial ET quickslots
+**Decision** : les consommables sont utilisables en combat depuis le radial et depuis les quickslots.
+**Consequences** : MagicComponent.Quickslots (sorts seuls, source unique) doit accueillir un emplacement generique sort-ou-objet, probablement dans un composant dedie -> a trancher en som-jalon-design de SYS-Consumables.
+
+### [17/12/2026] Menu pause -- consultation et objets, depenses aux fontaines
+**Contexte** : Nico veut un menu pause avec inventaire et objets des C2 ; la decision du 05/06/2026 reserve la gestion (niveau, magie) aux fontaines.
+**Decision** : le menu pause (UI-PauseMenu, vraie pause) donne acces a l'inventaire, a l'equipement, aux stats et aux options ; les depenses (montee de niveau, talents, forge) restent aux fontaines et au forgeron. Le Menu Inventaire de la fontaine ouvre le meme ecran d'inventaire.
+**Raison** : garder la tension Dark Souls (progression liee aux fontaines) tout en rendant les objets gerables hors fontaine.
+**Consequences** : decision du 05/06/2026 precisee, pas annulee ; CommonUI ou UMG simple a trancher en som-jalon-design de UI-PauseMenu.
+
+### [17/12/2026] XP des armes comptee des C2a
+**Decision** : SYS-WeaponXP compte l'XP d'arme a l'usage des la Phase 1 ; la forge (C2b) l'exploite.
+**Raison** : le joueur arrive a la forge avec des armes deja progressees, son temps de jeu en C2a compte.
+
+### [17/12/2026] Animations du heros -- ANIM-Pass1 scinde
+**Decision** : ANIM-Pass1-Tech (rename ABP_Hero, tete/col, DeathMontage) en Phase 1 ; ANIM-Pass1-Hero (nouvelles animations) quand la source est choisie ; COMBAT-ArmesTuning toujours apres ANIM-Pass1-Hero.
+**Raison** : les reglages d'armes (fenetres coup parfait, collisions) dependent des animations ; les regler avant = travail jete.
+
+---
+
 ## QA -- purge des dettes C1 (17/12/2026, QA-DettesC1)
 
 ### [17/12/2026] CanAttack supprime -- l'attaque se bloque sur l'etat reel du heros
@@ -541,6 +578,7 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ## Historique
 
+- 17/12/2026 : section PLANIFICATION C2 (deux regions, arbre generique, consommables, menu pause, XP armes, ANIM-Pass1 scinde)
 - 16/12/2026 : section BOSS (patterns, AN_BossEvent, SetStatBounds, WorldState, reset), source unique + interfaces mises a jour
 - Creation : 21/05/2026
 - 08/06/2026 : section LOCK-ON BPI_Lockable, gotchas SelectInitialTarget, HandleTargetDeath, GetComponentByClass
@@ -573,5 +611,5 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 ### [17/12/2026] Vol des ennemis -- altitude tenue par composant, pas par les clips
 **Contexte** : Dardelle volait visuellement (canal haut des clips) mais marchait au sol cote moteur.
 **Decision** : BP_FlyingComponent met le porteur en mode Flying avec contrainte de plan horizontal et tient l'altitude (rayon vers le sol + HoverHeight) ; les clips n'ont plus de vol stationnaire (HOVER = 0) ; a la mort Land -> Falling.
-**Raison** : capsule et hitbox a la vraie hauteur, NavMesh conserve pour les chemins, altitude reglable en jeu (pique, envol).
+**Raison** : capsule et hitbox a la vraie hauteur, NavMesh conserve pour les chemins, altitude reglable en jeu (pas de pique, envol).
 **Consequences** : capsule de Dardelle 40/45 ; tout futur volant reutilise le composant ; le corps tombe seul a la mort (bRunPhysicsWithNoController).
