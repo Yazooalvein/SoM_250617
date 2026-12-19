@@ -46,3 +46,7 @@ Champs : RowName, DisplayName, Categorie, Icone, Effet, Valeur, TaillePile (5 / 
 - Fait : DT_Item (7 lignes C2a), DT_EnemyDrops, AddItem / RemoveItem / RefillFromStorage, BP_ItemDrop, page Objets, bouton Inventaire de la fontaine, save du delta (CarriedItems / StoredItems). Details : Journal du 19/12/2026 et Blueprints/BP_ItemDrop.md
 - Ecarts : le surplus des materiaux va aussi au stock ; le refill se fait sur "Se reposer"
 - Reste : usage / quickslots / radial (SYS-Consumables), marchand, forge, quetes
+
+## Implementation SYS-Consumables (20/12/2026)
+- Fait : usage reel via QuickUseComponent (Bonbon / Noix : HealHP ; RestoreMana pret pour la Plante), 0.6 s, annulable (coup / esquive / attaque), pas de deplacement pendant l'usage, icones d'objets du HUD ; details : Decisions.md (CONSOMMABLES) et Journal du 20/12/2026
+- Reste : bouton Utiliser de la page Objets, quantite HUD, purge de l'Herbe (StatusEffects), 2e page de raccourcis, Miel / Plante

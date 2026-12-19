@@ -16,7 +16,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-17/12/2026 partiels, +19/12/2026 COMBAT-MovementFeel, COMBAT-Block) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) | PERIME -- regenerer depuis le graphe |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-17/12/2026 partiels, +19/12/2026 COMBAT-MovementFeel, COMBAT-Block, +20/12/2026 SYS-Consumables) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) | PERIME -- regenerer depuis le graphe |
 | BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 19/12/2026 | UI-RadialRefacto2 (ValidateRadial, Cancel, ChangeCat, quickslots) ; COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) ; QA-DettesC1 (Tick : point de lock pendant l'esquive) ; HUD-LockOutline (halo, point masque) ; UI-GameMenu (GameMenuRef, Open / Close / ToggleGameMenu, IA_UI_*) | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 19/12/2026 | SYS-LoadGame (HasSave, LoadGame, DeleteSave, ApplyLoadedSave, OnGameLoaded) ; MAP-C1Level (OnWorldReset, ActivateFountain, CollectFountainTransform par ID) ; SYS-FixSaveFontaines (ActivateFountain -> MarkFountainActivated) | A JOUR |
 | BP_SoM_GameInstance (+ E_SoM_LaunchIntent, BP_SoM_GameMode_Menu) | [BP_SoM_GameInstance.md](BP_SoM_GameInstance.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
@@ -61,9 +61,9 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | UI_HUD_Main | [UI_HUD_Main.md](UI_HUD_Main.md) | 05/06/2026 (+15/12/2026 partiel) | HUD-LockOnTarget / HUD-Quickslots | A JOUR |
 | UI_TargetFrame | [UI_TargetFrame.md](UI_TargetFrame.md) | 15/12/2026 | HUD-LockOnTarget (cree) | A JOUR |
 | UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
-| UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 19/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) ; UI-RadialRefacto2 (lit QuickUseComponent) | A JOUR |
+| UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 20/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) ; UI-RadialRefacto2 (lit QuickUseComponent) ; SYS-Consumables (icones d'objets) | A JOUR |
 | UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 19/12/2026 | UI-RadialRefacto ; UI-RadialRefacto2 (CurrentTab, PopulateItemSlots, sorts complets) | A JOUR |
-| BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 19/12/2026 | UI-QuickslotAssign | A JOUR |
+| BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 20/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 16/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) | A JOUR |
 | UI_GameMenu (+ Tab, pages) | [UI_GameMenu.md](UI_GameMenu.md) | 19/12/2026 | UI-QuickslotAssign | A JOUR |
 | UI_Pg_Shortcuts (+ QuickslotRow, SpellRow, QuickslotPicker) | [UI_Shortcuts.md](UI_Shortcuts.md) | 19/12/2026 | UI-QuickslotAssign (cree) | A JOUR |

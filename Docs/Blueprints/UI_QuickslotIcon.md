@@ -40,3 +40,7 @@
 ## Mise a jour 19/12/2026 -- UI-RadialRefacto2
 - GetSlotSpellID lit BP_QuickUseComponent.GetQuickslot(SlotKey) via le pion proprietaire ; renvoie le SlotID seulement si Kind = Spell, sinon None
 - Icones d'objets non gerees (aucun objet assignable en C2a avant SYS-Consumables)
+
+## Mise a jour 20/12/2026 -- SYS-Consumables
+- Tick : lit BP_QuickUseComponent.GetQuickslot(SlotKey) ; si Kind = Item : icone depuis DT_Item (FSoM_Item.Icon, ShownSpellID sert de cache), voile et texte vides ; sinon branche sort inchangee
+- Dette : quantite non affichee (pas de TextBlock dedie) ; voile de recharge d'objet absent

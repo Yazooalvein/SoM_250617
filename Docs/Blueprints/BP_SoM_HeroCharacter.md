@@ -108,3 +108,9 @@
 ## Mise a jour 19/12/2026 -- UI-RadialRefacto2
 - Nouveau composant **QuickUseComponent** (BP_QuickUseComponent) : UseSlot / quickslots ; appele par PC.ValidateRadial et IA_Quickslot_*
 - Fiche toujours PERIME (voir INDEX) : a regenerer depuis le graphe reel
+
+## Mise a jour 20/12/2026 -- SYS-Consumables
+- Move : sort sans rien faire si QuickUseComponent.IsBusy() (en plus de Has Wall Jumped)
+- QuickUseComponent.CancelItemUse appele dans ReceiveDamage (avant ResolveBlock), IA_Dodge (apres l'acceptation, avant CancelCombo), IA_Attack_Light / IA_Attack_Heavy (apres StopSprint, attaque acceptee)
+- EventGraph edite par le serveur en mode reconstruction (evenements Started) : compile OK, a surveiller en jeu
+- Fiche toujours PERIME (voir INDEX) : a regenerer depuis le graphe reel

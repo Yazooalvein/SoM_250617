@@ -42,11 +42,11 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : UI-QuickslotAssign (19/12/2026 ; page Raccourcis + Assigner dans Objets / Magie, VALIDE PIE ; avant : UI-RadialRefacto2, quickslots valides) -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
+- **Dernier jalon** : SYS-Consumables (20/12/2026 ; usage Bonbon / Noix : soin + mana, 0.6 s, annulable par coup / esquive / attaque, icones HUD ; compile + coeur valide Nico, bouton Utiliser en dette ; avant : UI-QuickslotAssign) -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
 - **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; avant le greybox MAP-VillageExit : SESSION-ZonesA2 (plans de boucle zones 1-3), SYS-Shortcuts, SYS-FountainTravel (limite a la region)
-  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon) : SYS-Consumables (effets + animation de UseItem ; radial et UseSlot deja prets), ANIM-Pass1-Tech, SYS-StatusEffects, SYS-WeaponXP
+  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon) : ANIM-Pass1-Tech, SYS-StatusEffects, SYS-WeaponXP
   3. Animations du heros : source ou outil pilotable par Claude (pistes Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
 - **Plus tard** : SYS-ZoneLevel (niveau des ennemis par zone)
 

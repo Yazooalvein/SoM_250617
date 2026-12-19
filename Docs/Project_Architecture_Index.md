@@ -110,6 +110,7 @@ A mettre a jour a chaque creation ou modification de document.
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
+| SYS-Consumables | ✅ COMPILE, coeur valide Nico (20/12/2026) | UseItem reel (0.6 s, annulable), HealHP / RestoreMana, IsBusy -> Move, icones HUD ; bouton Utiliser en dette |
 | SYS-Items + UI-Inventory | ✅ VALIDE PIE (19/12/2026) | DT_Item, DT_EnemyDrops, inventaire porte / stock sauvegarde, BP_ItemDrop, page Objets |
 | UI-RadialRefacto2 | ✅ VALIDE PIE (19/12/2026) | 3 onglets, BP_QuickUseComponent (UseSlot), quickslots generiques sauvegardes |
 | UI-QuickslotAssign | ✅ VALIDE PIE (19/12/2026) | page Raccourcis, Assigner dans Objets / Magie, UI_QuickslotPicker, pas d'arme en raccourci |
@@ -179,3 +180,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 19/12/2026 : UI-QuickslotAssign VALIDE PIE (page Raccourcis, pages Objets / Magie, widgets UI_QuickslotRow / UI_SpellRow / UI_QuickslotPicker ; migration quickslots validee) ; fiches UI_Shortcuts creee, UI_GameMenu, BP_ItemDrop, BP_QuickUseComponent mises a jour
 - MAJ 19/12/2026 : UI-RadialRefacto2 (radial 3 onglets valide PIE ; BP_QuickUseComponent cree, quickslots migres hors de MagicComponent, a valider en jeu) ; fiches UI_Radial_Main, PlayerController, MagicComponent, SaveGame, UI_QuickslotIcon mises a jour, BP_QuickUseComponent creee
 - MAJ 19/12/2026 : SYS-Items + UI-Inventory VALIDE PIE (DT_Item, DT_EnemyDrops, AddItem / refill, BP_ItemDrop, page Objets) ; fiches BP_InventoryComponent, BP_ItemDrop, UI_Pg_Items creees / mises a jour
+- MAJ 20/12/2026 : SYS-Consumables livre (compile, coeur valide Nico) ; fiches BP_QuickUseComponent, UI_QuickslotIcon, BP_SoM_HeroCharacter mises a jour ; Decisions.md (CONSOMMABLES), Items_Design.md

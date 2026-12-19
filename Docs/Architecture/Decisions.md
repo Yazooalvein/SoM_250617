@@ -707,3 +707,11 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 ## QUICKSLOTS -- attribution (19/12/2026, UI-QuickslotAssign)
 - Jamais d'arme en raccourci : SetQuickslot refuse Kind = Weapon (les armes passent par le radial / UseSlot)
 - Attribution depuis le menu de jeu : page Raccourcis (slot -> onglets Magie / Objets) ET bouton Assigner dans les pages Objets / Magie ; une seule ecriture : BP_QuickUseComponent.SetQuickslot ; les widgets relisent GetQuickslot / OnQuickslotChanged (aucune copie locale)
+
+## CONSOMMABLES -- usage d'un objet (20/12/2026, SYS-Consumables)
+- Option A : tout dans BP_QuickUseComponent (UseItem, FinishItemUse, ApplyItemEffect, CancelItemUse, IsBusy) ; extraire vers un composant dedie seulement si les effets (buffs, corruption) font grossir le switch
+- Usage en deux temps : UseItem (gardes + timer ItemUseDuration 0.6 s) puis FinishItemUse (RemoveItem puis effet DT_Item.Effect / Value) ; l'objet n'est consomme qu'a la fin
+- Un objet n'est jamais consomme s'il ne sert a rien (PV / mana pleins) ; PurgeStatus refuse tant que SYS-StatusEffects n'existe pas ; la magie reste consommee meme si inutile (decision Nico)
+- Coup subi, esquive et attaque annulent l'usage (CancelItemUse appele dans ReceiveDamage, IA_Dodge, IA_Attack_Light / Heavy) ; pas de deplacement pendant l'usage (Move teste QuickUse.IsBusy) ; pas d'animation du heros, FX NS_Heal_Halo seul
+- Magie : CastSpell est instantane (bIsCasting jamais tenu, CastTime inutilise) -> blocage du deplacement en cast reporte au refactor magie ; IsBusy y ajoutera bIsCasting
+- Effets lus par nom dans DT_Item (HealHP, RestoreMana, PurgeStatus) : un nouvel objet = une ligne de table, un nouvel effet = un cas dans ApplyItemEffect
