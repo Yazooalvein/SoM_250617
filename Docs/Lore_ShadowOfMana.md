@@ -61,14 +61,14 @@ La destruction de l'Arbre a provoque une "Decheance Mana" globale et visible :
 
 ### Parcours narratif Acte 1 -- detail geographique
 
-> ⚠️ A reprendre avec la nouvelle carte (SESSION-ZonesA1) : port inutilisable, lieu de l'eveil d'Ombre, sortie de l'ile sud (Empire ou volcan + desert).
+> Zones C2 et Eveil en 2 etapes : voir Docs/Architecture/Zones_C2.md (19/12/2026). Reste a reprendre : sortie de l'ile sud (Empire ou volcan + desert).
 
 1. **Village du heros** (pointe sud, territoire Gnome) -- point de depart
 1b. **Fosse et gardienne** (decision Nico 16/12/2026) : juste apres la sortie du village, a l'entree des monts, le heros et la Pretresse tombent dans une fosse profonde (la Suivante est separee d'eux). Ils remontent un couloir ; juste avant l'arene, pres d'un squelette (un aventurier mort avant eux), le heros trouve une hache a une main (tuto : menu radial, changement d'arme a la volee). Arene : la Mante de quartz, gardienne corrompue (premier boss, tutoriel : la Pretresse soigne le heros a 10 % de PV, pas de mort possible). Detail : Docs/Architecture/Boss1_Design.md
 2. Montee vers le **village des Gnomes**, dans la montagne
 3. Descente dans les **grottes** -- rencontre Forgeron, Garcon Loup, Colosse -- deblocage Gnome
 4. Passage par la region du **volcan** (Athanor)
-5. **Eveil du lien Ombre** -- evenement narratif majeur, Corruption Phase 2 -- lieu a definir (PAS l'ile d'Ombre, accessible plus tard)
+5. **Eveil du lien Ombre, en 2 etapes** (decision Nico 19/12/2026) : etape 1 contre le Boss2 (Gardien de la montagne) -- le heros meurt, la Corruption le ramene a la vie ; etape 2 lors de la traversee en bateau village du sable <-> village de la Lune -- l'equipe echoue sur le petit ilot du trajet, ou un temple intermediaire d'Ombre applique l'Eveil complet + lore d'Ombre et sa relation avec le heros (PAS l'ile d'Ombre, accessible plus tard)
 6. Fin Acte 1
 7. **Debut Acte 2** : arrivee au Hub (non reconstruit)
 
@@ -223,7 +223,7 @@ Ce combat est aussi le moment ou le heros apprend que sa soeur est encore en vie
 
 ## Eveil d'Ombre -- Evenement narratif cle (milieu acte 1)
 
-Passage narratif obligatoire et structurant. **Lieu a definir en SESSION-Mappemonde** : ce n'est plus le Sanctuaire de la presqu'ile d'Ombre, accessible seulement plus tard (pendant la reconstruction du Hub). Le Sanctuaire d'Ombre reste un lieu majeur, visite plus tard avec des impacts narratifs.
+Passage narratif obligatoire et structurant. **Lieux fixes le 19/12/2026 (SESSION-ZonesA1) : etape 1 = arene du Boss2, etape 2 = temple intermediaire d'Ombre sur l'ilot du trajet bateau village du sable <-> village de la Lune** (voir Zones_C2.md). Ce n'est plus le Sanctuaire de la presqu'ile d'Ombre, accessible seulement plus tard (pendant la reconstruction du Hub). Le Sanctuaire d'Ombre reste un lieu majeur, visite plus tard avec des impacts narratifs.
 
 **Avant l'evenement :**
 - Corruption monte anormalement vite dans la zone -- le joueur remarque sans comprendre

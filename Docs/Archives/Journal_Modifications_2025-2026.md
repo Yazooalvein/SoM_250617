@@ -2,6 +2,43 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 17/12/2026 -- ENEMY-Types (attaques specifiques des mobs + vrai vol de Dardelle) -- VALIDE PIE (Nico)
+
+#### Systeme de patterns generalise (Option B validee par Nico)
+- Renommes : BP_BossPatternComponent -> /Patterns/BP_EnemyPatternComponent, S_BossPattern -> S_EnemyPattern, BTTask_RunBossPattern -> /AI/BTTask_RunEnemyPattern, AN_BossEvent -> /Animations/AN_EnemyEvent, BPI_BossEvents -> /Patterns/BPI_EnemyEvents (redirecteurs corriges)
+- BTTask_RunEnemyPattern : plus aucun cast vers BP_Enemy_Boss_Base ; pose le focus IA sur la cible ; rotation pendant l'attaque = PatternComp.SetAttackTurning (nouveau : AttackTurnRate -1 = inchange, 25 sur le composant du boss)
+- BP_Enemy_Boss_Base : SetAttackTurning et AttackTurnRate retires (dans le composant)
+- BT_Enemy_Patterns (copie de BT_Boss1) : aggro + BTService_CheckAggroDistance, RunEnemyPattern (face 60 deg) -> Wait 0.5, sinon MoveTo par pas de 0.8 s, retour au point d'apparition
+
+#### Sporgnon -- nuage de spores
+- Nouveau clip A_Sporgnon_Attack_Spores (48 i) + AM_Sporgnon_Spores (AN_EnemyEvent "Spores" f20)
+- Patterns : Coup de tete 0-170 (cd 1.2), Spores 230-600 (cd 6) ; BP_SporeCloud : rayon 300, 4 s, tick 0.5 s, degats Attaque x 0.4 par tick, ApplyToTarget = point unique (futur Poison)
+
+#### Dardelle -- dard tire + vrai vol
+- Nouvel os stinger (re-rig) + clip A_Dardelle_Attack_Shoot (40 i) + AM_Dardelle_Shoot (AN_EnemyEvent "Shoot" f20) ; clips refaits sans vol stationnaire (HOVER 0)
+- Patterns : Piqure 0-200 (cd 1.4), Dard 250-1000 (cd 5) ; BP_EnemyProjectile_Homing (copie generique de l'eclat du Boss1, tete chercheuse 0.6 s, degats Attaque x 0.8) ; os stinger masque au tir, repousse en 1.5 s
+- BP_FlyingComponent : mode Flying + contrainte de plan horizontal, altitude = sol (rayon) + 80 + demi-capsule ; capsule 40/45 ; Dardelle fait face a sa cible (rotation par controleur) ; mort = Land -> chute au sol
+
+#### PIE (Claude, sans joueur)
+- Sporgnon : nuage pose a distance (degats 2/tick au niveau 1), puis coups de tete au contact
+- Dardelle : vole a 125 cm (mode Flying), tire le dard a 650 cm (projectile, os masque puis visible), se rapproche et pique ; a la mort passe en chute et touche le sol
+- Boss1 (L_Boss1Test) : Bond / Fauche joues, rotation 25 pendant les patterns et 120 hors attaque -> pas de regression
+- Tous les BP ennemis compilent ; aucune erreur Blueprint au runtime
+
+#### Bugs resolus
+- RenameGraph HandleBossEvent -> HandleEnemyEvent sur l'interface : l'evenement de Boss1 devenait orphelin (Missing Event) -> renommage annule (dette)
+- Reimport d'un SK existant (Interchange) : les nouveaux clips ne sont pas importes -> FBX complet importe dans un dossier temporaire puis consolidate_assets + rename (references des montages et de l'ABP conservees) ; piege note dans ART_Pipeline.md
+- Dardelle invisible et Sporgnon qui disparait pendant les Spores (signale par Nico) : premier essai par import "animations seules" (FBXIT_ANIMATION) -> os root a l'echelle 1 au lieu de 100, mesh 100 fois trop petit ; clips reimportes avec le mesh, echelle 100 verifiee sur les 12 clips
+
+#### Dettes restantes
+- Renommer HandleBossEvent -> HandleEnemyEvent (recreer les evenements des 3 implementeurs) -> nettoyage opportuniste
+- BP_Boss1_Shard a migrer vers BP_EnemyProjectile_Homing -> nettoyage opportuniste
+- Focus IA garde sur le heros apres perte d'aggro (ClearFocus dans BTService_CheckAggroDistance) -> nettoyage opportuniste
+- Placeholders : nuage = sphere translucide, dard = cone ; pas de VFX ni de son -> C2
+
+#### Etat final
+Sporgnon et Dardelle ont chacun deux attaques (contact + distance), Dardelle vole vraiment ; valide en jeu par Nico dans L_MobsTest.
+
 ### 17/12/2026 -- ART-Mobs Sporgnon + Dardelle (gen3d A a Z) -- VALIDE PIE (Nico)
 
 #### Contexte

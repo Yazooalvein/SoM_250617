@@ -1,0 +1,43 @@
+# Zones C2 -- Design (SESSION-ZonesA1, 19/12/2026)
+
+Statut : DESIGN valide par Nico. Greybox : MAP-VillageExit (zones 1-3) puis MAP-Mountain (zones 4-6).
+
+## Vue d'ensemble
+
+| # | Zone | Mobs | Contenu cle | Fontaine |
+|---|---|---|---|---|
+| **C2a -- Sortie du village** | | | | |
+| 1 | Sortie du village | Lapyn | Apprentissage : deplacement, lock-on, combo | F1 a l'entree (depart) |
+| 2 | Fosse et couloir | Sporgnon + Dardelle | Remontee du couloir ; squelette + **hache 1H** (tuto radial) | F2 juste avant l'arene |
+| 3 | Arene de la Mante | Mante de quartz (Boss1) | Pretresse soigne a 10 % PV, mort impossible (Boss1_Design.md) | **apparait apres la victoire** |
+| **C2b -- Montagne de Gnome** | | | | |
+| 4 | Pied des monts | Loups sauvages + quelques blobs | Premieres resistances / patterns | F3 a l'entree |
+| 5 | Mines | Taupes + loups + blobs | Zone la plus dure, mobs porteurs d'Essence | F4 au milieu |
+| hub | Village des Gnomes (hors comptage) | aucun | Forge, arc (pose pres de la forge), evolution des armes, arbres de talents, deblocage Gnome | F5 (fontaine + forge) |
+| 6 | Arene du Gardien (Boss2) | Gardien de la montagne | Mort scenarisee + **Eveil d'Ombre etape 1** | **apparait apres la victoire** |
+
+Le hub est place entre la derniere zone de mobs (5) et l'arene Boss2 (6).
+
+## Regles de fontaines
+- Fontaines de zone : F1, F2 (C2a) ; F3, F4, F5 (C2b).
+- **Fontaines d'arene** : une fontaine apparait dans l'arene de chaque boss une fois le boss vaincu (pas avant). Pas de fontaine pendant le combat.
+- Chaque fontaine : 1ere interaction = activation + sauvegarde sans menu ; ensuite mini-menu (Systemes_Reference.md, Fontaine de Fee).
+- Dependance : SYS-FixSaveFontaines (ActivatedFountains cumulatif) avant MAP-VillageExit.
+
+## Armes
+- Epee : acquise des le depart.
+- **Hache 1H** : zone 2, pres du squelette, juste avant l'arene (tuto du menu radial).
+- **Arc** : pose a cote de la forge (hub) **pour les tests seulement**. Provenance reelle (pas le Forgeron) = a definir en lore.
+- Forge (hub) : evolution niveau 1 -> 2, arbres de talents d'armes, fabrication de consommables (FORGE-Draft). Pas accessible avant le hub : le joueur arrive au Boss2 avec des armes niveau 1-2 -> SYS-WeaponXP compte l'XP d'arme des C2a.
+
+## Niveaux d'ennemis proposes (SYS-ZoneLevel, a recaler en SESSION-Economie)
+Z1 : 1-2 ; Z2 : 2-3 ; Boss1 : 4 ; Z4 : 4-5 ; Z5 : 5-7 ; Boss2 : 8.
+
+## Eveil d'Ombre -- en 2 etapes
+1. **Etape 1 (C2b, Boss2)** : le heros est tue par le Gardien ; la Corruption le ramene a la vie (scenarise, pas de dialogue, images ambigues d'Ombre).
+2. **Etape 2 (C3)** : lors de la traversee en bateau village du sable <-> village de la Lune, l'equipe echoue sur le **petit ilot du trajet**. Un **temple intermediaire d'Ombre** y applique l'Eveil complet et livre le lore d'Ombre et sa relation avec le heros. Hors perimetre C2.
+
+## Points ouverts
+- Provenance reelle de l'arc (lore).
+- Detail des mobs porteurs d'Essence par zone (SYS-EssenceMana-Full).
+- Couts forge / niveau / purge (SESSION-Economie).

@@ -160,7 +160,7 @@ C4 — Alpha Test
 
 | Jalon | Contenu |
 |---|---|
-| SESSION-ZonesA1 | Les 6 zones C2 : fontaines, mobs par zone, emplacement des armes, forge (montagne), lieu d'eveil |
+| ~~SESSION-ZonesA1~~ | ✅ 19/12/2026 -- 6 zones + hub forge, fontaines, armes, eveil en 2 etapes : Docs/Architecture/Zones_C2.md |
 | SESSION-ArmesMana | Arbres de talents par arme (Combo vs Stat), paliers de niveau, materiaux |
 | DESIGN-Items | Liste des consommables, regles d'inventaire (piles, limites), usage en combat (radial + quickslots) |
 | SESSION-Economie (legere) | Couts de montee de niveau, forge, purge en fontaine, Essence par ennemi |
@@ -284,7 +284,7 @@ C4 — Alpha Test
 | ~~SESSION-Mappemonde~~ | ✅ 16/12/2026 -- carte dans Docs/Lore/, ports/routes, Empire placé ; lieu eveil Ombre + trajet A1 -> SESSION-ZonesA1 |
 | SESSION-Noms | Tous les personnages -- Soeur ET Fee ENSEMBLE ⚠️, ville hub |
 | SESSION-LoreDeites | Rituels par deite, cout Essence, confirmation ordre |
-| SESSION-ZonesA1 | Structure zones, Fontaines, enchainement narratif |
+| ~~SESSION-ZonesA1~~ | ✅ 19/12/2026 -- voir Architecture/Zones_C2.md |
 | SESSION-ZonesA2 | Origine conflit Loup/DragonFolk, structure regions A2 |
 | SESSION-ArmesMana | Liste types armes, nombre etapes evolution, calibrage materiaux |
 | SESSION-Economie | Calibrage PO/Essence, prix marchands, couts purge Corruption, montee Corruption par sort |
@@ -300,11 +300,11 @@ C4 — Alpha Test
 | Cout Essence par niveau de deite | SESSION-LoreDeites | ❌ Ouvert |
 | Rituels de communion par deite | SESSION-LoreDeites | ❌ Ouvert |
 | Origine precise conflit Tribu Loup / DragonFolk | SESSION-ZonesA2 | ❌ Ouvert |
-| Structure zones acte 1 + placement Fontaines | SESSION-ZonesA1 | 🔧 Cadre C2 fixe 17/12/2026 (village : 2 zones + Boss1 ; montagne : 2 zones + Boss2), detail ouvert |
+| Structure zones acte 1 + placement Fontaines | SESSION-ZonesA1 | ✅ Resolu 19/12/2026 pour C2 (Zones_C2.md) ; A2+ ouvert |
 | Presence General avant boss A2 (Option A ou B) | SESSION lore A2 | ❌ En maturation |
 | Circonstances mort Oracle (moment : fin A3) | SESSION lore A3 | ❌ En maturation |
 | Mappemonde : ports, routes, Empire | SESSION-Mappemonde | ✅ Resolu 16/12/2026 |
-| Lieu eveil Ombre + trajet A1 sur la nouvelle carte | SESSION-ZonesA1 | ❌ Ouvert |
+| Lieu eveil Ombre + trajet A1 sur la nouvelle carte | SESSION-ZonesA1 | ✅ 19/12/2026 : etape 1 Boss2, etape 2 temple sur ilot (bateau) ; sortie ile sud reste ouverte |
 | Agent "lore_keeper" (garant de la coherence du lore) | Workflow agents | ❌ A concevoir |
 | Histoire propre de Flammy | C3 | ❌ Ouvert |
 | Effet narratif Fee Corruption=100 | SESSION Lore Fee | ❌ Ouvert |

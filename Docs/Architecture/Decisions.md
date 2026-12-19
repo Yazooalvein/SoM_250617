@@ -584,6 +584,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ---
 
+### [19/12/2026] Zones C2 et Eveil d'Ombre en 2 etapes
+**Contexte** : SESSION-ZonesA1.
+**Decision** : 6 zones (3 C2a + 3 C2b) + hub Gnomes/forge entre la zone 5 et l'arene Boss2 ; fontaines de zone + fontaine d'arene apparaissant apres la victoire du boss ; Eveil d'Ombre etape 1 = mort face au Boss2, etape 2 (C3) = temple intermediaire d'Ombre sur l'ilot du trajet bateau.
+**Raison** : progression lisible, forge/arc introduits avant Boss2, Eveil structure sur deux temps.
+**Consequences** : detail dans Docs/Architecture/Zones_C2.md ; arc pose a cote de la forge pour les tests, provenance reelle a definir en lore.
+
 ## Historique
 
 - 17/12/2026 : section PLANIFICATION C2 (deux regions, arbre generique, consommables, menu pause, XP armes, ANIM-Pass1 scinde)

@@ -44,9 +44,9 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Dernier jalon** : ENEMY-Types VALIDE PIE (17/12/2026) -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
 - **Jalon en cours** : aucun jalon de code. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
-  1. **SESSION-ZonesA1** (design, desormais dans Claude Code) : les 6 zones C2, fontaines, mobs par zone, armes, forge cote montagne ; puis SESSION-ArmesMana, DESIGN-Items, SESSION-Economie (legere), SESSION-LoreDeites (Gnome)
+  1. **SESSION-ZonesA1 FAITE (19/12/2026)** : Docs/Architecture/Zones_C2.md. Suite design : SESSION-ArmesMana, DESIGN-Items, SESSION-Economie (legere), SESSION-LoreDeites (Gnome) ; greybox MAP-VillageExit apres SYS-FixSaveFontaines
   2. En parallele, Phase 1 (som-jalon-design avant chaque jalon) : SYS-FixSaveFontaines, ANIM-Pass1-Tech, UI-PauseMenu, SYS-Items + UI-Inventory, SYS-Consumables, SYS-StatusEffects, SYS-WeaponXP
   3. Animations du heros : source ou outil pilotable par Claude (pistes Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
 - **Plus tard** : SYS-ZoneLevel (niveau des ennemis par zone)
 
-*Derniere mise a jour : 19/12/2026 (INFRA-EconomieTokens)*
+*Derniere mise a jour : 19/12/2026 (SESSION-ZonesA1)*
