@@ -42,12 +42,12 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : SYS-Items + UI-Inventory VALIDE PIE (19/12/2026 ; avant : UI-GameMenu) -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
+- **Dernier jalon** : UI-RadialRefacto2 (19/12/2026 ; radial 3 onglets VALIDE PIE, migration quickslots -> BP_QuickUseComponent a valider en jeu ; avant : SYS-Items + UI-Inventory) -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
 - **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; avant le greybox MAP-VillageExit : SESSION-ZonesA2 (plans de boucle zones 1-3), SYS-Shortcuts, SYS-FountainTravel (limite a la region)
-  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon) : ANIM-Pass1-Tech, SYS-Consumables (usage des objets : radial, quickslots, effets), SYS-StatusEffects, SYS-WeaponXP
+  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon) : valider en jeu les quickslots (Fl. Haut / Gauche / Droite, ancienne + nouvelle save), puis SYS-Consumables (effets + animation de UseItem ; radial et UseSlot deja prets), ANIM-Pass1-Tech, SYS-StatusEffects, SYS-WeaponXP
   3. Animations du heros : source ou outil pilotable par Claude (pistes Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
 - **Plus tard** : SYS-ZoneLevel (niveau des ennemis par zone)
 
-*Derniere mise a jour : 19/12/2026 (SYS-Items + UI-Inventory)*
+*Derniere mise a jour : 19/12/2026 (UI-RadialRefacto2)*

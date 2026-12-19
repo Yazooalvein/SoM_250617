@@ -52,3 +52,7 @@
 
 ## Mise a jour 19/12/2026 -- SYS-Items
 - CarriedItems, StoredItems (Map Name->Integer), bItemsInitialized (bool) ecrits par BP_InventoryComponent.SaveData
+
+## Mise a jour 19/12/2026 -- UI-RadialRefacto2
+- **QuickUseSlots** (Map String -> FSoM_UseSlot) : ecrit par BP_QuickUseComponent.SaveData, lu par LoadData
+- **Quickslots** (ancien champ, Map -> Name) : plus ecrit ; lu seulement si QuickUseSlots est vide (conversion des anciennes saves en emplacements Spell) -> a retirer plus tard

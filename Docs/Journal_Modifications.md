@@ -6,6 +6,38 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 19/12/2026 -- UI-RadialRefacto2 (radial a 3 onglets, point d'usage unique, quickslots generiques) -- radial VALIDE PIE (Nico) ; migration quickslots compilee + PIE sans erreur, A VALIDER EN JEU
+
+#### Radial -- VALIDE PIE (Nico)
+- UI_Radial_Main : CurrentTab (0 Armes / 1 Magie / 2 Objets, entier documente ; CurrentCategory reste le niveau Armes / Ecoles / Sorts) ; SwitchCategory(Direction) cycle a 3 onglets dans les deux sens, saute Magie sans ecole debloquee
+- PopulateItemSlots (nouvelle) : consommables portes (DT_Item.Category = Consumable), nom / icone / description, quantite dans la description et StatA, slot "Aucun objet" si vide (evite la division par zero de GetAnglePerSlot)
+- PopulateMagicSpells : nom, description (Mana / Recharge) et icone lus dans DT_Spells ; categorie des slots corrigee (NewEnumerator2) ; CurrentMagicSchool memorise l'ecole (avant : remis a "None")
+- UpdateCenterInfo : Armes / Magie / Magie - [Ecole] / Objets
+- PC.ValidateRadial : tout passe par QuickUseComponent.UseSlot (Item / Spell / Weapon) ; un objet qui echoue (cooldown, quantite 0) laisse le radial ouvert
+- PC Cancel : Sorts -> Ecoles (remet CurrentCategory), ailleurs -> ferme (avant : inverse, Ecoles ne fermait jamais) ; PC ChangeCat transmet le signe de l'axe
+- ValidateSelectedWeapon (widget) n'est plus appelee (conservee)
+
+#### BP_QuickUseComponent (nouveau, /Game/Systems/QuickUse/, sur le heros : QuickUseComponent) -- compile, PIE charge sans erreur, A VALIDER EN JEU
+- UseSlot(Kind, SlotID) : Weapon -> HC.EquipWeapon, Spell -> MagicComponent.CastSpell, Item -> UseItem ; UseItem = STUB (quantite + cooldown 1 s en temps reel, journalise, ne consomme rien) -> SYS-Consumables
+- Quickslots (Map String -> FSoM_UseSlot{Kind, SlotID}) = source UNIQUE des raccourcis ; GetQuickslot / SetQuickslot (seul point d'ecriture) / UseQuickslot / ApplyDefaultQuickslots (Up Lumina_Heal, Left Lumina_Attack, Right Lumina_Buff) ; dispatcher OnQuickslotChanged
+- BPI_Saveable : SaveData ecrit BP_SaveGame_SoM.QuickUseSlots ; LoadData : QuickUseSlots si present, sinon conversion de l'ancien champ Quickslots (sorts), sinon defauts
+- MagicComponent : Quickslots, GetQuickslotSpell, SetQuickslotSpell supprimes ; PC.IA_Quickslot_* -> UseQuickslot ; UI_QuickslotIcon.GetSlotSpellID lit le composant (icones d'objets : SYS-Consumables)
+- FSoM_UseSlot : Kind et SlotID en Name (pas d'enum a noms internes figes)
+
+#### Pieges
+- AddVariable ne sait pas typer une Map vers une struct utilisateur ("Map of Name to /Game/..." refuse) : utiliser AddStructVariable avec options.containerType = Map (cle String)
+- execute_python : le parametre s'appelle script ({language, content}), pas code ; RemoveFunctionGraph prend graphName
+- Edit DSL sur une entree de l'EventGraph : scope EventGraph/`EnhancedInput|/Game/Input/InputActions/IA_X` (Read puis Edit avec cette revision)
+- Les fichiers .uasset ne sont a jour sur disque qu'apres save_asset : un grep sur Content/ avant sauvegarde lit l'ancien etat
+
+#### Dettes restantes
+- Icones d'objets dans le HUD des quickslots, assignation depuis le radial, 2e page (Fl. Bas) -> SYS-Consumables / C2
+- ValidateSelectedWeapon inutilisee ; ancien champ SaveGame.Quickslots en lecture seule (a retirer apres quelques saves) ; icones d'ecoles / sorts -> ART-MagicIcons
+- Sens de Z/S dans IMC_Radial non verifie (ChangeCat lit le signe)
+
+#### Etat final
+Le radial a 3 onglets et le point d'usage unique sont en place et valides par Nico ; la migration des quickslots est compilee et sans erreur au chargement, a valider en jeu (Fl. Haut / Gauche / Droite, ancienne et nouvelle save).
+
 ### 19/12/2026 -- SYS-Items + UI-Inventory (objets, inventaire, butin, page Objets) -- VALIDE PIE (Nico)
 
 #### Donnees -- VALIDE PIE
@@ -65,25 +97,3 @@ Les objets sont ramassables, portes (5 par type), sauvegardes et visibles dans l
 
 #### Etat final
 Menu de jeu a pages fonctionnel et valide en jeu par Nico ; les pages se remplissent avec les systemes (objets, armes, magie) qui arrivent.
-
-### 19/12/2026 -- COMBAT-Block (garde simple a absorption partielle) -- VALIDE PIE (Nico)
-
-#### Blocage -- VALIDE PIE
-- Nouveau composant BP_BlockComponent (/Game/Systems/Combat/, sur le heros : BlockComponent) : StartBlock / StopBlock / ResolveBlock(Damage, Causer, Instigator) -> FinalDamage, bBlocked, bBroken ; ClearGuardBreak (timer)
-- IA_Block (Started / Canceled / Completed) -> StartBlock / StopBlock ; refuse en roulade / dash ; marche lente 220 pendant la garde ; lock-on independant de la garde
-- HC.ReceiveDamage : apres bIsInvincible / bIsDead, ResolveBlock puis SetStatValue(HealthCurrent, PV - FinalDamage) ; coup pare = son d'impact seul (pas de flash ni de camera shake)
-- ResolveBlock : garde levee ET Causer sans tag Unblockable ET Instigator dans l'arc frontal (120 deg) ; absorption = clamp(AbsorptionBase1H 0.6 + 0.03 x (HeroLevel - 1), 0.2, 0.9)
-- Cout stamina en POURCENTAGE (retour Nico) : (Damage / HealthMax) x StaminaMax x StaminaCostRatio (1.5) ; stamina insuffisante -> garde brisee (degats complets, StopBlock, indisponible GuardBreakDuration 1 s)
-- Sprint, attaques legeres / lourdes impossibles pendant la garde ; IA_Dodge appelle StopBlock avant StopSprint
-- Tag Unblockable pose sur le CDO de BP_SporeCloud (les autres sources restent blocables)
-- Bug resolu : mort du heros un coup trop tard -- cause : le test PV <= 0 lisait les PV AVANT le SetStatValue ; fix : test sur PV - FinalDamage (dans les deux branches de ReceiveDamage)
-
-#### Dettes restantes
-- HeroLevel (variable provisoire du composant) et niveau du mob fixe a 1 -> SYS-ZoneLevel / stat de niveau
-- AbsorptionBase2H non lue (pas d'arme 2M) ; reglages de garde dans le composant, pas dans DT_Weapons -> avec les armes 2M / evolutions du bouclier
-- Regeneration de stamina non suspendue pendant la garde ; PlayGuardPose absente (pas de pose de garde) -> ANIM-Pass1-Hero
-- Strafe du lock-on = BS_Unarmed_Strafe (placeholder, anim sans arme) -> ANIM-Pass1-Hero
-
-#### Etat final
-Garde fonctionnelle et validee en jeu par Nico ; valeurs (ratio 1.5, absorption 60 %) a reajuster a l'usage.
-

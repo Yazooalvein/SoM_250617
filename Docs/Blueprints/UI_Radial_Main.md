@@ -37,3 +37,15 @@
 ## Dependances
 **Ouvert par :** BP_SoM_PlayerController.OpenRadial (deblocage WorldState.IsFeatureUnlocked("Radial"), ralenti RadialTimeDilation, souris centree)
 **Lit :** HeroRef (InventoryComponent, ComboManagerComponent), DT_Weapons (DisplayName, WeaponCoeff, AttackSpeed), MagicComponentRef
+
+## Mise a jour 19/12/2026 -- UI-RadialRefacto2
+| Nom | Type | Notes |
+|---|---|---|
+| CurrentTab | Integer | 0 Armes / 1 Magie (Ecoles / Sorts selon CurrentCategory) / 2 Objets |
+
+- **SwitchCategory(Direction)** reecrit : cycle a 3 onglets (Direction < 0 = arriere, sinon avant), saute l'onglet Magie sans UnlockedSpells ; pose CurrentTab + CurrentCategory puis appelle PopulateWeaponSlots / PopulateMagicSchools / PopulateItemSlots
+- **PopulateItemSlots** (nouvelle) : HeroRef.InventoryComponent.GetCarriedItemIDs -> DT_Item (FSoM_Item : DisplayName, Effect, StackSize, Description, QuestId, Category, Value, PricePO, Droppable, Icon) ; seuls les Consumable ; StatA = quantite, StatB = pile max ; slot "Aucun objet" (SlotID None) si vide
+- **PopulateMagicSpells** : DT_Spells (nom, "Mana : x   Recharge : y", icone), Category NewEnumerator2 ; SET CurrentMagicSchool = SchoolID (avant "None")
+- **UpdateCenterInfo** : Text_Category = Armes / Objets / Magie / "Magie - [CurrentMagicSchool]"
+- ValidateSelectedWeapon : plus appelee (UseSlot la remplace), conservee -> dette
+- Dependances ajoutees : lit DT_Item, DT_Spells, InventoryComponent ; la validation est dans BP_SoM_PlayerController.ValidateRadial

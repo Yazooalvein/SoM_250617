@@ -44,6 +44,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 | Armes connues | InventoryComponent.DiscoveredWeapons |
 | Objets portes / stock de fontaine | InventoryComponent.CarriedItems / StoredItems (ecriture par AddItem / RemoveItem / RefillFromStorage uniquement) |
 | Etat magie (sorts, deites) | MagicComponent |
+| Raccourcis (quickslots sort-ou-objet) | BP_QuickUseComponent.Quickslots (ecriture : SetQuickslot) ; le champ SaveGame.Quickslots est en lecture seule (anciennes saves) |
 | Stats heros | AttributeSet |
 | Etat corruption | CorruptionComponent |
 | Save courante | GameMode.CurrentSaveGame |
@@ -75,6 +76,7 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 | Lancer un sort | MagicComponent.CastSpell(SpellID) |
 | Ajouter une arme connue | InventoryComponent.AddWeapon(WeaponID) |
 | Gagner un objet (drop, coffre, achat) | InventoryComponent.AddItem(ItemID, Qty) |
+| Utiliser un emplacement sort / objet / arme (radial, quickslots, menu) | BP_QuickUseComponent.UseSlot(Kind, SlotID) ; UseQuickslot(SlotKey) pour un raccourci |
 | Interagir avec un Actor | BPI_Interactable.Interact(Instigator) |
 | Activer le lock-on | BP_CombatLockOnComponent.ActivateLockOn |
 **Ne pas faire** : Appeler SaveGameToSlot directement depuis un Blueprint quelconque.
@@ -604,6 +606,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : 5 consommables max portes par type (remplace 9) ; surplus au stockage illimite accessible aux fontaines, refill auto a chaque fontaine ; materiaux pile 99 ; objets de quete = categorie sans limite ; quickslots generiques sort-ou-objet, Fl. Bas = changer de page (2 pages en C2).
 **Raison** : tension de ressources sans perte d'objets, prepare les quetes secondaires.
 **Consequences** : Items_Design.md ; DT_Item avec categorie et taille de pile ; SYS-Items/SYS-Consumables s'y alignent.
+
+### [19/12/2026] Usage d'un emplacement -- BP_QuickUseComponent, point d'usage unique
+**Contexte** : UI-RadialRefacto2, preparation de SYS-Consumables (radial ET quickslots, emplacement sort-ou-objet).
+**Decision** : composant dedie sur le heros ; UseSlot(Kind, SlotID) route Weapon / Spell / Item ; quickslots = Map SlotKey -> FSoM_UseSlot{Kind, SlotID} (Name, pas d'enum) ; le radial n'a que 3 onglets (CurrentTab entier) separes du niveau Armes / Ecoles / Sorts (CurrentCategory) ; cooldown d'objet 1 s en temps reel.
+**Raison** : un seul chemin d'usage pour radial, quickslots et menu, sans logique metier dans un widget ni dans HC ; une nouvelle categorie = un Populate + une ligne de routage.
+**Consequences** : MagicComponent perd Quickslots / GetQuickslotSpell / SetQuickslotSpell ; BPI_Saveable sur le composant (delta : les assignations) ; UseItem = stub jusqu'a SYS-Consumables (effets via DT_Item.Effect, RemoveItem apres l'animation).
 
 ## Historique
 

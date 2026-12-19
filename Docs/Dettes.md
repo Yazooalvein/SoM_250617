@@ -52,5 +52,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Tests manquants** : focus manette (stick + A), retour de camera dans un couloir etroit, rouvrir pendant la fermeture
 - **IMC_Menu** : reste du template TPS (Jump / Move / Look), utilise par le menu de fontaine -> a nettoyer
 - **Consommables et mort** : la save n'a pas lieu a la mort -> les consommables reviennent a l'etat de la derniere save (design : ils restent sur le heros) -> SYS-Consumables
+- **Radial / quickslots** : ValidateSelectedWeapon inutilisee (a supprimer) ; ancien champ SaveGame.Quickslots a retirer une fois les saves converties ; sens de Z/S dans IMC_Radial non verifie ; icones d'ecoles / sorts -> ART-MagicIcons ; icones d'objets du HUD, assignation depuis le radial et 2e page (Fl. Bas) -> SYS-Consumables / C2 ; migration des quickslots a valider en jeu (ancienne + nouvelle save)
 - **Items : valeurs provisoires** (soin Bonbon 30 / Noix 70, prix, taux de DT_EnemyDrops, noms, icones placeholder) -> SESSION-Economie / Lore / ART
 - **Refill fontaine** seulement sur "Se reposer" (pas a l'activation) ; refill, bouton Inventaire de la fontaine et plafond 5/5 non testes en PIE

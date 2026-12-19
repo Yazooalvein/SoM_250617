@@ -38,7 +38,7 @@ A mettre a jour a chaque creation ou modification de document.
 | Regles BP / DSL / gotchas transverses (ex-CLAUDE.md) | Regles_BP.md | Cree 19/12/2026 |
 | Journal ART archive | ../Archives/ART_Pipeline_Session_Journal_2026-12.md | Cree 19/12/2026 |
 | Index inputs & controles | Input_Architecture.md | Mis a jour 21/05 |
-| Radial Menu | RadialMenu_Architecture.md | Mis a jour 16/12/2026 (UI-RadialRefacto VALIDE PIE) |
+| Radial Menu | RadialMenu_Architecture.md | Mis a jour 19/12/2026 (UI-RadialRefacto2 : onglets, QuickUseComponent) |
 | Magic System | Magic_System.md | POC valide |
 | Magic Progression | Magic_Progression.md | Design 26/05 |
 | Weapons System | Weapons_System_Architecture.md | Stable |
@@ -111,6 +111,7 @@ A mettre a jour a chaque creation ou modification de document.
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
 | SYS-Items + UI-Inventory | ✅ VALIDE PIE (19/12/2026) | DT_Item, DT_EnemyDrops, inventaire porte / stock sauvegarde, BP_ItemDrop, page Objets |
+| UI-RadialRefacto2 | ✅ Radial VALIDE PIE (19/12/2026) ; quickslots a valider en jeu | 3 onglets, BP_QuickUseComponent (UseSlot), quickslots generiques sauvegardes |
 | UI-GameMenu | ✅ VALIDE PIE (19/12/2026) | menu de jeu sans pause (T / Start), pages data-driven, accueil, camera decalee ; ex UI-PauseMenu |
 | COMBAT-LockOnRefacto | ✅ VALIDE PIE (09/06/2026) | BPI_Lockable, HP bars hide/show, SwitchLockOnTarget corrige |
 | SYS-FixSaveFontaines | ✅ VALIDE PIE (19/12/2026) | ActivatedFountainIDs dans WorldState, arme de depart au BeginPlay ; SYS-FountainTravel a concevoir |
@@ -174,4 +175,5 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 17/12/2026 : planification C2 (Roadmap, Decisions, CLAUDE.md, Journal) ; section Cycle 2
 - MAJ 16/12/2026 : UI-RadialRefacto + SYS-FixSaveMagie VALIDES PIE, fix materiau ennemis, jalon SYS-LoadGame ajoute (prochain), journal archive jusqu'a ENEMY-Boss1
 - MAJ 19/12/2026 : UI-GameMenu VALIDE PIE (ex UI-PauseMenu : menu sans pause, pages a features, IMC_GameMenu) ; fiches UI_GameMenu creee, PlayerController et Hero mises a jour
+- MAJ 19/12/2026 : UI-RadialRefacto2 (radial 3 onglets valide PIE ; BP_QuickUseComponent cree, quickslots migres hors de MagicComponent, a valider en jeu) ; fiches UI_Radial_Main, PlayerController, MagicComponent, SaveGame, UI_QuickslotIcon mises a jour, BP_QuickUseComponent creee
 - MAJ 19/12/2026 : SYS-Items + UI-Inventory VALIDE PIE (DT_Item, DT_EnemyDrops, AddItem / refill, BP_ItemDrop, page Objets) ; fiches BP_InventoryComponent, BP_ItemDrop, UI_Pg_Items creees / mises a jour

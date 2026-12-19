@@ -36,3 +36,7 @@
 
 ## Mise a jour 16/12/2026
 - GetSlotSpellID lit BP_MagicComponent.GetQuickslotSpell(SlotKey) via le pion proprietaire (plus le PlayerController)
+
+## Mise a jour 19/12/2026 -- UI-RadialRefacto2
+- GetSlotSpellID lit BP_QuickUseComponent.GetQuickslot(SlotKey) via le pion proprietaire ; renvoie le SlotID seulement si Kind = Spell, sinon None
+- Icones d'objets non gerees (aucun objet assignable en C2a avant SYS-Consumables)

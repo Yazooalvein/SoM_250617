@@ -104,3 +104,7 @@
 - ReceiveDamage : apres bIsInvincible / bIsDead -> ResolveBlock(DamageAmount, Causer, Instigator) ; PV -= FinalDamage ; bBlocked = son d'impact seul ; test de mort sur PV - FinalDamage (bug de mort tardive corrige) dans les deux branches
 - IA_Sprint refuse pendant la garde ; IA_Attack_Light / Heavy ignores pendant la garde ; IA_Dodge appelle StopBlock avant StopSprint
 - Lock-on : independant de la garde
+
+## Mise a jour 19/12/2026 -- UI-RadialRefacto2
+- Nouveau composant **QuickUseComponent** (BP_QuickUseComponent) : UseSlot / quickslots ; appele par PC.ValidateRadial et IA_Quickslot_*
+- Fiche toujours PERIME (voir INDEX) : a regenerer depuis le graphe reel

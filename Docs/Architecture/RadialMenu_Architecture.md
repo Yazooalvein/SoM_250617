@@ -14,7 +14,7 @@ Systeme de menu radial unifie (Armes + Magie) :
 
 ---
 
-## ETAT ACTUEL (25/05/2026) -- VALIDE PIE
+## HISTORIQUE (25/05/2026) -- remplace par les sections 16/12/2026 et 19/12/2026 en bas du fichier (SwitchCategory, Cancel et ValidateRadial decrits ici sont perimes)
 
 ### Radial Armes -- VALIDE PIE
 - PopulateWeaponSlots : lit DiscoveredWeapons -> lookup DT_Weapons -> FSoM_RadialSlotData
@@ -258,3 +258,12 @@ Remove IMC_Radial -> Add IMC_Gameplay (priority 0)
 - Raccourcis rapides : BP_MagicComponent.Quickslots (source unique) ; assignation depuis le radial = C2
 - Detail : Docs/Blueprints/UI_Radial_Main.md
 
+## Etat au 19/12/2026 (UI-RadialRefacto2) -- radial VALIDE PIE (Nico)
+- **Onglets** : `CurrentTab` (entier) = 0 Armes / 1 Magie / 2 Objets ; `CurrentCategory` reste le niveau (NewEnumerator0 Armes, 1 Ecoles, 2 Sorts). `SwitchCategory(Direction)` cycle les 3 onglets dans les deux sens (signe de l'axe de IA_UI_Radial_ChangeCat), saute Magie sans ecole debloquee
+- **Objets** : `PopulateItemSlots` liste les consommables portes (DT_Item.Category = Consumable : nom, icone, description, quantite en description et StatA) ; slot "Aucun objet" si vide (evite la division par zero de GetAnglePerSlot)
+- **Sorts** : nom, description (Mana / Recharge) et icone lus dans DT_Spells ; slots de categorie NewEnumerator2 ; CurrentMagicSchool memorise l'ecole (etiquette "Magie - [Ecole]")
+- **Validation** : `PC.ValidateRadial` -> `QuickUseComponent.UseSlot(Kind, SlotID)` (Weapon / Spell / Item) ; un objet refuse (cooldown, quantite 0) laisse le radial ouvert ; descente Ecoles -> Sorts inchangee
+- **Cancel (B)** : Sorts -> Ecoles (remet CurrentCategory = 1), ailleurs ferme
+- **Usage** : BP_QuickUseComponent = point d'usage unique (voir sa fiche et Decisions.md 19/12/2026) ; UseItem = stub jusqu'a SYS-Consumables
+- Pour ajouter une categorie : un `PopulateXxx`, une valeur de CurrentTab, une ligne dans SwitchCategory / UpdateCenterInfo, un Kind dans UseSlot
+- A faire : icones d'ecoles / sorts (ART-MagicIcons), retrait de ValidateSelectedWeapon (inutilisee), verifier le sens de Z/S dans IMC_Radial

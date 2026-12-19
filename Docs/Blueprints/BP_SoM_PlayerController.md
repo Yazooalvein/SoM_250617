@@ -109,3 +109,10 @@
 - Fonctions : OpenGameMenu (gardes : menu / radial deja ouvert, heros mort ; CreateWidget UI_GameMenu z 90 ; SetInputMode_GameAndUIEx ; curseur ; retire IMC_Gameplay, ajoute IMC_GameMenu priorite 1), CloseGameMenu (inverse ; appelle UI_GameMenu.BeginClose qui ramene la camera puis se retire), ToggleGameMenu
 - Evenements EnhancedInput : IA_GameMenu (Started -> Toggle), IA_UI_Back (-> UI_GameMenu.HandleBack), IA_UI_TabPrev / IA_UI_TabNext (-> SwitchTab -1 / +1), tous gardes par IsValid(GameMenuRef)
 - Dependances : UI_GameMenu, IMC_GameMenu, IMC_Gameplay (IA_GameMenu : Gamepad_Special_Right + T)
+
+## Mise a jour 19/12/2026 -- UI-RadialRefacto2
+- **ValidateRadial** reecrite : garde (liste non vide) ; onglet 2 -> QuickUseComponent.UseSlot("Item") puis CloseRadial si Success ; onglet 1 -> Ecoles : descend vers PopulateMagicSpells / Sorts : UseSlot("Spell") + CloseRadial ; sinon UseSlot("Weapon") + CloseRadial ; local TempSchoolID (TempSpellID n'est plus utilise)
+- **IA_UI_Radial_Cancel** : condition = CurrentCategory == Sorts (NewEnumerator2) -> CurrentCategory = Ecoles + PopulateMagicSchools ; sinon CloseRadial (avant : condition inversee)
+- **IA_UI_Radial_ChangeCat** : SwitchCategory(-1) si ActionValue < 0, sinon (+1)
+- **IA_Quickslot_Up / Left / Right** : QuickUseComponent.UseQuickslot("Up" / "Left" / "Right") (avant : CastSpell(MagicComponent.GetQuickslotSpell))
+- Dependances ajoutees : HC.QuickUseComponent

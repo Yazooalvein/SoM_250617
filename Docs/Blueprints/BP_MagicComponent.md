@@ -65,3 +65,8 @@
 ## Mise a jour 16/12/2026 -- SYS-LoadGame
 - LoadData remplace l'etat : Map_Clear(UnlockedSpells) avant UnlockDeity pour chaque deite de la save (rechargement apres mort = etat sauve)
 - Une save anterieure au 16/12 (sans UnlockedDeities) rend un heros sans deite : effacer la save
+
+## Mise a jour 19/12/2026 -- UI-RadialRefacto2
+- Quickslots (variable), GetQuickslotSpell et SetQuickslotSpell SUPPRIMES : les raccourcis vivent dans BP_QuickUseComponent (source unique)
+- SaveData / LoadData n'ecrivent / ne lisent plus SaveGame.Quickslots (champ garde en lecture seule par QuickUseComponent.LoadData pour convertir les anciennes saves)
+- Reste : CastSpell(SpellID) = point d'entree unique des sorts, appele par QuickUseComponent.UseSlot
