@@ -2,6 +2,29 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 19/12/2026 -- COMBAT-MovementFeel (deplacements facon DS3) + design COMBAT-Block -- VALIDE PIE (Nico)
+
+#### Deplacements -- VALIDE PIE
+- CharacterMovement : vitesse 750 -> 550 (RunSpeed), accel 2048 -> 1400, freinage 2500 -> 1800, controle en l'air 1.0 -> 0.35
+- Sprint branche (IA_Sprint etait mappee mais sans evenement) : maintenu, 700 cm/s (SprintSpeed), 8 stamina/s (SprintStaminaPerSecond) via timer SprintTick 0.1 s ; coupe au relachement, stamina vide, arret, attaque, roulade/dash, degats recus ; PAS coupe par le lock-on
+- Roulade : play rate 1.25 -> 1.28 (variable RollPlayRate, 20 % plus lente que le 1.6 initial), i-frames 0.3 s (RollIFrameDuration, avant : tout le montage), distance via RollMontageFraction 0.72 (montage coupe par StopAnimMontage dans RollTimers, ~3.3 m estimes, a mesurer)
+- Evenement RollReset (fin / coupe / interruption du montage) : regle la dette « montage interrompu -> Is Rolling et bIsInvincible bloques »
+- Saut : Try Multi Jump = saut simple au sol (saut mural et double saut supprimes) ; plus de stamina consommee pour un saut en l'air
+- Dash aerien : conserve mais derriere WorldState.IsFeatureUnlocked("ShadowDash") (fonction pas encore debloquee) ; stamina non prelevee quand verrouille
+- Bugs / gotchas : voir Regles_BP.md (revision stale apres compile, goto partage aplati, timer Object null, root motion scale non expose)
+
+#### COMBAT-Block -- DESIGN valide Nico (pas encore code)
+- IA_Block existe et est mappee (molette / R1) mais aucun evenement ne l'ecoute ; ReceiveDamage du heros = point de branchement
+- Bouclier = objet narratif a evolutions, commun a toutes les armes 1M, pas reellement equipable ; 2M = arme levee
+- Garde simple (pas de parry), absorption partielle dependante du niveau (heros et mob), pose de garde provisoire en attendant ANIM-Pass1-Hero ; apres MovementFeel, avant les arenes / Boss1
+
+#### Dettes restantes
+- Variables du saut mural / double saut inutilisees sur le heros (Wall Jump *, Has Wall Jumped, Has Double Jumped, Delay Between Wall Jumps) -> nettoyage
+- Distances reelles (roulade, vitesses) a mesurer en PIE -> Level_Design_DS.md section 4
+- StaminaRegenRate 10 / interval 0.1 s lu comme ~100/s : a verifier si la stamina doit peser plus (DT_StatList)
+
+#### Etat final
+Deplacements retunes et valides en jeu par Nico ; COMBAT-Block designe, a coder ensuite.
 ### 19/12/2026 -- MAP-DesignRules (cadre de level design, mesures du heros) -- DESIGN
 
 #### Level design facon Dark Souls -- DESIGN valide Nico

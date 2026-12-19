@@ -122,3 +122,6 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 - LockDotOffset ne sert plus qu'au point de lock masque (bShowLockDot du PC)
 
 *Dernier snapshot : 17/12/2026 -- HUD-LockOutline*
+
+## Mise a jour 19/12/2026 -- SYS-Items
+- Variable DropID (Name, defaut Default ; Lapyn / Sporgnon / Dardelle sur les enfants) ; fonction RollDrops (DT_EnemyDrops : EnemyID == DropID, tirage Chance, SpawnActor BP_ItemDrop + ItemID / Qty) appelee en fin de KillMeNow ; ancien stub ItemDropChance 0.5 supprime

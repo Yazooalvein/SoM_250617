@@ -40,8 +40,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **GameMode.CollectSaveData** : `CurrentSlotName = SaveSlotName` de la save neuve ; sans danger (defaut "Slot_1") mais fragile quand les 3 slots arriveront
 - **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
 - **EssenceDrop par niveau ennemi** : valeurs POC C1 a remplacer par la table de reference (Economy_Drops.md 10.2) -> SYS-ZoneLevel
-- **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item, SYS-Items (C2, Phase 1)
-- **UI_FountainMenu Menu Inventaire stub vide** -> UI-Inventory (C2, Phase 1 ; page Objets du menu de jeu, cachee tant que Menu_Items est faux)
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority (C2a)
 - **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + arbres de talents d'armes (SYS-TalentTree / FORGE-Draft, C2b)
 
@@ -49,7 +47,10 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Volume** : option absente, pas de mix audio dans le projet -> AUDIO-
 - **Deite du jour** : texte provisoire sur l'accueil -> lore a fixer (Magic_Progression.md / Lore)
 - **Nom d'arme affiche** : l'accueil montre le nom de ligne (Sword_01) -> champ nom d'affichage dans DT_Weapons
-- **Pages Armes / Magie / Objets** : placeholders caches par DT_GameMenuPages -> SYS-WeaponXP / SYS-TalentTree, SYS-Items + UI-Inventory (debloquer Menu_Weapons / Menu_Magic / Menu_Items) ; page Stats = doublon de l'accueil, a detailler
+- **Pages Armes / Magie** : placeholders caches par DT_GameMenuPages -> SYS-WeaponXP / SYS-TalentTree (debloquer Menu_Weapons / Menu_Magic) ; page Stats = doublon de l'accueil, a detailler
 - **Habillage** : texture de parchemin, onglets plus grands / espaces, separateur, police -> UI-HUDPolish / UI-Full (C4)
 - **Tests manquants** : focus manette (stick + A), retour de camera dans un couloir etroit, rouvrir pendant la fermeture
 - **IMC_Menu** : reste du template TPS (Jump / Move / Look), utilise par le menu de fontaine -> a nettoyer
+- **Consommables et mort** : la save n'a pas lieu a la mort -> les consommables reviennent a l'etat de la derniere save (design : ils restent sur le heros) -> SYS-Consumables
+- **Items : valeurs provisoires** (soin Bonbon 30 / Noix 70, prix, taux de DT_EnemyDrops, noms, icones placeholder) -> SESSION-Economie / Lore / ART
+- **Refill fontaine** seulement sur "Se reposer" (pas a l'activation) ; refill, bouton Inventaire de la fontaine et plafond 5/5 non testes en PIE

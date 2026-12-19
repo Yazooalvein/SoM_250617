@@ -171,7 +171,7 @@ C4 — Alpha Test
 | Jalon | Contenu |
 |---|---|
 | UI-GameMenu (ex UI-PauseMenu) | VALIDE PIE (19/12/2026) : menu de jeu SANS pause (T / Start), UMG simple data-driven (DT_GameMenuPages), voile plein ecran + parchemin 80 %, colonne d'onglets + accueil (resume stats / arme / deite du jour), camera decalee, HUD masque ; pages Armes / Magie / Objets cachees jusqu'a leur systeme (features Menu_Weapons / Menu_Magic / Menu_Items). Reste : volume, deite du jour (lore), habillage, pages a remplir |
-| SYS-Items + UI-Inventory | DT_Item, drops de materiaux (fin de ItemDropChance code en dur), ramassage, inventaire sauvegarde ; le Menu Inventaire de la fontaine ouvre le meme ecran |
+| SYS-Items + UI-Inventory | VALIDE PIE (19/12/2026) : DT_Item + DT_EnemyDrops (butin par ennemi), BP_InventoryComponent (CarriedItems / StoredItems, AddItem unique, plafond par StackSize, surplus au stock, refill au repos), BP_ItemDrop, kit de depart (2 Bonbons + 1 Herbe), page Objets (UI_Pg_Items) ; le bouton Inventaire de la fontaine ouvre cette page. Reste : usage -> SYS-Consumables |
 | SYS-Consumables | Soin / mana / purge / antidote ; utilisables dans le radial ET les quickslots (emplacement generique sort-ou-objet) |
 | SYS-StatusEffects | Poison, Brulure, un buff ; typage elementaire des degats + ResistanceElementaire ; BP_SporeCloud.ApplyToTarget branche |
 | SYS-FixSaveFontaines | VALIDE PIE (19/12/2026) : ActivatedFountainIDs cumulatif dans le WorldState, fontaine rafraichie sur OnGameLoaded, arme de depart au BeginPlay (Sword_01 seule) |

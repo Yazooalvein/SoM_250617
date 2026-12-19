@@ -42,6 +42,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 |---|---|
 | Arme equipee | ComboManager.CurrentWeaponID |
 | Armes connues | InventoryComponent.DiscoveredWeapons |
+| Objets portes / stock de fontaine | InventoryComponent.CarriedItems / StoredItems (ecriture par AddItem / RemoveItem / RefillFromStorage uniquement) |
 | Etat magie (sorts, deites) | MagicComponent |
 | Stats heros | AttributeSet |
 | Etat corruption | CorruptionComponent |
@@ -73,6 +74,7 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 | Lire / appliquer / effacer la save | GameMode.LoadGame / ApplyLoadedSave / DeleteSave (HasSave pour tester) |
 | Lancer un sort | MagicComponent.CastSpell(SpellID) |
 | Ajouter une arme connue | InventoryComponent.AddWeapon(WeaponID) |
+| Gagner un objet (drop, coffre, achat) | InventoryComponent.AddItem(ItemID, Qty) |
 | Interagir avec un Actor | BPI_Interactable.Interact(Instigator) |
 | Activer le lock-on | BP_CombatLockOnComponent.ActivateLockOn |
 **Ne pas faire** : Appeler SaveGameToSlot directement depuis un Blueprint quelconque.
@@ -687,3 +689,9 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : (1) le menu ne met PAS le jeu en pause (heros vulnerable, jeu visible en transparence) ; (2) UMG simple (option A), data-driven : DT_GameMenuPages (PageID, Label, Order, FeatureRequired), pages construites dans Construct, accueil = resume ; (3) pages Armes / Magie / Objets cachees tant que WorldState.IsFeatureUnlocked(Menu_Weapons / Menu_Magic / Menu_Items) est faux ; (4) la page Armes servira aux stats des armes ET a leurs arbres d'evolution (nuance la decision du 17/12 : depenses aux fontaines / forgeron -- a trancher a SYS-TalentTree) ; (5) input mode GameAndUIEx et IMC_GameMenu dedie (priorite 1, remplace IMC_Gameplay) au lieu de UIOnly.
 **Raison** : esprit DS ; UIOnly (decisions 07/06 et 06/06) bloquerait les actions IMC (Retour, onglets) qui doivent atteindre le PlayerController ; IMC_Menu est un reste du template TPS (Jump / Move / Look) et n'est pas utilisable.
 **Consequences** : decision du 17/12 (vraie pause) abandonnee pour le menu ; un futur jalon peut reutiliser le pattern pour d'autres ecrans ; le fond d'ecran du Menu Inventaire de la fontaine reste un stub -> UI-Inventory ; camera decalee par CameraBoom.SocketOffset.Y (CamBaseY memorise sur le PC) ; HUD principal masque pendant le menu.
+
+## ITEMS -- objets et butin (19/12/2026, SYS-Items + UI-Inventory)
+- Option A : tout dans BP_InventoryComponent (maps CarriedItems / StoredItems) ; source de verite des objets, UI en lecture + dispatcher OnInventoryChanged
+- Butin par ennemi dans une DataTable separee (DT_EnemyDrops, une ligne par EnemyID x ItemID, cle BP_Enemy_Base.DropID) ; DT_Item = catalogue (StackSize 0 = sans limite)
+- Le surplus de tout type va au stock de fontaine (y compris materiaux) ; refill au repos ; kit de depart 2 Bonbons + 1 Herbe (save sans bItemsInitialized -> kit)
+- Page Objets visible des le depart (Menu_Items non requis)

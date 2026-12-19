@@ -68,3 +68,6 @@ Aucune variable Blueprint declaree.
 
 - Variable **FountainID** (Name, Instance Editable + Expose on Spawn) : renseignee par BP_FountainComponent a la creation
 - Btn_SeReposer : GameMode.OnFountainRest(FountainID) (soin, purge, reapparition des ennemis, save) -- plus de None code en dur
+
+## Mise a jour 19/12/2026 -- SYS-Items + UI-Inventory
+- Btn_MenuInventaire : ferme le menu, restaure IMC_Gameplay, puis PlayerController.OpenGameMenu + UI_GameMenu.SelectPage("Items") + EnterPage (plus de stub)

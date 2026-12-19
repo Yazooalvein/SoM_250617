@@ -6,6 +6,45 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 19/12/2026 -- SYS-Items + UI-Inventory (objets, inventaire, butin, page Objets) -- VALIDE PIE (Nico)
+
+#### Donnees -- VALIDE PIE
+- /Game/Systems/Items/ : FSoM_Item + DT_Item (DisplayName, Category, Icon, Effect, Value, StackSize, PricePO, Description, Droppable, QuestId) ; 7 lignes : Bonbon, Noix, Herbe, Fragment_S, Mat_PoilLapyn, Mat_SporeSeche, Mat_DardDardelle (valeurs de soin / prix provisoires)
+- FSoM_EnemyDrop + DT_EnemyDrops : une ligne par (EnemyID, ItemID) avec Chance, QtyMin, QtyMax ; EnemyID = Default / Lapyn / Sporgnon / Dardelle ; tirage independant par ligne
+- Icones placeholder (carre colore + lettre) : /Game/UI/Icons/Items/T_Item_*
+
+#### Inventaire -- VALIDE PIE (option A : tout dans BP_InventoryComponent)
+- Variables CarriedItems / StoredItems (Map Name->Integer) + dispatcher OnInventoryChanged
+- AddItem(ItemID, Qty) -> Surplus = UNIQUE point d'entree des gains ; plafond = DT_Item.StackSize (0 = sans limite), le surplus va au stock de fontaine (aussi pour les materiaux : rien n'est perdu)
+- RemoveItem, GetCount, GetStorageCount, GetStackLimit, RefillFromStorage, GetCarriedItemIDs, GetStoredItemIDs, StartingKit (2 Bonbons + 1 Herbe)
+- Save : BP_SaveGame_SoM.CarriedItems / StoredItems / bItemsInitialized ; une save sans bItemsInitialized recoit le kit de depart (LoadData)
+- Refill auto : BP_SoM_GameMode.ApplyFountainEffects appelle RefillFromStorage (avant la save, via OnFountainRest)
+
+#### Butin et ramassage -- VALIDE PIE
+- BP_Enemy_Base : variable DropID (Default ; Lapyn / Sporgnon / Dardelle sur les enfants) + fonction RollDrops (parcourt DT_EnemyDrops) appelee en fin de KillMeNow ; le stub `ItemDropChance 0.5` est supprime
+- BP_ItemDrop (/Game/Systems/Items/) : copie de BP_EssenceDrop ; ItemID + Qty, ramassage apres 1,5 s -> AddItem -> destroy ; ItemID / Qty se posent apres SpawnActor (pas exposees au spawn)
+
+#### UI -- VALIDE PIE
+- UI_ItemRow (icone, nom, description, quantite + "stock : N") et UI_Pg_Items (ScrollBox Box_Items, Refresh a la construction et sur OnInventoryChanged)
+- DT_GameMenuPages : Items.FeatureRequired = None (page visible des le depart)
+- UI_FountainMenu.Btn_MenuInventaire : restaure IMC_Gameplay puis ouvre le menu de jeu sur la page Objets (OpenGameMenu + SelectPage + EnterPage)
+
+#### Pieges
+- MCP : des appels call_tool en parallele sont refuses ("slow task") -> les enchainer dans un execute_python avec await call_tool
+- DataTable SetRows : les noms de colonne sont les noms de variable en camelCase (displayName, stackSize), une reference d'asset s'ecrit "/Script/Engine.Texture2D'/Game/...'"
+- DSL : les champs d'un struct utilisateur se lisent en `(.StackSize (break /Game/.../FSoM_Item _row))` (nom court accepte) ; le premier champ d'un struct s'affiche comme le break seul
+- Python PIE : EditorLevelLibrary.spawn_actor_from_class spawne dans le monde de l'editeur, pas celui du PIE (utiliser `summon BP_X_C`) ; une variable non "Instance Editable" refuse set_editor_property
+- Test UI en PIE : WidgetFinder.StartService puis Query sur le texte, WidgetExecutor.Click sur la ref (InputToolset / PressKey ne naviguent pas dans l'UI)
+
+#### Dettes restantes
+- Mort : les consommables reviennent a l'etat de la derniere save (pas de save a la mort ; design = ils restent sur le heros) -> a trancher avec SYS-Consumables
+- Usage des objets (radial, quickslots, effets Effect / Value) -> SYS-Consumables ; achats -> marchand ; fabrication -> FORGE
+- Refill seulement sur "Se reposer" (pas a la 1re activation) ; refill / bouton Inventaire fontaine / plafond 5 non testes en PIE
+- Tableaux de valeurs a calibrer (SESSION-Economie) : soin, prix, taux de drop ; noms definitifs (Lore) ; vraies icones (ART)
+
+#### Etat final
+Les objets sont ramassables, portes (5 par type), sauvegardes et visibles dans la page Objets ; le butin des ennemis passe par des tables de donnees.
+
 ### 19/12/2026 -- UI-GameMenu (menu de jeu a pages, sans pause) -- VALIDE PIE (Nico)
 
 #### Menu -- VALIDE PIE
@@ -48,26 +87,3 @@ Menu de jeu a pages fonctionnel et valide en jeu par Nico ; les pages se remplis
 #### Etat final
 Garde fonctionnelle et validee en jeu par Nico ; valeurs (ratio 1.5, absorption 60 %) a reajuster a l'usage.
 
-### 19/12/2026 -- COMBAT-MovementFeel (deplacements facon DS3) + design COMBAT-Block -- VALIDE PIE (Nico)
-
-#### Deplacements -- VALIDE PIE
-- CharacterMovement : vitesse 750 -> 550 (RunSpeed), accel 2048 -> 1400, freinage 2500 -> 1800, controle en l'air 1.0 -> 0.35
-- Sprint branche (IA_Sprint etait mappee mais sans evenement) : maintenu, 700 cm/s (SprintSpeed), 8 stamina/s (SprintStaminaPerSecond) via timer SprintTick 0.1 s ; coupe au relachement, stamina vide, arret, attaque, roulade/dash, degats recus ; PAS coupe par le lock-on
-- Roulade : play rate 1.25 -> 1.28 (variable RollPlayRate, 20 % plus lente que le 1.6 initial), i-frames 0.3 s (RollIFrameDuration, avant : tout le montage), distance via RollMontageFraction 0.72 (montage coupe par StopAnimMontage dans RollTimers, ~3.3 m estimes, a mesurer)
-- Evenement RollReset (fin / coupe / interruption du montage) : regle la dette « montage interrompu -> Is Rolling et bIsInvincible bloques »
-- Saut : Try Multi Jump = saut simple au sol (saut mural et double saut supprimes) ; plus de stamina consommee pour un saut en l'air
-- Dash aerien : conserve mais derriere WorldState.IsFeatureUnlocked("ShadowDash") (fonction pas encore debloquee) ; stamina non prelevee quand verrouille
-- Bugs / gotchas : voir Regles_BP.md (revision stale apres compile, goto partage aplati, timer Object null, root motion scale non expose)
-
-#### COMBAT-Block -- DESIGN valide Nico (pas encore code)
-- IA_Block existe et est mappee (molette / R1) mais aucun evenement ne l'ecoute ; ReceiveDamage du heros = point de branchement
-- Bouclier = objet narratif a evolutions, commun a toutes les armes 1M, pas reellement equipable ; 2M = arme levee
-- Garde simple (pas de parry), absorption partielle dependante du niveau (heros et mob), pose de garde provisoire en attendant ANIM-Pass1-Hero ; apres MovementFeel, avant les arenes / Boss1
-
-#### Dettes restantes
-- Variables du saut mural / double saut inutilisees sur le heros (Wall Jump *, Has Wall Jumped, Has Double Jumped, Delay Between Wall Jumps) -> nettoyage
-- Distances reelles (roulade, vitesses) a mesurer en PIE -> Level_Design_DS.md section 4
-- StaminaRegenRate 10 / interval 0.1 s lu comme ~100/s : a verifier si la stamina doit peser plus (DT_StatList)
-
-#### Etat final
-Deplacements retunes et valides en jeu par Nico ; COMBAT-Block designe, a coder ensuite.

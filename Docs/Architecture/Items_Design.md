@@ -41,3 +41,8 @@ Champs : RowName, DisplayName, Categorie, Icone, Effet, Valeur, TaillePile (5 / 
 ## Points ouverts
 - Noms definitifs (session Lore) ; quantites de forge et prix (SESSION-Economie).
 - Journal de quetes (hors C2).
+
+## Implementation (19/12/2026, SYS-Items + UI-Inventory)
+- Fait : DT_Item (7 lignes C2a), DT_EnemyDrops, AddItem / RemoveItem / RefillFromStorage, BP_ItemDrop, page Objets, bouton Inventaire de la fontaine, save du delta (CarriedItems / StoredItems). Details : Journal du 19/12/2026 et Blueprints/BP_ItemDrop.md
+- Ecarts : le surplus des materiaux va aussi au stock ; le refill se fait sur "Se reposer"
+- Reste : usage / quickslots / radial (SYS-Consumables), marchand, forge, quetes

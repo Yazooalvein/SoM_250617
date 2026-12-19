@@ -67,3 +67,6 @@
 - **ActivateFountain** : WorldState.MarkFountainActivated(FountainID) -> CollectSaveData -> CollectFountainTransform -> WriteSave (le WorldState ecrit la liste complete des fontaines dans la save)
 - **CollectSaveData** : plus d'Array_Add sur ActivatedFountains ; dette "ActivatedFountains ne garde que la derniere" resolue
 - OnFountainRest inchange : la fontaine est deja activee quand on se repose
+
+## Mise a jour 19/12/2026 -- SYS-Items
+- ApplyFountainEffects : + InventoryComponent.RefillFromStorage (apres la purge de corruption, avant CollectSaveData)

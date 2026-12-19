@@ -3,7 +3,7 @@
 Sortie de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edition de Blueprint. Detail par systeme : Systemes_Reference.md.
 
 
-- **HC** `BP_SoM_HeroCharacter` = coordinateur leger, pas d'etat metier ; composants : CombatLockOn (lock-on), Magic (magie), ComboManager (arme courante = source unique CurrentWeaponID, combo), Inventory (armes decouvertes), Corruption (deites, purge, faiblesse 75)
+- **HC** `BP_SoM_HeroCharacter` = coordinateur leger, pas d'etat metier ; composants : CombatLockOn (lock-on), Magic (magie), ComboManager (arme courante = source unique CurrentWeaponID, combo), Inventory (armes decouvertes + objets portes / stock : AddItem, DT_Item, DT_EnemyDrops), Corruption (deites, purge, faiblesse 75)
 - **Stats** : BP_AttributeSet_Base (TMap StatValues/Min/Max, lignes de DT_StatList dont Attaque et ChanceCritique) -- voir regles transverses ci-dessous ; Stats_Progression.md
 - **Degats hero** : BP_Weapon_Base.TryDealDamage = Attaque x WeaponCoeff (DT_Weapons) x crit (ChanceCritique + ChanceCrit arme, plafond 75 %, x(1+DamageCrit/100)) x bonus coup parfait ; une touche par cible et par coup (TouchedActors)
 - **Essence** : BP_EssenceDrop = drop passif au sol, MORT HERO ; BP_EssenceOrb = drop actif qui vole, MORT ENNEMI -- ne pas confondre

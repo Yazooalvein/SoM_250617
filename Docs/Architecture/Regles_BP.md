@@ -55,3 +55,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - UMG : `ReplaceWidgetWithTemplate` peut laisser un panneau a largeur nulle (enfants non dessines) ; preferer CreateAndAddWidget + MoveWidget des enfants + RemoveWidget de l'ancien. Un delegue ne traverse pas les graphes (lier dans l'EventGraph, evenement personnalise dans le meme graphe)
 - MCP : `AddVariable` n'accepte pas `double` (utiliser `float` = double precision) ; `AddFunctionParam` prend (graph, paramName, paramType) -> plutot declarer `(params ...)` dans le DSL ; une Write DSL cible UN scope a la fois (une fonction par appel)
 - MCP / PIE : tester un menu = StartPIE, `open L_C1_Zone01` (execute_console_command), InputToolset.InputToolset.ApplyInput ({request:{entries:[{key:{keyName}, value:{x:1,y:0,z:0}}], durationSeconds}}), CaptureEditorImage ; le PIE s'ouvre sur L_MainMenu
+
+## Gotchas (19/12/2026, SYS-Items)
+- MCP : des call_tool paralleles sont refuses (editeur occupe) -> enchainer dans un execute_python avec `await call_tool(...)`
+- DataTable SetRows : colonnes en camelCase (stackSize) ; reference d'asset = "/Script/Engine.Texture2D'/Game/...'"
+- DSL struct utilisateur : `(.StackSize (break /Game/.../FSoM_Item _row))` ; en PIE, spawn = console `summon BP_X_C` (EditorLevelLibrary spawne dans le monde editeur) ; test UI = WidgetFinder.StartService + Query + WidgetExecutor.Click
