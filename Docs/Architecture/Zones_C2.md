@@ -43,3 +43,6 @@ Z1 : 1-2 ; Z2 : 2-3 ; Boss1 : 5 ; Z4 : 4-5 ; Z5 : 5-7 ; Boss2 : 8.
 - Plafond d'arme en C2 : niveau 3 (Boss1 -> forge 1->2, Boss2 -> 2->3).
 - Detail des mobs porteurs d'Essence par zone (SYS-EssenceMana-Full).
 - Couts forge / niveau / purge : Economy_Drops.md section 10.
+
+## Level design
+Principes (boucles, raccourcis, verticalite, mesures du heros, checklist de playtest) : Level_Design_DS.md. Une carte par region (C2a, C2b) ; plans de boucle des zones 1 a 3 : SESSION-ZonesA2.

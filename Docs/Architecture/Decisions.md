@@ -657,3 +657,15 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : la liste vit dans BP_WorldStateComponent.ActivatedFountainIDs (BPI_Saveable sur le heros, meme mecanisme que DefeatedBossIDs). BP_FountainComponent perd BPI_Saveable et se rafraichit depuis le WorldState au BeginPlay et sur GameMode.OnGameLoaded. Arme de depart (Sword_01 seule) donnee au BeginPlay de BP_InventoryComponent, plus par le Details panel de HC.
 **Raison** : source de verite unique, robuste aux sauvegardes successives, un seul pattern pour l'etat du monde ; GetActivatedFountains prepare la teleportation entre fontaines.
 **Consequences** : jalon SYS-FountainTravel a concevoir (zone, source des positions et noms, UI, regles) ; 2HSword_01 n'est plus donnee au depart ; tout nouvel acteur de niveau a etat persistant suit ce schema (etat dans un composant du heros, acteur en lecture).
+
+### [19/12/2026] Level design -- cartes par region, raccourcis, teleportation regionale (MAP-DesignRules)
+**Contexte** : Nico veut des cartes proches de Dark Souls (boucles, raccourcis, verticalite). Le saut du heros ne depasse pas ~25 cm : la verticalite ne passe pas par la plateforme.
+**Decision** : une carte par region (C2a, C2b) ; verticalite par pentes, escaliers, echelles, ascenseurs ; raccourcis ouverts depuis le cote "sortie", etat dans le WorldState (OpenedShortcutIDs, meme schema que ActivatedFountainIDs) ; raccourcis nes de la magie (statut de deite : pont, couloir) prevus en v2 ; teleportation entre fontaines limitee a la region (voyage global reserve a Flammy) ; a chaque fontaine on voit la suite sans pouvoir y aller directement.
+**Raison** : garder la tension et l'interet du voyage global tardif ; une grammaire unique pour tous les raccourcis.
+**Consequences** : Level_Design_DS.md (principes, mesures, checklist) ; nouveaux jalons SESSION-ZonesA2, SYS-Shortcuts ; definition de "zone" de SYS-FountainTravel = region ; mesures a confirmer en PIE avant les arenes.
+
+### [19/12/2026] Deplacements -- poids facon DS3 / Elden Ring, dash aerien reserve a l'Ombre (MAP-DesignRules)
+**Contexte** : mesures du heros : vitesse 750 cm/s fixe, accel 2048, freinage 2500, controle en l'air 1.0, roulade 459 cm en 1.0 s, dash aerien 886 cm (gravite coupee, invincible), saut ~25 cm. Nico trouve les deplacements trop legers ; cible DS3 / Elden Ring (ni DS1 ni DS2, trop lourds).
+**Decision** : le saut est garde ; le dash aerien sort du kit de depart (code conserve) et devient un pouvoir lie a l'Ombre (Eveil), via UnlockFeature, avec une version courte (~3-4 m) a designer ; double saut et saut mural ecartes ; poids a retuner dans COMBAT-MovementFeel (vitesse, accel/freinage, roulade ~3-3.5 m en ~0.7-0.8 s avec i-frames courts, controle en l'air reduit) AVANT le greybox des cartes.
+**Raison** : coherence avec le ton DS, et les distances de level design en dependent ; le dash arcade est un reste du modele de plateforme.
+**Consequences** : COMBAT-MovementFeel insere avant MAP-VillageExit ; valeurs de Level_Design_DS.md a mettre a jour apres le retuning ; ressenti final lie a ANIM-Pass1-Hero ; nettoyage du code de saut mural.

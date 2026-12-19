@@ -175,7 +175,11 @@ C4 — Alpha Test
 | SYS-Consumables | Soin / mana / purge / antidote ; utilisables dans le radial ET les quickslots (emplacement generique sort-ou-objet) |
 | SYS-StatusEffects | Poison, Brulure, un buff ; typage elementaire des degats + ResistanceElementaire ; BP_SporeCloud.ApplyToTarget branche |
 | SYS-FixSaveFontaines | VALIDE PIE (19/12/2026) : ActivatedFountainIDs cumulatif dans le WorldState, fontaine rafraichie sur OnGameLoaded, arme de depart au BeginPlay (Sword_01 seule) |
-| SYS-FountainTravel | Teleportation entre fontaines activees d'une meme zone : design a faire (zone, positions, UI, regles) ; GetActivatedFountains() deja disponible ; avant MAP-VillageExit si la zone a plusieurs fontaines |
+| MAP-DesignRules | Cadre de level design "Dark Souls" (Level_Design_DS.md) : boucles, raccourcis, verticalite, mesures du heros, checklist de playtest ; mesures de roulade et de dash relevees le 19/12/2026 |
+| COMBAT-MovementFeel | Poids des deplacements facon DS3 / Elden Ring : vitesse, acceleration/freinage, roulade (distance et i-frames), controle en l'air, dash aerien retire du kit de depart (futur pas d'Ombre lie a l'Eveil), double saut et saut mural ecartes (decisions 19/12/2026) ; AVANT le greybox de MAP-VillageExit (les distances de niveau en dependent) ; ressenti final avec ANIM-Pass1-Hero |
+| SESSION-ZonesA2 | Plans papier des zones 1 a 3 (boucle, raccourcis, vue vers la fontaine suivante), avant le greybox |
+| SYS-Shortcuts | Portes a barre, echelles, ascenseurs ; OpenedShortcutIDs dans le WorldState (rafraichi sur OnGameLoaded) ; raccourcis nes de la magie en v2 |
+| SYS-FountainTravel | Teleportation entre fontaines activees LIMITEE A LA REGION (le voyage global est reserve a Flammy), interdite en combat (a confirmer) ; GetActivatedFountains() deja disponible ; design avant MAP-VillageExit |
 | SYS-WeaponXP | XP d'arme a l'usage, comptee des C2a (exploitee par la forge en C2b) |
 | ANIM-Pass1-Tech | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage |
 

@@ -27,7 +27,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Appliquer le calibrage Economie** (courbe 50*N^1.8 dans le level-up, couts purge, Fragments, DT_Prog_* par niveau) -> SYS-Items / SYS-ZoneLevel (Economy_Drops.md 10)
 - **ANIM-DeathMontage** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Mob porteur Essence** -> SYS-EssenceMana-Full (C2a)
-- **Teleportation entre fontaines d'une meme zone** : a concevoir (definition de zone, source des positions/noms = DT_Fountains ou recherche d'acteur, UI dans UI_FountainMenu, regles combat/boss/reset ennemis) -> SYS-FountainTravel (avant MAP-VillageExit si la zone a plusieurs fontaines) ; GetActivatedFountains() est pret
+- **Teleportation entre fontaines** : limitee a la region (une carte par region ; voyage global = Flammy en fin de jeu) ; a concevoir : source des positions/noms (DT_Fountains ou recherche d'acteur), UI dans UI_FountainMenu, regles combat/boss/reset ennemis -> SYS-FountainTravel (avant MAP-VillageExit) ; GetActivatedFountains() est pret
+- **Deplacements trop legers** (Nico, 19/12/2026) : cible DS3 / Elden Ring (ni DS1 ni DS2, trop lourds). Mesures : vitesse 750 cm/s fixe, accel 2048, freinage 2500, controle en l'air 1.0, roulade 459 cm en 1.0 s, dash aerien 886 cm gravite coupee ; saut garde ; decisions du 19/12/2026 : dash aerien retire du kit de depart (futur pas d'Ombre lie a l'Eveil, UnlockFeature), double saut et saut mural ecartes (code a nettoyer) -> COMBAT-MovementFeel (avant MAP-VillageExit ; ressenti final aussi lie a ANIM-Pass1-Hero)
 - **2HSword_01** : plus donnee au depart, mecanisme de deblocage a definir (ramassage, quete ou forge)
 - **BP_Fountain_Actor.ReceiveActorEndOverlap** remet la lumiere a 500 bleu meme pour une fontaine activee -> a revoir (lumiere chaude permanente ?)
 - **GameMode.CollectSaveData** : `CurrentSlotName = SaveSlotName` de la save neuve ; sans danger (defaut "Slot_1") mais fragile quand les 3 slots arriveront

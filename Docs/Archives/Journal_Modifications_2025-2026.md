@@ -2,6 +2,20 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 19/12/2026 -- DESIGN-Items (objets, inventaire, consommables) -- DESIGN
+
+#### Inventaire -- DESIGN valide Nico
+- Consommables : 5 par type portes ; surplus au stockage de fontaine, refill auto ; materiaux pile 99 ; objets de quete sans limite (quetes secondaires prevues)
+- Consommables C2 : Bonbon, Noix, Herbe (C2a) ; Miel, Plante (C2b) ; materiaux placeholders par palier
+- Quickslots sort-ou-objet, Fl. Bas = changer de page (2 pages) ; usage interrompu par un coup, cooldown 1 s
+- Docs : Items_Design.md (nouveau), Economy_Drops.md (5 au lieu de 9), Input_Architecture.md, Decisions, Roadmap, Index
+
+#### Dettes restantes
+- Noms definitifs -> session Lore ; quantites forge et prix -> SESSION-Economie
+
+#### Etat final
+DESIGN-Items termine ; design restant : SESSION-Economie, SESSION-LoreDeites.
+
 ### 19/12/2026 -- SESSION-ArmesMana (progression des armes) -- DESIGN
 
 #### Progression -- DESIGN valide Nico
