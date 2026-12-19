@@ -257,14 +257,14 @@ Passage narratif obligatoire et structurant. **Lieux fixes le 19/12/2026 (SESSIO
 |-------|-------|------|--------|-------------|
 | 1 | Lumina | 1 debut | Point de depart | La Pretresse |
 | 2 | Luna | 1 debut | Compagnon immediat | La Suivante |
-| 3 | Gnome | 1 milieu | Rencontre Forgeron + Colosse + Garcon Loup (liaison Colosse plus tard, arc dedie) | Le Colosse |
+| 3 | Gnome | 1 milieu | Pas de rencontre directe : Gnome **apparait narrativement** avec la rencontre du Colosse (+ Forgeron + Garcon Loup). Liaison, sorts et arbre a l'acte 2 (arc dedie) | Le Colosse |
 | 4 | Ombre | 1 milieu | Eveil du lien (apres Gnome, lieu a definir) -- Ombre etait venue chercher le heros au village. Presqu'ile accessible plus tard | Le Heros |
 | 5 | Salamandre | 2 | Domaine du Volcan -- revelation du lien, arc lie a la forge | Le Forgeron Nain |
 | 6 | Sylphide | 2 | Pays du vent, conflit Loup/DragonFolk | La Reine du Vent |
 | 7 | Dryade | 2 fin | Revelation sur l'Empire | L'Oracle Mana |
 | 8 | Ondine | 3 | Revelation soeur | La Soeur (fusion incomplete) |
 
-Ordre provisoire -- susceptible de changer.
+Ordre confirme (SESSION-LoreDeites, 19/12/2026). Niveaux de deite narratifs, communion par quetes liees aux gens du monde : voir Architecture/Magic_Progression.md. Composants d'armes niveau 9 (Arme Mana) : limites, lies au lore, a definir.
 
 ---
 

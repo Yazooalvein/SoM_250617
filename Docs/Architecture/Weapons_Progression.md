@@ -96,7 +96,8 @@ Le contenu exact de chaque arbre est défini par arme dans un jalon dédié.
 ### Materiaux de forge
 - Lot commun par palier, **identique pour toutes les armes** ; differences possibles aux derniers paliers (a voir plus tard).
 - Jusqu'au niveau 6 : materiaux rares **droppes par les mobs**. Le boss ne donne que le droit de forger le niveau suivant.
-- Niveaux 7 a 9 : materiaux lies aux **sanctuaires de deite** (detail en SESSION-LoreDeites).
+- Niveaux 7 a 8 (SESSION-LoreDeites 19/12/2026) : **toutes les armes peuvent monter niveau 8** ; composants difficiles a trouver (drops rares, recompenses de quetes complexes, drops de boss de donjon / contenu haut niveau, sanctuaires...). Pas de limite de quantite par arme.
+- Niveau 9 = **transformation en Arme Mana** : composants **en nombre limite** et lies au lore (non definis) ; toutes les armes ne pourront donc pas l'atteindre. Debloque a l'acte final seulement.
 - C2 : 1->2 = drops des zones 1-2 (Lapyn, Sporgnon, Dardelle) + Boss1 vaincu ; 2->3 = drops des zones 4-5 (loups, taupes, blobs) + Boss2 vaincu. Noms et quantites : SESSION-Economie.
 
 ### Passives niveau 2 (brouillon, a affiner au jalon de chaque arme)
@@ -117,7 +118,8 @@ Le contenu exact de chaque arbre est défini par arme dans un jalon dédié.
 | Contenu exact de chaque arbre par arme | Brouillon niveau 2 (C2) ; reste ouvert | Jalon dédié par arme |
 | Liste complete des 7-10 armes | Ouvert | Session dediee |
 | Noms/quantites des materiaux | Ouvert | SESSION-Economie |
-| Nombre de niveaux max par arme | Resolu : 9 (3 en C2) | - |
+| Nombre de niveaux max par arme | Resolu : 9 (3 en C2) ; niveau 9 = Arme Mana, composants limites lies au lore | Lore |
+| Composants niveaux 7-9 (sources, noms, quantites) | Ouvert, lie au lore | Sessions lore / actes 3-4 |
 | Formule XP exacte (calibration) | Ouvert | C1-MagicUnlockSystem (mutualisé) |
 
 ---

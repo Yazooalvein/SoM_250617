@@ -101,7 +101,8 @@ Double mort avant recuperation = Essence definitivement perdue.
 
 ### Courbe XP / Essence niveau global
 ```
-Essence requise niveau N = 100 * 1.5^(N-1)
+Essence requise niveau N -> N+1 = 50 * N^1.8 (REMPLACE 100*1.5^(N-1), SESSION-Economie 19/12/2026 ; voir Economy_Drops.md 10.1)
+[ancienne courbe, obsolete :] 100 * 1.5^(N-1)
 Niv 1->2 :  100 Essence
 Niv 2->3 :  150 Essence
 Niv 3->4 :  225 Essence

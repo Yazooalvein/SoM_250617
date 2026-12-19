@@ -639,3 +639,14 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : BP_FlyingComponent met le porteur en mode Flying avec contrainte de plan horizontal et tient l'altitude (rayon vers le sol + HoverHeight) ; les clips n'ont plus de vol stationnaire (HOVER = 0) ; a la mort Land -> Falling.
 **Raison** : capsule et hitbox a la vraie hauteur, NavMesh conserve pour les chemins, altitude reglable en jeu (pas de pique, envol).
 **Consequences** : capsule de Dardelle 40/45 ; tout futur volant reutilise le composant ; le corps tombe seul a la mort (bRunPhysicsWithNoController).
+
+### [19/12/2026] Economie -- Essence rare, courbe 50*N^1.8, Fragments (SESSION-Economie)
+**Contexte** : niveaux vises fin acte 1 = 9-10 (8 en sautant des mobs), acte 2 = 20, acte 3 = 40, fin de jeu = 55-60 sans grind ; fin acte 1 = Eveil complet a l'ilot (C3). Le cote difficile des Souls doit exister aussi dans l'evolution.
+**Decision** : cout du niveau N->N+1 = 50*N^1.8 ; budget Essence par acte < depenses souhaitables (~85% en acte 1), le joueur choisit niveau / armes ; Fragments d'Essence (drop rare ~10% du budget + marchand 1 PO = 2 Essence, stock limite) ; forge a ~50% du cout du niveau hero, plafond d'arme 3/5/6/7-9 par acte ; purge proportionnelle au niveau hero ; Boss1 niveau 5.
+**Raison** : tension DS cote progression, PO utiles (concurrence consommables/armures), coherence armes-actes.
+**Consequences** : detail et tables dans Economy_Drops.md section 10 ; courbe de Stats_Progression remplacee ; budget magie/deites de l'acte 2 -> SESSION-LoreDeites ; valeurs a valider au playtest.
+
+### [19/12/2026] Deites -- niveaux narratifs, noeuds payes en Essence (SESSION-LoreDeites)
+**Decision** : 5 niveaux de deite gratuits, ouverts par la narration (N1 sorts de base, N2-3 paliers 1-2, N4 paliers 3-4, N5 ultime) ; l'Essence paie les noeuds (3 par palier, 1 ultime, 40% du cout du niveau hero attendu) ; communion = quetes liees aux gens du monde (pas de rituel fixe) ; Gnome apparait narrativement avec le Colosse (rien de jouable a l'acte 1) ; armes : toutes montent niveau 8 (composants rares), niveau 9 = Arme Mana, composants limites lies au lore.
+**Raison** : la progression narrative gouverne l'acces, l'Essence garde sa rarete ; l'Arme Mana reste un choix rare.
+**Consequences** : Magic_Progression.md, Weapons_Progression.md, Lore (ordre des deites) mis a jour ; sources des composants 7-9 et quetes de communion a definir plus tard.

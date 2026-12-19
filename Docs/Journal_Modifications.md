@@ -6,6 +6,26 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 19/12/2026 -- SESSION-Economie + SESSION-LoreDeites -- DESIGN
+
+#### Economie -- DESIGN valide Nico (Economy_Drops.md section 10)
+- Courbe de niveau hero 50 x N^1.8 (remplace 100 x 1.5^(N-1)) : niveau 10 fin acte 1 (8 en sautant des mobs), 20 acte 2, 40 acte 3, 55-60 fin de jeu ; fin acte 1 = Eveil complet a l'ilot (C3), Boss2 ~ niveau 7-8
+- Essence rare par construction : budget acte 1 ~9 500 pour ~11 200 de depenses (niveau / forge / Lumina-Luna) ; Fragments d'Essence (drop rare ~10% + marchand 1 PO = 2 Essence, stock limite)
+- Forge a ~50% du cout du niveau hero, plafond d'arme 3/5/6/7-9 par acte ; lot C2 = 2 de chaque, drop 20% ; purge 25% / 100% du cout du niveau hero ; Boss1 niveau 5
+- Docs : Economy_Drops, Items_Design, Zones_C2, SaveSystem, Stats_Progression, Decisions, Dettes
+
+#### Deites -- DESIGN valide Nico (Magic_Progression.md)
+- 5 niveaux de deite narratifs et gratuits ; l'Essence paie les noeuds (3 par palier, 1 ultime, 40% du cout du niveau hero attendu)
+- Communion = quetes liees aux gens du monde (pas de rituels fixes) ; Gnome apparait narrativement avec le Colosse, rien de jouable a l'acte 1
+- Armes : toutes montent niveau 8 (composants rares) ; niveau 9 = Arme Mana, composants limites lies au lore
+- Docs : Magic_Progression, Weapons_Progression, Lore_ShadowOfMana, Roadmap, Decisions, Dettes
+
+#### Dettes restantes
+- Appliquer le calibrage (level-up, purge, Fragments, DT_Prog_*) -> SYS-Items / SYS-ZoneLevel ; composants armes 7-9 et quetes de communion -> sessions lore / ZonesA2+
+
+#### Etat final
+Phase 0 design terminee ; prochain : SYS-FixSaveFontaines puis greybox MAP-VillageExit.
+
 ### 19/12/2026 -- DESIGN-Items (objets, inventaire, consommables) -- DESIGN
 
 #### Inventaire -- DESIGN valide Nico
@@ -34,17 +54,3 @@ DESIGN-Items termine ; design restant : SESSION-Economie, SESSION-LoreDeites.
 #### Etat final
 SESSION-ArmesMana terminee ; design restant : DESIGN-Items, SESSION-Economie, SESSION-LoreDeites.
 
-### 19/12/2026 -- SESSION-ZonesA1 (design des 6 zones C2) -- DESIGN
-
-#### Zones et fontaines -- DESIGN valide Nico
-- 6 zones : C2a (sortie du village, fosse/couloir, arene Mante), C2b (pied des monts, mines, arene Boss2) ; hub village des Gnomes (forge) entre mines et arene Boss2
-- Fontaines de zone F1-F5 + fontaine d'arene qui apparait apres la victoire du boss
-- Hache en zone 2 ; arc pose a cote de la forge pour les tests (provenance reelle = lore)
-- Detail : Docs/Architecture/Zones_C2.md ; decision dans Decisions.md
-
-#### Eveil d'Ombre -- DESIGN
-- Etape 1 : mort face au Boss2, ramene par la Corruption ; etape 2 (C3) : temple intermediaire d'Ombre sur l'ilot du trajet bateau village du sable <-> village de la Lune
-- Lore, Roadmap et Index mis a jour
-
-#### Etat final
-SESSION-ZonesA1 terminee ; prochain : greybox MAP-VillageExit apres SYS-FixSaveFontaines, puis SESSION-ArmesMana.

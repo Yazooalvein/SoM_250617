@@ -65,10 +65,10 @@ C1 : declenchement automatique par overlap (pas de prompt). C2 : prompt d'intera
 | Corruption au moment du repos | Cout de purge |
 |---|---|
 | 0 -- 74% | Gratuit |
-| 75 -- 99% | Petit cout en Essence (a calibrer -- SESSION-Economie) |
-| 100% | Grand cout en Essence (a calibrer -- SESSION-Economie) |
+| 75 -- 99% | 25% du cout du niveau hero (Economy_Drops.md 10.6) |
+| 100% | 100% du cout du niveau hero ; Essence insuffisante = repos sans purge |
 
-C1 : purge toujours gratuite (PurgeCorruption(0.0)). Couts -> SESSION-Economie.
+C1 : purge toujours gratuite (PurgeCorruption(0.0)). Couts calibres (SESSION-Economie 19/12/2026) : a implementer avec SYS-FixSaveFontaines ou jalon dedie.
 
 ### Tension de design
 

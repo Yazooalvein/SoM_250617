@@ -56,6 +56,12 @@ propre a chaque sanctuaire - defini au cas par cas selon la deite et son identit
 
 ---
 
+### Niveaux de deite et arbres (SESSION-LoreDeites, 19/12/2026 -- VALIDE Nico)
+- 5 niveaux de deite, **narratifs et gratuits** (aucune Essence) : N1 apparition/rencontre = sorts de base ; N2-3 quete speciale = paliers d'arbre 1 puis 2 ; N4 donjon + communion = paliers 3 et 4 ; N5 boss lore = ultime.
+- L'Essence paie les **ameliorations** (noeuds) de chaque palier : 3 noeuds par palier, 1 pour l'ultime (13 par arbre). Cout d'un noeud = **40% du cout du niveau hero attendu** quand le palier est atteint. Budget cible acte 2 : ~30% de l'Essence gagnee (~20 000). Les paliers sont ouverts par la narration mais se paient : choix hero / armes / deites (Economy_Drops.md 10).
+- **Communion** : pas de rituel fixe par deite ; ce sont des **quetes liees au lien des gens du monde avec la deite** (ex. aider quelqu'un a apporter une offrande pres du sanctuaire). Contenu par deite : sessions de zones (ZonesA2+).
+- **Gnome (acte 1)** : jamais rencontree directement ; elle apparait narrativement avec le Colosse (grottes, C2b). Rien de jouable (ni sort ni arbre) ; liaison, sorts et arbre a l'acte 2 via l'arc du Colosse. Acte 1 : seuls Lumina et Luna offrent une utilisation partielle (heal, buff, debuff) ; arbres a l'acte 2.
+
 ## 3. Corruption Magique
 
 ### Principe
@@ -91,8 +97,8 @@ via un cout dedie, sans casser la progression naturelle en early/mid game.
 
 | Sujet | Statut | Jalon cible |
 |---|---|---|
-| Ordre de deblocage des deites | Ouvert | Session Lore |
-| Structure quetes et rituels par deite | Ouvert | Session Lore |
+| Ordre de deblocage des deites | Resolu 19/12/2026 (Lore_ShadowOfMana.md, Gnome = apparition narrative) | - |
+| Quetes de communion par deite | Principe valide 19/12/2026 ; contenu par zone | ZonesA2+ |
 | Cas Ondine (statut ambigu) | Ouvert | Session Lore |
 | Calibration seuils d'usage par role | Ouvert | C1-MagicUnlockSystem |
 | Seuils Corruption (legere/moderee/severe) | Ouvert | Session dediee Corruption |

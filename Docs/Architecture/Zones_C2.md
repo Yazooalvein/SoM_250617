@@ -31,8 +31,8 @@ Le hub est place entre la derniere zone de mobs (5) et l'arene Boss2 (6).
 - **Fouet** : coffre en zone 4. **Javelot** : coffre en zone 5 (fouet et javelot servent a developper les specificites d'armes ; detail : Weapons_Progression.md).
 - Forge (hub) : evolution niveau 1 -> 2, arbres de talents d'armes, fabrication de consommables (FORGE-Draft). Pas accessible avant le hub : le joueur arrive au Boss2 avec des armes niveau 1-2 -> SYS-WeaponXP compte l'XP d'arme des C2a.
 
-## Niveaux d'ennemis proposes (SYS-ZoneLevel, a recaler en SESSION-Economie)
-Z1 : 1-2 ; Z2 : 2-3 ; Boss1 : 4 ; Z4 : 4-5 ; Z5 : 5-7 ; Boss2 : 8.
+## Niveaux d'ennemis proposes (SYS-ZoneLevel, valides SESSION-Economie 19/12/2026)
+Z1 : 1-2 ; Z2 : 2-3 ; Boss1 : 5 ; Z4 : 4-5 ; Z5 : 5-7 ; Boss2 : 8.
 
 ## Eveil d'Ombre -- en 2 etapes
 1. **Etape 1 (C2b, Boss2)** : le heros est tue par le Gardien ; la Corruption le ramene a la vie (scenarise, pas de dialogue, images ambigues d'Ombre).
@@ -42,4 +42,4 @@ Z1 : 1-2 ; Z2 : 2-3 ; Boss1 : 4 ; Z4 : 4-5 ; Z5 : 5-7 ; Boss2 : 8.
 - Provenance reelle de l'arc (lore).
 - Plafond d'arme en C2 : niveau 3 (Boss1 -> forge 1->2, Boss2 -> 2->3).
 - Detail des mobs porteurs d'Essence par zone (SYS-EssenceMana-Full).
-- Couts forge / niveau / purge (SESSION-Economie).
+- Couts forge / niveau / purge : Economy_Drops.md section 10.

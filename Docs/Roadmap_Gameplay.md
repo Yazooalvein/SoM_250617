@@ -164,7 +164,7 @@ C4 — Alpha Test
 | ~~SESSION-ArmesMana~~ | ✅ 19/12/2026 -- 9 niveaux, passives aux niveaux pairs, forge +1, C2 plafonne a 3, 5 armes : Architecture/Weapons_Progression.md section 5 |
 | ~~DESIGN-Items~~ ✅ 19/12/2026 (Architecture/Items_Design.md) | Liste des consommables, regles d'inventaire (piles, limites), usage en combat (radial + quickslots) |
 | SESSION-Economie (legere) | Couts de montee de niveau, forge, purge en fontaine, Essence par ennemi |
-| SESSION-LoreDeites (Gnome) | Liaison Gnome, cout en Essence, sorts |
+| ~~SESSION-LoreDeites~~ | ✅ 19/12/2026 -- 5 niveaux de deite narratifs, noeuds payes en Essence, Gnome = apparition narrative, communion par quetes (Magic_Progression.md) |
 
 ### Phase 1 — Socle UI et systemes
 
@@ -283,7 +283,7 @@ C4 — Alpha Test
 | MUS-1/2/3 | Themes musicaux (workflow Suno etabli) |
 | ~~SESSION-Mappemonde~~ | ✅ 16/12/2026 -- carte dans Docs/Lore/, ports/routes, Empire placé ; lieu eveil Ombre + trajet A1 -> SESSION-ZonesA1 |
 | SESSION-Noms | Tous les personnages -- Soeur ET Fee ENSEMBLE ⚠️, ville hub |
-| SESSION-LoreDeites | Rituels par deite, cout Essence, confirmation ordre |
+| ~~SESSION-LoreDeites~~ | ✅ 19/12/2026 -- voir Magic_Progression.md |
 | ~~SESSION-ZonesA1~~ | ✅ 19/12/2026 -- voir Architecture/Zones_C2.md |
 | SESSION-ZonesA2 | Origine conflit Loup/DragonFolk, structure regions A2 |
 | ~~SESSION-ArmesMana~~ | ✅ 19/12/2026 -- liste complete des 7-10 armes = session dediee ulterieure |
@@ -297,8 +297,8 @@ C4 — Alpha Test
 |-------|-------|--------|
 | Noms de TOUS les personnages (Soeur + Fee ensemble ⚠️) | SESSION-Noms | ❌ Ouvert |
 | Nom de la ville hub (ref Wendel + Tsaata) | SESSION-Noms | ❌ Ouvert |
-| Cout Essence par niveau de deite | SESSION-LoreDeites | ❌ Ouvert |
-| Rituels de communion par deite | SESSION-LoreDeites | ❌ Ouvert |
+| Cout Essence par niveau de deite | SESSION-LoreDeites | ✅ 19/12/2026 : niveaux gratuits, noeuds a 40% du niveau hero |
+| Rituels de communion par deite | SESSION-LoreDeites | ✅ 19/12/2026 : quetes liees aux gens du monde, contenu par zone (ZonesA2+) |
 | Origine precise conflit Tribu Loup / DragonFolk | SESSION-ZonesA2 | ❌ Ouvert |
 | Structure zones acte 1 + placement Fontaines | SESSION-ZonesA1 | ✅ Resolu 19/12/2026 pour C2 (Zones_C2.md) ; A2+ ouvert |
 | Presence General avant boss A2 (Option A ou B) | SESSION lore A2 | ❌ En maturation |

@@ -23,12 +23,14 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2, Phase 1)
 - **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay -> SYS-FixSaveFontaines (C2, Phase 1)
 - **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
-- **Calibrage couts purge Corruption** -> SESSION-Economie
+- **Composants d'armes niv 7-9** (sources, noms, quantites ; niv 9 = Arme Mana limite, lie au lore) -> sessions lore actes 3-4
+- **Quetes de communion par deite** (contenu) -> SESSION-ZonesA2+
+- **Appliquer le calibrage Economie** (courbe 50*N^1.8 dans le level-up, couts purge, Fragments, DT_Prog_* par niveau) -> SYS-Items / SYS-ZoneLevel (Economy_Drops.md 10)
 - **ANIM-DeathMontage** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Mob porteur Essence** -> SYS-EssenceMana-Full (C2a)
 - **CollectSaveData recree la save a chaque fontaine** : ActivatedFountains ne garde que la derniere -> SYS-FixSaveFontaines (C2, Phase 1, avant MAP-VillageExit)
 - **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
-- **Calibrage EssenceDrop par niveau ennemi** (DT_Prog_*) -> SESSION-Economie
+- **EssenceDrop par niveau ennemi** : valeurs POC C1 a remplacer par la table de reference (Economy_Drops.md 10.2) -> SYS-ZoneLevel
 - **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item, SYS-Items (C2, Phase 1)
 - **UI_FountainMenu Menu Inventaire stub vide** -> UI-Inventory (C2, Phase 1 ; meme ecran que le menu pause)
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority (C2a)

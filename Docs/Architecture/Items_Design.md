@@ -21,6 +21,7 @@ Statut : DESIGN valide par Nico. Implementation : SYS-Items + UI-Inventory, SYS-
 ## Consommables C2 (noms provisoires -> session Lore)
 - **C2a** : Bonbon (soin faible), Noix (soin moyen), Herbe (purge de statut).
 - **C2b** : Miel (soin fort), Plante (mana).
+- **Fragments d'Essence** (petit C2a, moyen C2b) : drop rare + marchand, Economy_Drops.md 10.4.
 - **Hors C2** : Essence Purifiee (Corruption -15), Repas (buff de drop).
 
 ## Quickslots et radial
@@ -32,7 +33,7 @@ Statut : DESIGN valide par Nico. Implementation : SYS-Items + UI-Inventory, SYS-
 ## Materiaux de forge C2 (placeholders)
 - Palier 1->2 (zones 1-2) : Poil de lapyn, Spore sechee, Dard de dardelle.
 - Palier 2->3 (zones 4-5) : Croc de loup, Griffe de taupe, Gelee de blob.
-- Une forge consomme le lot de son palier (ex. 3 de chaque ; quantites -> SESSION-Economie). Lot identique pour toutes les armes (voir Weapons_Progression.md).
+- Une forge consomme le lot de son palier (C2 : 2 de chaque, drop 20% par mob ; Economy_Drops.md 10.5). Lot identique pour toutes les armes (voir Weapons_Progression.md).
 
 ## DT_Item (structure proposee)
 Champs : RowName, DisplayName, Categorie, Icone, Effet, Valeur, TaillePile (5 / 99 / sans limite), PrixPO, Description, Droppable. Les objets de quete portent un QuestId (quetes secondaires a venir).
