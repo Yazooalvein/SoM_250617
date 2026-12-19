@@ -41,12 +41,12 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : ENEMY-Types VALIDE PIE (17/12/2026) -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
+- **Dernier jalon** : SYS-FixSaveFontaines VALIDE PIE (19/12/2026) -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
 - **Jalon en cours** : aucun jalon de code. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
-  1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Greybox MAP-VillageExit apres SYS-FixSaveFontaines
-  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon) : SYS-FixSaveFontaines, ANIM-Pass1-Tech, UI-PauseMenu, SYS-Items + UI-Inventory, SYS-Consumables, SYS-StatusEffects, SYS-WeaponXP
+  1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Greybox MAP-VillageExit possible (SYS-FixSaveFontaines fait) ; SYS-FountainTravel (teleportation entre fontaines d'une zone) a concevoir avant si la zone a plusieurs fontaines
+  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon) : ANIM-Pass1-Tech, UI-PauseMenu, SYS-Items + UI-Inventory, SYS-Consumables, SYS-StatusEffects, SYS-WeaponXP
   3. Animations du heros : source ou outil pilotable par Claude (pistes Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
 - **Plus tard** : SYS-ZoneLevel (niveau des ennemis par zone)
 
-*Derniere mise a jour : 19/12/2026 (SESSION-Economie, SESSION-LoreDeites)*
+*Derniere mise a jour : 19/12/2026 (SYS-FixSaveFontaines)*

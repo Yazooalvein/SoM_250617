@@ -30,7 +30,7 @@
 | ApplyLoadedSave | -- | SEUL chemin de chargement (lancement + mort) : LoadData sur tous les BPI_Saveable du heros, heros a LastFountainTransform (PlayerStart sans save), puis OnGameLoaded |
 | OnFountainRest | FountainID:FName | Point d'entree unique save/fontaine : ApplyFountainEffects -> CollectSaveData -> CollectFountainTransform -> WriteSave |
 | ApplyFountainEffects | -- | SetStatValue HealthCurrent/ManaCurrent/StaminaCurrent = max, puis PurgeCorruption(0) |
-| CollectSaveData | FountainID:FName | Cree une save neuve puis SaveData via BPI_Saveable (GetComponentsByInterface) |
+| CollectSaveData | FountainID:FName | Cree une save neuve, LastFountainID, puis SaveData via BPI_Saveable (GetComponentsByInterface) ; ActivatedFountains vient du WorldState (19/12/2026) |
 | CollectFountainTransform | FountainID:FName | ⚠️ prend index 0 -- filtrage par FountainID -> C2 |
 | WriteSave | -- | SaveGameToSlot(CurrentSaveGame, CurrentSlotName) -- seul appel a SaveGameToSlot du projet |
 
@@ -47,8 +47,8 @@
 
 ## Dettes actives
 
-- `CollectSaveData` cree une save neuve a chaque fontaine : ActivatedFountains ne garde que la derniere -> C2
 - SET HP/ST/MP de ApplyFountainEffects = doublon avec la restauration de OnHeroDied -> nettoyage C2
+- `CollectSaveData` : `CurrentSlotName = SaveSlotName` de la save neuve ; sans danger tant que la valeur par defaut reste "Slot_1" (fragile si les 3 slots arrivent)
 
 ## Notes techniques
 
@@ -61,3 +61,9 @@
 - **ActivateFountain(FountainID)** : CollectSaveData + CollectFountainTransform + WriteSave, SANS soin ni reapparition (premiere activation, BP_FountainComponent)
 - **OnFountainRest(FountainID)** : ApplyFountainEffects -> OnWorldReset -> CollectSaveData -> CollectFountainTransform -> WriteSave (repos via UI_FountainMenu)
 - **CollectFountainTransform** : premiere fontaine par defaut, puis celle dont le FountainComponent porte FountainID (dette index 0 resolue)
+
+## Mise a jour 19/12/2026 -- SYS-FixSaveFontaines
+
+- **ActivateFountain** : WorldState.MarkFountainActivated(FountainID) -> CollectSaveData -> CollectFountainTransform -> WriteSave (le WorldState ecrit la liste complete des fontaines dans la save)
+- **CollectSaveData** : plus d'Array_Add sur ActivatedFountains ; dette "ActivatedFountains ne garde que la derniere" resolue
+- OnFountainRest inchange : la fontaine est deja activee quand on se repose

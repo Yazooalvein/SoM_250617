@@ -32,3 +32,12 @@
 ## Mise a jour 16/12/2026 -- MAP-C1Level
 
 - Dispatcher **OnBossDefeated(BossID)** : envoye par MarkBossDefeated ; ecoute par BP_Fountain_Actor (fontaine contextuelle)
+
+## Mise a jour 19/12/2026 -- SYS-FixSaveFontaines
+
+- Variable **ActivatedFountainIDs** (Array Name, categorie Progression monde) : source unique des fontaines activees
+- **MarkFountainActivated(FountainID)** : Array_AddUnique, seul point d'ecriture ; appele par GameMode.ActivateFountain AVANT CollectSaveData
+- **IsFountainActivated(FountainID)** -> bActivated : Array_Contains (impure) ; lu par BP_FountainComponent.RefreshFromWorldState
+- **GetActivatedFountains()** -> Array Name : lecture pour la future teleportation entre fontaines (SYS-FountainTravel)
+- SaveData : SaveGame.ActivatedFountains = ActivatedFountainIDs (REMPLACE, liste complete) ; LoadData : l'inverse
+- Gotcha : le champ BP_SaveGame_SoM.ActivatedFountains existait deja ; plus aucun autre code n'y ecrit

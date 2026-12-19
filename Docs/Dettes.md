@@ -21,14 +21,16 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2, Phase 1)
-- **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay -> SYS-FixSaveFontaines (C2, Phase 1)
 - **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
 - **Composants d'armes niv 7-9** (sources, noms, quantites ; niv 9 = Arme Mana limite, lie au lore) -> sessions lore actes 3-4
 - **Quetes de communion par deite** (contenu) -> SESSION-ZonesA2+
 - **Appliquer le calibrage Economie** (courbe 50*N^1.8 dans le level-up, couts purge, Fragments, DT_Prog_* par niveau) -> SYS-Items / SYS-ZoneLevel (Economy_Drops.md 10)
 - **ANIM-DeathMontage** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Mob porteur Essence** -> SYS-EssenceMana-Full (C2a)
-- **CollectSaveData recree la save a chaque fontaine** : ActivatedFountains ne garde que la derniere -> SYS-FixSaveFontaines (C2, Phase 1, avant MAP-VillageExit)
+- **Teleportation entre fontaines d'une meme zone** : a concevoir (definition de zone, source des positions/noms = DT_Fountains ou recherche d'acteur, UI dans UI_FountainMenu, regles combat/boss/reset ennemis) -> SYS-FountainTravel (avant MAP-VillageExit si la zone a plusieurs fontaines) ; GetActivatedFountains() est pret
+- **2HSword_01** : plus donnee au depart, mecanisme de deblocage a definir (ramassage, quete ou forge)
+- **BP_Fountain_Actor.ReceiveActorEndOverlap** remet la lumiere a 500 bleu meme pour une fontaine activee -> a revoir (lumiere chaude permanente ?)
+- **GameMode.CollectSaveData** : `CurrentSlotName = SaveSlotName` de la save neuve ; sans danger (defaut "Slot_1") mais fragile quand les 3 slots arriveront
 - **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
 - **EssenceDrop par niveau ennemi** : valeurs POC C1 a remplacer par la table de reference (Economy_Drops.md 10.2) -> SYS-ZoneLevel
 - **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item, SYS-Items (C2, Phase 1)

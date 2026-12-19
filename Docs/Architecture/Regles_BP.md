@@ -34,3 +34,11 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - DSL : (range stop) est EXCLUSIF -> (range (Array_Length X)) parcourt tout le tableau ; (range (- Length 1)) saute le dernier element (bug des Eclats 17/12)
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
 - Git : si conflit LFS -> git checkout origin/main -- Docs/ + commit + push --force-with-lease
+
+## Gotchas DSL / MCP (19/12/2026, SYS-FixSaveFontaines)
+- Une nouvelle `fn` doit d'abord exister : BlueprintToolset.AddFunctionGraph, puis Edit DSL avec params/returns/corps (les parametres se declarent dans le DSL)
+- Les Edit/Write DSL font un upsert : une entree absente du texte n'est PAS supprimee ; ecrire `(event X :!delete)`
+- Revision : relire le scope juste avant l'Edit ; apres un AddVariable / AddFunctionGraph / Edit d'un autre scope, la session de lecture est perdue (stale-revision / no-read-session)
+- Dans un composant, `GetComponentByClass` s'ecrit `Actor.GetComponentByClass` (pas `self.`) ; abonnement a un dispatcher : `(add Classe.Dispatcher cible (delegate NomEvenement))` vers un evenement personnalise
+- Un composant porte par un acteur du niveau ne peut pas etre BPI_Saveable (GetComponentsByInterface cherche sur le heros) : son etat vit dans un composant du heros (WorldState)
+- Valeur par defaut d'un composant dans un BP : SubobjectDataSubsystem (k2_gather_subobject_data_for_blueprint + SubobjectDataBlueprintFunctionLibrary.get_object) ; execute_python prend un CodeBlock {language, content}

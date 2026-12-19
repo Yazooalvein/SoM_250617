@@ -2,7 +2,7 @@
 
 **Path UE5 :** `/Game/Systems/Save/BP_FountainComponent`
 **Parent :** ActorComponent
-**Interfaces :** BPI_Saveable, BPI_Interactable (via BP_Fountain_Actor)
+**Interfaces :** BPI_Interactable (via BP_Fountain_Actor) ; BPI_Saveable RETIRE le 19/12/2026
 **Dernier snapshot :** 07/06/2026 -- UI-FountainMenu
 
 ---
@@ -19,8 +19,8 @@
 | Nom | Inputs | Outputs | Notes |
 |---|---|---|---|
 | OnPlayerInteract | -- | -- | Point d'entree unique -- appele via BPI_Interactable.Interact sur BP_Fountain_Actor |
-| SaveData | SaveGame (BP_SaveGame_SoM) | -- | BPI_Saveable : Array_Add(FountainID) dans SaveGame.ActivatedFountains |
-| LoadData | SaveGame (BP_SaveGame_SoM) | -- | BPI_Saveable : Array_Contains(FountainID) -> SET bIsActivated |
+| ~~SaveData~~ | -- | -- | SUPPRIME 19/12/2026 : jamais appele (le composant vit sur la fontaine, pas sur le heros) |
+| ~~LoadData~~ | -- | -- | SUPPRIME 19/12/2026 : remplace par RefreshFromWorldState |
 
 ## Logique OnPlayerInteract
 
@@ -54,3 +54,12 @@ Branch(bIsActivated)
 - FountainID : Instance Editable (renseigner sur chaque fontaine posee : Fountain_C1_Depart, Fountain_C1_Boss1)
 - OnPlayerInteract : 1re activation -> allume la lumiere + GameMode.**ActivateFountain**(FountainID) (save sans soin ni reapparition) ; ensuite -> CreateWidget UI_FountainMenu avec FountainID (Expose on Spawn)
 - Dette resolue : FountainID hardcode None dans UI_FountainMenu
+
+## Mise a jour 19/12/2026 -- SYS-FixSaveFontaines
+
+- **Bug corrige** : LoadData n'etait jamais appele (GetComponentsByInterface ne cherche que sur le heros) -> apres Continue ou mort, une fontaine activee se comportait comme neuve (lumiere eteinte, re-activation au lieu du menu)
+- **ReceiveBeginPlay** : bind GameMode.OnGameLoaded -> RefreshFromWorldState, puis appel direct
+- **RefreshFromWorldState** (evenement) : WorldState.IsFountainActivated(FountainID) -> bIsActivated = true + LightUp
+- **LightUp** (fonction) : PointLight du BP_Fountain_Actor a 2000, couleur chaude (1.0, 0.625, 0) ; utilise aussi par OnPlayerInteract
+- Gotcha DSL : dans un composant, `Actor.GetComponentByClass` (pas `self.`)
+- Note : BP_Fountain_Actor.ReceiveActorEndOverlap remet la lumiere a 500 bleu meme pour une fontaine activee (comportement d'avant, a revoir -> Dettes)

@@ -2,6 +2,20 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 19/12/2026 -- SESSION-ArmesMana (progression des armes) -- DESIGN
+
+#### Progression -- DESIGN valide Nico
+- 9 niveaux, carac a chaque niveau, passive au choix (2-3) aux niveaux pairs ; forge = niveau+1 (narration + composants)
+- C2 : 5 armes (epee, hache, arc, fouet, javelot), plafond niveau 3 (Boss1 -> 1->2, Boss2 -> 2->3) ; fouet en coffre zone 4, javelot en coffre zone 5
+- XP = formule magie (9 - niveau % par coup) ; materiaux : lot commun, rares de mobs jusqu'au niveau 6, sanctuaires de deite pour 7-9
+- Docs : Weapons_Progression.md section 5, Zones_C2.md, Decisions.md, Roadmap, Index
+
+#### Dettes restantes
+- Liste complete des 7-10 armes -> session dediee ; noms/quantites de materiaux -> SESSION-Economie
+
+#### Etat final
+SESSION-ArmesMana terminee ; design restant : DESIGN-Items, SESSION-Economie, SESSION-LoreDeites.
+
 ### 19/12/2026 -- SESSION-ZonesA1 (design des 6 zones C2) -- DESIGN
 
 #### Zones et fontaines -- DESIGN valide Nico

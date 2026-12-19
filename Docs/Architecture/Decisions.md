@@ -16,7 +16,8 @@ Ces regles s'appliquent a TOUT nouveau systeme. Les lire avant de concevoir quoi
 SaveData() ecrit dans BP_SaveGame_SoM. LoadData() reconstruit l'etat depuis les donnees sauvegardees.
 Le GameMode itere sur GetComponentsByInterface(BPI_Saveable) -- il ne connait pas les details.
 **Raison** : Decouplage total. Ajouter un nouveau systeme = implementer l'interface, zero modification du GameMode.
-**Systemes actuels** : BP_InventoryComponent, BP_ComboManagerComponent, BP_MagicComponent, BP_AttributeSet_Base, BP_FountainComponent, BP_WorldStateComponent
+**Systemes actuels** : BP_InventoryComponent, BP_ComboManagerComponent, BP_MagicComponent, BP_AttributeSet_Base, BP_WorldStateComponent (fontaines activees, boss vaincus, fonctions debloquees)
+**Limite** : l'interface n'atteint que les composants du heros ; un composant porte par un acteur du niveau (ex. BP_FountainComponent) lit son etat dans un composant du heros (WorldState)
 **Systemes futurs** : BP_QuestComponent (C4), BP_ForgeComponent (C3), BP_CorruptionComponent si etat persistant
 **Ne pas faire** : Collecter les donnees directement dans GameMode.OnFountainRest par type concret.
 
@@ -45,7 +46,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 | Stats heros | AttributeSet |
 | Etat corruption | CorruptionComponent |
 | Save courante | GameMode.CurrentSaveGame |
-| Etat activation Fontaine | BP_FountainComponent.bIsActivated |
+| Fontaines activees | BP_WorldStateComponent.ActivatedFountainIDs (BP_FountainComponent.bIsActivated n'est qu'un reflet lu au BeginPlay / OnGameLoaded) |
 | Etat lock-on | BP_CombatLockOnComponent |
 | Stats ennemi | BP_EnemyStatsComponent (sur chaque ennemi) |
 | Boss vaincus (etat du monde) | BP_WorldStateComponent.DefeatedBossIDs (sur HC) |
@@ -650,3 +651,9 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : 5 niveaux de deite gratuits, ouverts par la narration (N1 sorts de base, N2-3 paliers 1-2, N4 paliers 3-4, N5 ultime) ; l'Essence paie les noeuds (3 par palier, 1 ultime, 40% du cout du niveau hero attendu) ; communion = quetes liees aux gens du monde (pas de rituel fixe) ; Gnome apparait narrativement avec le Colosse (rien de jouable a l'acte 1) ; armes : toutes montent niveau 8 (composants rares), niveau 9 = Arme Mana, composants limites lies au lore.
 **Raison** : la progression narrative gouverne l'acces, l'Essence garde sa rarete ; l'Arme Mana reste un choix rare.
 **Consequences** : Magic_Progression.md, Weapons_Progression.md, Lore (ordre des deites) mis a jour ; sources des composants 7-9 et quetes de communion a definir plus tard.
+
+### [19/12/2026] Fontaines activees -- liste cumulative dans le WorldState (SYS-FixSaveFontaines)
+**Contexte** : CollectSaveData recreait la save a chaque fontaine, donc ActivatedFountains ne gardait que la derniere ; BP_FountainComponent.LoadData n'etait jamais appele (le composant vit sur la fontaine, GetComponentsByInterface ne cherche que sur le heros), donc une fontaine activee se comportait comme neuve apres Continue ou mort.
+**Decision** : la liste vit dans BP_WorldStateComponent.ActivatedFountainIDs (BPI_Saveable sur le heros, meme mecanisme que DefeatedBossIDs). BP_FountainComponent perd BPI_Saveable et se rafraichit depuis le WorldState au BeginPlay et sur GameMode.OnGameLoaded. Arme de depart (Sword_01 seule) donnee au BeginPlay de BP_InventoryComponent, plus par le Details panel de HC.
+**Raison** : source de verite unique, robuste aux sauvegardes successives, un seul pattern pour l'etat du monde ; GetActivatedFountains prepare la teleportation entre fontaines.
+**Consequences** : jalon SYS-FountainTravel a concevoir (zone, source des positions et noms, UI, regles) ; 2HSword_01 n'est plus donnee au depart ; tout nouvel acteur de niveau a etat persistant suit ce schema (etat dans un composant du heros, acteur en lecture).

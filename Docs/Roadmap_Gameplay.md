@@ -174,7 +174,8 @@ C4 — Alpha Test
 | SYS-Items + UI-Inventory | DT_Item, drops de materiaux (fin de ItemDropChance code en dur), ramassage, inventaire sauvegarde ; le Menu Inventaire de la fontaine ouvre le meme ecran |
 | SYS-Consumables | Soin / mana / purge / antidote ; utilisables dans le radial ET les quickslots (emplacement generique sort-ou-objet) |
 | SYS-StatusEffects | Poison, Brulure, un buff ; typage elementaire des degats + ResistanceElementaire ; BP_SporeCloud.ApplyToTarget branche |
-| SYS-FixSaveFontaines | ActivatedFountains cumulatif (aujourd'hui seule la derniere fontaine est gardee) ; DiscoveredWeapons par defaut -> BeginPlay |
+| SYS-FixSaveFontaines | VALIDE PIE (19/12/2026) : ActivatedFountainIDs cumulatif dans le WorldState, fontaine rafraichie sur OnGameLoaded, arme de depart au BeginPlay (Sword_01 seule) |
+| SYS-FountainTravel | Teleportation entre fontaines activees d'une meme zone : design a faire (zone, positions, UI, regles) ; GetActivatedFountains() deja disponible ; avant MAP-VillageExit si la zone a plusieurs fontaines |
 | SYS-WeaponXP | XP d'arme a l'usage, comptee des C2a (exploitee par la forge en C2b) |
 | ANIM-Pass1-Tech | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage |
 

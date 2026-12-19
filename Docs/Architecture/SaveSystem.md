@@ -119,11 +119,11 @@ BPI_Saveable
 Systemes qui implementent BPI_Saveable :
 | Composant | SaveData ecrit | LoadData reconstruit |
 |---|---|---|
-| BP_InventoryComponent | DiscoveredWeapons | SET DiscoveredWeapons (remplace, 16/12/2026) |
+| BP_InventoryComponent | DiscoveredWeapons | SET DiscoveredWeapons (remplace, 16/12/2026) ; arme de depart Sword_01 donnee au BeginPlay (19/12/2026) |
 | BP_ComboManagerComponent | CurrentWeaponID + CurrentWeaponLevel | si ID != None : HC.EquipWeapon(ID) -- spawn, main, combo, posture (16/12/2026) |
 | BP_MagicComponent | LockedDeities, SpellUsageCounts, UnlockedDeities (cles de UnlockedSpells), SpellLevels, TalentPoints, Quickslots | SET + UnlockDeity pour chaque deite de UnlockedDeities (corrige 16/12/2026 : Save/Load etaient inverses) |
 | BP_AttributeSet_Base | EssenceValue | SET EssenceValue |
-| BP_WorldStateComponent (HC, 16/12/2026) | DefeatedBossIDs | SET DefeatedBossIDs -- un boss vaincu se detruit a son BeginPlay |
+| BP_WorldStateComponent (HC, 16/12/2026) | DefeatedBossIDs, UnlockedFeatures, ActivatedFountainIDs (19/12/2026) | SET des trois listes -- un boss vaincu se detruit a son BeginPlay, une fontaine activee se rallume (BP_FountainComponent.RefreshFromWorldState sur OnGameLoaded) |
 | BP_QuestComponent (C4) | NarrativeFlags | -- |
 | BP_ForgeComponent (C3) | WeaponLevels | -- |
 
@@ -184,16 +184,22 @@ BPI_Interactable.Interact -> BP_FountainComponent.OnPlayerInteract
   1re activation (bIsActivated = false)
     -> lumiere allumee, bIsActivated = true
     -> GameMode.ActivateFountain(FountainID)       (PAS de soin, PAS de reapparition)
-         CollectSaveData(FountainID) -> CollectFountainTransform(FountainID) -> WriteSave
+         WorldState.MarkFountainActivated(FountainID) -> CollectSaveData(FountainID) -> CollectFountainTransform(FountainID) -> WriteSave
   Interactions suivantes
     -> CreateWidget UI_FountainMenu (FountainID passe a la creation)
     -> Se reposer : GameMode.OnFountainRest(FountainID)
          ApplyFountainEffects()      HP/ST/MP = Max, PurgeCorruption (AVANT la collecte)
          OnWorldReset               BP_EnemySpawnPoint detruit et recree son ennemi
-         CollectSaveData(FountainID) CreateSaveGameObject, LastFountainID, ActivatedFountains, SaveData sur les BPI_Saveable du heros
+         CollectSaveData(FountainID) CreateSaveGameObject, LastFountainID, SaveData sur les BPI_Saveable du heros (WorldState ecrit ActivatedFountains)
          CollectFountainTransform(FountainID)  fontaine dont le FountainComponent porte FountainID (1re fontaine par defaut)
          WriteSave()                 SaveGameToSlot
 ```
+
+### Etat d'activation des fontaines (SYS-FixSaveFontaines, 19/12/2026)
+
+- Proprietaire unique : BP_WorldStateComponent.ActivatedFountainIDs (sur le heros, BPI_Saveable) ; ecriture seulement par MarkFountainActivated
+- Une fontaine n'est PAS un composant du heros : BP_FountainComponent ne peut pas etre BPI_Saveable. Il lit l'etat dans le WorldState au BeginPlay et sur GameMode.OnGameLoaded
+- La liste cumulative sert aussi a la future teleportation entre fontaines (SYS-FountainTravel)
 
 ### Fontaine contextuelle (post-boss)
 
@@ -267,7 +273,6 @@ Fountain_C1_Depart / Fountain_C1_Boss1   (carte C1, 16/12/2026)
 | Mob porteur Essence | C2 |
 | SetStatValue HP/ST/MP dans OnHeroDied ET AttributeSet.LoadData (doublon) | C2 |
 | Animation "reveil a la Fontaine" | C2 |
-| CollectSaveData recree la save a chaque fontaine (ActivatedFountains = derniere seulement) | C2 |
 | Heros place exactement a la transform de la fontaine au chargement (pas de decalage, sans gene en PIE) | C2 |
 | Plusieurs emplacements de save, menu pause, options | plus tard |
 | HeroLevel non incremente (variable presente, logique absente) | C2 |

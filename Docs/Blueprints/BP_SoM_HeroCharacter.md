@@ -60,7 +60,7 @@
 
 ## Dettes actives
 
-- `DiscoveredWeapons` par defaut via Details panel HC (Sword_01, 2HSword_01 depuis le 16/12 ; Axe_01 vient du ramassage) -> migrer vers BeginPlay C2
+- ~~DiscoveredWeapons par defaut via Details panel~~ : resolu le 19/12/2026 (Sword_01 au BeginPlay de BP_InventoryComponent, liste du Details videe, 2HSword_01 retiree du depart)
 - `EquipWeapon` spawn physique = point d'entree unique OK
 
 ## Ajouts 15/12/2026 -- HUD-LockOnTarget / COMBAT-InputBuffer

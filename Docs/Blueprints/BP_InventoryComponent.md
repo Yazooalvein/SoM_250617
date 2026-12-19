@@ -11,7 +11,7 @@
 
 | Nom | Type | Notes |
 |---|---|---|
-| DiscoveredWeapons | TArray<FName> | Valeurs par defaut via Details panel instance HC -- dette BeginPlay C2 |
+| DiscoveredWeapons | TArray<FName> | Vide par defaut ; Sword_01 ajoutee au BeginPlay (19/12/2026), le reste par ramassage |
 
 ## Fonctions
 
@@ -28,5 +28,9 @@
 
 ## Dettes actives
 
-- Valeurs par defaut via Details panel HC -> migrer vers BeginPlay C2
 - Accueillera a terme : consommables Seiken, materiaux craft, equipement
+
+## Mise a jour 19/12/2026 -- SYS-FixSaveFontaines
+
+- **ReceiveBeginPlay** : AddWeapon("Sword_01") (arme de depart, nouvelle partie) ; une save chargee REMPLACE la liste ensuite (ApplyLoadedSave -> LoadData)
+- Liste du Details panel de l'instance HC videe (elle contenait Sword_01 + 2HSword_01) ; **2HSword_01 n'est plus donnee au depart** (a debloquer plus tard)
