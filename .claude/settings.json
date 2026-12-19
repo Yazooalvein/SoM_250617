@@ -1,13 +1,34 @@
 {
-  "mcpServers": {
-    "unrealclaude": {
-      "command": "node",
-      "args": [
-        "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Plugins\\UnrealClaude\\Resources\\mcp-bridge\\index.js"
-      ],
-      "env": {
-        "UNREAL_MCP_URL": "http://localhost:3000"
-      }
-    }
+  "model": "opusplan",
+  "effortLevel": "medium",
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+  },
+  "enabledPlugins": {
+    "blender-agent-skills@blender-agent-skills": false,
+    "mattpocock-skills@claude-plugins-official": false
+  },
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "dataviz": "off",
+    "claude-api": "off",
+    "claude-in-chrome": "off",
+    "claude-approvals": "off",
+    "eval-builder": "off",
+    "keybindings-help": "off",
+    "plugin-authoring": "off"
   }
 }

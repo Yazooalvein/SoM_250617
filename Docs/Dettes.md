@@ -1,0 +1,35 @@
+# Dettes techniques -- Shadow of Mana
+
+Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
+
+### C1 -- reglages restants (a l'oeil, jalons dedies)
+- **COMBAT-ArmesTuning** : Hache1H (boite de frappe, position sur HandGrip_R), fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique -- a refaire si nouvelles animations
+- **Lapyn** : pas de son ni de VFX ; equilibrage -> SYS-ZoneLevel
+- **L_C1_Zone01** : geometrie placeholder (rectangles) -> vraie region MAP-VillageExit (C2a)
+- **Boss1 polish** : Eclats (HomingDuration 0.5 / HomingAcceleration 3000) et Fauche (3.2 s) a affiner a l'oeil
+- **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
+
+### Nettoyage opportuniste (quand on touche le BP)
+- **IA_Dodge : LastAxisX/Y jamais remis a zero** au relachement du stick (IA_Move Triggered seulement) -> la roulade peut partir dans la derniere direction tenue
+- **Widget du point de lock masque mais conserve** : PC.ReceiveTick (UpdateLockOnRotation) et IA_SwitchTarget testent IsValid(LockOnIndicatorWidgetRef) -> basculer sur bisLockOnActive avant de supprimer le widget
+- **HandleBossEvent a renommer HandleEnemyEvent** (BPI_EnemyEvents) : RenameGraph laisse les evenements des implementeurs orphelins -> recreer les evenements de Boss1, Sporgnon, Dardelle
+- **BP_Boss1_Shard** -> migrer vers BP_EnemyProjectile_Homing (logique dupliquee)
+- **Focus IA garde apres perte d'aggro** (Dardelle revient en regardant le heros) -> ClearFocus dans BTService_CheckAggroDistance
+- **Montage de roulade sans OnInterrupted** : si un autre montage la coupe, Is Rolling / bIsInvincible restent a true (les attaques sont desormais bloquees pendant la roulade, risque residuel)
+
+### C2 et plus
+- **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
+- **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)
+- **BP_StatusEffectComponent** -> SYS-StatusEffects (C2, Phase 1)
+- **DiscoveredWeapons par defaut via Details panel HC** -> migrer vers BeginPlay -> SYS-FixSaveFontaines (C2, Phase 1)
+- **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
+- **Calibrage couts purge Corruption** -> SESSION-Economie
+- **ANIM-DeathMontage** -> ANIM-Pass1-Tech (C2, Phase 1)
+- **Mob porteur Essence** -> SYS-EssenceMana-Full (C2a)
+- **CollectSaveData recree la save a chaque fontaine** : ActivatedFountains ne garde que la derniere -> SYS-FixSaveFontaines (C2, Phase 1, avant MAP-VillageExit)
+- **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
+- **Calibrage EssenceDrop par niveau ennemi** (DT_Prog_*) -> SESSION-Economie
+- **BP_EssenceOrb ItemDropChance hardcode 0.5** -> DT_Item, SYS-Items (C2, Phase 1)
+- **UI_FountainMenu Menu Inventaire stub vide** -> UI-Inventory (C2, Phase 1 ; meme ecran que le menu pause)
+- **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority (C2a)
+- **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + arbres de talents d'armes (SYS-TalentTree / FORGE-Draft, C2b)

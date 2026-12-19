@@ -17,11 +17,12 @@ Ce protocole force 4 questions avant tout code.
 
 ## Etape 1 -- Lire les documents de reference
 
-Via `github:get_file_contents` (owner: Yazooalvein, repo: SoM_250617, branch: main) :
+Dans le clone local, lectures **ciblees** (economie de tokens) :
 
-1. `Docs/Architecture/Decisions.md` -- **section PATTERNS ETABLIS en priorite**
-2. `Docs/Roadmap_Gameplay.md` -- jalons C2/C3/C4 a ne pas bloquer
-3. `CLAUDE.md` -- si pas deja lu en debut de session (architecture cle, dettes actives)
+1. `Docs/Architecture/Decisions.md` -- **section PATTERNS ETABLIS seulement** (de `## PATTERNS ETABLIS` au `## ` suivant) ; le reste par grep sur le systeme concerne
+2. `Docs/Roadmap_Gameplay.md` -- section du cycle en cours + cycles suivants (pas l'historique) : jalons a ne pas bloquer
+3. `Docs/Architecture/Carte_Architecture.md` + `Docs/Architecture/Regles_BP.md` + `Docs/Dettes.md` (lignes du systeme concerne)
+4. Fiches `Docs/Blueprints/[BP].md` des BP touches ; graphe reel si l'editeur est ouvert
 
 Ces lectures sont non negociables. Les patterns etablis dans Decisions.md sont la
 constitution du projet -- tout nouveau systeme doit les respecter.
@@ -36,7 +37,7 @@ par rapport a l'etat reel du projet :
 - Le fichier `Docs/Architecture/[Systeme].md` correspondant au jalon est-il a jour ?
 - `Docs/Project_Architecture_Index.md` reflete-t-il le bon statut des jalons recents ?
 - `Docs/Architecture/Decisions.md` contient-il les decisions prises dans les dernieres sessions ?
-- Y a-t-il des incoherences entre CLAUDE.md et les fichiers d'archi (noms de variables,
+- Y a-t-il des incoherences entre CLAUDE.md / Carte_Architecture.md / Dettes.md et les fichiers d'archi (noms de variables,
   statuts de jalons, dettes listees) ?
 
 **Signaler toute incoherence a Nico avant de continuer.**

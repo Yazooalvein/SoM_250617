@@ -86,6 +86,14 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ---
 
+## INFRA -- economie de tokens (19/12/2026, INFRA-EconomieTokens)
+
+- **Contexte** : quota hebdomadaire Pro epuise trop vite ; ~30k tokens charges avant tout travail (CLAUDE.md 24 Ko lu deux fois, Journal et ART_Pipeline_Session entiers, ~60 descriptions de skills a chaque echange, connecteurs inutiles).
+- **Decision** : CLAUDE.md < 6 Ko, detail lu a la demande (table "A lire quand") ; opusplan + effort medium + sous-agents Haiku ; plugins Blender/mattpocock et connecteurs claude.ai coupes par defaut ; skills som-* versionnes dans .claude/skills ; tout le travail dans Claude Code (claude.ai ne relit plus le repo).
+- **Consequences** : ne jamais remettre de detail dans CLAUDE.md (jalons -> Roadmap, dettes -> Dettes.md, gotchas -> Regles_BP.md, carte -> Carte_Architecture.md) ; session art via Outils/claude_art.bat ; lire les docs par section.
+
+---
+
 ## PLANIFICATION C2 (17/12/2026)
 
 ### [17/12/2026] C2 = deux regions jouables : C2a village, C2b montagne de Gnome

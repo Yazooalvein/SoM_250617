@@ -13,10 +13,12 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Systeme / Module | Document | Statut |
 |---|---|---|
-| Contexte IA / session | CLAUDE.md (racine) | Mis a jour 17/12/2026 -- planification C2 |
+| Contexte IA / session | CLAUDE.md (racine) | Allege < 6 Ko le 19/12/2026 (INFRA-EconomieTokens) |
+| Dettes techniques (ex-CLAUDE.md) | Docs/Dettes.md | Cree 19/12/2026 |
+| Skills Claude SoM | .claude/skills/ (som-session-start, som-commit-protocol, som-jalon-design) ; Docs/Skills_Claude.md | Versionnes 19/12/2026 |
 | Presentation generale | Docs/Presentation_Generale_du_Projet.md | A verifier |
 | Index architecture (ce doc) | Docs/Project_Architecture_Index.md | Mis a jour 17/12/2026 |
-| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 17/12/2026 (planification C2) -- 6 entrees, archivage au prochain passage |
+| Journal des modifications | Docs/Journal_Modifications.md | Mis a jour 19/12/2026 -- 3 dernieres entrees |
 | Journal archive | Docs/Archives/Journal_Modifications_2025-2026.md | Entrees 2025 -> 16/12/2026 (Boss1 et avant) |
 | Roadmap gameplay | Docs/Roadmap_Gameplay.md | Mis a jour 17/12/2026 (planification C2 : C2a Sortie du village / C2b Montagne de Gnome) |
 | Planning sessions | Docs/Planning_Sessions.md | A verifier |
@@ -30,8 +32,11 @@ A mettre a jour a chaque creation ou modification de document.
 
 | Module / Systeme | Fichier | Statut |
 |---|---|---|
-| Decisions architecturales & Patterns | Decisions.md | Mis a jour 17/12/2026 (planification C2) |
+| Decisions architecturales & Patterns | Decisions.md | Mis a jour 19/12/2026 (INFRA-EconomieTokens) |
 | Reference systemes (detail + gotchas, ex-CLAUDE.md) | Systemes_Reference.md | Cree 15/12/2026 |
+| Carte de l'architecture (ex-CLAUDE.md) | Carte_Architecture.md | Cree 19/12/2026 |
+| Regles BP / DSL / gotchas transverses (ex-CLAUDE.md) | Regles_BP.md | Cree 19/12/2026 |
+| Journal ART archive | ../Archives/ART_Pipeline_Session_Journal_2026-12.md | Cree 19/12/2026 |
 | Index inputs & controles | Input_Architecture.md | Mis a jour 21/05 |
 | Radial Menu | RadialMenu_Architecture.md | Mis a jour 16/12/2026 (UI-RadialRefacto VALIDE PIE) |
 | Magic System | Magic_System.md | POC valide |
@@ -159,5 +164,6 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 14/12/2026 : ART-Pipeline Phase 2 COMPLET
 - MAJ 16/12/2026 : MAP-C1Level VALIDE PIE -- C1 COMPLET (L_C1_Zone01, Lapyn, BP_EnemySpawnPoint, fontaine post-boss) ; fiches BP_Enemy_Lapyn et BP_EnemySpawnPoint creees
 - MAJ 16/12/2026 : SYS-LoadGame VALIDE PIE (page d'accueil, chargement au lancement, LoadData remplace l'etat) ; fiches BP_SoM_GameInstance et UI_MainMenu creees
+- MAJ 19/12/2026 : INFRA-EconomieTokens -- CLAUDE.md < 6 Ko (Carte_Architecture, Regles_BP, Dettes), journaux archives, skills dans .claude/skills/
 - MAJ 17/12/2026 : planification C2 (Roadmap, Decisions, CLAUDE.md, Journal) ; section Cycle 2
 - MAJ 16/12/2026 : UI-RadialRefacto + SYS-FixSaveMagie VALIDES PIE, fix materiau ennemis, jalon SYS-LoadGame ajoute (prochain), journal archive jusqu'a ENEMY-Boss1

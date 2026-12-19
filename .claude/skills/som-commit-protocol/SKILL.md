@@ -1,6 +1,6 @@
 ---
 name: som-commit-protocol
-description: "Protocole obligatoire pour toute ecriture, mise a jour ou commit sur le repo GitHub du projet Shadow of Mana (SoM). Declencher des que Nico dit 'mets a jour la doc', 'committe', 'note ca dans le journal', 'mets a jour CLAUDE.md', ou demande toute modification d'un fichier du repo SoM_250617. Ce skill definit l'ordre exact des operations, le format des entrees de journal, et les verifications a faire avant chaque ecriture. Ne jamais ecrire sur le repo sans avoir suivi ce protocole."
+description: "Protocole obligatoire pour toute ecriture, mise a jour ou commit sur le repo du projet Shadow of Mana (SoM). Declencher des que Nico dit 'mets a jour la doc', 'committe', 'note ca dans le journal', 'mets a jour CLAUDE.md', ou demande toute modification d'un fichier du repo SoM_250617. Ce skill definit l'ordre exact des operations, le format des entrees de journal, et les verifications a faire avant chaque ecriture. Ne jamais ecrire sur le repo sans avoir suivi ce protocole."
 ---
 
 # SoM -- Protocole de commit et mise a jour documentaire
@@ -19,7 +19,7 @@ Une discussion sur ce qui *pourrait* etre commite n'est pas une confirmation.
 
 ---
 
-## Mode Claude Code (repo local) -- mode par defaut depuis le 14/12/2026
+## Mode Claude Code (repo local) -- seul mode depuis le 19/12/2026
 
 Claude Code travaille directement dans le clone local `C:\Users\nmarc\Documents\Unreal Projects\SoM_250617`. Les modifications Blueprint (.uasset, faites par Claude via le MCP UE5.9 ou par Nico) et les docs sont dans le meme working tree : plus de push separe cote dev.
 
@@ -42,48 +42,6 @@ Appliquer les regles des sections ci-dessous (fichiers a mettre a jour, format d
 
 ---
 
-## Mode chat claude.ai (MCP GitHub) -- protocole avant tout `create_or_update_file`
-
-A utiliser seulement quand l'ecriture se fait depuis le chat claude.ai, sans acces au repo local.
-
-### 1. Donner les commandes pour le push cote dev
-
-Avant toute chose, il faut que Nico puisse faire son push :
-```
-git add .
-git commit -m "[resume light des modifications/jalons atteints depuis le precedent commit]"
-git push
-```
-
-### 2. Recuperer le SHA courant
-Toujours faire un `github:get_file_contents` du fichier cible **juste avant** d'ecrire.
-Ne jamais reutiliser un SHA d'une lecture anterieure dans la conversation -- il peut etre perime.
-
-```
-owner: Yazooalvein
-repo: SoM_250617
-branch: main
-path: [chemin du fichier cible]
-```
-
-Extraire le champ `sha` de la reponse et l'utiliser dans le parametre `sha` de `create_or_update_file`.
-
-### 3. Verifier les modifs locales
-
-Demander a Nico : **"Est-ce que tu as des modifications locales non pushees ?"**
-
-- Si oui -> Nico pushe d'abord, puis Claude ecrit ensuite
-- Si non -> proceder
-
-### 4. Effectuer l'ecriture
-
-Utiliser `github:create_or_update_file` ou `github:push_files` (multi-fichiers) avec :
-- `sha` : recupere a l'etape 2
-- `message` : format conventionnel (voir ci-dessous)
-- `branch` : main
-
----
-
 ## Format des messages de commit
 
 ```
@@ -103,11 +61,16 @@ doc: Decisions.md - ajout decision architecture BPI_Saveable
 
 | Fichier | Mettre a jour si... |
 |---|---|
-| `CLAUDE.md` | Jalons changent de statut, nouvelle dette, changement archi, note technique importante |
+| `CLAUDE.md` | Section Etat (dernier jalon, jalon en cours, prochaine session) ; regle ou convention imperative nouvelle. Rien d'autre : **garder < 6 Ko** |
+| `Docs/Dettes.md` | Dette resolue (supprimer) ou nouvelle dette |
+| `Docs/Architecture/Carte_Architecture.md` | Un systeme change (une ligne par systeme) |
+| `Docs/Architecture/Regles_BP.md` | Nouveau gotcha DSL / Blueprint / Python transverse |
 | `Docs/Journal_Modifications.md` | A chaque session productive |
 | `Docs/Roadmap_Gameplay.md` | Un jalon change de statut ou un nouveau jalon est cree |
 | `Docs/Architecture/Decisions.md` | Une decision importante est prise (abandon, choix archi, gotcha, nouveau pattern) |
 | `Docs/Architecture/[Systeme].md` | L'architecture d'un systeme change ou est implementee |
+| Fichiers systeme a surveiller | Stats_Progression (stats), Combat_StatusEffects (effets, Corruption), Economy_Drops (economie, drops), Weapons_Progression (armes), SaveSystem (save), Input_Architecture (inputs), RadialMenu_Architecture (radial) |
+| `Docs/Lore_ShadowOfMana.md` | Le lore ou le cast change |
 | `Docs/Architecture/Systemes_Reference.md` | Un systeme est valide ou un gotcha Blueprint est decouvert |
 | `Docs/Project_Architecture_Index.md` | Un jalon change de statut ou un nouveau fichier doc est cree |
 | `Docs/Architecture/ART_Pipeline_Session.md` | Un test du pipeline art passe ou echoue, une decision ou une question du pipeline evolue |
@@ -115,9 +78,8 @@ doc: Decisions.md - ajout decision architecture BPI_Saveable
 | `Docs/Blueprints/INDEX.md`       | Quand un snapshot BP est cree ou mis a jour |
 | `Docs/Blueprints/[BP].md`        | Apres chaque jalon modifiant ce Blueprint   |
 
-**Regle de coherence** : si un jalon est marque complet dans `CLAUDE.md`, il doit aussi
-apparaitre dans `Journal_Modifications.md`, `Roadmap_Gameplay.md` et `Project_Architecture_Index.md`.
-Les quatre fichiers se mettent a jour dans la meme session.
+**Regle de coherence** : un jalon complete apparait dans `Journal_Modifications.md`, `Roadmap_Gameplay.md`
+et `Project_Architecture_Index.md`, et devient le "Dernier jalon" de la section Etat de `CLAUDE.md`, dans la meme session.
 
 ---
 
@@ -144,20 +106,64 @@ Les quatre fichiers se mettent a jour dans la meme session.
 - Bugs resolus : toujours noter cause + fix (precieux pour les sessions futures)
 - Pas de prose -- bullet points factuels uniquement
 - Nouvelle entree **en haut** de la section Entrees, pas en bas
-- Garder ~5 entrees dans le journal ; deplacer les plus anciennes dans `Docs/Archives/Journal_Modifications_2025-2026.md`
+- Garder **3 entrees** dans le journal ; deplacer les plus anciennes en tete de `Docs/Archives/Journal_Modifications_2025-2026.md`
+- `ART_Pipeline_Session.md` : garder 5 lignes dans le tableau Journal ; le reste va dans `Docs/Archives/ART_Pipeline_Session_Journal_2026-12.md`
 
 ---
 
 ## Mise a jour de CLAUDE.md -- sections concernees
 
-Quand un jalon est complete, mettre a jour **toutes** ces sections dans le meme commit :
+CLAUDE.md est charge a chaque session : il reste **sous 6 Ko** (verifier avec `wc -c CLAUDE.md`).
+Quand un jalon est complete, dans le meme commit :
 
-1. **Jalons completes** : ajouter `- [x] [Jalon] VALIDE PIE (JJ/MM/AAAA)`
-2. **Dettes techniques** : supprimer les dettes resolues, ajouter les nouvelles
-3. **Prochains jalons** : reordonner si necessaire, supprimer le jalon termine
-4. **Regles transverses** : ajouter seulement une regle critique qui touche plusieurs systemes
-5. **Architecture cle -- carte** : une ligne par systeme ; le detail et les gotchas vont dans `Docs/Architecture/Systemes_Reference.md`
-6. **Ligne `Derniere mise a jour`** : toujours mettre la date du jour en bas du fichier
+1. **Etat** (CLAUDE.md) : Dernier jalon, Jalon en cours, Prochaine session
+2. **Historique** : ligne du jalon dans `Docs/Roadmap_Gameplay.md` (jamais de liste de jalons dans CLAUDE.md)
+3. **Dettes** : `Docs/Dettes.md` -- supprimer les resolues, ajouter les nouvelles
+4. **Gotchas** : `Docs/Architecture/Regles_BP.md` -- seulement une regle critique qui touche plusieurs systemes
+5. **Carte** : `Docs/Architecture/Carte_Architecture.md` -- une ligne par systeme ; detail dans `Systemes_Reference.md`
+6. **Ligne `Derniere mise a jour`** de CLAUDE.md : date du jour
+
+---
+
+## Blueprint Snapshot Layer -- PROTOCOLE PERMANENT (sorti de CLAUDE.md le 19/12/2026)
+
+### Pourquoi
+Le MCP UE5.9 ne donne acces aux graphes que quand l'editeur est ouvert, et une session sans editeur ne voit que les fiches.
+Les fiches gardent ce que le graphe ne dit pas (role, dependances, intentions, gotchas, dettes) et un resume
+des variables/fonctions, regenere depuis le graphe reel.
+
+### Structure
+Docs/Blueprints/[BP].md, Docs/DataTables/[DT].md, Docs/Structs/[S].md -- liste a jour dans Docs/Blueprints/INDEX.md
+
+### Format d'un fichier snapshot (allege depuis 15/12/2026)
+Chaque fichier `Docs/Blueprints/[BP].md` contient :
+- Role, Path UE5
+- Variables et fonctions : liste regeneree depuis le graphe (ListVariables / ListFunctions / DSL Read), sans detail nœud par nœud
+- Intentions de conception et gotchas (ce que le graphe ne montre pas)
+- Dependances : qui appelle ce BP, qui il appelle
+- Dettes actives liees a ce BP
+- Date et jalon du dernier snapshot
+
+### Quand mettre a jour
+- **Fin de chaque jalon** qui modifie un BP -> mettre a jour le fichier snapshot correspondant
+- **Pas a chaque commit** -- granularite = jalon
+- **Nouveau BP cree** -> creer son snapshot avant la fin de la session
+- **INDEX.md** -> mis a jour en meme temps que chaque snapshot
+
+### Qui fait quoi
+- **Claude Code** : regenere les fiches depuis le graphe reel via MCP en fin de jalon et committe
+- **Nico** : ne touche pas a ces fichiers manuellement
+
+### Regle de lecture en debut de jalon
+Avant de concevoir quoi que ce soit sur un BP, lire sa fiche dans `Docs/Blueprints/`.
+Si l'editeur UE5.9 est ouvert, relire aussi le graphe reel (il fait foi) ; si fiche et graphe divergent, regenerer la fiche.
+
+### Commit message pour les snapshots
+```
+doc: Blueprints/[BP].md - snapshot [NomJalon]
+```
+
+---
 
 ---
 
@@ -166,7 +172,8 @@ Quand un jalon est complete, mettre a jour **toutes** ces sections dans le meme 
 Avant de clore une session productive, verifier mentalement :
 
 - [ ] Journal mis a jour avec entree datee
-- [ ] CLAUDE.md mis a jour (jalons, dettes, notes techniques)
+- [ ] CLAUDE.md : section Etat a jour, taille < 6 Ko
+- [ ] Dettes.md / Carte_Architecture.md / Regles_BP.md mis a jour si concernes
 - [ ] Roadmap mise a jour si un jalon a change de statut
 - [ ] Decisions.md mis a jour si une decision importante a ete prise ou un nouveau pattern etabli
 - [ ] Fichier `Docs/Architecture/[Systeme].md` concerne mis a jour et coherent avec l'implementation
@@ -174,7 +181,6 @@ Avant de clore une session productive, verifier mentalement :
 - [ ] Pas d'incoherence entre CLAUDE.md, Journal et fichiers d'archi (noms, statuts, dettes)
 - [ ] `Derniere mise a jour` dans CLAUDE.md = date du jour
 - [ ] Mode Claude Code : `git status` propre et a jour avec origin/main apres le push
-- [ ] Mode chat claude.ai : tous les SHA recuperes frais avant chaque ecriture
 - [ ] Confirmation explicite de Nico obtenue avant chaque commit
 - [ ] Snapshots Blueprints mis a jour pour tout BP modifie dans le jalon
 - [ ] INDEX.md mis a jour (date snapshot + statut)
@@ -184,7 +190,7 @@ Avant de clore une session productive, verifier mentalement :
 
 | Erreur | Consequence | Prevention |
 |---|---|---|
-| Reutiliser un SHA ancien | Conflit / echec silencieux | Toujours `get_file_contents` juste avant d'ecrire |
+| Remettre du detail dans CLAUDE.md | Tokens payes a chaque session | Detail dans Docs/, CLAUDE.md < 6 Ko |
 | Committer sans confirmation | Perte de modifs locales de Nico | Attendre formulation explicite |
 | Mettre a jour CLAUDE.md sans le Journal | Documentation incoherente | Checklist fin de session |
 | Oublier Project_Architecture_Index | Statut jalon desynchronise | Checklist fin de session |

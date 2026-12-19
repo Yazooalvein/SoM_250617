@@ -3,12 +3,10 @@
 Ce fichier recense les skills Claude actifs pour le projet SoM,
 ainsi que les skills recommandes a creer pour ameliorer le workflow.
 
-Les skills sont des fichiers SKILL.md stockes dans `/mnt/skills/user/`
-sur l'environnement Claude. Ils sont charges automatiquement quand
-Claude detecte un declencheur correspondant dans la conversation.
-
-Les versions de reference des skills sont stockees dans `Docs/Skills/`
-sur ce repo. Copier le contenu dans `/mnt/skills/user/[nom]/SKILL.md` pour activer.
+Depuis le 19/12/2026, les skills SoM sont versionnes dans le repo : `.claude/skills/[nom]/SKILL.md`
+(Claude Code les charge directement). La synchro des skills claude.ai est coupee pour ce projet
+(`syncClaudeAiSkills: false` dans `.claude/settings.local.json`) ; les copies televersees sur claude.ai
+ne sont plus la reference. `Docs/Skills/` a ete supprime.
 
 ---
 
@@ -19,7 +17,7 @@ sur ce repo. Copier le contenu dans `/mnt/skills/user/[nom]/SKILL.md` pour activ
 **Role :** Protocole de demarrage de session. Lit CLAUDE.md + Journal, produit un resume
 actionnable, verifie les regles critiques. Depuis 03/06/2026 : declenche automatiquement
 `som-jalon-design` si Nico annonce un jalon technique.
-**Fichier repo :** `Docs/Skills/som-session-start.md`
+**Fichier repo :** `.claude/skills/som-session-start.md`
 **Fichier local :** `/mnt/skills/user/som-session-start/SKILL.md`
 **Version :** 2.0 (03/06/2026)
 
@@ -28,7 +26,7 @@ actionnable, verifie les regles critiques. Depuis 03/06/2026 : declenche automat
 **Role :** Protocole de commit GitHub. Ordre exact des operations, format des entrees
 de journal, checklist de fin de session. Depuis 03/06/2026 : checklist etendue avec
 verification coherence fichiers d'archi et Project_Architecture_Index.
-**Fichier repo :** `Docs/Skills/som-commit-protocol.md`
+**Fichier repo :** `.claude/skills/som-commit-protocol.md`
 **Fichier local :** `/mnt/skills/user/som-commit-protocol/SKILL.md`
 **Version :** 2.0 (03/06/2026)
 
@@ -37,7 +35,7 @@ verification coherence fichiers d'archi et Project_Architecture_Index.
 **Role :** Phase de design obligatoire avant tout jalon technique. Force la lecture de
 Decisions.md (Patterns Etablis), la verification de coherence documentaire, et la
 production d'une fiche de design validee par Nico AVANT tout code.
-**Fichier repo :** `Docs/Skills/som-jalon-design.md`
+**Fichier repo :** `.claude/skills/som-jalon-design.md`
 **Fichier local :** `/mnt/skills/user/som-jalon-design/SKILL.md`
 **Version :** 1.0 (03/06/2026)
 
@@ -69,9 +67,9 @@ Genere automatiquement la ligne de dette au bon format pour CLAUDE.md.
 
 ## Procedure de mise a jour d'un skill
 
-1. Modifier le fichier dans `Docs/Skills/[nom].md` sur le repo
-2. Copier le contenu dans `/mnt/skills/user/[nom]/SKILL.md` sur l'environnement Claude
-3. Mettre a jour la version et la date dans ce fichier
+1. Modifier `.claude/skills/[nom]/SKILL.md` (Claude Code peut le faire lui-meme)
+2. Mettre a jour la version et la date dans ce fichier
+3. Commit avec le reste de la session
 
 ---
 
@@ -83,4 +81,4 @@ Genere automatiquement la ligne de dette au bon format pour CLAUDE.md.
 
 ---
 
-*Derniere mise a jour : 03/06/2026*
+*Derniere mise a jour : 19/12/2026 (skills versionnes dans .claude/skills/, version economie de tokens)*
