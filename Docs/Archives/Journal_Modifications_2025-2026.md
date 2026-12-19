@@ -2,6 +2,25 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 19/12/2026 -- SYS-FixSaveFontaines -- VALIDE PIE
+
+#### Fontaines activees -- VALIDE PIE (Nico, 19/12/2026)
+- BP_WorldStateComponent : ActivatedFountainIDs + MarkFountainActivated / IsFountainActivated / GetActivatedFountains, sauvegarde cumulative dans SaveGame.ActivatedFountains
+- GameMode : ActivateFountain appelle MarkFountainActivated avant CollectSaveData ; CollectSaveData n'ajoute plus rien a ActivatedFountains
+- BP_FountainComponent : BPI_Saveable retire, RefreshFromWorldState (BeginPlay + OnGameLoaded), LightUp factorise
+- Bug resolu : BP_FountainComponent.LoadData n'etait jamais appele (composant sur la fontaine, GetComponentsByInterface cherche sur le heros) -> fontaine activee comme neuve apres Continue ; cause = interface hors perimetre, fix = etat lu dans le WorldState
+- Bug resolu : la save ne gardait que la derniere fontaine (CollectSaveData recree la save) ; fix = liste cumulative dans le WorldState
+
+#### Armes de depart -- VALIDE PIE
+- BP_InventoryComponent.ReceiveBeginPlay : AddWeapon("Sword_01") ; liste du Details panel de HC videe ; 2HSword_01 retiree du depart (a debloquer plus tard)
+
+#### Dettes restantes
+- SYS-FountainTravel : teleportation entre fontaines d'une meme zone, a concevoir (zone, positions, UI, regles) -> avant MAP-VillageExit si plusieurs fontaines
+- Mecanisme de deblocage de 2HSword_01 ; lumiere de BP_Fountain_Actor remise a 500 bleu par EndOverlap ; CurrentSlotName = SaveSlotName fragile (voir Dettes.md)
+
+#### Etat final
+Les fontaines activees se cumulent et survivent a Continue et a la mort ; la nouvelle partie demarre avec Sword_01 seule. Fiches, SaveSystem, Decisions, Dettes, Roadmap mises a jour.
+
 ### 19/12/2026 -- SESSION-Economie + SESSION-LoreDeites -- DESIGN
 
 #### Economie -- DESIGN valide Nico (Economy_Drops.md section 10)

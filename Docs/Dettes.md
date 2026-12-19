@@ -9,6 +9,12 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Boss1 polish** : Eclats (HomingDuration 0.5 / HomingAcceleration 3000) et Fauche (3.2 s) a affiner a l'oeil
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
 
+### COMBAT-Block -- reglages restants
+- **HeroLevel** (variable provisoire de BP_BlockComponent) et niveau du mob fixe a 1 -> lire les vrais niveaux (SYS-ZoneLevel)
+- **AbsorptionBase2H non lue** (pas d'arme 2M) ; reglages de garde dans le composant, pas dans DT_Weapons -> armes 2M / evolutions du bouclier
+- **Regeneration de stamina non suspendue pendant la garde** ; **PlayGuardPose absente** (pas de pose de garde) -> ANIM-Pass1-Hero
+- **Strafe du lock-on = BS_Unarmed_Strafe** (anim sans arme, placeholder) -> ANIM-Pass1-Hero
+
 ### Nettoyage opportuniste (quand on touche le BP)
 - **IA_Dodge : LastAxisX/Y jamais remis a zero** au relachement du stick (IA_Move Triggered seulement) -> la roulade peut partir dans la derniere direction tenue
 - **Widget du point de lock masque mais conserve** : PC.ReceiveTick (UpdateLockOnRotation) et IA_SwitchTarget testent IsValid(LockOnIndicatorWidgetRef) -> basculer sur bisLockOnActive avant de supprimer le widget

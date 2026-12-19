@@ -6,6 +6,27 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 19/12/2026 -- COMBAT-Block (garde simple a absorption partielle) -- VALIDE PIE (Nico)
+
+#### Blocage -- VALIDE PIE
+- Nouveau composant BP_BlockComponent (/Game/Systems/Combat/, sur le heros : BlockComponent) : StartBlock / StopBlock / ResolveBlock(Damage, Causer, Instigator) -> FinalDamage, bBlocked, bBroken ; ClearGuardBreak (timer)
+- IA_Block (Started / Canceled / Completed) -> StartBlock / StopBlock ; refuse en roulade / dash ; marche lente 220 pendant la garde ; lock-on independant de la garde
+- HC.ReceiveDamage : apres bIsInvincible / bIsDead, ResolveBlock puis SetStatValue(HealthCurrent, PV - FinalDamage) ; coup pare = son d'impact seul (pas de flash ni de camera shake)
+- ResolveBlock : garde levee ET Causer sans tag Unblockable ET Instigator dans l'arc frontal (120 deg) ; absorption = clamp(AbsorptionBase1H 0.6 + 0.03 x (HeroLevel - 1), 0.2, 0.9)
+- Cout stamina en POURCENTAGE (retour Nico) : (Damage / HealthMax) x StaminaMax x StaminaCostRatio (1.5) ; stamina insuffisante -> garde brisee (degats complets, StopBlock, indisponible GuardBreakDuration 1 s)
+- Sprint, attaques legeres / lourdes impossibles pendant la garde ; IA_Dodge appelle StopBlock avant StopSprint
+- Tag Unblockable pose sur le CDO de BP_SporeCloud (les autres sources restent blocables)
+- Bug resolu : mort du heros un coup trop tard -- cause : le test PV <= 0 lisait les PV AVANT le SetStatValue ; fix : test sur PV - FinalDamage (dans les deux branches de ReceiveDamage)
+
+#### Dettes restantes
+- HeroLevel (variable provisoire du composant) et niveau du mob fixe a 1 -> SYS-ZoneLevel / stat de niveau
+- AbsorptionBase2H non lue (pas d'arme 2M) ; reglages de garde dans le composant, pas dans DT_Weapons -> avec les armes 2M / evolutions du bouclier
+- Regeneration de stamina non suspendue pendant la garde ; PlayGuardPose absente (pas de pose de garde) -> ANIM-Pass1-Hero
+- Strafe du lock-on = BS_Unarmed_Strafe (placeholder, anim sans arme) -> ANIM-Pass1-Hero
+
+#### Etat final
+Garde fonctionnelle et validee en jeu par Nico ; valeurs (ratio 1.5, absorption 60 %) a reajuster a l'usage.
+
 ### 19/12/2026 -- COMBAT-MovementFeel (deplacements facon DS3) + design COMBAT-Block -- VALIDE PIE (Nico)
 
 #### Deplacements -- VALIDE PIE
@@ -46,23 +67,3 @@ Deplacements retunes et valides en jeu par Nico ; COMBAT-Block designe, a coder 
 
 #### Etat final
 Cadre de level design pose et mesures relevees ; aucun Blueprint modifie dans cette partie de la session.
-
-### 19/12/2026 -- SYS-FixSaveFontaines -- VALIDE PIE
-
-#### Fontaines activees -- VALIDE PIE (Nico, 19/12/2026)
-- BP_WorldStateComponent : ActivatedFountainIDs + MarkFountainActivated / IsFountainActivated / GetActivatedFountains, sauvegarde cumulative dans SaveGame.ActivatedFountains
-- GameMode : ActivateFountain appelle MarkFountainActivated avant CollectSaveData ; CollectSaveData n'ajoute plus rien a ActivatedFountains
-- BP_FountainComponent : BPI_Saveable retire, RefreshFromWorldState (BeginPlay + OnGameLoaded), LightUp factorise
-- Bug resolu : BP_FountainComponent.LoadData n'etait jamais appele (composant sur la fontaine, GetComponentsByInterface cherche sur le heros) -> fontaine activee comme neuve apres Continue ; cause = interface hors perimetre, fix = etat lu dans le WorldState
-- Bug resolu : la save ne gardait que la derniere fontaine (CollectSaveData recree la save) ; fix = liste cumulative dans le WorldState
-
-#### Armes de depart -- VALIDE PIE
-- BP_InventoryComponent.ReceiveBeginPlay : AddWeapon("Sword_01") ; liste du Details panel de HC videe ; 2HSword_01 retiree du depart (a debloquer plus tard)
-
-#### Dettes restantes
-- SYS-FountainTravel : teleportation entre fontaines d'une meme zone, a concevoir (zone, positions, UI, regles) -> avant MAP-VillageExit si plusieurs fontaines
-- Mecanisme de deblocage de 2HSword_01 ; lumiere de BP_Fountain_Actor remise a 500 bleu par EndOverlap ; CurrentSlotName = SaveSlotName fragile (voir Dettes.md)
-
-#### Etat final
-Les fontaines activees se cumulent et survivent a Continue et a la mort ; la nouvelle partie demarre avec Sword_01 seule. Fiches, SaveSystem, Decisions, Dettes, Roadmap mises a jour.
-

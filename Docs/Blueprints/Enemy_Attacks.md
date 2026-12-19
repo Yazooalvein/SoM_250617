@@ -9,6 +9,7 @@
 
 | Element | Detail |
 |---|---|
+| Tag acteur | `Unblockable` (COMBAT-Block, 19/12/2026) : non blocable par la garde du heros |
 | Cloud | StaticMesh Sphere (moteur), echelle 6 x 6 x 2.4, M_SporeCloud (translucide non eclaire, vert-jaune, plus opaque au centre), sans collision |
 | Damage (1) / Radius (300) / Duration (4) / TickInterval (0.5) | Damage fixe par le lanceur |
 | ReceiveBeginPlay | SetLifeSpan(Duration), timer DamageTick en boucle |

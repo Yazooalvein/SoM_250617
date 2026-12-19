@@ -3,7 +3,7 @@
 **Path UE5 :** `/Game/Characters/Players/Blueprint/BP_SoM_HeroCharacter`
 **Parent :** Character (Blueprint Only)
 **Noeuds totaux :** 395
-**Dernier snapshot :** 05/06/2026 -- Audit global (composants et EquipWeapon mis a jour le 15/12/2026 -- ART-Hero)
+**Dernier snapshot :** 05/06/2026 -- Audit global (composants et EquipWeapon mis a jour le 15/12/2026 -- ART-Hero ; evenements COMBAT-MovementFeel / COMBAT-Block en fin de fichier)
 
 ---
 
@@ -98,4 +98,9 @@
 - IA_Dodge : le dash aerien exige WorldState.IsFeatureUnlocked("ShadowDash") ; stamina non prelevee si verrouille
 - IA_Jump : pas de saut ni de stamina en l'air ; Try Multi Jump = saut simple au sol
 - Dettes : variables du saut mural a supprimer ; timers vises sur GetPlayerCharacter(0)
-- Point de branchement de COMBAT-Block : ReceiveDamage (BPI_TakeDamage), IA_Block non ecoutee
+
+## 19/12/2026 -- COMBAT-Block
+- Composant BlockComponent (BP_BlockComponent) ; IA_Block (Started -> StartBlock sauf roulade / dash ; Canceled / Completed -> StopBlock)
+- ReceiveDamage : apres bIsInvincible / bIsDead -> ResolveBlock(DamageAmount, Causer, Instigator) ; PV -= FinalDamage ; bBlocked = son d'impact seul ; test de mort sur PV - FinalDamage (bug de mort tardive corrige) dans les deux branches
+- IA_Sprint refuse pendant la garde ; IA_Attack_Light / Heavy ignores pendant la garde ; IA_Dodge appelle StopBlock avant StopSprint
+- Lock-on : independant de la garde
