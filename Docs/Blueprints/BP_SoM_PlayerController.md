@@ -103,3 +103,9 @@
 - Gotcha : HandleTargetDeath envoie OnLockOnActivated sans Deactivated -> c'est HighlightedTarget qui permet d'eteindre la cible mourante (pas OnSelfUnlocked cote ennemi)
 
 *Dernier snapshot : 17/12/2026 -- HUD-LockOutline*
+
+## 19/12/2026 -- UI-GameMenu (VALIDE PIE)
+- Variables : GameMenuRef (UI_GameMenu), CamBaseY (float), bCamBaseSet (bool) -- categorie GameMenu
+- Fonctions : OpenGameMenu (gardes : menu / radial deja ouvert, heros mort ; CreateWidget UI_GameMenu z 90 ; SetInputMode_GameAndUIEx ; curseur ; retire IMC_Gameplay, ajoute IMC_GameMenu priorite 1), CloseGameMenu (inverse ; appelle UI_GameMenu.BeginClose qui ramene la camera puis se retire), ToggleGameMenu
+- Evenements EnhancedInput : IA_GameMenu (Started -> Toggle), IA_UI_Back (-> UI_GameMenu.HandleBack), IA_UI_TabPrev / IA_UI_TabNext (-> SwitchTab -1 / +1), tous gardes par IsValid(GameMenuRef)
+- Dependances : UI_GameMenu, IMC_GameMenu, IMC_Gameplay (IA_GameMenu : Gamepad_Special_Right + T)

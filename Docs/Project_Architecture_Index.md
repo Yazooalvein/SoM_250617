@@ -110,6 +110,7 @@ A mettre a jour a chaque creation ou modification de document.
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
+| UI-GameMenu | ✅ VALIDE PIE (19/12/2026) | menu de jeu sans pause (T / Start), pages data-driven, accueil, camera decalee ; ex UI-PauseMenu |
 | COMBAT-LockOnRefacto | ✅ VALIDE PIE (09/06/2026) | BPI_Lockable, HP bars hide/show, SwitchLockOnTarget corrige |
 | SYS-FixSaveFontaines | ✅ VALIDE PIE (19/12/2026) | ActivatedFountainIDs dans WorldState, arme de depart au BeginPlay ; SYS-FountainTravel a concevoir |
 | ART-Pipeline Phase 1 | ✅ COMPLET (14/12/2026) | T01/T03/T04 OK -- voir ART_Pipeline_Session.md |
@@ -171,3 +172,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 19/12/2026 : INFRA-EconomieTokens -- CLAUDE.md < 6 Ko (Carte_Architecture, Regles_BP, Dettes), journaux archives, skills dans .claude/skills/
 - MAJ 17/12/2026 : planification C2 (Roadmap, Decisions, CLAUDE.md, Journal) ; section Cycle 2
 - MAJ 16/12/2026 : UI-RadialRefacto + SYS-FixSaveMagie VALIDES PIE, fix materiau ennemis, jalon SYS-LoadGame ajoute (prochain), journal archive jusqu'a ENEMY-Boss1
+- MAJ 19/12/2026 : UI-GameMenu VALIDE PIE (ex UI-PauseMenu : menu sans pause, pages a features, IMC_GameMenu) ; fiches UI_GameMenu creee, PlayerController et Hero mises a jour

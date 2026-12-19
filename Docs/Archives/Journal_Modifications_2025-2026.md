@@ -2,6 +2,23 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 19/12/2026 -- MAP-DesignRules (cadre de level design, mesures du heros) -- DESIGN
+
+#### Level design facon Dark Souls -- DESIGN valide Nico
+- Une carte par region (C2a, C2b) ; verticalite par pentes, escaliers, echelles, ascenseurs ; raccourcis nes de la magie prevus en v2 ; teleportation entre fontaines limitee a la region (voyage global = Flammy) ; a chaque fontaine on voit la suite sans pouvoir y aller directement
+- Docs : Level_Design_DS.md (nouveau), Zones_C2, Roadmap (MAP-DesignRules, SESSION-ZonesA2, SYS-Shortcuts, SYS-FountainTravel regional, COMBAT-MovementFeel), Dettes, Decisions
+
+#### Mesures du heros
+- Capsule 35 x 90, vitesse 750 cm/s fixe, saut ~25 cm (350 / gravite 2.5), marche 45 cm, pente 44.8 degres, camera bras 350 / FOV 90, lock-on 1200
+- Roulade 459 cm en 1.0 s ; dash aerien 886 cm en 0.97 s (gravite coupee, invincible) ; double saut / saut mural = restes du modele de plateforme
+- Decisions : deplacements trop legers (cible DS3 / Elden Ring), saut garde, dash aerien retire du kit de depart (futur pouvoir d'Ombre), double saut et saut mural ecartes
+
+#### Dettes restantes
+- COMBAT-MovementFeel avant le greybox ; SESSION-ZonesA2, SYS-Shortcuts, SYS-FountainTravel ; nettoyage du saut mural ; mecanisme des raccourcis magiques
+
+#### Etat final
+Cadre de level design pose et mesures relevees ; aucun Blueprint modifie dans cette partie de la session.
+
 ### 19/12/2026 -- SYS-FixSaveFontaines -- VALIDE PIE
 
 #### Fontaines activees -- VALIDE PIE (Nico, 19/12/2026)

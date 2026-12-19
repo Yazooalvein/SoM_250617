@@ -170,7 +170,7 @@ C4 — Alpha Test
 
 | Jalon | Contenu |
 |---|---|
-| UI-PauseMenu | Menu pause a onglets (Inventaire / Equipement / Stats / Options), vraie pause, navigation manette ; consultation + objets uniquement, les depenses (niveau, talents, forge) restent aux fontaines / forgeron ; CommonUI ou UMG simple a trancher |
+| UI-GameMenu (ex UI-PauseMenu) | VALIDE PIE (19/12/2026) : menu de jeu SANS pause (T / Start), UMG simple data-driven (DT_GameMenuPages), voile plein ecran + parchemin 80 %, colonne d'onglets + accueil (resume stats / arme / deite du jour), camera decalee, HUD masque ; pages Armes / Magie / Objets cachees jusqu'a leur systeme (features Menu_Weapons / Menu_Magic / Menu_Items). Reste : volume, deite du jour (lore), habillage, pages a remplir |
 | SYS-Items + UI-Inventory | DT_Item, drops de materiaux (fin de ItemDropChance code en dur), ramassage, inventaire sauvegarde ; le Menu Inventaire de la fontaine ouvre le meme ecran |
 | SYS-Consumables | Soin / mana / purge / antidote ; utilisables dans le radial ET les quickslots (emplacement generique sort-ou-objet) |
 | SYS-StatusEffects | Poison, Brulure, un buff ; typage elementaire des degats + ResistanceElementaire ; BP_SporeCloud.ApplyToTarget branche |
@@ -330,7 +330,7 @@ C4 — Alpha Test
 | Touchpad PS5 : carte, journal, autre ? | C3/C4 | ⏳ Reserve C3/C4 |
 | Vision ART Fontaine definitive | ART-Fontaine | ⏳ En maturation |
 | Menu pause : pause complete ? | -- | ✅ Resolu : pause complete |
-| Menu pause : contenu ? | UI-PauseMenu (C2) | ✅ Resolu 17/12/2026 : inventaire, equipement, stats, options ; depenses (niveau, talents, forge) aux fontaines / forgeron |
+| Menu pause : contenu ? | UI-GameMenu (C2) | ✅ Resolu 17/12/2026 puis 19/12/2026 : menu SANS pause, pages Stats / Armes / Magie / Objets / Reglages (cachees jusqu'a leur systeme) ; depenses (niveau, talents, forge) aux fontaines / forgeron, sauf arbres d'evolution d'arme (page Armes, a trancher) |
 | Ennemis de la montagne C2b | ENEMY-Mountain | ✅ Resolu 17/12/2026 : loups sauvages (pas la Tribu Loup, Acte 2), taupes, blobs |
 | Forge : quand et ou ? | FORGE-Draft | ✅ Resolu 17/12/2026 : des C2, cote montagne (C2b) |
 | Consommables en combat | SYS-Consumables | ✅ Resolu 17/12/2026 : radial ET quickslots |

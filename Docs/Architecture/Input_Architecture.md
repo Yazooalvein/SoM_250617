@@ -189,3 +189,8 @@ Stick D  = Camera / Axe switch cible lock-on / Changement categorie radial
 - MAJ 21/05/2026 : plan C1-InputsUI initial
 - MAJ 23/05/2026 : architecture IMC complete (5 IMC), IMC_Dialogue cumulatif, correction noms IA
 - MAJ 23/05/2026 : C1-InputsUI VALIDE PIE -- fix Negate X rotation, swap IMC OpenRadial/CloseRadial
+
+## 19/12/2026 -- UI-GameMenu
+- Nouveaux : IA_GameMenu (T / Gamepad_Special_Right, aussi dans IMC_Gameplay), IA_UI_Back (BackSpace / Gamepad_FaceButton_Right), IA_UI_TabPrev (A / Gamepad_LeftShoulder), IA_UI_TabNext (E / Gamepad_RightShoulder) ; IMC_GameMenu (priorite 1, remplace IMC_Gameplay a l'ouverture du menu de jeu)
+- Escape retire : il sort du PIE ; clavier AZERTY ; IMC_Menu = reste du template TPS (Jump / Move / Look), utilise par le menu de fontaine
+- Piege : modifier un IMC par Python ne le marque pas modifie ; forcer EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
