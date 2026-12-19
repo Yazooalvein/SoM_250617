@@ -24,7 +24,9 @@
 | Has Dashed / Has Rolled / Has Jumped | bool | Dash/Jump | Runtime flags |
 | Is Dashing / Is Rolling | bool | Dash | Runtime flags |
 | bIsGrounded | bool | Dash | |
-| Wall Jump * (4 params) | double | Wall Jump | Params mecanique wall jump |
+| Wall Jump * (4 params), Has Wall Jumped, Has Double Jumped, Delay Between Wall Jumps | -- | Wall Jump | INUTILISES depuis 19/12/2026 (saut mural / double saut supprimes) : a supprimer |
+| RollPlayRate / RollIFrameDuration / RollMontageFraction | float | Tuning\|Roulade | 1.28 / 0.3 s / 0.72 (19/12/2026) |
+| RunSpeed / SprintSpeed / SprintStaminaPerSecond / bIsSprinting | float / bool | Tuning\|Sprint | 550 / 700 / 8 / etat du sprint |
 | Trail Color | LinearColor | Jump Trail | |
 
 ## Fonctions
@@ -88,3 +90,12 @@
 ## 17/12/2026 -- HUD-LockOutline
 - FollowCamera : PostProcessSettings.WeightedBlendables = MI_PP_LockHalo (poids 1), PostProcessBlendWeight 1 -- halo de la cible verrouillee
 - HeroVisual : PAS de CustomDepth (essai stencil 3 abandonne : le masquage du halo se fait par profondeur dans le materiau)
+
+## 19/12/2026 -- COMBAT-MovementFeel
+- CharacterMovement : MaxWalkSpeed 550 (RunSpeed), accel 1400, freinage 1800, controle en l'air 0.35
+- Evenements : IA_Sprint (Started / Completed / Canceled), StartSprint, StopSprint, SprintTick (timer 0.1 s, ConsumeStamina SprintStaminaPerSecond x 0.1 ; arret si stamina 0 ou vitesse < 10), RollTimers (fin des i-frames puis StopAnimMontage a RollMontageFraction), RollReset (fin de roulade, appele par OnCompleted / OnBlendOut / OnInterrupted et EndRoll)
+- StopSprint appele depuis IA_Attack_Light / Heavy, IA_Dodge (apres la consommation de stamina) et ReceiveDamage ; pas depuis le lock-on
+- IA_Dodge : le dash aerien exige WorldState.IsFeatureUnlocked("ShadowDash") ; stamina non prelevee si verrouille
+- IA_Jump : pas de saut ni de stamina en l'air ; Try Multi Jump = saut simple au sol
+- Dettes : variables du saut mural a supprimer ; timers vises sur GetPlayerCharacter(0)
+- Point de branchement de COMBAT-Block : ReceiveDamage (BPI_TakeDamage), IA_Block non ecoutee

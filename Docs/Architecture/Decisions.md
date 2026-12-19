@@ -669,3 +669,14 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : le saut est garde ; le dash aerien sort du kit de depart (code conserve) et devient un pouvoir lie a l'Ombre (Eveil), via UnlockFeature, avec une version courte (~3-4 m) a designer ; double saut et saut mural ecartes ; poids a retuner dans COMBAT-MovementFeel (vitesse, accel/freinage, roulade ~3-3.5 m en ~0.7-0.8 s avec i-frames courts, controle en l'air reduit) AVANT le greybox des cartes.
 **Raison** : coherence avec le ton DS, et les distances de level design en dependent ; le dash arcade est un reste du modele de plateforme.
 **Consequences** : COMBAT-MovementFeel insere avant MAP-VillageExit ; valeurs de Level_Design_DS.md a mettre a jour apres le retuning ; ressenti final lie a ANIM-Pass1-Hero ; nettoyage du code de saut mural.
+
+### [19/12/2026] Blocage (COMBAT-Block) -- bouclier narratif, garde simple a absorption partielle
+**Contexte** : avec un combat rapproche facon DS, le blocage devient indispensable. IA_Block existe (molette / R1) mais n'est branchee nulle part ; HC.ReceiveDamage est le point d'entree unique des degats recus.
+**Decision** : bouclier = objet narratif a evolutions, commun a toutes les armes 1M (pas reellement equipable) ; armes 2M = arme levee ; garde simple en debut de jeu, absorption PARTIELLE (pas 100 %) dependant du niveau du heros et du mob ; pose de garde provisoire jusqu'a ANIM-Pass1-Hero. Architecture : BP_BlockComponent (etat de garde hors HC), donnees de garde dans DT_Weapons, ReceiveDamage appelle une fonction ResolveBlock, attaques ennemies avec flag blocable / imparable (zone et nuages de spores non blocables).
+**Raison** : patterns etablis (point d'entree unique, etat metier hors HC, source de verite unique) ; jalon separe pour ne pas retarder le greybox.
+**Consequences** : jalon COMBAT-Block apres MovementFeel et avant les arenes / Boss1 ; Brise-garde de la hache, parry, garde parfaite et poise renvoyes a plus tard.
+
+### [19/12/2026] COMBAT-MovementFeel -- valeurs retenues, sprint, roulade courte
+**Decision** : course 550 cm/s, sprint maintenu 700 cm/s (8 stamina/s, coupe par attaque / roulade / dash / degats, pas par le lock-on), accel 1400, freinage 1800, controle en l'air 0.35 ; roulade ~0.95 s et ~3.3 m avec i-frames 0.3 s ; saut simple (double saut et saut mural supprimes) ; dash aerien derriere WorldState.IsFeatureUnlocked("ShadowDash").
+**Raison** : cible DS3 / Elden Ring (decision MAP-DesignRules du 19/12/2026), validee en PIE par Nico.
+**Consequences** : reglages exposes en variables du heros (RunSpeed, SprintSpeed, SprintStaminaPerSecond, RollPlayRate, RollIFrameDuration, RollMontageFraction) ; distances de Level_Design_DS.md a confirmer par mesure ; la distance de roulade vient de la coupe du montage (l'echelle de root motion n'est pas exposee en Blueprint).

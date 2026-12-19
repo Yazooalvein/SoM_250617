@@ -82,6 +82,8 @@ A mettre a jour a chaque creation ou modification de document.
 | COMBAT-HitFeel | Partiel | knockback+shake OK, hitstop reporte C2 |
 | COMBAT-HitFlashEnemies | Abandonne (21/05/2026) | -- |
 | COMBAT-CleanupDettes | ✅ Complet (27/05/2026) | -- |
+| COMBAT-MovementFeel | ✅ VALIDE PIE | 19/12/2026 |
+| COMBAT-Block | Design valide (19/12/2026), a coder | -- |
 | COMBAT-InputsUI | ✅ VALIDE PIE (23/05/2026) | -- |
 | MAGIC-RadialMagie | ✅ VALIDE PIE (25/05/2026) | -- |
 | MAGIC-ProgressionDesign | ✅ Design valide (25/05/2026) | -- |

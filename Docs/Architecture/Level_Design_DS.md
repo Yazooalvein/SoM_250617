@@ -46,6 +46,8 @@ Contraintes techniques (a respecter pour ne pas bloquer la suite) :
 | Dash (en l'air) | MM_Dash : 0.97 s, **886 cm** (732 cm en 0.5 s), gravite coupee, invincible pendant le dash, cout StaminaCostDash | geste de plateforme arcade, sans rapport avec un saut de 25 cm ; **decision 19/12/2026** : retire du kit de depart (code conserve), reserve a un pouvoir lie a l'Ombre (UnlockFeature, Eveil d'Ombre), pas d'Ombre court ~3-4 m a designer |
 | Double saut / saut mural | variables et code de saut mural (LaunchCharacter) presents dans le graphe du heros, restes du modele de plateforme | **ecartes (decision 19/12/2026)** ; code de saut mural a nettoyer |
 
+**Apres COMBAT-MovementFeel (19/12/2026, valeurs a mesurer en PIE)** : course 550 cm/s (30 m = 5.5 s), sprint 700 cm/s (stamina 8/s, ~6 s sur 50) ; roulade ~0.95 s et ~330 cm (RollPlayRate 1.28, RollMontageFraction 0.72), i-frames 0.3 s ; controle en l'air 0.35 ; saut simple au sol (double saut et saut mural supprimes) ; dash aerien verrouille derriere ShadowDash (pouvoir de l'Ombre, a venir). Les distances de niveau se calent sur ces valeurs.
+
 Recommandations de depart (a ajuster au playtest, pas de la doc "fixe") : arene de boss >= 30 m de diametre ; couloir de transit 3-4 m ; hauteur de rencontre >= 4.5 m ; echelle = 3 a 6 m de haut.
 
 ## 5. Methode par zone
