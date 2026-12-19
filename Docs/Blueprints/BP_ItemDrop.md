@@ -17,3 +17,4 @@
 
 ## UI_Pg_Items (page du menu de jeu)
 - Box_Items (ScrollBox) ; Refresh : union des ids portes + stockes, une UI_ItemRow chacun ; Construct s'abonne a InventoryComponent.OnInventoryChanged
+- UI-QuickslotAssign (19/12/2026) : UI_ItemRow + Btn_Assign (visible si DT_Item.Category = Consumable et Carried > 0), variable ItemID, dispatcher OnAssign(ItemID) ; UI_Pg_Items + Picker (UI_QuickslotPicker), BindRows, PgOnAssign -> Picker.Open("Item", id)

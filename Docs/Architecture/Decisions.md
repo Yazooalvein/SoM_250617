@@ -703,3 +703,7 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Butin par ennemi dans une DataTable separee (DT_EnemyDrops, une ligne par EnemyID x ItemID, cle BP_Enemy_Base.DropID) ; DT_Item = catalogue (StackSize 0 = sans limite)
 - Le surplus de tout type va au stock de fontaine (y compris materiaux) ; refill au repos ; kit de depart 2 Bonbons + 1 Herbe (save sans bItemsInitialized -> kit)
 - Page Objets visible des le depart (Menu_Items non requis)
+
+## QUICKSLOTS -- attribution (19/12/2026, UI-QuickslotAssign)
+- Jamais d'arme en raccourci : SetQuickslot refuse Kind = Weapon (les armes passent par le radial / UseSlot)
+- Attribution depuis le menu de jeu : page Raccourcis (slot -> onglets Magie / Objets) ET bouton Assigner dans les pages Objets / Magie ; une seule ecriture : BP_QuickUseComponent.SetQuickslot ; les widgets relisent GetQuickslot / OnQuickslotChanged (aucune copie locale)

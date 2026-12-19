@@ -6,7 +6,41 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
-### 19/12/2026 -- UI-RadialRefacto2 (radial a 3 onglets, point d'usage unique, quickslots generiques) -- radial VALIDE PIE (Nico) ; migration quickslots compilee + PIE sans erreur, A VALIDER EN JEU
+### 19/12/2026 -- UI-QuickslotAssign (attribution des raccourcis depuis le menu de jeu) -- VALIDE PIE (Nico)
+
+#### Page Raccourcis (nouvel onglet, avant Reglages) -- VALIDE PIE
+- UI_Pg_Shortcuts (/Game/UI/GameMenu/Pages/) : vue par defaut = les 3 slots (Up / Left / Right) via UI_QuickslotRow ; clic sur un slot -> panneau de choix a 2 onglets Magie / Objets (UI_SpellRow / UI_ItemRow, bouton Assigner), Retirer ce raccourci, Retour ; apres choix on revient aux slots
+- Ligne Shortcuts ajoutee dans DT_GameMenuPages (visible des le depart) ; Settings recree apres pour rester en dernier ; UI_GameMenu.Construct : cas Shortcuts du switch
+- Variable Tab (Magic / Items), SelectedKey ; Refresh remplit Box_Choices selon Tab ; BindRows abonne chaque ligne (OnAssign) ; CloseChooser / SelectSlot gerent visibilite et focus manette
+
+#### Widgets partages (nouveaux, /Game/UI/GameMenu/Pages/ sauf le selecteur)
+- UI_QuickslotRow : bouton Btn > Txt_Key + Txt_Content ; Setup(InKey), Refresh (GetQuickslot -> nom DT_Item / DT_Spells, "(vide)" sinon) ; s'abonne a OnQuickslotChanged ; dispatcher OnSlotClicked(SlotKey)
+- UI_SpellRow : icone, nom, Mana / Recharge (DT_Spells), Btn_Assign ; dispatcher OnAssign(SpellID)
+- UI_ItemRow (existant) : + Btn_Assign (visible si Consumable et porte > 0), variable ItemID, dispatcher OnAssign(ItemID)
+- UI_QuickslotPicker (/Game/UI/GameMenu/) : popup 3 slots + Annuler, Open(Kind, SlotID) / Assign(SlotKey) / Close ; utilise par les pages Objets et Magie
+
+#### Pages Objets / Magie
+- UI_Pg_Items : + Picker, BindRows, PgOnAssign -> Picker.Open("Item", id)
+- UI_Pg_Magic (etait un titre) : Box_Spells liste les sorts des deites accessibles (UnlockedSpells + IsDeityAccessible), Assigner -> Picker.Open("Spell", id) ; cachee tant que Menu_Magic est faux
+
+#### Regles et debug
+- BP_QuickUseComponent.SetQuickslot refuse Kind = Weapon (PrintString) : jamais d'arme en raccourci (decision Nico) ; UseSlot(Weapon) reste pour le radial
+- BP_Debug_UnlockDeity (cube de la carte NewMap) : + BeginPlay qui debloque Lumina et Menu_Magic (tests ; a retirer plus tard)
+
+#### Pieges
+- Un delegue (delegate X) ne traverse pas les graphes : l'abonnement se fait dans un evenement de l'EventGraph (BindRows, Construct), pas dans une fonction ; une fonction l'appelle ensuite
+- Pas de :!signature vers le dispatcher d'une AUTRE classe : ecrire un evenement personnalise avec les memes params
+- Python editeur : BlueprintToolset n'expose pas add_event_dispatcher (AddEventDispatcher par call_tool) ; les paths d'objet widget demandent Asset.Asset ; print non renvoye -> ecrire dans un fichier du scratchpad ; widget_name est un Name (str())
+- Un widget supprime laisse son evenement lie : tombstone (event `self.X.OnClicked` :!delete) AVANT RemoveWidget, sinon compile en erreur
+
+#### Dettes restantes
+- Icones d'objets dans le HUD des quickslots et UseItem (stub) -> SYS-Consumables ; 2e page (Fl. Bas) : ajouter des lignes UI_QuickslotRow a UI_Pg_Shortcuts
+- Retour manette (B) dans le panneau de choix ferme tout le menu ; libelles bruts (Up / Left / Right), habillage -> UI-HUDPolish
+
+#### Etat final
+Les raccourcis (sorts et objets, jamais d'armes) s'assignent depuis le menu de jeu (page Raccourcis, ou Assigner dans Objets / Magie) ; valide en jeu par Nico, y compris la migration des quickslots de UI-RadialRefacto2.
+
+### 19/12/2026 -- UI-RadialRefacto2 (radial a 3 onglets, point d'usage unique, quickslots generiques) -- VALIDE PIE (Nico, migration des quickslots validee avec UI-QuickslotAssign)
 
 #### Radial -- VALIDE PIE (Nico)
 - UI_Radial_Main : CurrentTab (0 Armes / 1 Magie / 2 Objets, entier documente ; CurrentCategory reste le niveau Armes / Ecoles / Sorts) ; SwitchCategory(Direction) cycle a 3 onglets dans les deux sens, saute Magie sans ecole debloquee
@@ -76,24 +110,3 @@ Le radial a 3 onglets et le point d'usage unique sont en place et valides par Ni
 
 #### Etat final
 Les objets sont ramassables, portes (5 par type), sauvegardes et visibles dans la page Objets ; le butin des ennemis passe par des tables de donnees.
-
-### 19/12/2026 -- UI-GameMenu (menu de jeu a pages, sans pause) -- VALIDE PIE (Nico)
-
-#### Menu -- VALIDE PIE
-- UI-PauseMenu renomme UI-GameMenu : le jeu ne se met PAS en pause (esprit DS, heros vulnerable, jeu visible en transparence) ; touche T / Start (IA_GameMenu), Retour = BackSpace / Rond (IA_UI_Back), page precedente / suivante = A / E ou L1 / R1 (IA_UI_TabPrev / IA_UI_TabNext)
-- Inputs : IMC_GameMenu (nouveau, priorite 1, remplace IMC_Gameplay a l'ouverture) ; IA_GameMenu ajoutee aussi a IMC_Gameplay (Escape retire : il sort du PIE) ; IMC_Menu (reste du template TPS) non touche
-- Assets /Game/UI/GameMenu/ : UI_GameMenu, UI_GameMenuTab, FSoM_GameMenuPage + DT_GameMenuPages (PageID, Label, Order, FeatureRequired), Pages/UI_Pg_Home, Stats, Settings, Weapons / Magic / Items (placeholders) ; Weapons / Magic / Items masquees tant que WorldState.IsFeatureUnlocked(Menu_Weapons / Menu_Magic / Menu_Items) est faux
-- Mise en page : voile noir 60 % plein ecran, parchemin 80 % a gauche (marge 40), bande libre 20 % a droite ; colonne d'onglets (20 %) toujours visible, onglet actif surligne, page a droite (80 %)
-- Navigation a 2 niveaux : accueil (liste + resume : stats, arme equipee, deite du jour provisoire) -> page ; Retour = page -> accueil -> fermeture (UI_GameMenu.HandleBack)
-- Camera decalee (CameraBoom.SocketOffset.Y de CamTargetY -280, CamSpeed 8, retour x2.5) pour montrer le heros dans la bande de droite ; HUD principal masque pendant le menu
-- PlayerController : GameMenuRef, CamBaseY, bCamBaseSet ; OpenGameMenu / CloseGameMenu / ToggleGameMenu ; input mode GameAndUIEx (pas UIOnly : les actions IMC doivent atteindre le PC)
-- Page Reglages : plein ecran (console fullscreen), Quitter avec confirmation (retour L_MainMenu)
-- Bugs resolus : menu minuscule (slots Overlay / HorizontalBox centres a la taille du contenu -> alignement Fill) ; camera qui ne revenait pas (un widget Hidden ne tick plus -> fermeture = RenderOpacity 0 + HitTestInvisible, le Tick ramene la camera puis RemoveFromParent) ; contenu invisible apres ReplaceWidgetWithTemplate Col -> HorizontalBox (largeur nulle -> nouvelle HorizontalBox + MoveWidget des enfants) ; T sans effet (mappe seulement dans IMC_GameMenu)
-
-#### Dettes restantes
-- Volume : pas de mix audio dans le projet, option non faite ; deite du jour : lore a fixer ; nom d'arme affiche = nom de ligne (Sword_01), pas de nom d'affichage
-- Pages Armes / Magie / Objets vides -> SYS-WeaponXP / SYS-TalentTree / SYS-Items + UI-Inventory ; page Stats = doublon de l'accueil (a detailler)
-- Habillage (texture de parchemin, onglets plus grands, separateur) ; focus manette (stick + A) et retour de camera dans un couloir etroit non testes
-
-#### Etat final
-Menu de jeu a pages fonctionnel et valide en jeu par Nico ; les pages se remplissent avec les systemes (objets, armes, magie) qui arrivent.

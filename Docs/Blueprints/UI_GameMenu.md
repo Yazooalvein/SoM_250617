@@ -2,7 +2,7 @@
 
 **Path UE5 :** `/Game/UI/GameMenu/` (UI_GameMenu, UI_GameMenuTab, FSoM_GameMenuPage, DT_GameMenuPages, Pages/UI_Pg_*)
 **Parent :** UserWidget (is_focusable = True sur UI_GameMenu)
-**Dernier snapshot :** 19/12/2026 -- UI-GameMenu (VALIDE PIE)
+**Dernier snapshot :** 19/12/2026 -- UI-QuickslotAssign (cas Shortcuts dans Construct ; ligne DT) ; UI-GameMenu (VALIDE PIE)
 
 **Role** : menu de jeu a pages, SANS pause (le jeu tourne, le heros reste vulnerable). Ouvert par PC.OpenGameMenu (T / Start), ferme par T ou Retour depuis l'accueil.
 
@@ -33,11 +33,11 @@ Button Btn > TextBlock Txt_Label (police 28) ; PageID (Name) ; dispatcher OnTabC
 
 ## Donnees
 - FSoM_GameMenuPage : PageID Name, Label Text, Order int (non trie, l'ordre des lignes fait foi), FeatureRequired Name
-- DT_GameMenuPages : Stats (None), Weapons (Menu_Weapons), Magic (Menu_Magic), Items (Menu_Items), Settings (None)
+- DT_GameMenuPages : Stats (None), Weapons (Menu_Weapons), Magic (Menu_Magic), Items (Menu_Items), Shortcuts (None), Settings (None) ; ordre des lignes = ordre des onglets (Settings en dernier)
 
 ## Pages
 - UI_Pg_Home : resume ; Stats (PV / endurance / mana / essence / corruption via OnStatChanged -> RefreshStats), RefreshWeapon (CurrentWeapon.WeaponData.Name), deite du jour provisoire
-- UI_Pg_Stats : stats detaillees (doublon de l'accueil pour l'instant) ; UI_Pg_Settings : plein ecran (console fullscreen), Quitter avec confirmation -> L_MainMenu ; UI_Pg_Weapons / Magic / Items : placeholders caches
+- UI_Pg_Stats : stats detaillees (doublon de l'accueil pour l'instant) ; UI_Pg_Settings : plein ecran (console fullscreen), Quitter avec confirmation -> L_MainMenu ; UI_Pg_Items = page Objets (voir BP_ItemDrop.md) ; UI_Pg_Magic = liste des sorts + Assigner et UI_Pg_Shortcuts = voir UI_Shortcuts.md (UI-QuickslotAssign) ; UI_Pg_Weapons : placeholder cache
 
 ## Dependances
 - Appele par : BP_SoM_PlayerController (OpenGameMenu, CloseGameMenu, IA_UI_Back -> HandleBack, IA_UI_TabPrev / TabNext -> SwitchTab)

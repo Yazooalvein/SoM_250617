@@ -60,3 +60,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - MCP : des call_tool paralleles sont refuses (editeur occupe) -> enchainer dans un execute_python avec `await call_tool(...)`
 - DataTable SetRows : colonnes en camelCase (stackSize) ; reference d'asset = "/Script/Engine.Texture2D'/Game/...'"
 - DSL struct utilisateur : `(.StackSize (break /Game/.../FSoM_Item _row))` ; en PIE, spawn = console `summon BP_X_C` (EditorLevelLibrary spawne dans le monde editeur) ; test UI = WidgetFinder.StartService + Query + WidgetExecutor.Click
+
+## Gotchas (19/12/2026, UI-QuickslotAssign)
+- UMG / DSL : `(delegate X)` doit etre dans le MEME graphe que l'evenement X -> abonner dans un evenement de l'EventGraph (BindRows), appele depuis la fonction ; `:!signature` ne vise que les dispatchers de la meme classe (sinon evenement personnalise avec les memes params)
+- UMG : supprimer un widget dont un evenement est lie -> d'abord `(event `self.X.OnClicked` :!delete)` ; un widget cree par CreateAndAddWidget n'est variable qu'apres ToggleWidgetAsVariable
+- Python editeur : paths d'asset en Asset.Asset ; pas de print renvoye (ecrire dans un fichier du scratchpad) ; BlueprintToolset sans add_event_dispatcher (call_tool AddEventDispatcher puis AddFunctionParam sur le graphe `Asset:Dispatcher`) ; get_widgets(...).widgets, widget_name = Name
