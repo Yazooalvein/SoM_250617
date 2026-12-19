@@ -590,6 +590,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Raison** : progression lisible, forge/arc introduits avant Boss2, Eveil structure sur deux temps.
 **Consequences** : detail dans Docs/Architecture/Zones_C2.md ; arc pose a cote de la forge pour les tests, provenance reelle a definir en lore.
 
+### [19/12/2026] Progression d'armes : 9 niveaux, passives aux niveaux pairs, forge +1
+**Contexte** : SESSION-ArmesMana.
+**Decision** : 9 niveaux par arme ; carac a chaque niveau, choix de passive (2-3) aux niveaux pairs ; forge = niveau+1 si narration + composants ; XP = formule magie (9 - niveau %) ; lot de materiaux commun a toutes les armes, rares de mobs jusqu'au niveau 6, sanctuaires de deite pour 7-9 ; C2 : 5 armes, plafond niveau 3 (un niveau par boss).
+**Raison** : forge comme vrai frein de progression, arbres simples (pas de grille), un seul lot d'objets a creer.
+**Consequences** : detail dans Weapons_Progression.md section 5 ; SYS-WeaponXP et SYS-TalentTree s'y alignent ; noms/quantites de materiaux en SESSION-Economie.
+
 ## Historique
 
 - 17/12/2026 : section PLANIFICATION C2 (deux regions, arbre generique, consommables, menu pause, XP armes, ANIM-Pass1 scinde)

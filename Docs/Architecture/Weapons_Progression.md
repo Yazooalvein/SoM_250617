@@ -73,14 +73,51 @@ Le contenu exact de chaque arbre est défini par arme dans un jalon dédié.
 
 ---
 
-## 5. Points ouverts
+## 5. Decisions SESSION-ArmesMana (19/12/2026)
+
+### Armes
+- Total prevu : 7 a 10 armes (liste complete = session dediee ulterieure).
+- **C2 (5 armes, pour developper les specificites)** : epee 1M, hache 1M, arc, fouet, javelot.
+- Emplacements C2 : epee = depart ; hache = zone 2 ; arc = pose a cote de la forge (test) ; fouet = coffre zone 4 ; javelot = coffre zone 5.
+
+### Niveaux
+- **9 niveaux par arme** (a la Secret of Mana). Debut au niveau 1.
+- Gain a chaque niveau : augmentation de caracteristiques.
+- Niveaux pairs (2, 4, 6, 8) : **choix d'une passive parmi 2 ou 3** (carac ou enchainement de combo). Niveau 3 = carac seule.
+- La forge ne monte que de **niveau + 1** a la fois, si les prerequis sont remplis (narration + composants).
+- **Plafond C2 : niveau 3** (un niveau par boss : Boss1 debloque 1->2, Boss2 debloque 2->3). La forge est au hub des Gnomes, avant l'arene Boss2 : le joueur y revient apres la victoire.
+
+### XP d'arme (meme formule que la magie)
+- Gain par attaque portee = (9 - niveau) % de la barre du niveau courant.
+- Coups pour remplir : N1->2 ~13 ; 2->3 ~15 ; 3->4 ~17 ; 5->6 25 ; 8->9 100.
+- Multiplicateur de cout par arme, 1 par defaut, a regler au playtest.
+- Le frein reel est la forge (materiaux + boss), pas l'XP.
+
+### Materiaux de forge
+- Lot commun par palier, **identique pour toutes les armes** ; differences possibles aux derniers paliers (a voir plus tard).
+- Jusqu'au niveau 6 : materiaux rares **droppes par les mobs**. Le boss ne donne que le droit de forger le niveau suivant.
+- Niveaux 7 a 9 : materiaux lies aux **sanctuaires de deite** (detail en SESSION-LoreDeites).
+- C2 : 1->2 = drops des zones 1-2 (Lapyn, Sporgnon, Dardelle) + Boss1 vaincu ; 2->3 = drops des zones 4-5 (loups, taupes, blobs) + Boss2 vaincu. Noms et quantites : SESSION-Economie.
+
+### Passives niveau 2 (brouillon, a affiner au jalon de chaque arme)
+| Arme | Choix |
+|---|---|
+| Epee 1M | Finisher en moulinet (enchainement) / Vitesse d'attaque + |
+| Hache 1M | Coup lourd charge (enchainement) / Degats + / Brise-garde |
+| Arc | Tir charge perforant / Cadence + |
+| Fouet | Allonge + / Enchainement a distance / Agrippage |
+| Javelot | Lancer / Perforation |
+
+## 6. Points ouverts
 
 | Sujet | Statut | Jalon cible |
 |---|---|---|
-| Valeur X (tous les X niveaux = choix arbre) | Ouvert | Calibrage/Playtest |
+| Valeur X | Resolu : niveaux pairs | - |
 | Matériaux spécifiques par arme | Ouvert | Session Forge/Économie |
-| Contenu exact de chaque arbre par arme | Ouvert | Jalon dédié par arme |
-| Nombre de niveaux max par arme | Ouvert | Session Forge/Économie |
+| Contenu exact de chaque arbre par arme | Brouillon niveau 2 (C2) ; reste ouvert | Jalon dédié par arme |
+| Liste complete des 7-10 armes | Ouvert | Session dediee |
+| Noms/quantites des materiaux | Ouvert | SESSION-Economie |
+| Nombre de niveaux max par arme | Resolu : 9 (3 en C2) | - |
 | Formule XP exacte (calibration) | Ouvert | C1-MagicUnlockSystem (mutualisé) |
 
 ---

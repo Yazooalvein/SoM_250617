@@ -161,7 +161,7 @@ C4 — Alpha Test
 | Jalon | Contenu |
 |---|---|
 | ~~SESSION-ZonesA1~~ | ✅ 19/12/2026 -- 6 zones + hub forge, fontaines, armes, eveil en 2 etapes : Docs/Architecture/Zones_C2.md |
-| SESSION-ArmesMana | Arbres de talents par arme (Combo vs Stat), paliers de niveau, materiaux |
+| ~~SESSION-ArmesMana~~ | ✅ 19/12/2026 -- 9 niveaux, passives aux niveaux pairs, forge +1, C2 plafonne a 3, 5 armes : Architecture/Weapons_Progression.md section 5 |
 | DESIGN-Items | Liste des consommables, regles d'inventaire (piles, limites), usage en combat (radial + quickslots) |
 | SESSION-Economie (legere) | Couts de montee de niveau, forge, purge en fontaine, Essence par ennemi |
 | SESSION-LoreDeites (Gnome) | Liaison Gnome, cout en Essence, sorts |
@@ -286,7 +286,7 @@ C4 — Alpha Test
 | SESSION-LoreDeites | Rituels par deite, cout Essence, confirmation ordre |
 | ~~SESSION-ZonesA1~~ | ✅ 19/12/2026 -- voir Architecture/Zones_C2.md |
 | SESSION-ZonesA2 | Origine conflit Loup/DragonFolk, structure regions A2 |
-| SESSION-ArmesMana | Liste types armes, nombre etapes evolution, calibrage materiaux |
+| ~~SESSION-ArmesMana~~ | ✅ 19/12/2026 -- liste complete des 7-10 armes = session dediee ulterieure |
 | SESSION-Economie | Calibrage PO/Essence, prix marchands, couts purge Corruption, montee Corruption par sort |
 
 ---

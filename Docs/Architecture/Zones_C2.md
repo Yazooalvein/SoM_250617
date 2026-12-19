@@ -25,9 +25,10 @@ Le hub est place entre la derniere zone de mobs (5) et l'arene Boss2 (6).
 - Dependance : SYS-FixSaveFontaines (ActivatedFountains cumulatif) avant MAP-VillageExit.
 
 ## Armes
-- Epee : acquise des le depart.
+- Epee 1M : acquise des le depart.
 - **Hache 1H** : zone 2, pres du squelette, juste avant l'arene (tuto du menu radial).
 - **Arc** : pose a cote de la forge (hub) **pour les tests seulement**. Provenance reelle (pas le Forgeron) = a definir en lore.
+- **Fouet** : coffre en zone 4. **Javelot** : coffre en zone 5 (fouet et javelot servent a developper les specificites d'armes ; detail : Weapons_Progression.md).
 - Forge (hub) : evolution niveau 1 -> 2, arbres de talents d'armes, fabrication de consommables (FORGE-Draft). Pas accessible avant le hub : le joueur arrive au Boss2 avec des armes niveau 1-2 -> SYS-WeaponXP compte l'XP d'arme des C2a.
 
 ## Niveaux d'ennemis proposes (SYS-ZoneLevel, a recaler en SESSION-Economie)
@@ -39,5 +40,6 @@ Z1 : 1-2 ; Z2 : 2-3 ; Boss1 : 4 ; Z4 : 4-5 ; Z5 : 5-7 ; Boss2 : 8.
 
 ## Points ouverts
 - Provenance reelle de l'arc (lore).
+- Plafond d'arme en C2 : niveau 3 (Boss1 -> forge 1->2, Boss2 -> 2->3).
 - Detail des mobs porteurs d'Essence par zone (SYS-EssenceMana-Full).
 - Couts forge / niveau / purge (SESSION-Economie).

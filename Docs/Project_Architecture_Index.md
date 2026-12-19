@@ -131,7 +131,7 @@ A mettre a jour a chaque creation ou modification de document.
 |---|---|---|
 | Planification C2 | ✅ DESIGN (17/12/2026) | C2a Sortie du village / C2b Montagne de Gnome, 6 phases -- voir Roadmap_Gameplay.md et Decisions.md |
 | ENEMY-Types | ✅ VALIDE PIE (17/12/2026) | patterns generalises, Sporgnon, Dardelle, vol -- voir Decisions.md |
-| Phase 0 (design) | En cours | SESSION-ZonesA1 FAIT 19/12/2026 (Zones_C2.md) ; reste ArmesMana, Items, Economie, LoreDeites |
+| Phase 0 (design) | En cours | SESSION-ZonesA1 et ArmesMana FAITS 19/12/2026 (Zones_C2.md, Weapons_Progression.md) ; reste Items, Economie, LoreDeites |
 
 ---
 
