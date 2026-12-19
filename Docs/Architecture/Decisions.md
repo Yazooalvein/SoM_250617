@@ -596,6 +596,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Raison** : forge comme vrai frein de progression, arbres simples (pas de grille), un seul lot d'objets a creer.
 **Consequences** : detail dans Weapons_Progression.md section 5 ; SYS-WeaponXP et SYS-TalentTree s'y alignent ; noms/quantites de materiaux en SESSION-Economie.
 
+### [19/12/2026] Inventaire : 5 par type, stockage de fontaine, refill auto
+**Contexte** : DESIGN-Items.
+**Decision** : 5 consommables max portes par type (remplace 9) ; surplus au stockage illimite accessible aux fontaines, refill auto a chaque fontaine ; materiaux pile 99 ; objets de quete = categorie sans limite ; quickslots generiques sort-ou-objet, Fl. Bas = changer de page (2 pages en C2).
+**Raison** : tension de ressources sans perte d'objets, prepare les quetes secondaires.
+**Consequences** : Items_Design.md ; DT_Item avec categorie et taille de pile ; SYS-Items/SYS-Consumables s'y alignent.
+
 ## Historique
 
 - 17/12/2026 : section PLANIFICATION C2 (deux regions, arbre generique, consommables, menu pause, XP armes, ANIM-Pass1 scinde)

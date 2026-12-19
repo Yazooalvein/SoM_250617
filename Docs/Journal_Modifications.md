@@ -6,6 +6,20 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 19/12/2026 -- DESIGN-Items (objets, inventaire, consommables) -- DESIGN
+
+#### Inventaire -- DESIGN valide Nico
+- Consommables : 5 par type portes ; surplus au stockage de fontaine, refill auto ; materiaux pile 99 ; objets de quete sans limite (quetes secondaires prevues)
+- Consommables C2 : Bonbon, Noix, Herbe (C2a) ; Miel, Plante (C2b) ; materiaux placeholders par palier
+- Quickslots sort-ou-objet, Fl. Bas = changer de page (2 pages) ; usage interrompu par un coup, cooldown 1 s
+- Docs : Items_Design.md (nouveau), Economy_Drops.md (5 au lieu de 9), Input_Architecture.md, Decisions, Roadmap, Index
+
+#### Dettes restantes
+- Noms definitifs -> session Lore ; quantites forge et prix -> SESSION-Economie
+
+#### Etat final
+DESIGN-Items termine ; design restant : SESSION-Economie, SESSION-LoreDeites.
+
 ### 19/12/2026 -- SESSION-ArmesMana (progression des armes) -- DESIGN
 
 #### Progression -- DESIGN valide Nico
@@ -34,20 +48,3 @@ SESSION-ArmesMana terminee ; design restant : DESIGN-Items, SESSION-Economie, SE
 
 #### Etat final
 SESSION-ZonesA1 terminee ; prochain : greybox MAP-VillageExit apres SYS-FixSaveFontaines, puis SESSION-ArmesMana.
-
-### 19/12/2026 -- INFRA-EconomieTokens (reduction de la consommation Claude) -- APPLIQUE, a valider a l'usage
-
-#### Configuration Claude Code -- APPLIQUE
-- `.claude/settings.json` : model opusplan (Opus en mode plan, Sonnet en execution), effortLevel medium, sous-agents Haiku (CLAUDE_CODE_SUBAGENT_MODEL)
-- Plugins blender-agent-skills et mattpocock-skills desactives par defaut ; session art = `Outils/claude_art.bat` (`--settings .claude/settings.art.json`)
-- Connecteurs claude.ai coupes (disableClaudeAiConnectors) ; ~20 skills hors sujet en off (skillOverrides)
-- MCP mort unrealclaude retire (`.mcp.json` supprime, settings nettoyes)
-
-#### Contexte de demarrage -- APPLIQUE
-- CLAUDE.md 24 Ko -> ~4 Ko : carte -> `Docs/Architecture/Carte_Architecture.md`, regles transverses -> `Docs/Architecture/Regles_BP.md`, dettes -> `Docs/Dettes.md`, jalons -> Roadmap seulement, maintenance doc + snapshots BP -> som-commit-protocol
-- Journal limite a 3 entrees ; journal d'ART_Pipeline_Session limite a 5 lignes (archive `Docs/Archives/ART_Pipeline_Session_Journal_2026-12.md`)
-- Skills som-* versionnes dans `.claude/skills/` (synchro claude.ai coupee pour ce projet via settings.local.json) ; `Docs/Skills/` supprime ; session-start ne relit plus CLAUDE.md et lit seulement l'entree du haut du Journal ; jalon-design lit Decisions.md par section
-- Tout le travail passe par Claude Code (claude.ai ne relit plus le repo)
-
-#### Etat final
-Demarrage de session estime de ~30k a moins de 8k tokens ; a mesurer avec /context a la prochaine session.

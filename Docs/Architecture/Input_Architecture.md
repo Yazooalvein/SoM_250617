@@ -139,7 +139,7 @@ R1       = Attaque forte
 L3       = Sprint
 R3       = Lock-On (appui) / Switch cible (axis)
 Fl. Haut / Gauche / Droite = Quickslots 1/2/3
-Fl. Bas  = Switch page quickslot (point ouvert)
+Fl. Bas  = Switch page quickslot (appui = page suivante, cyclique ; 19/12/2026)
 Options  = Menu Global
 Stick G  = Deplacement / Rotation plateau radial (+ Negate gauche) / Navigation menus
 Stick D  = Camera / Axe switch cible lock-on / Changement categorie radial
@@ -156,7 +156,7 @@ Stick D  = Camera / Axe switch cible lock-on / Changement categorie radial
 - IA_UI_Radial_Rotate : OBLIGATOIRE Negate X sur le binding direction gauche
 - Ne pas creer IMC_Combat, IMC_Swimming, IMC_Climbing (inutiles -- voir Decisions.md)
 - Points ouverts : IMC_Forge (C5), IMC_Map (C3), seuil distance dialogue (C4)
-- Point ouvert : Fl. Bas Quickslot = press utiliser ou hold changer page ?
+- Fl. Bas Quickslot : resolu 19/12/2026 = un appui change de page (Items_Design.md)
 - CloseRadial a un ErrorType=1 sur RemoveFromParent (reconnexion pin Target depuis RadialMainRef)
 
 ---

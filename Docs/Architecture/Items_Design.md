@@ -1,0 +1,42 @@
+# Items_Design -- Objets, inventaire, consommables (DESIGN-Items, 19/12/2026)
+
+Statut : DESIGN valide par Nico. Implementation : SYS-Items + UI-Inventory, SYS-Consumables. Complete Economy_Drops.md (sections 4-5 : valeurs de stock remplacees ici).
+
+## Categories (DT_Item)
+
+| Categorie | Porte | Stockage fontaine | Remarque |
+|---|---|---|---|
+| Consommable | **5 par type** | Oui, **refill auto** | Radial + quickslots + menu pause |
+| Materiau de forge | pile 99 | Non | Lot commun par palier, toutes armes |
+| Objet de quete | sans limite | Non | Non utilisable, non vendable, jamais perdu a la mort ; prevoir des quetes secondaires |
+| Armes | hors inventaire | DiscoveredWeapons | Deja en place |
+
+## Regles d'inventaire
+- Max **5 unites par type** de consommable portees.
+- Surplus (ramassage a 5/5, achats, drops) -> **stockage** (stock mondial, illimite, affichage "stock : N") accessible depuis les fontaines.
+- **Refill auto** : a chaque interaction avec une fontaine, l'inventaire est remonte a 5 par type depuis le stockage.
+- Mort : les consommables portes restent sur le heros (seule l'Essence est perdue).
+- Ramassage a 5/5 : l'objet va au stockage (jamais perdu).
+
+## Consommables C2 (noms provisoires -> session Lore)
+- **C2a** : Bonbon (soin faible), Noix (soin moyen), Herbe (purge de statut).
+- **C2b** : Miel (soin fort), Plante (mana).
+- **Hors C2** : Essence Purifiee (Corruption -15), Repas (buff de drop).
+
+## Quickslots et radial
+- 3 quickslots (Fl. Haut / Gauche / Droite) ; chaque emplacement = **sort ou objet** (generique).
+- **Fl. Bas = un appui change de page** (cyclique). 2 pages (6 slots) pour C2. Point ouvert d'Input_Architecture resolu.
+- Le radial garde sa page d'objets.
+- Usage en combat : animation courte interrompue par un coup (objet consomme a la fin de l'animation) ; cooldown 1 s entre deux objets ; usage hors combat aussi via le menu pause.
+
+## Materiaux de forge C2 (placeholders)
+- Palier 1->2 (zones 1-2) : Poil de lapyn, Spore sechee, Dard de dardelle.
+- Palier 2->3 (zones 4-5) : Croc de loup, Griffe de taupe, Gelee de blob.
+- Une forge consomme le lot de son palier (ex. 3 de chaque ; quantites -> SESSION-Economie). Lot identique pour toutes les armes (voir Weapons_Progression.md).
+
+## DT_Item (structure proposee)
+Champs : RowName, DisplayName, Categorie, Icone, Effet, Valeur, TaillePile (5 / 99 / sans limite), PrixPO, Description, Droppable. Les objets de quete portent un QuestId (quetes secondaires a venir).
+
+## Points ouverts
+- Noms definitifs (session Lore) ; quantites de forge et prix (SESSION-Economie).
+- Journal de quetes (hors C2).

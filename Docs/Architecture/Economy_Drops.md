@@ -76,7 +76,7 @@ Coffres places dans le monde par l'equipe de design.
 
 ### Regles consommables
 
-- Stock max : 9 unites par type
+- Stock max porte : **5 unites par type** (19/12/2026, voir Items_Design.md) ; surplus au stockage de fontaine, refill auto
 - Utilisation : via quickslot ou radial dedie objets (a ajouter -- C7-HUDPolish)
 - Utilisables en combat avec animation courte interruptible
 - Rechargement Fontaine de Fee : prend dans le stock mondial accumule (drops + achats)
