@@ -40,7 +40,7 @@ C4 — Alpha Test
 | Iframes dash/roll | ✅ Stable | Via AnimNotify, Dark Souls style |
 | Mort du joueur | ✅ Stable | bIsDead + OnPlayerDeath dispatcher |
 | Flux mort/respawn | ✅ VALIDE PIE (C1 POC) | Fade + reset stats + TeleportTo PlayerStart -- LastFountainTransform en SYS-SaveGame |
-| BP_EssenceDrop | ✅ VALIDE PIE (C1 POC) | Drop au sol uniquement -- mob porteur C2, destruction 2eme mort C2 |
+| BP_EssenceDrop | ✅ VALIDE EN JEU (SYS-EssenceDrop, 21/12/2026) | Drop persiste (WorldState + save), remplace a la 2e mort, recree au Continue -- mob porteur C2 |
 | BP_EssenceOrb | ✅ VALIDE PIE (C1 POC) | Drop actif mort ennemi, vol automatique vers hero via VInterpTo |
 | Lock-On | ✅ VALIDE PIE | COMBAT-LockOnRefacto complet 09/06/2026 |
 | Strafe lock-on | ✅ VALIDE PIE | ABP_Manny_Platforming + BS_Unarmed_Strafe (placeholder) |
@@ -180,6 +180,7 @@ C4 — Alpha Test
 | COMBAT-MovementFeel | VALIDE PIE (19/12/2026) : vitesse 550, sprint 700 (8 stamina/s), accel/freinage 1400/1800, air 0.35, roulade ~0.95 s / ~3.3 m (i-frames 0.3 s), saut simple, dash aerien derriere ShadowDash. Poids des deplacements facon DS3 / Elden Ring : vitesse, acceleration/freinage, roulade (distance et i-frames), controle en l'air, dash aerien retire du kit de depart (futur pas d'Ombre lie a l'Eveil), double saut et saut mural ecartes (decisions 19/12/2026) ; AVANT le greybox de MAP-VillageExit (les distances de niveau en dependent) ; ressenti final avec ANIM-Pass1-Hero |
 | COMBAT-Block | VALIDE PIE (19/12/2026) : BP_BlockComponent (StartBlock / StopBlock / ResolveBlock), IA_Block, arc frontal 120 deg, absorption partielle 60 % (+3 %/niveau d'ecart), cout de stamina en % (PV evites / PV max x ratio 1.5), garde brisee si stamina vide, tag Unblockable (spores) ; marche lente, lock-on independant ; bug de mort tardive corrige. Reste : HeroLevel provisoire, 2M, DT_Weapons, pose de garde (ANIM-Pass1-Hero) ; parry / garde parfaite / poise / Brise-garde plus tard |
 | SESSION-ZonesA2 | Plans papier des zones 1 a 3 (boucle, raccourcis, vue vers la fontaine suivante), avant le greybox |
+| SYS-EssenceDrop | FAIT 21/12/2026 (PIE auto OK + VALIDE en jeu par Nico) -- Essence lachee a la mort persistee : WorldState.SetEssenceDrop / ClearEssenceDrop, GameMode.RespawnPendingEssenceDrop, save (DroppedEssenceMap cree) ; 2e mort remplace le drop ; correctif du respawn a la fontaine (heros enfonce dans le sol) |
 | SYS-Shortcuts | FAIT 20/12/2026 (porte a barre ; PIE auto OK + VALIDE en jeu par Nico ; echelle / ascenseur : enfants de BP_Shortcut_Base a faire au greybox) -- Portes a barre, echelles, ascenseurs ; OpenedShortcutIDs dans le WorldState (rafraichi sur OnGameLoaded) ; raccourcis nes de la magie en v2 |
 | SYS-FountainTravel | Teleportation entre fontaines activees LIMITEE A LA REGION (le voyage global est reserve a Flammy), interdite en combat (a confirmer) ; GetActivatedFountains() deja disponible ; design avant MAP-VillageExit |
 | SYS-WeaponXP | XP d'arme a l'usage, comptee des C2a (exploitee par la forge en C2b) |

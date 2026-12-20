@@ -90,7 +90,7 @@ Corruption monte vers 100%
 | Mort par ennemi | Drop au sol (C1) | Mob porteur |
 | Mort par boss / mini-boss | Drop au sol | idem (boss jamais re-tuable) |
 
-- Essence non recuperee avant 2eme mort : perdue definitivement (C2 -- C1 = drop indefini)
+- Essence non recuperee avant 2eme mort : perdue definitivement (la 2e mort remplace le drop, meme a 0 Essence -- SYS-EssenceDrop 21/12/2026) ; le drop est persiste (WorldState.PendingEssence* -> SaveGame.DroppedEssence*) et recree au Continue
 - La Fontaine ne redonne pas l'Essence -- uniquement point de respawn
 
 ---
@@ -169,6 +169,7 @@ BP_SaveGame_SoM (extends SaveGame)
 |
 +-- [Essence au sol]
     +-- DroppedEssenceAmount : Int64
+    +-- DroppedEssenceMap : Name
     +-- DroppedEssenceLocation : Vector
 ```
 
@@ -226,8 +227,9 @@ BP_SoM_GameMode.ReceiveBeginPlay (niveau de jeu)
   Pas d'intention (PIE lancee directement sur une carte) : rien, comme avant
 
 OnHeroDied (BP_SoM_PlayerController)
-  -> drop Essence, fondu, Delay 1.5, HP/ST/MP = Max, bIsDead = false
-  -> GameMode.ApplyLoadedSave()   (meme chemin que Reprendre ; OnWorldReset -> ennemis normaux recrees)
+  -> WorldState.SetEssenceDrop(Essence, carte, sol sous le heros) + Essence a 0 + GameMode.RespawnPendingEssenceDrop (drop recree, ancien remplace)
+  -> fondu, Delay 1.5, HP/ST/MP = Max, bIsDead = false
+  -> GameMode.RespawnAtLastFountain()   (PAS de rechargement : heros a la fontaine + demi-capsule, OnWorldReset -> ennemis normaux recrees, AutoSave)
   -> fondu retour, EnableInput
 ```
 
@@ -269,7 +271,6 @@ Fountain_C1_Depart / Fountain_C1_Boss1   (carte C1, 16/12/2026)
 |---|---|
 | Overlap automatique (pas de prompt d'interaction) | C2 |
 | PurgeCorruption gratuite (cout 0) | SESSION-Economie |
-| Destruction drop Essence a la 2eme mort | C2 |
 | Mob porteur Essence | C2 |
 | SetStatValue HP/ST/MP dans OnHeroDied ET AttributeSet.LoadData (doublon) | C2 |
 | Animation "reveil a la Fontaine" | C2 |

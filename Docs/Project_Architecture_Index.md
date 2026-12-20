@@ -118,6 +118,7 @@ A mettre a jour a chaque creation ou modification de document.
 | UI-GameMenu | ✅ VALIDE PIE (19/12/2026) | menu de jeu sans pause (T / Start), pages data-driven, accueil, camera decalee ; ex UI-PauseMenu |
 | COMBAT-LockOnRefacto | ✅ VALIDE PIE (09/06/2026) | BPI_Lockable, HP bars hide/show, SwitchLockOnTarget corrige |
 | SYS-FixSaveFontaines | ✅ VALIDE PIE (19/12/2026) | ActivatedFountainIDs dans WorldState, arme de depart au BeginPlay ; SYS-FountainTravel a concevoir |
+| SYS-EssenceDrop | ✅ VALIDE EN JEU (21/12/2026) | Drop d'Essence persiste (WorldState.PendingEssence*, save), remplace a la 2e mort, recree au Continue ; respawn a la fontaine corrige |
 | SYS-Shortcuts | ✅ VALIDE PIE (20/12/2026) | BP_Shortcut_Base + BP_Shortcut_Door (porte a barre), OpenedShortcutIDs dans WorldState ; echelle / ascenseur au greybox |
 | ART-Pipeline Phase 1 | ✅ COMPLET (14/12/2026) | T01/T03/T04 OK -- voir ART_Pipeline_Session.md |
 | ART-Pipeline Phase 2 | ✅ COMPLET (14/12/2026) | T05 a T08 OK -- ComfyUI + TRELLIS.2, scripts dans Art/Pipeline/ComfyUI/ |

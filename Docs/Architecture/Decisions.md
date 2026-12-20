@@ -50,6 +50,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 | Save courante | GameMode.CurrentSaveGame |
 | Raccourcis ouverts | BP_WorldStateComponent.OpenedShortcutIDs (BP_Shortcut_Base.bOpened n'est qu'un reflet lu au BeginPlay / OnGameLoaded) |
 | Fontaines activees | BP_WorldStateComponent.ActivatedFountainIDs (BP_FountainComponent.bIsActivated n'est qu'un reflet lu au BeginPlay / OnGameLoaded) |
+| Essence lachee a la mort (valeur, carte, position) | BP_WorldStateComponent.PendingEssenceAmount / Map / Location (ecriture : SetEssenceDrop ; effacement : ClearEssenceDrop) ; BP_EssenceDrop n'est qu'un reflet, recree par GameMode.RespawnPendingEssenceDrop |
 | Etat lock-on | BP_CombatLockOnComponent |
 | Stats ennemi | BP_EnemyStatsComponent (sur chaque ennemi) |
 | Boss vaincus (etat du monde) | BP_WorldStateComponent.DefeatedBossIDs (sur HC) |
@@ -73,6 +74,7 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 | Modifier une stat | AttributeSet.SetStatValue(StatName, Value) |
 | Declencher une save | GameMode.ActivateFountain(FountainID) (1re activation) / OnFountainRest(FountainID) (repos) |
 | Remettre le monde a zero (ennemis normaux) | GameMode.OnWorldReset (dispatcher, envoye par OnFountainRest et ApplyLoadedSave) |
+| Laisser / recreer le drop d'Essence du heros | WorldState.SetEssenceDrop (ecriture) puis GameMode.RespawnPendingEssenceDrop (acteur) ; jamais de SpawnActor de BP_EssenceDrop direct |
 | Lire / appliquer / effacer la save | GameMode.LoadGame / ApplyLoadedSave / DeleteSave (HasSave pour tester) |
 | Lancer un sort | MagicComponent.CastSpell(SpellID) |
 | Ajouter une arme connue | InventoryComponent.AddWeapon(WeaponID) |
@@ -85,8 +87,9 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 ### [PERMANENT] Persistance du monde facon Dark Souls (20/12/2026, decision de Nico)
 **Regle** : tout changement durable de l'etat du monde ou du heros est sauvegarde IMMEDIATEMENT (GameMode.AutoSave) et ne s'annule jamais a la mort : raccourcis ouverts (porte, echelle, ascenseur, pont), boss et mini-boss vaincus, objets et armes ramasses, coffres ouverts, murs illusoires dissipes, PNJ / ennemis uniques vaincus. Seuls reapparaissent les ennemis normaux (OnWorldReset) ; l'Essence est lachee au sol a l'endroit de la mort (BP_EssenceDrop).
 **Mise en oeuvre** : la mort NE recharge PAS la save (GameMode.RespawnAtLastFountain : heros a la derniere fontaine, effets de statut purges, OnWorldReset, AutoSave) ; ApplyLoadedSave = lancement / Continue uniquement (puis PV / endurance / mana au max). AutoSave reutilise LastFountainID de la save courante ; sans save courante (aucune fontaine activee) il ne fait rien.
-**Hooks actuels** : BP_Shortcut_Base.Interact, BP_Enemy_Boss_Base.KillMeNow, BP_WeaponPickup.Interact, RespawnAtLastFountain. **A brancher** a chaque nouveau systeme persistant (coffre, mini-boss, mur illusoire, raccourci magique) ; ne PAS brancher AddItem tel quel (appele au BeginPlay avant LoadData : risque d'ecraser la save).
-**Dettes** : PRIORITAIRE : l'Essence lachee a la mort n'est pas persistee (perdue si on quitte ou change de carte avant de la reprendre) alors que c'est une mecanique principale -> jalon SYS-EssenceDrop (Dettes.md) ; drops d'objets des ennemis et achats non sauvegardes en continu.
+**Hooks actuels** : BP_Shortcut_Base.Interact, BP_Enemy_Boss_Base.KillMeNow, BP_WeaponPickup.Interact, RespawnAtLastFountain (qui persiste aussi le drop d'Essence), BP_EssenceDrop (recuperation). **A brancher** a chaque nouveau systeme persistant (coffre, mini-boss, mur illusoire, raccourci magique) ; ne PAS brancher AddItem tel quel (appele au BeginPlay avant LoadData : risque d'ecraser la save).
+**Essence (SYS-EssenceDrop, 21/12/2026)** : le drop est dans le WorldState (un seul a la fois, avec sa carte) et dans la save ; une 2e mort le remplace, meme a 0 Essence ; mort en arene de boss : le drop reste dans l'arene (decision Nico). Respawn a la fontaine : heros pose a la position de la fontaine + demi-hauteur de capsule + 5 (l'origine d'un acteur fontaine est au sol).
+**Dettes** : drops d'objets des ennemis et achats non sauvegardes en continu ; la save courante vit dans le GameMode (perdue au changement de carte) -> SYS-FountainTravel.
 
 ### [PERMANENT] Sauvegarde -- sauvegarder le delta, pas l'etat derive
 **Regle** : Ne jamais sauvegarder une donnee qui peut etre reconstruite depuis une source existante (DataTable, calcul).

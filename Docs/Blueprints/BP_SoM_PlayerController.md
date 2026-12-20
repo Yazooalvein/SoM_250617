@@ -31,7 +31,7 @@
 | UpdateLockOnUIIndicator | GetBP_CombatLockOnComponent -> IsValid(CurrentTarget) puis Message IsDeadOrDestroyed : cible invalide ou morte -> SetVisibility(Hidden) ; sinon Message GetLockSocketName(CurrentTarget) -> GetSocketLocation -> ProjectWorldToScreen -> SetPositionInViewport. Branch(ProjectionOK) -> SetVisibility(Visible) / SetVisibility(Hidden) |
 | UpdateLockOnRotation | GetBP_CombatLockOnComponent -> DoesImplementInterface(CurrentTarget, BPI_Lockable) -> True : RInterpTo + SetControlRotation. False : DeactivateLockOn |
 | OnInteract | IA_Interact Triggered -> GetOverlappingActors(HC) -> ForEachLoop -> DoesImplementInterface(BPI_Interactable) -> Message Interact(Target=Element, Instigator=Self) |
-| OnHeroDied | Flux mort/respawn complet (voir Architecture cle CLAUDE.md) |
+| OnHeroDied | Flux mort/respawn : WorldState.SetEssenceDrop (Essence, niveau courant, GetEssenceDropSpot + 100 Z) -> Essence 0 -> GameMode.RespawnPendingEssenceDrop -> fondu -> Delay 1.5 -> HP/ST/MP max -> bIsDead false -> GameMode.RespawnAtLastFountain -> fondu retour -> EnableInput (voir Mise a jour 21/12/2026) |
 | OnFountainRest (delegation) | Delegation vers GameMode.OnFountainRest |
 
 ---
@@ -116,3 +116,7 @@
 - **IA_UI_Radial_ChangeCat** : SwitchCategory(-1) si ActionValue < 0, sinon (+1)
 - **IA_Quickslot_Up / Left / Right** : QuickUseComponent.UseQuickslot("Up" / "Left" / "Right") (avant : CastSpell(MagicComponent.GetQuickslotSpell))
 - Dependances ajoutees : HC.QuickUseComponent
+
+## Mise a jour 21/12/2026 -- SYS-EssenceDrop
+- OnHeroDied : plus de SpawnActorFromClass de BP_EssenceDrop ; l'Essence du heros va dans WorldState.SetEssenceDrop (position = GameMode.GetEssenceDropSpot(position du heros) + 100 en Z, carte = GetCurrentLevelName), puis Essence = 0 et GameMode.RespawnPendingEssenceDrop recree l'acteur ; le chemin de respawn est GameMode.RespawnAtLastFountain (plus ApplyLoadedSave, voir la mise a jour 20/12/2026 de la persistance Dark Souls)
+- Edit du graphe : OnHeroDied partage des noeuds avec d'autres evenements -> pas d'ecriture scopee (voir Regles_BP.md)

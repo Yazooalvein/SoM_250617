@@ -29,8 +29,9 @@
 | SpellUsageCounters | **FName** | ⚠️ TYPE INCORRECT -- devrait etre TMap\<FName,int32\>. Probablement vide/inutilise. |
 | ActivatedFountains | TArray\<FName\> | Fontaines activees -- ajoute jalon UI-FountainMenu |
 | CompletedNarrativeFlags | TArray\<FName\> | Reserve C3 |
-| DroppedEssenceAmount | int64 | |
-| DroppedEssenceLocation | Vector | |
+| DroppedEssenceAmount | int64 | Drop d'Essence en attente (ecrit / lu par BP_WorldStateComponent, SYS-EssenceDrop 21/12/2026) |
+| DroppedEssenceMap | Name | Carte du drop (cree par SYS-EssenceDrop) |
+| DroppedEssenceLocation | Vector | Position du drop |
 | CurrentSaveGame | BP_SaveGame_SoM_C* | ⚠️ Auto-reference circulaire -- a investiguer/supprimer |
 
 ## Notes techniques

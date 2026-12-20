@@ -49,3 +49,11 @@
 - **IsShortcutOpened(ShortcutID)** -> bOpened : Array_Contains ; lu par BP_Shortcut_Base.RefreshFromWorldState
 - **GetOpenedShortcuts()** -> Array Name : lecture (futurs raccourcis magiques, UI de carte)
 - SaveData : SaveGame.OpenedShortcuts = OpenedShortcutIDs (REMPLACE) ; LoadData : l'inverse ; champ BP_SaveGame_SoM.OpenedShortcuts (Array Name) cree par ce jalon
+
+## Mise a jour 21/12/2026 -- SYS-EssenceDrop
+
+- Variables **PendingEssenceAmount** (int64), **PendingEssenceMap** (Name), **PendingEssenceLocation** (Vector), categorie Progression monde : source unique du drop d'Essence du heros (BP_EssenceDrop n'en est que le reflet)
+- **SetEssenceDrop(Amount, MapName, DropLocation)** : seul point d'ecriture, REMPLACE toujours le drop precedent (meme a 0) ; appele par PC.OnHeroDied
+- **ClearEssenceDrop()** : remet montant 0, carte "None", position nulle ; appele par BP_EssenceDrop a la recuperation
+- SaveData : SaveGame.DroppedEssenceAmount / DroppedEssenceMap / DroppedEssenceLocation = les trois variables ; LoadData : l'inverse
+- Appele par : PC.OnHeroDied (SetEssenceDrop), BP_EssenceDrop (ClearEssenceDrop), GameMode.RespawnPendingEssenceDrop (lecture)
