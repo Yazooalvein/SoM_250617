@@ -41,3 +41,11 @@
 - **GetActivatedFountains()** -> Array Name : lecture pour la future teleportation entre fontaines (SYS-FountainTravel)
 - SaveData : SaveGame.ActivatedFountains = ActivatedFountainIDs (REMPLACE, liste complete) ; LoadData : l'inverse
 - Gotcha : le champ BP_SaveGame_SoM.ActivatedFountains existait deja ; plus aucun autre code n'y ecrit
+
+## Mise a jour 20/12/2026 -- SYS-Shortcuts
+
+- Variable **OpenedShortcutIDs** (Array Name, categorie Progression monde) : source unique des raccourcis ouverts
+- **MarkShortcutOpened(ShortcutID)** : Array_AddUnique, seul point d'ecriture ; appele par BP_Shortcut_Base.Interact (cote autorise)
+- **IsShortcutOpened(ShortcutID)** -> bOpened : Array_Contains ; lu par BP_Shortcut_Base.RefreshFromWorldState
+- **GetOpenedShortcuts()** -> Array Name : lecture (futurs raccourcis magiques, UI de carte)
+- SaveData : SaveGame.OpenedShortcuts = OpenedShortcutIDs (REMPLACE) ; LoadData : l'inverse ; champ BP_SaveGame_SoM.OpenedShortcuts (Array Name) cree par ce jalon

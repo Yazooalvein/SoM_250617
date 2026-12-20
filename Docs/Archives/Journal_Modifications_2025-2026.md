@@ -2,6 +2,27 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 20/12/2026 -- ART-Bestiaire (Loup, Taupe, Blob, Chauvesouris, Boss2 + Pretresse : creation, process automatique, rigs v2, clips, import UE, mini-map) -- IMPORTE, a valider en jeu (PIE)
+
+#### Creation et process -- IMPORTE UE
+- Nuit (Nico absent) : 5 creatures de bout en bout ; 4 rates (loup a 5 pattes, blob laid, taupe obese, Boss2 sans rapport avec la reference) -> **boucle automatique** `Art/Pipeline/auto/` : concept Qwen-Image-Edit PARTANT de la capture de Nico, juge VLM local Ollama `qwen2.5vl:7b` par questions oui/non (les notes 0-10 etaient trop genereuses), TRELLIS.2, controle de maillage Blender, juge sur 4 rendus, retries. Loup, Blob, Taupe, Boss2 regeneres ; Chauvesouris regeneree avec la boucle complete (juge par paires + vues LoRA Qwen Multiple Angles, Apache-2.0).
+- Rigs v2 (skin auto Blender `ARMATURE_AUTO`) : cou/machoire/queue 3 segments/pattes 2 segments (Loup), crete + bras 2 segments (Taupe), face + 6 pattes 2 segments + faux 3 segments (Boss2), ailes 2 segments + membrane (Chauvesouris). Blob inchange (valide par Nico).
+- Fiches d'animation `Docs/Architecture/Bestiaire_Fiches_Anim.md` (ecrites par Claude, a corriger par Nico) ; clips reecrits (anticipation, tenues, ressorts) dont des morts propres a chaque creature. 37 clips au total.
+- Mini-map `/Game/Maps/Test/L_Test_Bestiaire` : 5 zones, un acteur par clip, sol solide, lecture en boucle reglee sur le composant, chauves-souris a 70 cm. Generee par `Art/Pipeline/auto/ue/mk_level.py`.
+- Pretresse (humanoide, sans animation) dans /Game/Art/Characters/Pretresse/ ; baton non fait. UniRig etudie et ecarte (WSL2 absent, noeud ComfyUI experimental, noms d'os incompatibles avec les clips).
+
+#### Garde-fous -- VALIDE (automatique)
+- `anim_qa.py` (Blender, branche dans rest.sh) : etirement d'arete, clip fige, penetration du sol. A trouve le bras-ruban de la taupe et la mort du Boss2 sous le sol (corriges). `ue/qa_level.py` : 37 acteurs OK (mesh, materiau, animation en boucle, pose qui change).
+- Bugs resolus : lumiere noire dans la map = `unreal.Rotator(roll, pitch, yaw)` (ordre des arguments) ; pas de sol = plans sans collision, ajout d'un cube `Sol_Collision` ; "aucune animation" au PIE = `set_animation/play` non persistes, il faut `SingleAnimationPlayData` sur le composant ; un seul clip importe = FBX sans `bake_anim_use_all_actions=True`.
+
+#### Dettes restantes
+- Pas de BP d'ennemi ni d'ABP pour ces mobs ; AnimNotify a poser (cle `evenements` des JSON) -> ENEMY-Mountain / ENEMY-Boss2
+- Mort de la Chauvesouris : l'acteur doit tomber (gravite) via BP_FlyingComponent ; mort de la Taupe : passe sous z = 0 volontairement (dissolution) -> ENEMY-Mountain
+- Kid Goblin, baton et animations de la Pretresse, validation visuelle de Nico (fiches d'animation, echelles, poids des faux) -> prochaine session art
+
+#### Etat final
+Bestiaire importe dans UE et teste automatiquement ; seul le jugement en PIE de Nico manque.
+
 ### 20/12/2026 -- SYS-Consumables (usage des objets : soin / mana, annulation, icones HUD) -- COMPILE, a valider PIE
 
 #### BP_QuickUseComponent -- usage d'un objet (valide en jeu par Nico pour le coeur)

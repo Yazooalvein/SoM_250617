@@ -72,7 +72,7 @@ Recommandations de depart (a ajuster au playtest, pas de la doc "fixe") : arene 
 | MAP-DesignRules | Ce document (fait) ; mesures de roulade et de dash relevees le 19/12/2026 |
 | COMBAT-MovementFeel | Poids des deplacements facon DS3 / Elden Ring (vitesse, acceleration, roulade, controle en l'air, dash, double saut) : a faire AVANT le greybox, car toutes les distances en dependent |
 | SESSION-ZonesA2 | Plans papier des zones 1 a 3 (boucles, raccourcis, vues) |
-| SYS-Shortcuts | BP_ShortcutDoor / echelle / ascenseur, OpenedShortcutIDs dans le WorldState, rafraichissement sur OnGameLoaded |
+| SYS-Shortcuts | FAIT 20/12/2026 (porte a barre v1 : BP_Shortcut_Base + BP_Shortcut_Door ; echelle / ascenseur restent a faire) -- BP_ShortcutDoor / echelle / ascenseur, OpenedShortcutIDs dans le WorldState, rafraichissement sur OnGameLoaded |
 | SYS-FountainTravel | Teleportation limitee a la region, UI dans UI_FountainMenu, regles (combat, boss) |
 | MAP-VillageExit | Greybox d'apres les plans, avec raccourcis et verticalite |
 

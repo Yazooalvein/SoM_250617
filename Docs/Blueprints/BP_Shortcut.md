@@ -1,0 +1,42 @@
+# BP_Shortcut_Base / BP_Shortcut_Door -- Snapshot
+
+**Path UE5** : `/Game/Systems/World/BP_Shortcut_Base` ; `/Game/Systems/World/BP_Shortcut_Door` (enfant, v1 = identique a la base)
+**Parent** : Actor (Door : BP_Shortcut_Base)
+**Interfaces** : BPI_Interactable (`/Game/Systems/BPI/BPI_Interactable`)
+**Jalon** : SYS-Shortcuts (20/12/2026, cree)
+**Role** : raccourci de niveau a sens unique (porte a barre / grille) ; s'ouvre d'un seul cote, ne se referme pas, etat persistant.
+
+## Composants
+| Nom | Type | Notes |
+|---|---|---|
+| InteractRange | BoxComponent | extent 220 x 220 x 150, profil Trigger, couvre les deux faces (c'est ce que PC.IA_Interact trouve via GetOverlappingActors du heros) |
+| DoorMesh | StaticMeshComponent | cube greybox scale (0.2, 3, 3), Z 150, BlockAll ; monte de OpenedHeight a l'ouverture |
+
+## Variables (Instance Editable, categorie Shortcut)
+| Nom | Type | Defaut | Notes |
+|---|---|---|---|
+| ShortcutID | Name | None | ID unique par instance (ex. Shortcut_C2a_Z1_Barre), cle de WorldState.OpenedShortcutIDs |
+| bOpenFromFront | bool | true | vrai : le heros ouvre depuis la face avant (+X locale de l'acteur) ; faux : depuis l'arriere |
+| OpenedHeight | float | 320 | montee de la porte (cm) |
+| OpenDuration | float | 1.5 | duree d'animation (s) |
+| LockedMessage | Text | "Cette porte est verrouillee de ce cote." | banniere UI_TutorialMessage du mauvais cote |
+| bOpened | bool | false | reflet de WorldState (pas instance editable : jamais source de verite) |
+| LastLockedMsgTime | float | -100 | anti-empilement du message (IA_Interact est Triggered a chaque tick) |
+
+## Graphe (EventGraph)
+- BeginPlay : bind GameMode.OnGameLoaded -> RefreshFromWorldState ; RefreshFromWorldState
+- RefreshFromWorldState : WorldState.IsShortcutOpened(ShortcutID) -> bOpened = true + ApplyOpenedInstant
+- ApplyOpenedInstant : DoorMesh a Z = 150 + OpenedHeight, collision NoCollision (pas d'animation)
+- PlayOpen (evenement surchargeable par les variantes) : NoCollision puis MoveComponentTo (latent, ease in/out, OpenDuration)
+- BPI_Interactable.Interact : produit scalaire (position heros - position acteur) . forward ; si non ouvert et cote autorise -> WorldState.MarkShortcutOpened + bOpened + PlayOpen ; sinon, au plus 1 fois / 2 s -> UI_TutorialMessage(LockedMessage)
+
+## Intentions et gotchas
+- Raccourcis magiques (v2) : le declencheur appelle WorldState.MarkShortcutOpened(ID) puis RefreshFromWorldState sur l'acteur.
+- Echelle / ascenseur : enfants de BP_Shortcut_Base qui surchargent PlayOpen (non faits).
+- IA_Interact est Triggered a chaque tick tant que la touche est tenue : toute action non idempotente doit etre gardee (ici bOpened + delai du message).
+- Le cote se calcule depuis la position du heros, pas depuis la boite : une seule boite couvre les deux faces.
+- Niveau de test : `/Game/Maps/Test/L_ShortcutTest` (GameMode BP_SoM_GameMode, PlayerStart cote avant de la porte A ; porte B retournee = cote verrouille).
+
+## Dependances
+**Appelle** : BP_WorldStateComponent (IsShortcutOpened / MarkShortcutOpened), BP_SoM_GameMode.OnGameLoaded, UI_TutorialMessage
+**Appele par** : BP_SoM_PlayerController (IA_Interact -> BPI_Interactable.Interact)

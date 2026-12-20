@@ -48,6 +48,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 | Stats heros | AttributeSet |
 | Etat corruption | CorruptionComponent |
 | Save courante | GameMode.CurrentSaveGame |
+| Raccourcis ouverts | BP_WorldStateComponent.OpenedShortcutIDs (BP_Shortcut_Base.bOpened n'est qu'un reflet lu au BeginPlay / OnGameLoaded) |
 | Fontaines activees | BP_WorldStateComponent.ActivatedFountainIDs (BP_FountainComponent.bIsActivated n'est qu'un reflet lu au BeginPlay / OnGameLoaded) |
 | Etat lock-on | BP_CombatLockOnComponent |
 | Stats ennemi | BP_EnemyStatsComponent (sur chaque ennemi) |
@@ -670,6 +671,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : 5 niveaux de deite gratuits, ouverts par la narration (N1 sorts de base, N2-3 paliers 1-2, N4 paliers 3-4, N5 ultime) ; l'Essence paie les noeuds (3 par palier, 1 ultime, 40% du cout du niveau hero attendu) ; communion = quetes liees aux gens du monde (pas de rituel fixe) ; Gnome apparait narrativement avec le Colosse (rien de jouable a l'acte 1) ; armes : toutes montent niveau 8 (composants rares), niveau 9 = Arme Mana, composants limites lies au lore.
 **Raison** : la progression narrative gouverne l'acces, l'Essence garde sa rarete ; l'Arme Mana reste un choix rare.
 **Consequences** : Magic_Progression.md, Weapons_Progression.md, Lore (ordre des deites) mis a jour ; sources des composants 7-9 et quetes de communion a definir plus tard.
+
+### [20/12/2026] Raccourcis de niveau -- BP_Shortcut_Base + etat dans le WorldState (SYS-Shortcuts)
+**Contexte** : Level_Design_DS.md pose les raccourcis a sens unique (porte a barre, echelle, ascenseur) ; l'etat doit survivre a la save et aux resets du monde.
+**Decision** : classe de base BP_Shortcut_Base (BPI_Interactable) + enfants par variante qui surchargent PlayOpen ; etat = WorldState.OpenedShortcutIDs (MarkShortcutOpened seul point d'ecriture, comme les fontaines), sauvegarde dans BP_SaveGame_SoM.OpenedShortcuts ; l'acteur se rafraichit au BeginPlay et sur OnGameLoaded ; cote d'ouverture calcule par produit scalaire heros/forward (une seule boite d'interaction) ; un raccourci ouvert reste ouvert apres OnWorldReset.
+**Raison** : une grammaire unique pour tous les raccourcis (y compris magiques v2 : un sort appelle MarkShortcutOpened avec le meme ID) ; aucun etat metier sur l'acteur du niveau.
+**Consequences** : fiche BP_Shortcut.md ; IDs prevus dans Zones_C2a_Plans.md (Shortcut_C2a_Z1_Barre, Shortcut_C2a_Z2_Echelle) ; IA_Interact etant Triggered a chaque tick, toute interaction non idempotente doit etre gardee.
 
 ### [19/12/2026] Fontaines activees -- liste cumulative dans le WorldState (SYS-FixSaveFontaines)
 **Contexte** : CollectSaveData recreait la save a chaque fontaine, donc ActivatedFountains ne gardait que la derniere ; BP_FountainComponent.LoadData n'etait jamais appele (le composant vit sur la fontaine, GetComponentsByInterface ne cherche que sur le heros), donc une fontaine activee se comportait comme neuve apres Continue ou mort.

@@ -42,13 +42,13 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : SYS-StatusEffects (20/12/2026 ; Poison des spores sur heros + ennemis, compile + PIE auto OK, a valider en jeu par Nico) + Kid Goblin importe. Detail : Docs/Journal_Modifications.md ; historique : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
+- **Dernier jalon** : SYS-Shortcuts (20/12/2026 ; porte a barre, BP_Shortcut_Base + OpenedShortcutIDs, PIE auto OK + valide en jeu par Nico) ; avant lui SYS-StatusEffects (20/12/2026 ; Poison des spores sur heros + ennemis, compile + PIE auto OK, a valider en jeu par Nico) + Kid Goblin importe. Detail : Docs/Journal_Modifications.md ; historique : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
 - **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
-  1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; avant le greybox MAP-VillageExit : SESSION-ZonesA2 (plans de boucle zones 1-3), SYS-Shortcuts, SYS-FountainTravel (limite a la region)
-  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon ; fiches pretes dans Docs/Architecture/Design_Auto_20261220.md) : ANIM-Pass1-Tech, SYS-WeaponXP, SYS-Shortcuts, SYS-FountainTravel ; plans de boucle des zones : Zones_C2a_Plans.md
+  1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; avant le greybox MAP-VillageExit : SESSION-ZonesA2 (plans de boucle zones 1-3), SYS-FountainTravel (limite a la region) ; SYS-Shortcuts fait (20/12)
+  2. En parallele, Phase 1 (som-jalon-design avant chaque jalon ; fiches pretes dans Docs/Architecture/Design_Auto_20261220.md) : ANIM-Pass1-Tech, SYS-WeaponXP, SYS-FountainTravel ; plans de boucle des zones : Zones_C2a_Plans.md
   3. Animations du heros : source ou outil pilotable par Claude (pistes Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
 - **Art a suivre** : musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Plus tard** : SYS-ZoneLevel (niveau des ennemis par zone)
 
-*Derniere mise a jour : 20/12/2026 (MUS-Eval ACE-Step)*
+*Derniere mise a jour : 20/12/2026 (SYS-Shortcuts)*
