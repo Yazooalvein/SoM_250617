@@ -6,6 +6,23 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 20/12/2026 -- MUS-Eval (ACE-Step 1.5 : evaluation basique de la generation musicale) -- OUTIL ADOPTE POUR MAQUETTES
+
+#### ACE-Step 1.5 turbo via ComfyUI -- TESTE (ecoute par Nico)
+- Checkpoint `ace_step_1.5_turbo_aio.safetensors` (9,34 Gio) dans `C:\AI\ComfyUI\ComfyUI\models\checkpoints\` ; script `Art/Pipeline/ComfyUI/ace_step_gen.py` (API ComfyUI, sans UI, arguments tags / seed / BPM / tonalite / duree / temperature).
+- Perf RTX 3080 Ti 12 Go : 60 s d'audio en 6 a 15 s, sans depassement de VRAM (modele de texte ~4,7 Go puis modele audio ~4,6 Go). UE5.9 ferme pendant les tests.
+- Pistes generees (hors repo, `C:\AI\ComfyUI\ComfyUI\output\audio\`) : theme de plaine C2a clair (Re majeur) puis 3 variantes sombres « monde ravage par la catastrophe de mana » (Re mineur, 96 BPM, toutes retenues pour des moments differents), theme de menu sombre original (La mineur, 76 BPM ; la graine 41 preferee).
+- Verdict : style et melodie bons ; **mixage irregulier** (basses tantot au premier plan tantot inaudibles, trous, notes parfois inadaptees) -> maquettes / pistes de travail, pas de master final.
+- Decision : themes originaux uniquement (le derive d'une melodie existante a ete refuse, meme hors produit final).
+- Reglage utile : temperature 0,7 au lieu de 0,85 pour un arrangement moins chaotique ; percussions a demander explicitement dans le prompt (sinon trop discretes).
+
+#### Dettes restantes
+- Leitmotif sombre -> « paix retrouvee » : tester le template `audio_ace_step_1_m2m_editing` (melodie de reference) sinon ecrire le motif a la main (MIDI) -> jalon MUS-
+- Mixage / boucles : montage et normalisation a la main ou outil externe avant integration ; formats et boucles UE (Sound Wave, MetaSounds) -> AUDIO-
+
+#### Etat final
+Chaine de generation musicale locale operationnelle (maquettes) ; pas d'integration UE ni de jalon MUS- ouvert.
+
 ### 20/12/2026 -- SYS-StatusEffects (Poison, Brulure, Hate ; composant branche heros + ennemis) + Kid Goblin -- COMPILE, PIE auto OK, a valider en jeu
 
 #### SYS-StatusEffects -- VALIDE (test PIE automatique)
@@ -52,39 +69,3 @@ SYS-StatusEffects fonctionne de bout en bout (poison de spores, purge Herbe / re
 
 #### Etat final
 Bestiaire importe dans UE et teste automatiquement ; seul le jugement en PIE de Nico manque.
-
-### 20/12/2026 -- SYS-Consumables (usage des objets : soin / mana, annulation, icones HUD) -- COMPILE, a valider PIE
-
-#### BP_QuickUseComponent -- usage d'un objet (valide en jeu par Nico pour le coeur)
-- UseItem (etait un stub) : refuse si bUsingItem, cooldown (ItemCooldownEnd, temps reel 1 s) ou quantite 0 ; lit DT_Item (FSoM_Item) ; refuse HealHP si PV pleins et RestoreMana si mana plein (objet non consomme) ; PurgeStatus refuse + log (pas de StatusEffects, objet conserve) ; sinon bUsingItem = true, PendingItemID, timer K2_SetTimer "FinishItemUse" (ItemUseDuration 0.6 s)
-- FinishItemUse : RemoveItem(ID, 1) puis ApplyItemEffect(Effect, Value), cooldown, bUsingItem = false
-- ApplyItemEffect(Effect, Value) : HealHP / RestoreMana -> SetStatValue(HealthCurrent / ManaCurrent, min(cur + Value, max)) + NS_Heal_Halo sur le heros (meme FX que la Pretresse) ; autre -> PrintString
-- CancelItemUse : K2_ClearTimer "FinishItemUse", bUsingItem = false (rien consomme, pas de cooldown)
-- IsBusy (pure) : renvoie bUsingItem (le blocage du lancer de sort viendra avec le refactor magie)
-- Variables ajoutees : bUsingItem, PendingItemID, ItemUseDuration
-
-#### BP_SoM_HeroCharacter
-- Move : sort sans rien faire si QuickUseComponent.IsBusy() (pas de deplacement pendant l'usage)
-- CancelItemUse appele dans ReceiveDamage (avant ResolveBlock : coup subi, pare ou non), IA_Dodge (apres l'acceptation, avec StopSprint / CancelCombo), IA_Attack_Light et IA_Attack_Heavy (attaque acceptee)
-
-#### UI_QuickslotIcon -- icones d'objets
-- Tick : si le slot est de type Item, icone depuis DT_Item (FSoM_Item.Icon) et voile vide ; sinon comportement des sorts inchange
-
-#### Decisions de design (Nico)
-- Un objet n'est jamais consomme s'il ne sert a rien (PV / mana pleins) ; la magie, elle, est consommee meme a PV pleins
-- Coup subi, esquive et attaque annulent l'usage ; pas de deplacement pendant l'usage ; pas d'animation heros -> FX visuel seul
-- Blocage du deplacement pendant un sort : reporte au refactor magie (CastSpell ne tient jamais bIsCasting, instantane, CastTime inutilise)
-
-#### Pieges
-- DSL : les noms de liaison (bind) sont uniques dans tout l'evenement, y compris entre branches (_category deja pris) -> prefixer (_i_)
-- DSL : dans un composant, Actor.K2_GetActorLocation avec la cible (self.K2_GetActorLocation n'existe pas)
-- DSL : une entree de graphe qui partage des noeuds avec d'autres (IA_Dodge) ne se lit que par EventGraph entier ; segment avec "/" entre accents graves ; l'ordre des champs du break de FSoM_Item = displayname, effect, stacksize, description, questid, category, value, pricepo, droppable, icon
-- MCP : les modifications BP ne sont ecrites sur disque qu'apres save_asset (git status reste propre sinon)
-
-#### Dettes restantes
-- Bouton Utiliser (UI_ItemRow / page Objets) : non fait, decision Nico (plus tard)
-- Quantite dans le HUD des quickslots ; FX des le debut de l'usage (le halo n'apparait qu'a la fin des 0.6 s) ; 2e page de raccourcis (Fl. Bas) ; Miel / Plante (lignes DT_Item) ; purge de l'Herbe -> SYS-StatusEffects ; blocage du deplacement en magie -> refactor magie ; animation d'usage -> ANIM-Pass1-Hero
-- Edition de l'EventGraph du heros : le serveur a reconstruit les evenements Started (compile OK) ; surveiller roulade / dash / attaques
-
-#### Etat final
-Les consommables (Bonbon, Noix : soin ; Plante : mana a venir) s'utilisent via le radial et les raccourcis : 0.6 s, annulable par coup / esquive / attaque, objet consomme a la fin ; icones d'objets dans le HUD.

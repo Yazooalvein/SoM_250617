@@ -289,7 +289,7 @@ C4 — Alpha Test
 | ART-NPC | Pretresse, Suivante, Forgeron placeholders |
 | ART-Fontaine | Vision : racines arbre Mana poussant a l'activation (Fee), Fee se reposant dans la Fontaine lors des interactions. A elaborer quand pipeline ART confirme. |
 | MAP-Test/Hub/Start | Maps terrain UE5 |
-| MUS-1/2/3 | Themes musicaux (workflow Suno etabli) |
+| MUS-1/2/3 | Themes musicaux (maquettes ACE-Step 1.5 locales evaluees le 20/12 : bon style, mixage irregulier ; Suno en alternative ; leitmotif sombre -> paix a prevoir) |
 | ~~SESSION-Mappemonde~~ | ✅ 16/12/2026 -- carte dans Docs/Lore/, ports/routes, Empire placé ; lieu eveil Ombre + trajet A1 -> SESSION-ZonesA1 |
 | SESSION-Noms | Tous les personnages -- Soeur ET Fee ENSEMBLE ⚠️, ville hub |
 | ~~SESSION-LoreDeites~~ | ✅ 19/12/2026 -- voir Magic_Progression.md |

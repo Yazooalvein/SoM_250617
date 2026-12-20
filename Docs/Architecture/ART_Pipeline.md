@@ -81,6 +81,7 @@ Nico intervient à trois points de contrôle, notés **[Nico]**.
 - Génération : ComfyUI + TRELLIS.2 int8 (TRELLIS v1 en repli). Hunyuan3D exclu (licence hors UE).
 - Rig et animation : scripts Blender du pipeline dans `Art/Pipeline/Blender/` (versionnés) ; canaux sémantiques décrits en tête de `anim_build.py`.
 - Modèle local : Ollama + Qwen3.5-9B, modèles sur C:.
+- Musique (maquettes) : ACE-Step 1.5 turbo dans ComfyUI, script `Art/Pipeline/ComfyUI/ace_step_gen.py` ; UE fermé pendant la génération ; mixage à reprendre avant tout usage final.
 - UE5.9 : MCP officiel de l'éditeur (`http://127.0.0.1:8000/mcp`, serveur `unreal59` de Claude Code), Python éditeur compris. Actif seulement quand UE5.9 est ouvert.
 
 ## Matériaux
