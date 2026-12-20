@@ -1,0 +1,130 @@
+{
+ "dir": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto",
+ "concepts": [
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto\\concept_r0_s1042.png",
+   "ok": true,
+   "score": 20,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature's expression is not as menacing as the reference image"
+    ],
+    "fix": "Increase the creature's expression to match the menacing look of the reference image.",
+    "miss": []
+   },
+   "round": 0,
+   "views": {
+    "ok": true,
+    "judge": {
+     "same_creature": true,
+     "back_plausible": true,
+     "limbs_consistent": true,
+     "defects": [
+      "front view shows the creature holding a spear, while the back view does not show the spear"
+     ]
+    },
+    "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto\\views_sheet_concept_r0_s1042.png"
+   }
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto\\concept_r0_s1049.png",
+   "ok": true,
+   "score": 20,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature's feet are not visible, making it appear as if it's floating"
+    ],
+    "fix": "Ensure the creature's feet are visible on the ground to give it a grounded appearance.",
+    "miss": []
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto\\concept_r0_s1056.png",
+   "ok": true,
+   "score": 20,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature's head is not yellow with pointed cat-like ears."
+    ],
+    "fix": "Ensure the creature's head is yellow with pointed cat-like ears.",
+    "miss": []
+   },
+   "round": 0
+  }
+ ],
+ "meshes": [
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto\\KidGoblin_auto_s100.glb",
+   "ok": true,
+   "score": 20,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     0.704,
+     0.511,
+     1.001
+    ],
+    "w_over_h": 0.703,
+    "d_over_h": 0.51,
+    "contacts": 2,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 2,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "No visible defects"
+    ]
+   },
+   "why": [],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto\\renders_c0_s100\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\KidGoblin\\auto\\concept_r0_s1042.png"
+  }
+ ]
+}

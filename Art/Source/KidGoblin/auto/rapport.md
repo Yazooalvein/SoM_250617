@@ -1,0 +1,8 @@
+# Rapport auto_gen -- KidGoblin
+
+- concept `concept_r0_s1042.png` : OK score 20 | {"legs_count": 2, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "appeal": 8, "defects": ["The creature's expression is not as menacing as the reference image"], "fix": "Increase the creature's expression to match the menacing look of t
+- concept `concept_r0_s1049.png` : OK score 20 | {"legs_count": 2, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "appeal": 8, "defects": ["The creature's feet are not visible, making it appear as if it's floating"], "fix": "Ensure the creature's feet are visible on the ground to give
+- concept `concept_r0_s1056.png` : OK score 20 | {"legs_count": 2, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "appeal": 8, "defects": ["The creature's head is not yellow with pointed cat-like ears."], "fix": "Ensure the creature's head is yellow with pointed cat-like ears.", "miss
+- mesh `KidGoblin_auto_s100.glb` : OK score 20 | {'ok': True, 'dims': [0.704, 0.511, 1.001], 'w_over_h': 0.703, 'd_over_h': 0.51, 'contacts': 2, 'parts_big': 1, 'parts_total': 1, 'main_share': 1.0} | [] | {"legs_count": 2, "extra_or_missing_limbs": false, "floating_or_broken_parts": false, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "cleanliness": 8, "defects": ["No visible defects"]}
+
+**Meilleur** : C:\Users\nmarc\Documents\Unreal Projects\SoM_250617\Art\Source\KidGoblin\auto\KidGoblin_auto_s100.glb (OK)

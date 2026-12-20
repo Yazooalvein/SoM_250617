@@ -8,7 +8,7 @@ try:
     les.load_level(path)
     for a0 in list(eas.get_all_level_actors()):
         if a0.get_class().get_name() not in ("WorldSettings", "Brush"): eas.destroy_actor(a0)
-    zones = [("Loup", 170), ("Taupe", 170), ("Blob", 170), ("Chauvesouris", 220), ("Boss2", 480)]
+    zones = [("Loup", 170), ("Taupe", 170), ("Blob", 170), ("Chauvesouris", 220), ("Boss2", 480), ("KidGoblin", 170)]
     plane = unreal.load_asset("/Engine/BasicShapes/Plane")
     V = unreal.Vector
     R = lambda p, y, r: unreal.Rotator(roll=r, pitch=p, yaw=y)
@@ -53,9 +53,9 @@ try:
             lab.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
             lab.set_actor_label(f"Label_{N}_{c}")
     cube = unreal.load_asset("/Engine/BasicShapes/Cube")
-    sol = spawn(unreal.StaticMeshActor, V(4000, 0, -21))  # sol solide sous toute la map (les plans de zone n'ont pas de collision)
+    sol = spawn(unreal.StaticMeshActor, V(4800, 0, -21))  # sol solide sous toute la map (les plans de zone n'ont pas de collision)
     sol.static_mesh_component.set_static_mesh(cube)
-    sol.set_actor_scale3d(V(115, 56, 0.4))
+    sol.set_actor_scale3d(V(135, 56, 0.4))
     sol.set_actor_label("Sol_Collision")
     spawn(unreal.DirectionalLight, V(0, 0, 800), R(-50, 30, 0))
     spawn(unreal.SkyLight, V(0, 0, 600))

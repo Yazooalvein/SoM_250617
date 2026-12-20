@@ -1,0 +1,47 @@
+{
+ "name": "KidGoblin",
+ "ref": "refs/kidgoblin_ref.png",
+ "height_m": 1.1,
+ "tris": 9000,
+ "concept_prompt": "Redraw this small goblin kid as a polished, cute-but-mischievous stylized 3D-rendered game character for an action RPG: full body, standing upright on two legs with both feet planted flat on the ground, front three-quarter view, centered, plain pure white background, no shadow, no text, no frame, no border. Keep the same design as the reference: a cat-fox-like head with yellow fur and pointed ears with pink fur tufts, a small round body, purple shoulder pads and baggy purple trousers with a yellow front panel, a green vest, a green glove, white boots, holding a short silver spear in one hand.",
+ "describe": "a small cat-fox goblin kid: yellow head, pointed ears with pink fur, purple shoulders and baggy trousers, green vest, white boots, holding a short silver spear",
+ "count_question": "How many LEGS (feet touching the ground) does the creature have? Count carefully.",
+ "count_expected": 2,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.3,
+   1.0
+  ],
+  "d_over_h": [
+   0.2,
+   0.9
+  ]
+ },
+ "checks": [
+  [
+   "Is the head yellow with pointed cat-like ears?",
+   true
+  ],
+  [
+   "Are the trousers or shoulder pads purple?",
+   true
+  ],
+  [
+   "Is there a green vest or green clothing on the torso?",
+   true
+  ],
+  [
+   "Does it stand upright on two legs with both feet on the ground?",
+   true
+  ],
+  [
+   "Is it holding a short spear or blade in one hand?",
+   true
+  ],
+  [
+   "Is it a realistic human or a scary horror monster?",
+   false
+  ]
+ ]
+}
