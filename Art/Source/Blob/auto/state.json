@@ -1,0 +1,114 @@
+{
+ "dir": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Blob\\auto",
+ "concepts": [
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Blob\\auto\\concept_r0_s1042.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 0,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "no limbs"
+    ],
+    "fix": "Add limbs to the creature to make it more dynamic and engaging.",
+    "miss": []
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Blob\\auto\\concept_r0_s1049.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 0,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "no limbs"
+    ],
+    "fix": "Add limbs to the creature to make it more dynamic and engaging.",
+    "miss": []
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Blob\\auto\\concept_r0_s1056.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 0,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "no limbs"
+    ],
+    "fix": "Add limbs to the creature to make it more dynamic and engaging.",
+    "miss": []
+   },
+   "round": 0
+  }
+ ],
+ "meshes": [
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Blob\\auto\\Blob_auto_s100.glb",
+   "ok": true,
+   "score": 18,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     1.001,
+     1.0,
+     1.001
+    ],
+    "w_over_h": 1.0,
+    "d_over_h": 0.999,
+    "contacts": 1,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 0,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "No puddle, splash, flat disc, rim or drip at the bottom."
+    ]
+   },
+   "why": [],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Blob\\auto\\renders_c0_s100\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Blob\\auto\\concept_r0_s1042.png"
+  }
+ ]
+}

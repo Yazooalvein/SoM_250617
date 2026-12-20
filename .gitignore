@@ -17,3 +17,5 @@ Saved
 # Essais : dashboard Docs/Registry (abandonne 15/12/2026) et assets de test du pipeline art
 Docs/Registry/
 Content/Art/Test/
+__pycache__/
+*.pyc

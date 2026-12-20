@@ -1,0 +1,43 @@
+{
+ "name": "Blob",
+ "ref": "refs/blob_ref.png",
+ "height_m": 0.6,
+ "tris": 6000,
+ "concept_prompt": "Redraw this slime as a polished, cute, glossy stylized 3D-rendered game monster: a perfectly round glossy translucent bright-green jelly orb sitting on the ground, with a bright white specular highlight at the top left, a simple friendly-mischievous face (two dark sleepy-angry eyes with brows and a wide toothy grin with white teeth), smooth clean surface, no limbs, no drips, no puddle, no ground splash, full body, side three-quarter view, centered, plain pure white background, no shadow, no text, no frame, no border.",
+ "describe": "a glossy translucent bright-green round slime orb with a simple cute face, no limbs, no puddle",
+ "count_question": "How many limbs, arms or legs does the creature have? Answer in legs_count (0 expected).",
+ "count_expected": 0,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.9,
+   1.6
+  ],
+  "d_over_h": [
+   0.9,
+   1.6
+  ]
+ },
+ "checks": [
+  [
+   "Is it a smooth round dome or orb shape?",
+   true
+  ],
+  [
+   "Is it bright green and glossy with a white highlight?",
+   true
+  ],
+  [
+   "Does it have a face with eyes and teeth?",
+   true
+  ],
+  [
+   "Is there a puddle, splash, flat disc, rim or drip at the bottom?",
+   false
+  ],
+  [
+   "Does it have arms, legs or any limbs?",
+   false
+  ]
+ ]
+}

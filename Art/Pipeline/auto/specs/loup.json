@@ -1,0 +1,47 @@
+{
+ "name": "Loup",
+ "ref": "refs/loup_ref.png",
+ "height_m": 0.86,
+ "tris": 9000,
+ "concept_prompt": "Redraw this wolf as a polished, cute-but-fierce stylized 3D-rendered game creature for an action RPG: full body, standing calmly on all FOUR legs with all four paws planted flat on the ground (no raised paw), side three-quarter view, centered, plain pure white background, no shadow, no text, no frame, no border. Keep the same design as the reference: stocky wolf with thick indigo-purple fur, white chest, white muzzle and white paws, pointed ears with red-pink insides, green eyes, slightly open mouth with small white fangs, shaggy mane around the neck, bushy tail.",
+ "describe": "a stocky wolf: indigo-purple fur, white chest/muzzle/paws, pointed ears with red insides, green eyes, shaggy mane, bushy tail",
+ "count_question": "How many LEGS (paws touching the ground) does the creature have? Count carefully each leg.",
+ "count_expected": 4,
+ "contacts_expected": 4,
+ "ratios": {
+  "w_over_h": [
+   0.3,
+   0.85
+  ],
+  "d_over_h": [
+   0.9,
+   1.9
+  ]
+ },
+ "checks": [
+  [
+   "Is the fur predominantly indigo / purple-blue?",
+   true
+  ],
+  [
+   "Are the chest, muzzle and paws white?",
+   true
+  ],
+  [
+   "Are the ears pointed with red or pink insides?",
+   true
+  ],
+  [
+   "Does it stand on four legs with all four paws on the ground and no raised paw?",
+   true
+  ],
+  [
+   "Is the body stocky and heavy-built like a big dog, with a thick shaggy mane?",
+   true
+  ],
+  [
+   "Is it a cute plush toy or a cartoon dog puppy?",
+   false
+  ]
+ ]
+}

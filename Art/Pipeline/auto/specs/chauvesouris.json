@@ -1,0 +1,43 @@
+{
+ "name": "Chauvesouris",
+ "ref": "refs/chauvesouris_ref.png",
+ "height_m": 0.7,
+ "tris": 7000,
+ "concept_prompt": "Redraw this bat monster as a polished, cute-but-sly stylized 3D-rendered game creature for an action RPG: full body, three-quarter front view, centered, plain pure white background, no shadow, no text, no frame, no border. The two large wings are spread out wide to the left and right sides (a clear T shape, not folded, not raised). Keep the same design as the reference: a round plump periwinkle-blue and pale-white head-body, big pointed ears with red-pink insides, small dark eyes, a small red mouth with tiny white fangs on both sides, two thin dark-violet wing arms with red-pink membrane edges, and two short dangling legs ending in pale white claws.",
+ "describe": "a flying bat monster: round plump periwinkle-blue and white body, big pointed ears with red-pink insides, small red mouth with white fangs, two wide dark-violet wings with red-pink membranes, two short dangling legs with white claws",
+ "count_question": "How many LEGS (small feet hanging below the body) does the creature have? Do not count wings.",
+ "count_expected": 2,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   1.2,
+   3.5
+  ],
+  "d_over_h": [
+   0.2,
+   1.3
+  ]
+ },
+ "checks": [
+  [
+   "Is the body round and plump, blue-violet on top with a pale white face/belly?",
+   true
+  ],
+  [
+   "Are there two big pointed ears with red or pink insides?",
+   true
+  ],
+  [
+   "Are there two wide wings spread out to the left and right sides, with red-pink membranes?",
+   true
+  ],
+  [
+   "Are there exactly two short dangling legs with pale claws?",
+   true
+  ],
+  [
+   "Is it a realistic scary bat or a horror monster?",
+   false
+  ]
+ ]
+}

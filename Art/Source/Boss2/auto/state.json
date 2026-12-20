@@ -1,0 +1,272 @@
+{
+ "dir": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto",
+ "concepts": [
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r2_s3049.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "central body is not a round cartoon orange shell with tiny studs"
+    ],
+    "fix": "The central body should be a round cartoon orange shell with tiny studs.",
+    "miss": []
+   },
+   "round": 2
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r2_s3056.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The central body is not a round cartoon orange shell with tiny studs, without spiky face details."
+    ],
+    "fix": "The central body should be a round cartoon orange shell with tiny studs, without spiky face details.",
+    "miss": []
+   },
+   "round": 2
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r0_s1042.png",
+   "ok": false,
+   "score": 16,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The face lacks the spiky details seen in the reference image."
+    ],
+    "fix": "Add spiky details to the face to match the reference image.",
+    "miss": [
+     "Do the claws have green or purple crystal spikes growing on them?"
+    ]
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r0_s1049.png",
+   "ok": false,
+   "score": 16,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature appears to be an armoured crab or spider with several pale clawed legs underneath."
+    ],
+    "fix": "Add more legs to the creature to make it resemble a crab or spider.",
+    "miss": [
+     "Does it look like an armoured crab or spider with several pale clawed legs underneath?"
+    ]
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r0_s1056.png",
+   "ok": false,
+   "score": 16,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The arms are not crystalline, they are more like large clawed appendages with spikes."
+    ],
+    "fix": "The arms should be crystalline and icy-blue with spikes growing on them.",
+    "miss": [
+     "Do the claws have green or purple crystal spikes growing on them?"
+    ]
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r1_s2049.png",
+   "ok": false,
+   "score": 16,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature has no visible legs or feet.",
+     "The central body is not a cartoon orange shell with tiny studs."
+    ],
+    "fix": "Add two sets of legs with feet to the creature.",
+    "miss": [
+     "Does it look like an armoured crab or spider with several pale clawed legs underneath?"
+    ]
+   },
+   "round": 1
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r1_s2056.png",
+   "ok": false,
+   "score": 16,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature appears to be an armoured crab or spider with several pale clawed legs underneath."
+    ],
+    "fix": "Add more legs to the creature to make it resemble a crab or spider.",
+    "miss": [
+     "Does it look like an armoured crab or spider with several pale clawed legs underneath?"
+    ]
+   },
+   "round": 1
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r2_s3042.png",
+   "ok": false,
+   "score": 16,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The arms are not teal or icy-blue, they are purple and green."
+    ],
+    "fix": "The arms should be teal or icy-blue with green crystal spikes growing on them.",
+    "miss": [
+     "Do the claws have green or purple crystal spikes growing on them?"
+    ]
+   },
+   "round": 2
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r1_s2042.png",
+   "ok": false,
+   "score": 14,
+   "judge": {
+    "legs_count": 4,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature's face is not spiky and detailed enough.",
+     "The body lacks the orange shell with tiny studs.",
+     "The arms are not large and crystalline teal/icy-blue."
+    ],
+    "fix": "Add spiky details to the face and ensure the body is a round cartoon orange shell with tiny studs.",
+    "miss": [
+     "Do the claws have green or purple crystal spikes growing on them?",
+     "Does it look like an armoured crab or spider with several pale clawed legs underneath?"
+    ]
+   },
+   "round": 1
+  }
+ ],
+ "meshes": [
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\Boss2_auto_s100.glb",
+   "ok": true,
+   "score": 16,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     1.0,
+     0.773,
+     0.827
+    ],
+    "w_over_h": 1.21,
+    "d_over_h": 0.935,
+    "contacts": 6,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 4,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "No green or purple crystal spikes on the claws"
+    ]
+   },
+   "why": [
+    "question ratee : Do the claws have green or purple crystal spikes growing on them?"
+   ],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\renders_c0_s100\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Boss2\\auto\\concept_r2_s3049.png"
+  }
+ ]
+}

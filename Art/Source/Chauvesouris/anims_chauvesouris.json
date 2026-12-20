@@ -1,0 +1,742 @@
+{
+ "_doc": "Clips de la chauve-souris (Chauvesouris v2, fiches Docs/Architecture/Bestiaire_Fiches_Anim.md) pour anim_build.py ; genere par gen_anims_chauvesouris.py. 30 i/s, sur place, altitude tenue en jeu (BP_FlyingComponent). Death : l'acteur doit tomber en jeu (gravite) ; le clip porte la vrille et le choc.",
+ "_fichier": "anims_chauvesouris.json",
+ "armature": "Armature_Chauvesouris",
+ "mesh": "SK_Chauvesouris",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "torso",
+ "chaines": {
+  "aile": {
+   "os_l": [
+    "wing1_l",
+    "wing2_l"
+   ],
+   "os_r": [
+    "wing1_r",
+    "wing2_r"
+   ],
+   "repartition": [
+    0.6,
+    0.7
+   ],
+   "suivi": {
+    "raideur": 90,
+    "amorti": 5,
+    "gain": 40,
+    "gain_haut": 1.0
+   }
+  },
+  "membrane": {
+   "os_l": [
+    "mem_l"
+   ],
+   "os_r": [
+    "mem_r"
+   ],
+   "repartition": [
+    1.0
+   ],
+   "suivi": {
+    "raideur": 80,
+    "amorti": 4,
+    "gain": 90,
+    "gain_haut": 1.0
+   }
+  },
+  "oreilles": {
+   "os_l": [
+    "ear_l"
+   ],
+   "os_r": [
+    "ear_r"
+   ],
+   "repartition": [
+    1.0
+   ],
+   "suivi": {
+    "raideur": 180,
+    "amorti": 8,
+    "gain": 90,
+    "gain_haut": 1.0
+   }
+  },
+  "pattes": {
+   "os_l": [
+    "leg_l"
+   ],
+   "os_r": [
+    "leg_r"
+   ],
+   "repartition": [
+    1.0
+   ],
+   "suivi": {
+    "raideur": 110,
+    "amorti": 6,
+    "gain": 80,
+    "gain_haut": 1.0
+   }
+  }
+ },
+ "simples": {
+  "tete": "head",
+  "machoire": "jaw",
+  "queue1": "tail1",
+  "queue2": "tail2"
+ },
+ "suivis_simples": {
+  "queue1": {
+   "raideur": 150,
+   "amorti": 7,
+   "gain": 70
+  },
+  "queue2": {
+   "raideur": 100,
+   "amorti": 5,
+   "gain": 110
+  }
+ },
+ "qa": {
+  "mouvement_min_pct": 2.0
+ },
+ "clips": [
+  {
+   "nom": "A_Chauvesouris_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "aile.ecart": 16.0,
+     "membrane.ecart": -9.2,
+     "haut": 0.019,
+     "tangage": 0.0,
+     "roulis": 2.524,
+     "tete.lacet": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -8.608,
+     "machoire.ouverture": 0
+    },
+    {
+     "f": 4,
+     "aile.ecart": 37.213,
+     "membrane.ecart": 6.856
+    },
+    {
+     "f": 8,
+     "aile.ecart": 46.0,
+     "membrane.ecart": 24.519,
+     "haut": -0.006,
+     "queue1.lacet": 5.657,
+     "queue2.lacet": -0.175
+    },
+    {
+     "f": 11,
+     "aile.ecart": 37.213,
+     "membrane.ecart": 33.443
+    },
+    {
+     "f": 15,
+     "aile.ecart": 16.0,
+     "membrane.ecart": 28.4,
+     "haut": -0.019,
+     "tangage": 3.0,
+     "roulis": 1.621,
+     "tete.lacet": 8.0,
+     "queue1.lacet": 8.0,
+     "queue2.lacet": 8.36
+    },
+    {
+     "f": 19,
+     "aile.ecart": -5.213,
+     "membrane.ecart": 12.344
+    },
+    {
+     "f": 20,
+     "machoire.ouverture": 5
+    },
+    {
+     "f": 22,
+     "aile.ecart": -14.0,
+     "membrane.ecart": -5.319,
+     "haut": 0.006,
+     "queue1.lacet": 5.657,
+     "queue2.lacet": 11.999
+    },
+    {
+     "f": 26,
+     "aile.ecart": -5.213,
+     "membrane.ecart": -14.243
+    },
+    {
+     "f": 30,
+     "aile.ecart": 16.0,
+     "membrane.ecart": -9.2,
+     "haut": 0.019,
+     "tangage": 0.0,
+     "roulis": -2.524,
+     "tete.lacet": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 8.608
+    },
+    {
+     "f": 34,
+     "aile.ecart": 37.213,
+     "membrane.ecart": 6.856
+    },
+    {
+     "f": 38,
+     "aile.ecart": 46.0,
+     "membrane.ecart": 24.519,
+     "haut": -0.006,
+     "queue1.lacet": -5.657,
+     "queue2.lacet": 0.175
+    },
+    {
+     "f": 41,
+     "aile.ecart": 37.213,
+     "membrane.ecart": 33.443
+    },
+    {
+     "f": 45,
+     "aile.ecart": 16.0,
+     "membrane.ecart": 28.4,
+     "haut": -0.019,
+     "tangage": -3.0,
+     "roulis": -1.621,
+     "tete.lacet": -8.0,
+     "queue1.lacet": -8.0,
+     "queue2.lacet": -8.36
+    },
+    {
+     "f": 49,
+     "aile.ecart": -5.213,
+     "membrane.ecart": 12.344
+    },
+    {
+     "f": 52,
+     "aile.ecart": -14.0,
+     "membrane.ecart": -5.319,
+     "haut": 0.006,
+     "queue1.lacet": -5.657,
+     "queue2.lacet": -11.999
+    },
+    {
+     "f": 56,
+     "aile.ecart": -5.213,
+     "membrane.ecart": -14.243
+    },
+    {
+     "f": 60,
+     "aile.ecart": 16.0,
+     "membrane.ecart": -9.2,
+     "haut": 0.019,
+     "tangage": -0.0,
+     "roulis": 2.524,
+     "tete.lacet": -0.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -8.608,
+     "machoire.ouverture": 0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Chauvesouris_Fly",
+   "frames": 24,
+   "cles": [
+    {
+     "f": 0,
+     "aile.ecart": 22.0,
+     "membrane.ecart": -15.073,
+     "haut": 0.043,
+     "tangage": 6.082,
+     "pattes.pli": 8.951,
+     "queue1.pli": -6.0,
+     "queue2.pli": -15.4,
+     "tete.pli": 6
+    },
+    {
+     "f": 3,
+     "aile.ecart": 51.698,
+     "membrane.ecart": 6.045,
+     "queue1.pli": -0.343,
+     "queue2.pli": -7.372
+    },
+    {
+     "f": 6,
+     "aile.ecart": 64.0,
+     "membrane.ecart": 31.354,
+     "haut": -0.015,
+     "tangage": 11.51,
+     "pattes.pli": 17.242,
+     "queue1.pli": 2.0,
+     "queue2.pli": 1.459
+    },
+    {
+     "f": 9,
+     "aile.ecart": 51.698,
+     "membrane.ecart": 46.029,
+     "queue1.pli": -0.343,
+     "queue2.pli": 5.921
+    },
+    {
+     "f": 12,
+     "aile.ecart": 22.0,
+     "membrane.ecart": 41.473,
+     "haut": -0.043,
+     "tangage": 9.918,
+     "pattes.pli": 19.049,
+     "queue1.pli": -6.0,
+     "queue2.pli": 3.4
+    },
+    {
+     "f": 15,
+     "aile.ecart": -7.698,
+     "membrane.ecart": 20.355,
+     "queue1.pli": -11.657,
+     "queue2.pli": -4.628
+    },
+    {
+     "f": 18,
+     "aile.ecart": -20.0,
+     "membrane.ecart": -4.954,
+     "haut": 0.015,
+     "tangage": 4.49,
+     "pattes.pli": 10.758,
+     "queue1.pli": -14.0,
+     "queue2.pli": -13.459
+    },
+    {
+     "f": 21,
+     "aile.ecart": -7.698,
+     "membrane.ecart": -19.629,
+     "queue1.pli": -11.657,
+     "queue2.pli": -17.921
+    },
+    {
+     "f": 24,
+     "aile.ecart": 22.0,
+     "membrane.ecart": -15.073,
+     "haut": 0.043,
+     "tangage": 6.082,
+     "pattes.pli": 8.951,
+     "queue1.pli": -6.0,
+     "queue2.pli": -15.4,
+     "tete.pli": 6
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Chauvesouris_Attack_Dive",
+   "frames": 66,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "tete.pli": 0,
+     "machoire.ouverture": 0,
+     "aile.ecart": 16,
+     "membrane.ecart": 10,
+     "pattes.pli": 0
+    },
+    {
+     "f": 12,
+     "haut": 0.16,
+     "avant": -0.2,
+     "tangage": -26,
+     "interp": "sortie",
+     "tete.pli": -14,
+     "machoire.ouverture": 30,
+     "aile.ecart": -24,
+     "membrane.ecart": -10,
+     "pattes.pli": 12
+    },
+    {
+     "f": 16,
+     "haut": 0.17,
+     "avant": -0.22,
+     "tangage": -28,
+     "aile.ecart": -26
+    },
+    {
+     "f": 24,
+     "interp": "entree",
+     "aile.ecart": -30,
+     "membrane.ecart": -26
+    },
+    {
+     "f": 32,
+     "haut": -0.2,
+     "avant": 0.95,
+     "tangage": 62,
+     "roulis": 6,
+     "interp": "entree",
+     "tete.pli": 14,
+     "machoire.ouverture": 0,
+     "pattes.pli": -26
+    },
+    {
+     "f": 36,
+     "haut": -0.2,
+     "avant": 1.0,
+     "tangage": 50,
+     "machoire.ouverture": 22,
+     "aile.ecart": -30,
+     "membrane.ecart": -22
+    },
+    {
+     "f": 42,
+     "aile.ecart": 50,
+     "membrane.ecart": 30
+    },
+    {
+     "f": 48,
+     "haut": 0.08,
+     "avant": 0.9,
+     "tangage": -14,
+     "roulis": 0,
+     "interp": "sortie",
+     "tete.pli": 0,
+     "machoire.ouverture": 0
+    },
+    {
+     "f": 50,
+     "aile.ecart": -20,
+     "membrane.ecart": -8
+    },
+    {
+     "f": 58,
+     "aile.ecart": 44,
+     "membrane.ecart": 26
+    },
+    {
+     "f": 66,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "aile.ecart": 16,
+     "membrane.ecart": 10,
+     "pattes.pli": 0
+    }
+   ],
+   "evenements": {
+    "piquet_debut": 18,
+    "morsure_impact": 33
+   }
+  },
+  {
+   "nom": "A_Chauvesouris_Attack_Screech",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0,
+     "haut": 0,
+     "tangage": 0,
+     "tete.pli": 0,
+     "machoire.ouverture": 0,
+     "aile.ecart": 16,
+     "membrane.ecart": 10,
+     "tete.lacet": 0.0
+    },
+    {
+     "f": 10,
+     "avant": -0.06,
+     "haut": -0.03,
+     "tangage": 4,
+     "interp": "sortie",
+     "tete.pli": 8,
+     "aile.ecart": -8,
+     "membrane.ecart": -6
+    },
+    {
+     "f": 15,
+     "tete.lacet": 0.0
+    },
+    {
+     "f": 18,
+     "avant": -0.2,
+     "haut": 0.06,
+     "tangage": -18,
+     "interp": "sortie",
+     "tete.pli": -20,
+     "machoire.ouverture": 44,
+     "aile.ecart": 70,
+     "membrane.ecart": 40
+    },
+    {
+     "f": 20,
+     "haut": 0.048
+    },
+    {
+     "f": 22,
+     "haut": 0.072
+    },
+    {
+     "f": 24,
+     "haut": 0.048
+    },
+    {
+     "f": 26,
+     "haut": 0.072
+    },
+    {
+     "f": 28,
+     "haut": 0.048
+    },
+    {
+     "f": 30,
+     "haut": 0.072,
+     "tete.lacet": 0.0
+    },
+    {
+     "f": 32,
+     "haut": 0.048
+    },
+    {
+     "f": 34,
+     "haut": 0.072
+    },
+    {
+     "f": 36,
+     "haut": 0.048
+    },
+    {
+     "f": 38,
+     "haut": 0.072
+    },
+    {
+     "f": 40,
+     "haut": 0.048
+    },
+    {
+     "f": 42,
+     "haut": 0.072
+    },
+    {
+     "f": 44,
+     "avant": -0.2,
+     "haut": 0.06,
+     "tangage": -18,
+     "tete.pli": -20,
+     "machoire.ouverture": 40,
+     "aile.ecart": 72,
+     "membrane.ecart": 42
+    },
+    {
+     "f": 45,
+     "tete.lacet": 0.0
+    },
+    {
+     "f": 60,
+     "avant": 0,
+     "haut": 0,
+     "tangage": 0,
+     "tete.pli": 0,
+     "machoire.ouverture": 0,
+     "aile.ecart": 16,
+     "membrane.ecart": 10,
+     "tete.lacet": 0.0
+    }
+   ],
+   "evenements": {
+    "cri_onde": 20
+   }
+  },
+  {
+   "nom": "A_Chauvesouris_Hit",
+   "frames": 24,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0,
+     "haut": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "tete.pli": 0,
+     "machoire.ouverture": 0,
+     "aile.ecart": 16,
+     "pattes.pli": 0
+    },
+    {
+     "f": 3,
+     "avant": -0.24,
+     "haut": 0.05,
+     "tangage": -22,
+     "roulis": 14,
+     "interp": "sortie",
+     "tete.pli": -16,
+     "machoire.ouverture": 20,
+     "aile.ecart": -30,
+     "pattes.pli": 24
+    },
+    {
+     "f": 8,
+     "aile.ecart": 50
+    },
+    {
+     "f": 9,
+     "avant": -0.2,
+     "haut": -0.03,
+     "tangage": -10,
+     "roulis": -8
+    },
+    {
+     "f": 13,
+     "aile.ecart": -10
+    },
+    {
+     "f": 15,
+     "avant": -0.1,
+     "haut": 0.02,
+     "tangage": -2,
+     "roulis": 3,
+     "machoire.ouverture": 0
+    },
+    {
+     "f": 18,
+     "aile.ecart": 30
+    },
+    {
+     "f": 24,
+     "avant": 0,
+     "haut": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "tete.pli": 0,
+     "aile.ecart": 16,
+     "pattes.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Chauvesouris_Death",
+   "frames": 84,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "lacet": 0,
+     "tete.pli": 0,
+     "machoire.ouverture": 0,
+     "aile.ecart": 16,
+     "membrane.ecart": 10,
+     "pattes.pli": 0
+    },
+    {
+     "f": 5,
+     "haut": 0.08,
+     "avant": -0.16,
+     "tangage": -20,
+     "roulis": 10,
+     "interp": "sortie",
+     "tete.pli": -20,
+     "machoire.ouverture": 28,
+     "aile.ecart": -30
+    },
+    {
+     "f": 10,
+     "aile.ecart": 40
+    },
+    {
+     "f": 14,
+     "haut": 0.02,
+     "avant": -0.2,
+     "tangage": -6,
+     "roulis": 30,
+     "lacet": 60,
+     "machoire.ouverture": 10,
+     "aile.ecart": -28,
+     "membrane.ecart": -16,
+     "pattes.pli": 20
+    },
+    {
+     "f": 34,
+     "haut": -0.3,
+     "avant": -0.34,
+     "tangage": 28,
+     "roulis": 140,
+     "lacet": 330,
+     "interp": "entree",
+     "tete.pli": 14,
+     "aile.ecart": -34,
+     "membrane.ecart": -20
+    },
+    {
+     "f": 42,
+     "haut": -0.38,
+     "avant": -0.36,
+     "tangage": 34,
+     "roulis": 170,
+     "lacet": 380,
+     "interp": "entree"
+    },
+    {
+     "f": 44,
+     "aile.ecart": 30,
+     "membrane.ecart": 40
+    },
+    {
+     "f": 48,
+     "haut": -0.3,
+     "roulis": 190,
+     "lacet": 390,
+     "interp": "sortie"
+    },
+    {
+     "f": 55,
+     "haut": -0.38,
+     "roulis": 176,
+     "lacet": 395,
+     "interp": "entree"
+    },
+    {
+     "f": 62,
+     "aile.ecart": 34,
+     "membrane.ecart": 44
+    },
+    {
+     "f": 66,
+     "aile.ecart_l": 34
+    },
+    {
+     "f": 70,
+     "aile.ecart_l": 52
+    },
+    {
+     "f": 74,
+     "aile.ecart_l": 34
+    },
+    {
+     "f": 84,
+     "haut": -0.38,
+     "avant": -0.36,
+     "tangage": 34,
+     "roulis": 176,
+     "lacet": 395,
+     "tete.pli": 18,
+     "machoire.ouverture": 0,
+     "aile.ecart": 34,
+     "aile.ecart_l": 34,
+     "pattes.pli": 10
+    }
+   ],
+   "evenements": {
+    "chute_debut": 14,
+    "impact_sol": 42
+   },
+   "sol": false,
+   "air": true
+  }
+ ]
+}

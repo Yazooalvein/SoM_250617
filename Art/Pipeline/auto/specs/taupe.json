@@ -1,0 +1,47 @@
+{
+ "name": "Taupe",
+ "ref": "refs/taupe_ref.png",
+ "height_m": 0.9,
+ "tris": 9000,
+ "concept_prompt": "Redraw this creature as a polished cute stylized 3D-rendered game character: full body, standing upright on two short legs, front view slightly turned to three-quarter, centered, plain pure white background, no shadow, no text, no frame, no border. Keep the same design and the SAME SLIM proportions as the reference: a slender small cat-like creature with a thin body (NOT fat, NOT round, NOT chubby), pale tan-orange fur with darker diamond markings on the chest and head, a big spiky crest of blue-violet hair, cat ears, a serious cute face with a tiny nose, thin tan arms ending in big oversized plum-purple paws with striped patterns and three claws, short plum-purple legs and feet.",
+ "describe": "a slim upright cat-like creature with a spiky blue-violet crest, tan body, big plum-striped paws; slender, not fat",
+ "count_question": "How many LEGS (feet on the ground) and how many ARMS does the creature have? Answer legs only as a number in legs_count.",
+ "count_expected": null,
+ "contacts_expected": 2,
+ "ratios": {
+  "w_over_h": [
+   0.3,
+   0.9
+  ],
+  "d_over_h": [
+   0.2,
+   0.7
+  ]
+ },
+ "checks": [
+  [
+   "Does it have a big spiky blue-violet crest of hair?",
+   true
+  ],
+  [
+   "Is the body tan / light orange?",
+   true
+  ],
+  [
+   "Does it have oversized plum-purple striped paws or forearms with claws?",
+   true
+  ],
+  [
+   "Does it have pointed cat-like ears?",
+   true
+  ],
+  [
+   "Does it stand upright on two legs?",
+   true
+  ],
+  [
+   "Is the body chubby, round, pot-bellied or fat?",
+   false
+  ]
+ ]
+}

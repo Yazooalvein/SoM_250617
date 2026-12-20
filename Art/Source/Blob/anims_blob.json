@@ -1,0 +1,327 @@
+{
+ "_doc": "Clips du blob vert (mob) pour Art/Pipeline/Blender/anim_build.py ; genere par gen_anims_blob.py. 30 i/s, sur place. evenements = frames a reporter en AnimNotify dans UE.",
+ "_fichier": "anims_blob.json",
+ "armature": "Armature_Blob",
+ "mesh": "SK_Blob",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "simples": {
+  "sommet": "top"
+ },
+ "suivis_simples": {
+  "sommet": {
+   "raideur": 120,
+   "amorti": 5,
+   "gain": 140,
+   "gain_haut": 1.0
+  }
+ },
+ "clips": [
+  {
+   "nom": "A_Blob_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "roulis": -1.5,
+     "sommet.pli": 0
+    },
+    {
+     "f": 15,
+     "ecrasement": 0.93,
+     "roulis": 0,
+     "sommet.pli": 4
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "roulis": 1.5,
+     "sommet.pli": 0
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.95,
+     "roulis": 0,
+     "sommet.pli": -4
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "roulis": -1.5,
+     "sommet.pli": 0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Blob_Hop",
+   "frames": 32,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "haut": 0,
+     "avant": 0,
+     "sommet.pli": 0
+    },
+    {
+     "f": 4,
+     "ecrasement": 0.7,
+     "haut": 0,
+     "avant": 0.0,
+     "interp": "sortie"
+    },
+    {
+     "f": 8,
+     "ecrasement": 1.22,
+     "haut": 0.2,
+     "avant": 0.0,
+     "interp": "entree"
+    },
+    {
+     "f": 12,
+     "ecrasement": 1.1,
+     "haut": 0.05,
+     "avant": 0.0
+    },
+    {
+     "f": 16,
+     "ecrasement": 1.0,
+     "haut": 0,
+     "avant": 0,
+     "interp": "entree"
+    },
+    {
+     "f": 19,
+     "ecrasement": 0.7,
+     "haut": 0,
+     "avant": 0.0,
+     "interp": "sortie"
+    },
+    {
+     "f": 22,
+     "ecrasement": 1.22,
+     "haut": 0.2,
+     "avant": 0.0,
+     "interp": "entree"
+    },
+    {
+     "f": 25,
+     "ecrasement": 1.1,
+     "haut": 0.05,
+     "avant": 0.0
+    },
+    {
+     "f": 30,
+     "ecrasement": 0.82,
+     "haut": 0,
+     "avant": 0.0,
+     "interp": "entree"
+    },
+    {
+     "f": 32,
+     "ecrasement": 1.0,
+     "haut": 0,
+     "avant": 0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Blob_Attack_Leap",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "haut": 0,
+     "avant": 0
+    },
+    {
+     "f": 10,
+     "ecrasement": 0.6,
+     "haut": 0,
+     "avant": -0.08,
+     "sommet.pli": 10,
+     "interp": "sortie"
+    },
+    {
+     "f": 16,
+     "ecrasement": 1.35,
+     "haut": 0.55,
+     "avant": 0.5,
+     "sommet.pli": -10,
+     "interp": "entree"
+    },
+    {
+     "f": 22,
+     "ecrasement": 0.5,
+     "haut": 0,
+     "avant": 1.0,
+     "sommet.pli": 16,
+     "interp": "entree"
+    },
+    {
+     "f": 28,
+     "ecrasement": 1.15,
+     "haut": 0.06,
+     "avant": 0.95,
+     "sommet.pli": -6
+    },
+    {
+     "f": 36,
+     "ecrasement": 0.92,
+     "haut": 0,
+     "avant": 0.8
+    },
+    {
+     "f": 46,
+     "ecrasement": 1.0,
+     "haut": 0,
+     "avant": 0,
+     "sommet.pli": 0
+    }
+   ],
+   "evenements": {
+    "saut_decollage": 14,
+    "saut_impact": 22
+   }
+  },
+  {
+   "nom": "A_Blob_Attack_Spit",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "avant": 0,
+     "tangage": 0
+    },
+    {
+     "f": 14,
+     "ecrasement": 1.3,
+     "avant": -0.06,
+     "tangage": -10,
+     "sommet.pli": -8,
+     "interp": "sortie"
+    },
+    {
+     "f": 20,
+     "ecrasement": 1.36,
+     "avant": -0.08,
+     "tangage": -14,
+     "roulis": 3
+    },
+    {
+     "f": 23,
+     "ecrasement": 1.32,
+     "roulis": -3
+    },
+    {
+     "f": 26,
+     "ecrasement": 0.72,
+     "avant": 0.1,
+     "tangage": 12,
+     "sommet.pli": 14,
+     "roulis": 0,
+     "interp": "entree"
+    },
+    {
+     "f": 34,
+     "ecrasement": 1.08,
+     "avant": 0.04,
+     "tangage": 3
+    },
+    {
+     "f": 46,
+     "ecrasement": 1.0,
+     "avant": 0,
+     "tangage": 0,
+     "sommet.pli": 0
+    }
+   ],
+   "evenements": {
+    "crachat_tir": 26
+   }
+  },
+  {
+   "nom": "A_Blob_Hit",
+   "frames": 18,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "avant": 0,
+     "roulis": 0
+    },
+    {
+     "f": 3,
+     "ecrasement": 0.62,
+     "avant": -0.12,
+     "roulis": 9,
+     "sommet.pli": 14,
+     "interp": "sortie"
+    },
+    {
+     "f": 8,
+     "ecrasement": 1.14,
+     "avant": -0.04,
+     "roulis": -3,
+     "sommet.pli": -6
+    },
+    {
+     "f": 18,
+     "ecrasement": 1.0,
+     "avant": 0,
+     "roulis": 0,
+     "sommet.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Blob_Death",
+   "frames": 50,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "haut": 0
+    },
+    {
+     "f": 6,
+     "ecrasement": 1.2,
+     "haut": 0.03,
+     "sommet.pli": -8,
+     "interp": "sortie"
+    },
+    {
+     "f": 16,
+     "ecrasement": 0.35,
+     "haut": 0,
+     "interp": "entree"
+    },
+    {
+     "f": 22,
+     "ecrasement": 0.5
+    },
+    {
+     "f": 30,
+     "ecrasement": 0.22
+    },
+    {
+     "f": 38,
+     "ecrasement": 0.28
+    },
+    {
+     "f": 50,
+     "ecrasement": 0.18,
+     "sommet.pli": 0
+    }
+   ],
+   "suivi": false
+  }
+ ]
+}

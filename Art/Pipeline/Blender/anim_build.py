@@ -169,7 +169,7 @@ for clip in spec["clips"]:
             else:
                 vers_local(o, rot_arm(pli=pli, lacet=lac), d0)
         # sol : jamais sous z = 0
-        if spec.get("sol", True):
+        if clip.get("sol", spec.get("sol", True)):
             bpy.context.view_layer.update()
             z = min_z()
             if z < -0.002:

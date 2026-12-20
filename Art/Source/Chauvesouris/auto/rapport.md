@@ -1,0 +1,8 @@
+# Rapport auto_gen -- Chauvesouris
+
+- concept `concept_r0_s1042.png` : OK score 18 | {"legs_count": 2, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": false}, "appeal": 8, "defects": ["scary"], "fix": "Consider making the creature less scary and more whimsical to appeal to a broader audience.", "miss": []}
+- concept `concept_r0_s1049.png` : OK score 18 | {"legs_count": 2, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": false}, "appeal": 8, "defects": ["horror monster"], "fix": "Ensure the creature's design aligns with the reference image to maintain a more playful and less scary appearance.", "miss": []}
+- concept `concept_r0_s1056.png` : OK score 18 | {"legs_count": 2, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": false}, "appeal": 8, "defects": ["scary"], "fix": "Consider making the creature less scary and more whimsical to appeal to a broader audience.", "miss": []}
+- mesh `Chauvesouris_auto_s100.glb` : OK score 18 | {'ok': True, 'dims': [0.999, 0.419, 0.797], 'w_over_h': 1.255, 'd_over_h': 0.526, 'contacts': 1, 'parts_big': 1, 'parts_total': 1, 'main_share': 1.0} | [] | {"legs_count": 2, "extra_or_missing_limbs": false, "floating_or_broken_parts": false, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": false}, "cleanliness": 8, "defects": ["The creature's eyes are not fully detailed as in the concept image."]}
+
+**Meilleur** : C:\Users\nmarc\Documents\Unreal Projects\SoM_250617\Art\Source\Chauvesouris\auto\Chauvesouris_auto_s100.glb (OK)

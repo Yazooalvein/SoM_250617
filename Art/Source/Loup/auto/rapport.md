@@ -1,0 +1,8 @@
+# Rapport auto_gen -- Loup
+
+- concept `concept_r0_s1042.png` : OK score 20 | {"legs_count": 4, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "appeal": 8, "defects": ["The creature's eyes are not visible in the image."], "fix": "Ensure the creature's eyes are visible in the drawing.", "miss": []}
+- concept `concept_r0_s1049.png` : OK score 20 | {"legs_count": 4, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "appeal": 8, "defects": ["The creature's eyes are not visible in the image."], "fix": "Ensure the creature's eyes are visible in the drawing.", "miss": []}
+- concept `concept_r0_s1056.png` : OK score 20 | {"legs_count": 4, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "appeal": 8, "defects": ["The creature appears to be a cartoon dog, not a plush toy or a puppy"], "fix": "The creature should be described as a cartoon dog, not a plush to
+- mesh `Loup_auto_s100.glb` : OK score 20 | {'ok': True, 'dims': [0.438, 1.0, 0.774], 'w_over_h': 0.566, 'd_over_h': 1.293, 'contacts': 4, 'parts_big': 1, 'parts_total': 1, 'main_share': 1.0} | [] | {"legs_count": 4, "extra_or_missing_limbs": false, "floating_or_broken_parts": false, "answers": {"c0": true, "c1": true, "c2": true, "c3": true, "c4": true, "c5": false}, "cleanliness": 8, "defects": ["No visible defects"]}
+
+**Meilleur** : C:\Users\nmarc\Documents\Unreal Projects\SoM_250617\Art\Source\Loup\auto\Loup_auto_s100.glb (OK)

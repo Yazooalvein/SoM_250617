@@ -1,0 +1,1096 @@
+{
+ "_doc": "Clips du Gardien de la montagne (Boss2 v2, fiches Docs/Architecture/Bestiaire_Fiches_Anim.md) pour anim_build.py ; genere par gen_anims_boss2.py. 30 i/s, sur place.",
+ "_fichier": "anims_boss2.json",
+ "armature": "Armature_Boss2",
+ "mesh": "SK_Boss2",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body",
+ "chaines": {
+  "pattes_av": {
+   "os_l": [
+    "leg_fl_up",
+    "leg_fl_lo"
+   ],
+   "os_r": [
+    "leg_fr_up",
+    "leg_fr_lo"
+   ],
+   "repartition": [
+    1.0,
+    -0.5
+   ]
+  },
+  "pattes_mi": {
+   "os_l": [
+    "leg_ml_up",
+    "leg_ml_lo"
+   ],
+   "os_r": [
+    "leg_mr_up",
+    "leg_mr_lo"
+   ],
+   "repartition": [
+    1.0,
+    -0.5
+   ]
+  },
+  "pattes_ar": {
+   "os_l": [
+    "leg_bl_up",
+    "leg_bl_lo"
+   ],
+   "os_r": [
+    "leg_br_up",
+    "leg_br_lo"
+   ],
+   "repartition": [
+    1.0,
+    -0.5
+   ]
+  },
+  "faux": {
+   "os_l": [
+    "scythe1_l",
+    "scythe2_l",
+    "scythe3_l"
+   ],
+   "os_r": [
+    "scythe1_r",
+    "scythe2_r",
+    "scythe3_r"
+   ],
+   "repartition": [
+    0.35,
+    0.4,
+    0.45
+   ],
+   "suivi": {
+    "raideur": 110,
+    "amorti": 6,
+    "gain": 60,
+    "gain_haut": 1.0
+   }
+  }
+ },
+ "simples": {
+  "epaule_l": "shoulder_l",
+  "epaule_r": "shoulder_r",
+  "face": "face"
+ },
+ "suivis_simples": {
+  "face": {
+   "raideur": 160,
+   "amorti": 8,
+   "gain": 30
+  }
+ },
+ "clips": [
+  {
+   "nom": "A_Boss2_Idle",
+   "frames": 96,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "tangage": 0,
+     "face.lacet": -6,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0
+    },
+    {
+     "f": 32,
+     "haut": 0.03,
+     "tangage": -1.5,
+     "face.lacet": 8,
+     "face.pli": -3,
+     "faux.ecart_l": -6,
+     "faux.ecart_r": 2,
+     "epaule_l.lacet": 4,
+     "epaule_r.lacet": -4
+    },
+    {
+     "f": 36,
+     "pattes_mi.ecart_l": 0
+    },
+    {
+     "f": 46,
+     "pattes_mi.ecart_l": -16,
+     "pattes_mi.pli_l": 6
+    },
+    {
+     "f": 58,
+     "pattes_mi.ecart_l": 0,
+     "pattes_mi.pli_l": 0
+    },
+    {
+     "f": 64,
+     "haut": -0.012,
+     "tangage": 1,
+     "face.lacet": -4,
+     "face.pli": 2,
+     "faux.ecart_l": 3,
+     "faux.ecart_r": -5,
+     "epaule_l.lacet": -2,
+     "epaule_r.lacet": 2
+    },
+    {
+     "f": 96,
+     "haut": 0,
+     "tangage": 0,
+     "face.lacet": -6,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "faux.ecart_l": 0,
+     "faux.ecart_r": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Boss2_Walk",
+   "frames": 48,
+   "cles": [
+    {
+     "f": 0,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_av.ecart_l": -16.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": -0.0,
+     "pattes_mi.pli_r": 0.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -16.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0,
+     "pattes_ar.ecart_l": -16.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": 0.0,
+     "faux.ecart": -6.0,
+     "epaule_l.lacet": 0.0,
+     "epaule_r.lacet": 0.0,
+     "haut": 0,
+     "tangage": 2
+    },
+    {
+     "f": 6,
+     "pattes_av.pli_l": 9.9,
+     "pattes_av.pli_r": -9.9,
+     "pattes_av.ecart_l": -11.31,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": -9.9,
+     "pattes_mi.pli_r": 9.9,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -11.31,
+     "pattes_ar.pli_l": 9.9,
+     "pattes_ar.pli_r": -9.9,
+     "pattes_ar.ecart_l": -11.31,
+     "pattes_ar.ecart_r": -0.0,
+     "faux.ecart": -2.0
+    },
+    {
+     "f": 12,
+     "pattes_av.pli_l": 14.0,
+     "pattes_av.pli_r": -14.0,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": -14.0,
+     "pattes_mi.pli_r": 14.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": 14.0,
+     "pattes_ar.pli_r": -14.0,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": 4.0,
+     "faux.ecart": -6.0,
+     "epaule_l.lacet": 3.0,
+     "epaule_r.lacet": -3.0,
+     "haut": 0.03
+    },
+    {
+     "f": 18,
+     "pattes_av.pli_l": 9.9,
+     "pattes_av.pli_r": -9.9,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -11.31,
+     "pattes_mi.pli_l": -9.9,
+     "pattes_mi.pli_r": 9.9,
+     "pattes_mi.ecart_l": -11.31,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": 9.9,
+     "pattes_ar.pli_r": -9.9,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -11.31,
+     "faux.ecart": -10.0
+    },
+    {
+     "f": 24,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -16.0,
+     "pattes_mi.pli_l": -0.0,
+     "pattes_mi.pli_r": 0.0,
+     "pattes_mi.ecart_l": -16.0,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -16.0,
+     "face.lacet": 0.0,
+     "faux.ecart": -6.0,
+     "epaule_l.lacet": 0.0,
+     "epaule_r.lacet": -0.0,
+     "haut": 0
+    },
+    {
+     "f": 30,
+     "pattes_av.pli_l": -9.9,
+     "pattes_av.pli_r": 9.9,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -11.31,
+     "pattes_mi.pli_l": 9.9,
+     "pattes_mi.pli_r": -9.9,
+     "pattes_mi.ecart_l": -11.31,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": -9.9,
+     "pattes_ar.pli_r": 9.9,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -11.31,
+     "faux.ecart": -2.0
+    },
+    {
+     "f": 36,
+     "pattes_av.pli_l": -14.0,
+     "pattes_av.pli_r": 14.0,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": 14.0,
+     "pattes_mi.pli_r": -14.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": -14.0,
+     "pattes_ar.pli_r": 14.0,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": -4.0,
+     "faux.ecart": -6.0,
+     "epaule_l.lacet": -3.0,
+     "epaule_r.lacet": 3.0,
+     "haut": 0.03
+    },
+    {
+     "f": 42,
+     "pattes_av.pli_l": -9.9,
+     "pattes_av.pli_r": 9.9,
+     "pattes_av.ecart_l": -11.31,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": 9.9,
+     "pattes_mi.pli_r": -9.9,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -11.31,
+     "pattes_ar.pli_l": -9.9,
+     "pattes_ar.pli_r": 9.9,
+     "pattes_ar.ecart_l": -11.31,
+     "pattes_ar.ecart_r": -0.0,
+     "faux.ecart": -10.0
+    },
+    {
+     "f": 48,
+     "pattes_av.pli_l": -0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_av.ecart_l": -16.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": 0.0,
+     "pattes_mi.pli_r": -0.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -16.0,
+     "pattes_ar.pli_l": -0.0,
+     "pattes_ar.pli_r": 0.0,
+     "pattes_ar.ecart_l": -16.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": -0.0,
+     "faux.ecart": -6.0,
+     "epaule_l.lacet": -0.0,
+     "epaule_r.lacet": 0.0,
+     "haut": 0,
+     "tangage": 2
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Boss2_Charge",
+   "frames": 28,
+   "cles": [
+    {
+     "f": 0,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_av.ecart_l": -24.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": -0.0,
+     "pattes_mi.pli_r": 0.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -24.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0,
+     "pattes_ar.ecart_l": -24.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": 0.0,
+     "haut": 0,
+     "tangage": 10,
+     "face.pli": 10,
+     "faux.ecart": -34,
+     "epaule_l.lacet": -26,
+     "epaule_r.lacet": 26
+    },
+    {
+     "f": 4,
+     "pattes_av.pli_l": 16.97,
+     "pattes_av.pli_r": -16.97,
+     "pattes_av.ecart_l": -16.97,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": -16.97,
+     "pattes_mi.pli_r": 16.97,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -16.97,
+     "pattes_ar.pli_l": 16.97,
+     "pattes_ar.pli_r": -16.97,
+     "pattes_ar.ecart_l": -16.97,
+     "pattes_ar.ecart_r": -0.0
+    },
+    {
+     "f": 7,
+     "pattes_av.pli_l": 24.0,
+     "pattes_av.pli_r": -24.0,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": -24.0,
+     "pattes_mi.pli_r": 24.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": 24.0,
+     "pattes_ar.pli_r": -24.0,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": 3.0
+    },
+    {
+     "f": 10,
+     "pattes_av.pli_l": 16.97,
+     "pattes_av.pli_r": -16.97,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -16.97,
+     "pattes_mi.pli_l": -16.97,
+     "pattes_mi.pli_r": 16.97,
+     "pattes_mi.ecart_l": -16.97,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": 16.97,
+     "pattes_ar.pli_r": -16.97,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -16.97
+    },
+    {
+     "f": 14,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -24.0,
+     "pattes_mi.pli_l": -0.0,
+     "pattes_mi.pli_r": 0.0,
+     "pattes_mi.ecart_l": -24.0,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -24.0,
+     "face.lacet": 0.0,
+     "haut": 0.07
+    },
+    {
+     "f": 18,
+     "pattes_av.pli_l": -16.97,
+     "pattes_av.pli_r": 16.97,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -16.97,
+     "pattes_mi.pli_l": 16.97,
+     "pattes_mi.pli_r": -16.97,
+     "pattes_mi.ecart_l": -16.97,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": -16.97,
+     "pattes_ar.pli_r": 16.97,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -16.97
+    },
+    {
+     "f": 21,
+     "pattes_av.pli_l": -24.0,
+     "pattes_av.pli_r": 24.0,
+     "pattes_av.ecart_l": -0.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": 24.0,
+     "pattes_mi.pli_r": -24.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -0.0,
+     "pattes_ar.pli_l": -24.0,
+     "pattes_ar.pli_r": 24.0,
+     "pattes_ar.ecart_l": -0.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": -3.0
+    },
+    {
+     "f": 24,
+     "pattes_av.pli_l": -16.97,
+     "pattes_av.pli_r": 16.97,
+     "pattes_av.ecart_l": -16.97,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": 16.97,
+     "pattes_mi.pli_r": -16.97,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -16.97,
+     "pattes_ar.pli_l": -16.97,
+     "pattes_ar.pli_r": 16.97,
+     "pattes_ar.ecart_l": -16.97,
+     "pattes_ar.ecart_r": -0.0
+    },
+    {
+     "f": 28,
+     "pattes_av.pli_l": -0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_av.ecart_l": -24.0,
+     "pattes_av.ecart_r": -0.0,
+     "pattes_mi.pli_l": 0.0,
+     "pattes_mi.pli_r": -0.0,
+     "pattes_mi.ecart_l": -0.0,
+     "pattes_mi.ecart_r": -24.0,
+     "pattes_ar.pli_l": -0.0,
+     "pattes_ar.pli_r": 0.0,
+     "pattes_ar.ecart_l": -24.0,
+     "pattes_ar.ecart_r": -0.0,
+     "face.lacet": -0.0,
+     "haut": 0,
+     "tangage": 10,
+     "face.pli": 10,
+     "faux.ecart": -34,
+     "epaule_l.lacet": -26,
+     "epaule_r.lacet": 26
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Boss2_Attack_Slash",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0,
+     "tangage": 0,
+     "haut": 0,
+     "face.pli": 0,
+     "face.lacet": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_av.pli": 0
+    },
+    {
+     "f": 14,
+     "avant": -0.14,
+     "tangage": -6,
+     "haut": 0.07,
+     "interp": "sortie",
+     "face.lacet": 10,
+     "faux.ecart_r": -70,
+     "faux.ecart_l": -30,
+     "epaule_r.lacet": -38,
+     "epaule_l.lacet": 22,
+     "pattes_av.pli": 12
+    },
+    {
+     "f": 18,
+     "avant": -0.15,
+     "face.lacet": 12
+    },
+    {
+     "f": 26,
+     "avant": 0.42,
+     "tangage": 9,
+     "haut": -0.04,
+     "interp": "entree",
+     "face.lacet": -14,
+     "face.pli": 6,
+     "faux.ecart_r": 24,
+     "epaule_r.lacet": 46,
+     "pattes_av.pli": -10
+    },
+    {
+     "f": 31,
+     "avant": 0.4,
+     "faux.ecart_l": 22,
+     "epaule_l.lacet": -40,
+     "faux.ecart_r": 14,
+     "epaule_r.lacet": 36
+    },
+    {
+     "f": 60,
+     "avant": 0,
+     "tangage": 0,
+     "haut": 0,
+     "face.lacet": 0,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "faux.ecart_l": 0,
+     "faux.ecart_r": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_av.pli": 0
+    }
+   ],
+   "evenements": {
+    "faux_impact": [
+     26,
+     31
+    ]
+   }
+  },
+  {
+   "nom": "A_Boss2_Attack_Slam",
+   "frames": 72,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0,
+     "tangage": 0,
+     "haut": 0,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_ar.pli": 0,
+     "pattes_av.ecart": 0
+    },
+    {
+     "f": 20,
+     "avant": -0.1,
+     "tangage": -16,
+     "haut": 0.12,
+     "interp": "sortie",
+     "face.pli": -12,
+     "faux.ecart": -78,
+     "epaule_l.lacet": 10,
+     "epaule_r.lacet": -10,
+     "pattes_ar.pli": -14,
+     "pattes_av.ecart": -18
+    },
+    {
+     "f": 24,
+     "tangage": -17,
+     "haut": 0.13
+    },
+    {
+     "f": 30,
+     "avant": 0.3,
+     "tangage": 9,
+     "haut": -0.06,
+     "interp": "entree",
+     "face.pli": 12,
+     "faux.ecart": 48,
+     "epaule_l.lacet": -18,
+     "epaule_r.lacet": 18,
+     "pattes_ar.pli": 8,
+     "pattes_av.ecart": 6
+    },
+    {
+     "f": 36,
+     "avant": 0.28,
+     "haut": -0.07
+    },
+    {
+     "f": 46,
+     "avant": 0.28,
+     "haut": -0.07,
+     "faux.ecart": 44
+    },
+    {
+     "f": 72,
+     "avant": 0,
+     "tangage": 0,
+     "haut": 0,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_ar.pli": 0,
+     "pattes_av.ecart": 0
+    }
+   ],
+   "evenements": {
+    "onde_de_choc": 30
+   }
+  },
+  {
+   "nom": "A_Boss2_Attack_Spin",
+   "frames": 78,
+   "cles": [
+    {
+     "f": 0,
+     "lacet": 0,
+     "haut": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": 0.0
+    },
+    {
+     "f": 6,
+     "pattes_av.pli_l": 18.0,
+     "pattes_av.pli_r": -18.0,
+     "pattes_ar.pli_l": -18.0,
+     "pattes_ar.pli_r": 18.0
+    },
+    {
+     "f": 13,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_ar.pli_l": -0.0,
+     "pattes_ar.pli_r": 0.0
+    },
+    {
+     "f": 14,
+     "lacet": -14,
+     "haut": 0.06,
+     "tangage": -6,
+     "interp": "sortie",
+     "faux.ecart": -22,
+     "epaule_l.lacet": 34,
+     "epaule_r.lacet": -34
+    },
+    {
+     "f": 20,
+     "pattes_av.pli_l": -18.0,
+     "pattes_av.pli_r": 18.0,
+     "pattes_ar.pli_l": 18.0,
+     "pattes_ar.pli_r": -18.0
+    },
+    {
+     "f": 26,
+     "pattes_av.pli_l": -0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0
+    },
+    {
+     "f": 32,
+     "pattes_av.pli_l": 18.0,
+     "pattes_av.pli_r": -18.0,
+     "pattes_ar.pli_l": -18.0,
+     "pattes_ar.pli_r": 18.0
+    },
+    {
+     "f": 39,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_ar.pli_l": -0.0,
+     "pattes_ar.pli_r": 0.0
+    },
+    {
+     "f": 46,
+     "pattes_av.pli_l": -18.0,
+     "pattes_av.pli_r": 18.0,
+     "pattes_ar.pli_l": 18.0,
+     "pattes_ar.pli_r": -18.0
+    },
+    {
+     "f": 52,
+     "pattes_av.pli_l": -0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0
+    },
+    {
+     "f": 56,
+     "lacet": 372,
+     "haut": 0.04,
+     "roulis": 6,
+     "interp": "lin",
+     "epaule_l.lacet": 38,
+     "epaule_r.lacet": -38
+    },
+    {
+     "f": 58,
+     "pattes_av.pli_l": 18.0,
+     "pattes_av.pli_r": -18.0,
+     "pattes_ar.pli_l": -18.0,
+     "pattes_ar.pli_r": 18.0
+    },
+    {
+     "f": 65,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_ar.pli_l": -0.0,
+     "pattes_ar.pli_r": 0.0
+    },
+    {
+     "f": 66,
+     "lacet": 358,
+     "haut": 0.0,
+     "roulis": 0,
+     "interp": "sortie"
+    },
+    {
+     "f": 72,
+     "lacet": 360,
+     "tangage": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_av.pli_l": -18.0,
+     "pattes_av.pli_r": 18.0,
+     "pattes_ar.pli_l": 18.0,
+     "pattes_ar.pli_r": -18.0
+    },
+    {
+     "f": 78,
+     "lacet": 360,
+     "pattes_av.pli_l": -0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0
+    }
+   ],
+   "evenements": {
+    "tourbillon_debut": 14,
+    "tourbillon_fin": 56
+   }
+  },
+  {
+   "nom": "A_Boss2_Roar",
+   "frames": 80,
+   "cles": [
+    {
+     "f": 0,
+     "tangage": 0,
+     "haut": 0,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_ar.pli": 0
+    },
+    {
+     "f": 14,
+     "tangage": 3,
+     "haut": -0.03,
+     "interp": "sortie",
+     "face.pli": 6
+    },
+    {
+     "f": 26,
+     "tangage": -15,
+     "haut": 0.1,
+     "interp": "sortie",
+     "face.pli": -34,
+     "faux.ecart": -48,
+     "epaule_l.lacet": 32,
+     "epaule_r.lacet": -32,
+     "pattes_ar.pli": -16
+    },
+    {
+     "f": 30,
+     "haut": 0.08800000000000001,
+     "face.lacet": -4
+    },
+    {
+     "f": 33,
+     "haut": 0.112,
+     "face.lacet": 4
+    },
+    {
+     "f": 36,
+     "haut": 0.08800000000000001,
+     "face.lacet": -4
+    },
+    {
+     "f": 39,
+     "haut": 0.112,
+     "face.lacet": 4
+    },
+    {
+     "f": 42,
+     "haut": 0.08800000000000001,
+     "face.lacet": -4
+    },
+    {
+     "f": 45,
+     "haut": 0.112,
+     "face.lacet": 4
+    },
+    {
+     "f": 48,
+     "haut": 0.08800000000000001,
+     "face.lacet": -4
+    },
+    {
+     "f": 51,
+     "haut": 0.112,
+     "face.lacet": 4
+    },
+    {
+     "f": 54,
+     "haut": 0.08800000000000001,
+     "face.lacet": -4
+    },
+    {
+     "f": 57,
+     "haut": 0.112,
+     "face.lacet": 4
+    },
+    {
+     "f": 60,
+     "haut": 0.08800000000000001,
+     "face.lacet": -4
+    },
+    {
+     "f": 66,
+     "tangage": -15,
+     "haut": 0.1,
+     "face.pli": -34,
+     "faux.ecart": -48,
+     "pattes_ar.pli": -16
+    },
+    {
+     "f": 80,
+     "tangage": 0,
+     "haut": 0,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_ar.pli": 0
+    }
+   ],
+   "evenements": {
+    "rugissement_pic": 30
+   }
+  },
+  {
+   "nom": "A_Boss2_Hit",
+   "frames": 26,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "haut": 0,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_av.pli": 0
+    },
+    {
+     "f": 4,
+     "avant": -0.26,
+     "tangage": -9,
+     "roulis": 3,
+     "haut": 0.02,
+     "interp": "sortie",
+     "face.pli": -14,
+     "faux.ecart": -36,
+     "epaule_l.lacet": -26,
+     "epaule_r.lacet": 26,
+     "pattes_av.pli": 14
+    },
+    {
+     "f": 10,
+     "avant": -0.22,
+     "roulis": -3
+    },
+    {
+     "f": 14,
+     "avant": -0.16,
+     "roulis": 2
+    },
+    {
+     "f": 18,
+     "avant": -0.08,
+     "roulis": 0
+    },
+    {
+     "f": 26,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "haut": 0,
+     "face.pli": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_av.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_Boss2_Death",
+   "frames": 120,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "face.pli": 0,
+     "face.lacet": 0,
+     "faux.ecart": 0,
+     "epaule_l.lacet": 0,
+     "epaule_r.lacet": 0,
+     "pattes_ar.ecart": 0,
+     "pattes_mi.ecart": 0,
+     "pattes_av.ecart": 0,
+     "pattes_ar.pli": 0,
+     "pattes_mi.pli": 0,
+     "pattes_av.pli": 0
+    },
+    {
+     "f": 8,
+     "haut": 0.06,
+     "tangage": -12,
+     "roulis": 3,
+     "interp": "sortie",
+     "face.pli": -30,
+     "faux.ecart": -42,
+     "epaule_l.lacet": 20,
+     "epaule_r.lacet": -20
+    },
+    {
+     "f": 16,
+     "haut": 0.04,
+     "tangage": -9,
+     "faux.ecart_l": 62,
+     "epaule_l.lacet": 44
+    },
+    {
+     "f": 22,
+     "pattes_ar.ecart": 0
+    },
+    {
+     "f": 26,
+     "haut": -0.04,
+     "tangage": -5,
+     "roulis": -4,
+     "face.pli": -14,
+     "faux.ecart_r": -30
+    },
+    {
+     "f": 32,
+     "pattes_ar.ecart": -26,
+     "pattes_ar.pli": 10
+    },
+    {
+     "f": 40,
+     "haut": -0.1,
+     "tangage": -2,
+     "roulis": 3,
+     "face.pli": -4,
+     "face.lacet": 8,
+     "pattes_mi.ecart": 0
+    },
+    {
+     "f": 50,
+     "pattes_mi.ecart": -30,
+     "pattes_mi.pli": 6
+    },
+    {
+     "f": 54,
+     "haut": -0.17,
+     "tangage": 5,
+     "roulis": -3,
+     "interp": "entree",
+     "face.pli": 10,
+     "faux.ecart_r": 10
+    },
+    {
+     "f": 56,
+     "pattes_av.ecart": 0
+    },
+    {
+     "f": 64,
+     "haut": -0.2,
+     "tangage": 6,
+     "roulis": 0,
+     "face.pli": 14,
+     "face.lacet": 0
+    },
+    {
+     "f": 66,
+     "pattes_av.ecart": -28,
+     "pattes_av.pli": -8
+    },
+    {
+     "f": 70,
+     "haut": -0.17,
+     "interp": "sortie"
+    },
+    {
+     "f": 76,
+     "haut": -0.2,
+     "interp": "entree"
+    },
+    {
+     "f": 82,
+     "faux.ecart_r": 10,
+     "epaule_r.lacet": 0
+    },
+    {
+     "f": 90,
+     "faux.ecart_r": -26,
+     "epaule_r.lacet": -12
+    },
+    {
+     "f": 96,
+     "faux.ecart_r": 8
+    },
+    {
+     "f": 104,
+     "faux.ecart_r": -10
+    },
+    {
+     "f": 120,
+     "haut": -0.2,
+     "tangage": 6,
+     "face.pli": 16,
+     "pattes_ar.ecart": -32,
+     "pattes_mi.ecart": -34,
+     "pattes_av.ecart": -30,
+     "pattes_ar.pli": 10,
+     "pattes_mi.pli": 6,
+     "pattes_av.pli": -8,
+     "faux.ecart_r": 56,
+     "epaule_r.lacet": -22,
+     "faux.ecart_l": 62,
+     "epaule_l.lacet": 44
+    }
+   ],
+   "evenements": {
+    "lame_brisee": 16,
+    "ecrasement": 64,
+    "derniere_secousse": 90
+   }
+  }
+ ]
+}

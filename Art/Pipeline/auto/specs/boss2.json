@@ -1,0 +1,43 @@
+{
+ "name": "Boss2",
+ "ref": "refs/boss2_ref.png",
+ "height_m": 1.5,
+ "tris": 20000,
+ "concept_prompt": "Redraw the creature shown in the reference (the same boss shown twice: a 2D sprite on top and a 3D render below) as ONE polished stylized 3D-rendered game boss monster: full body, front three-quarter view, centered, plain pure white background, no shadow, no text, no frame, no border. Keep the same design: a fierce armoured crab-like beast, its center is a spiky orange-red demon face with many pointed horn-like spikes around its head and a huge fanged mouth with big pale teeth; on each side two big crystalline icy-teal and blue claw-arms covered in spiky jade-green and purple crystal growths and sharp pale bone-colored pincers; several thin clawed pale legs underneath. Same colours as the reference: orange-red face, teal-blue crystal arms, green and purple crystals.",
+ "describe": "an armoured crab-like boss: spiky orange-red demon face with a fanged mouth in the center, big teal-blue crystalline claw-arms with green/purple crystal spikes on each side, pale clawed legs",
+ "count_question": "How many big claw-arms (large crystalline arms) does the creature have? Answer in legs_count (4 expected: 2 each side).",
+ "count_expected": null,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   1.2,
+   3.5
+  ],
+  "d_over_h": [
+   0.6,
+   2.5
+  ]
+ },
+ "checks": [
+  [
+   "Is there a spiky orange-red demon face with a fanged mouth in the centre?",
+   true
+  ],
+  [
+   "Are there large crystalline teal / icy-blue claw-arms on both sides of the face?",
+   true
+  ],
+  [
+   "Do the claws have green or purple crystal spikes growing on them?",
+   true
+  ],
+  [
+   "Does it look like an armoured crab or spider with several pale clawed legs underneath?",
+   true
+  ],
+  [
+   "Is the central body a round cartoon orange shell with tiny studs, without spiky face details?",
+   false
+  ]
+ ]
+}

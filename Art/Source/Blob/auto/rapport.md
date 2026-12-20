@@ -1,0 +1,8 @@
+# Rapport auto_gen -- Blob
+
+- concept `concept_r0_s1042.png` : OK score 18 | {"legs_count": 0, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": false, "c4": false}, "appeal": 8, "defects": ["no limbs"], "fix": "Add limbs to the creature to make it more dynamic and engaging.", "miss": []}
+- concept `concept_r0_s1049.png` : OK score 18 | {"legs_count": 0, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": false, "c4": false}, "appeal": 8, "defects": ["no limbs"], "fix": "Add limbs to the creature to make it more dynamic and engaging.", "miss": []}
+- concept `concept_r0_s1056.png` : OK score 18 | {"legs_count": 0, "single_creature": true, "answers": {"c0": true, "c1": true, "c2": true, "c3": false, "c4": false}, "appeal": 8, "defects": ["no limbs"], "fix": "Add limbs to the creature to make it more dynamic and engaging.", "miss": []}
+- mesh `Blob_auto_s100.glb` : OK score 18 | {'ok': True, 'dims': [1.001, 1.0, 1.001], 'w_over_h': 1.0, 'd_over_h': 0.999, 'contacts': 1, 'parts_big': 1, 'parts_total': 1, 'main_share': 1.0} | [] | {"legs_count": 0, "extra_or_missing_limbs": false, "floating_or_broken_parts": false, "answers": {"c0": true, "c1": true, "c2": true, "c3": false, "c4": false}, "cleanliness": 8, "defects": ["No puddle, splash, flat disc, rim or drip at the bottom."]}
+
+**Meilleur** : C:\Users\nmarc\Documents\Unreal Projects\SoM_250617\Art\Source\Blob\auto\Blob_auto_s100.glb (OK)

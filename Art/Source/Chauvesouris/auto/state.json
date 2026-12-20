@@ -1,0 +1,126 @@
+{
+ "dir": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto",
+ "concepts": [
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto\\concept_r0_s1042.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "scary"
+    ],
+    "fix": "Consider making the creature less scary and more whimsical to appeal to a broader audience.",
+    "miss": []
+   },
+   "round": 0,
+   "views": {
+    "ok": true,
+    "judge": {
+     "same_creature": true,
+     "back_plausible": true,
+     "limbs_consistent": true,
+     "defects": [
+      "front view shows more detail on the creature's face and wings"
+     ]
+    },
+    "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto\\views_sheet_concept_r0_s1042.png"
+   }
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto\\concept_r0_s1049.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "horror monster"
+    ],
+    "fix": "Ensure the creature's design aligns with the reference image to maintain a more playful and less scary appearance.",
+    "miss": []
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto\\concept_r0_s1056.png",
+   "ok": true,
+   "score": 18,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "appeal": 8,
+    "defects": [
+     "scary"
+    ],
+    "fix": "Consider making the creature less scary and more whimsical to appeal to a broader audience.",
+    "miss": []
+   },
+   "round": 0
+  }
+ ],
+ "meshes": [
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto\\Chauvesouris_auto_s100.glb",
+   "ok": true,
+   "score": 18,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     0.999,
+     0.419,
+     0.797
+    ],
+    "w_over_h": 1.255,
+    "d_over_h": 0.526,
+    "contacts": 1,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 2,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "The creature's eyes are not fully detailed as in the concept image."
+    ]
+   },
+   "why": [],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto\\renders_c0_s100\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Chauvesouris\\auto\\concept_r0_s1042.png"
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "dir": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto",
+ "concepts": [
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\concept_r0_s1042.png",
+   "ok": true,
+   "score": 20,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature's body is not chubby, round, pot-bellied or fat."
+    ],
+    "fix": "Ensure the creature's body is round and slightly chubby to match the reference design.",
+    "miss": []
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\concept_r0_s1049.png",
+   "ok": true,
+   "score": 20,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature's body is not chubby, round, pot-bellied or fat."
+    ],
+    "fix": "The creature's body should be more rounded and fat to match the reference design.",
+    "miss": []
+   },
+   "round": 0
+  },
+  {
+   "file": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\concept_r0_s1056.png",
+   "ok": true,
+   "score": 20,
+   "judge": {
+    "legs_count": 2,
+    "single_creature": true,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "appeal": 8,
+    "defects": [
+     "The creature's body is not chubby, round, pot-bellied or fat."
+    ],
+    "fix": "Ensure the creature's body is round and slightly chubby to match the reference design.",
+    "miss": []
+   },
+   "round": 0
+  }
+ ],
+ "meshes": [
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\Taupe_auto_s100.glb",
+   "ok": false,
+   "score": 20,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     0.614,
+     0.522,
+     1.0
+    ],
+    "w_over_h": 0.614,
+    "d_over_h": 0.522,
+    "contacts": 1,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 2,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "No visible defects"
+    ]
+   },
+   "why": [
+    "contacts sol=1 (attendu 2)"
+   ],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\renders_c0_s100\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\concept_r0_s1042.png"
+  },
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\Taupe_auto_s117.glb",
+   "ok": false,
+   "score": 20,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     0.607,
+     0.517,
+     1.0
+    ],
+    "w_over_h": 0.607,
+    "d_over_h": 0.517,
+    "contacts": 1,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 2,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "No visible defects"
+    ]
+   },
+   "why": [
+    "contacts sol=1 (attendu 2)"
+   ],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\renders_c0_s117\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\concept_r0_s1042.png"
+  },
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\Taupe_auto_s105.glb",
+   "ok": false,
+   "score": 20,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     0.635,
+     0.475,
+     1.0
+    ],
+    "w_over_h": 0.635,
+    "d_over_h": 0.475,
+    "contacts": 1,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 2,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "No visible defects"
+    ]
+   },
+   "why": [
+    "contacts sol=1 (attendu 2)"
+   ],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\renders_c1_s105\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\concept_r0_s1049.png"
+  },
+  {
+   "glb": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\Taupe_auto_s122.glb",
+   "ok": false,
+   "score": 20,
+   "metrics": {
+    "ok": true,
+    "dims": [
+     0.628,
+     0.416,
+     1.0
+    ],
+    "w_over_h": 0.628,
+    "d_over_h": 0.416,
+    "contacts": 1,
+    "parts_big": 1,
+    "parts_total": 1,
+    "main_share": 1.0
+   },
+   "judge": {
+    "legs_count": 2,
+    "extra_or_missing_limbs": false,
+    "floating_or_broken_parts": false,
+    "answers": {
+     "c0": true,
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": true,
+     "c5": false
+    },
+    "cleanliness": 8,
+    "defects": [
+     "No visible defects"
+    ]
+   },
+   "why": [
+    "contacts sol=1 (attendu 2)"
+   ],
+   "sheet": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\renders_c1_s122\\sheet.png",
+   "concept": "C:\\Users\\nmarc\\Documents\\Unreal Projects\\SoM_250617\\Art\\Source\\Taupe\\auto\\concept_r0_s1049.png"
+  }
+ ]
+}
