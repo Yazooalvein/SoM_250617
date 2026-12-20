@@ -51,3 +51,6 @@
 - `TargetFrame` (UI_TargetFrame) dans CanvasPanel_0 : ancre (0.5, 0), alignement (0.5, 0), position (0, 30), autosize
 - `Quickslot_Up / Left / Right` (UI_QuickslotIcon, SlotKey regle) : ancre (1, 1), positions (-110,-180) / (-180,-110) / (-40,-110), autosize
 - `PerfectHitCue` (UI_PerfectHitCue) : ancre (0.5, 0.5), alignement (0.5, 0.5), position (0, -120), autosize -- 15/12/2026 -- COMBAT-PerfectHit
+
+## Ajouts 20/12/2026 -- SYS-StatusEffects
+- HorizontalBox `StatusIcons` en bas de HUD_Main_VertBox : Images `Icon_Poison` / `Icon_Burn` / `Icon_Haste` (32 px, Collapsed par defaut) ; fonction `SetStatusIcons(bPoison, bBurn, bHaste)` appelee par BP_StatusEffectComponent.PushStatusUI.

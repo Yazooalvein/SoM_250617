@@ -33,3 +33,10 @@ Acteur isole, 100 PV, tenacite 25 : Poison x2 puissance 1 : 12 ticks de 3.0 PV s
 - BP_QuickUseComponent : PurgeStatus -> ClearEffects (refuse si HasAnyEffect = faux) ; GameMode.ApplyFountainEffects et ApplyLoadedSave -> ClearEffects.
 - DrainOwnerHealth : ecriture directe des PV (enemis : BP_EnemyStatsComponent, heros : AttributeSetRef) ; tick mortel -> BPI_TakeDamage.ReceiveDamage.
 - Tenacite : lue en pourcentage 0-100 (ennemis DT_Prog_*, heros AttributeSet) ; HasAnyEffect(bAny).
+
+## Indices visuels (20/12/2026)
+- UpdateVisuals : teinte emissive de tous les SkeletalMeshComponent du proprietaire (parametres `StatusTint` / `StatusColor` ajoutes a `M_Master_PBR`, commun a tous les persos / mobs) : Poison vert 0.55, Burn orange 0.7, Haste cyan 0.4 ; cree un MID par emplacement si besoin. Appelee a chaque ApplyEffect / fin d'effet / ClearEffects.
+- PushStatusUI : heros -> `UI_HUD_Main.SetStatusIcons(bPoison, bBurn, bHaste)` (icones `T_StatusIcon_*`, rangee `StatusIcons` sous la barre de corruption) ; ennemi -> `UI_Enemy_HealthBar.SetStatusPip(bPoison)` (texte vert "POISON" sous le nom).
+- Gotchas DSL : `CreateDynamicMaterialInstance` exige les 4 arguments ; pas de local de type LinearColor (3 floats) ; `Actor.K2_GetComponentsByClass` ; `GetComponentByClass` sur un ennemi renvoie le mesh vide `CharacterMesh0` (le corps est le composant `SkeletalMesh`) -> boucler sur tous les meshes.
+- Teste PIE : heros et Sporgnon -> teinte 0.55, icone / pastille visibles, retour a 0 a la purge.
+
