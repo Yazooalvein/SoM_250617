@@ -19,6 +19,9 @@
 | bOpenFromFront | bool | true | vrai : le heros ouvre depuis la face avant (+X locale de l'acteur) ; faux : depuis l'arriere |
 | OpenedHeight | float | 320 | montee de la porte (cm) |
 | OpenDuration | float | 1.5 | duree d'animation (s) |
+| bKeepCollisionWhenOpen | bool | false | vrai : le mesh reste solide une fois ouvert (echelle = rampe praticable) ; faux : collision coupee (porte) |
+| OpenedOffset | Vector | 0 | MAP-VillageExit : decalage ajoute a la position ouverte (echelle) |
+| OpenedRotation | Rotator | 0 | rotation relative du mesh ouvert (echelle : pitch 40) |
 | LockedMessage | Text | "Cette porte est verrouillee de ce cote." | banniere UI_TutorialMessage du mauvais cote |
 | bOpened | bool | false | reflet de WorldState (pas instance editable : jamais source de verite) |
 | LastLockedMsgTime | float | -100 | anti-empilement du message (IA_Interact est Triggered a chaque tick) |
@@ -28,11 +31,12 @@
 - RefreshFromWorldState : WorldState.IsShortcutOpened(ShortcutID) -> bOpened = true + ApplyOpenedInstant
 - ApplyOpenedInstant : DoorMesh a Z = 150 + OpenedHeight, collision NoCollision (pas d'animation)
 - PlayOpen (evenement surchargeable par les variantes) : NoCollision puis MoveComponentTo (latent, ease in/out, OpenDuration)
-- BPI_Interactable.Interact : produit scalaire (position heros - position acteur) . forward ; si non ouvert et cote autorise -> WorldState.MarkShortcutOpened + bOpened + PlayOpen ; sinon, au plus 1 fois / 2 s -> UI_TutorialMessage(LockedMessage)
+- BPI_Interactable.Interact (apres MarkShortcutOpened : GameMode.SaveWorldState -> save immediate de l'etat du monde, 20/12/2026) : produit scalaire (position heros - position acteur) . forward ; si non ouvert et cote autorise -> WorldState.MarkShortcutOpened + bOpened + PlayOpen ; sinon, au plus 1 fois / 2 s -> UI_TutorialMessage(LockedMessage)
 
 ## Intentions et gotchas
 - Raccourcis magiques (v2) : le declencheur appelle WorldState.MarkShortcutOpened(ID) puis RefreshFromWorldState sur l'acteur.
-- Echelle / ascenseur : enfants de BP_Shortcut_Base qui surchargent PlayOpen (non faits).
+- Echelle : BP_Shortcut_Ladder (fait 20/12/2026), enfant sans surcharge : pose repliee dans son UserConstructionScript, defauts OpenedOffset (-238,0,-350) / OpenedRotation pitch 40 ; PlayOpen est un evenement personnalise (non surchargeable), d'ou les variables de la base. Ascenseur : pas fait.
+- Gotcha : un enfant ne doit PAS modifier son composant herite via SubobjectDataSubsystem (ecrit dans le template de la base) ; un enfant cree par Blueprint.Create contient des evenements vides (BeginPlay/Tick/overlap) qui masquent ceux du parent : les supprimer.
 - IA_Interact est Triggered a chaque tick tant que la touche est tenue : toute action non idempotente doit etre gardee (ici bOpened + delai du message).
 - Le cote se calcule depuis la position du heros, pas depuis la boite : une seule boite couvre les deux faces.
 - Niveau de test : `/Game/Maps/Test/L_ShortcutTest` (GameMode BP_SoM_GameMode, PlayerStart cote avant de la porte A ; porte B retournee = cote verrouille).

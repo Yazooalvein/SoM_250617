@@ -82,6 +82,12 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 | Activer le lock-on | BP_CombatLockOnComponent.ActivateLockOn |
 **Ne pas faire** : Appeler SaveGameToSlot directement depuis un Blueprint quelconque.
 
+### [PERMANENT] Persistance du monde facon Dark Souls (20/12/2026, decision de Nico)
+**Regle** : tout changement durable de l'etat du monde ou du heros est sauvegarde IMMEDIATEMENT (GameMode.AutoSave) et ne s'annule jamais a la mort : raccourcis ouverts (porte, echelle, ascenseur, pont), boss et mini-boss vaincus, objets et armes ramasses, coffres ouverts, murs illusoires dissipes, PNJ / ennemis uniques vaincus. Seuls reapparaissent les ennemis normaux (OnWorldReset) ; l'Essence est lachee au sol a l'endroit de la mort (BP_EssenceDrop).
+**Mise en oeuvre** : la mort NE recharge PAS la save (GameMode.RespawnAtLastFountain : heros a la derniere fontaine, effets de statut purges, OnWorldReset, AutoSave) ; ApplyLoadedSave = lancement / Continue uniquement (puis PV / endurance / mana au max). AutoSave reutilise LastFountainID de la save courante ; sans save courante (aucune fontaine activee) il ne fait rien.
+**Hooks actuels** : BP_Shortcut_Base.Interact, BP_Enemy_Boss_Base.KillMeNow, BP_WeaponPickup.Interact, RespawnAtLastFountain. **A brancher** a chaque nouveau systeme persistant (coffre, mini-boss, mur illusoire, raccourci magique) ; ne PAS brancher AddItem tel quel (appele au BeginPlay avant LoadData : risque d'ecraser la save).
+**Dettes** : Essence lachee non persistee si on quitte avant de la reprendre ; drops d'objets des ennemis et achats non sauvegardes en continu.
+
 ### [PERMANENT] Sauvegarde -- sauvegarder le delta, pas l'etat derive
 **Regle** : Ne jamais sauvegarder une donnee qui peut etre reconstruite depuis une source existante (DataTable, calcul).
 Sauvegarder uniquement ce qui ne peut pas etre recalcule : le delta, les flags, les compteurs.

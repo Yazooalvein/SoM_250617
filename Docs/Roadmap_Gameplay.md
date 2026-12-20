@@ -189,7 +189,7 @@ C4 — Alpha Test
 
 | Jalon | Contenu |
 |---|---|
-| MAP-VillageExit | L_C1_Zone01 -> vraie region (greybox puis habillage) : zone Lapyn, zone Sporgnon + Dardelle, arene de la Mante |
+| MAP-VillageExit | GREYBOX FAIT 20/12/2026 (L_C2a_VillageExit, schema de Nico, PIE auto OK, a valider en jeu ; reste : habillage, vue vers F2, mini-boss dedie, transition vers la Mante) -- L_C1_Zone01 -> vraie region (greybox puis habillage) : zone Lapyn, zone Sporgnon + Dardelle, arene de la Mante |
 | UI-InteractPriority | Priorite entre interactables superposees (avant d'en poser beaucoup) |
 | SYS-LevelUp | Depense d'Essence a la fontaine sur les 7 stats |
 | SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |

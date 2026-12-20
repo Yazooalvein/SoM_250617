@@ -32,6 +32,7 @@
 | ApplyFountainEffects | -- | SetStatValue HealthCurrent/ManaCurrent/StaminaCurrent = max, puis PurgeCorruption(0) |
 | CollectSaveData | FountainID:FName | Cree une save neuve, LastFountainID, puis SaveData via BPI_Saveable (GetComponentsByInterface) ; ActivatedFountains vient du WorldState (19/12/2026) |
 | CollectFountainTransform | FountainID:FName | ⚠️ prend index 0 -- filtrage par FountainID -> C2 |
+| SaveWorldState | -- | 20/12/2026 : save "monde" sans soin ni respawn (WorldState.SaveData dans CurrentSaveGame -> WriteSave) ; appelee a l'ouverture d'un raccourci ; rien si pas de save courante |
 | WriteSave | -- | SaveGameToSlot(CurrentSaveGame, CurrentSlotName) -- seul appel a SaveGameToSlot du projet |
 
 ## Intentions et gotchas
@@ -53,7 +54,7 @@
 ## Notes techniques
 
 - PlayerControllerClass = BP_SoM_PlayerController (regle permanente)
-- Ecriture de la save : ActivateFountain (premiere activation) ou OnFountainRest (repos) -- ne jamais appeler SaveGameToSlot ailleurs
+- Ecriture de la save : ActivateFountain (premiere activation), OnFountainRest (repos) ou SaveWorldState (raccourcis ouverts) -- ne jamais appeler SaveGameToSlot ailleurs
 
 ## Mise a jour 16/12/2026 -- MAP-C1Level
 

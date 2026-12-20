@@ -48,7 +48,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemyPatternComponent (ex-BP_BossPatternComponent ; + BTTask_RunEnemyPattern, BT_Boss1, BT_Enemy_Patterns, AN_EnemyEvent, BPI_EnemyEvents, S_EnemyPattern) | [BP_EnemyPatternComponent.md](BP_EnemyPatternComponent.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (boucle SelectPattern) ; ENEMY-Types (renomme, generalise aux mobs, SetAttackTurning) | A JOUR |
 | BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
 | BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 20/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) ; MAP-C1Level (OnBossDefeated) ; SYS-FixSaveFontaines (ActivatedFountainIDs) ; SYS-Shortcuts (OpenedShortcutIDs) | A JOUR |
-| BP_Shortcut_Base + BP_Shortcut_Door | [BP_Shortcut.md](BP_Shortcut.md) | 20/12/2026 | SYS-Shortcuts (crees) | A JOUR |
+| BP_Shortcut_Base + BP_Shortcut_Door + BP_Shortcut_Ladder | [BP_Shortcut.md](BP_Shortcut.md) | 20/12/2026 | MAP-VillageExit (echelle) | A JOUR |
 | BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |

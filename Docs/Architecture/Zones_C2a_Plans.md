@@ -1,5 +1,7 @@
 # Plans de boucle -- zones 1 a 3 (SESSION-ZonesA2, proposition du 20/12/2026)
 
+> **20/12/2026 : le schema de Nico (une map, 2 fontaines, boucle + porte + echelle, mini-boss facultatif, sortie vers la zone Mantis) REMPLACE ce plan pour la region C2a ; voir Journal_Modifications.md (MAP-VillageExit). Ce fichier reste comme archive d'idees (niche cachee, squelette, ravin-repere).**
+
 Statut : **PROPOSITION de Claude, redigee en l'absence de Nico, a valider/corriger.** Aucune decision n'est actee. Cadre : Level_Design_DS.md (grammaire, mesures) et Zones_C2.md (contenu). Distances calees sur course 550 cm/s, sprint 700 cm/s, roulade ~330 cm. Les chiffres sont des ordres de grandeur pour le greybox, a regler au playtest.
 
 ## 0. Region C2a en une phrase
