@@ -70,3 +70,5 @@
 
 ## Mise a jour 19/12/2026 -- SYS-Items
 - ApplyFountainEffects : + InventoryComponent.RefillFromStorage (apres la purge de corruption, avant CollectSaveData)
+
+- (20/12/2026, SYS-StatusEffects) ApplyFountainEffects (repos / voyage) et ApplyLoadedSave (mort / chargement) appellent StatusEffects.ClearEffects sur le heros.

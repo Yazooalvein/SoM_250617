@@ -114,3 +114,5 @@
 - QuickUseComponent.CancelItemUse appele dans ReceiveDamage (avant ResolveBlock), IA_Dodge (apres l'acceptation, avant CancelCombo), IA_Attack_Light / IA_Attack_Heavy (apres StopSprint, attaque acceptee)
 - EventGraph edite par le serveur en mode reconstruction (evenements Started) : compile OK, a surveiller en jeu
 - Fiche toujours PERIME (voir INDEX) : a regenerer depuis le graphe reel
+
+- (20/12/2026, SYS-StatusEffects) composant `StatusEffects` (BP_StatusEffectComponent) + tag Unblockable sur le CDO.

@@ -6,6 +6,28 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 20/12/2026 -- SYS-StatusEffects (Poison, Brulure, Hate ; composant branche heros + ennemis) + Kid Goblin -- COMPILE, PIE auto OK, a valider en jeu
+
+#### SYS-StatusEffects -- VALIDE (test PIE automatique)
+- Nouveaux assets `Content/Systems/StatusEffects/` : `FSoM_StatusEffect`, `DT_StatusEffect` (Poison / Burn / Haste, valeurs provisoires), `BP_StatusEffectComponent`, `BP_Test_StatusEffect` (banc d'essai isole).
+- `ApplyEffect(EffectID, Power)` = point d'entree unique : duree = BaseDuration x (1 - tenacite), +1 stack (plafond MaxStacks), relance la duree, garde la plus forte Power (niveau du sort / de l'ennemi, decision Nico). Drain = TickDamage x stacks x Power x pas. `ClearEffects`, `HasAnyEffect`, dispatchers OnEffectApplied / OnEffectEnded.
+- `DrainOwnerHealth` : ecriture directe des PV a chaque tick (pas de flash ni d'annulation d'action) ; tick mortel -> BPI_TakeDamage.ReceiveDamage pour declencher la mort normalement.
+- Branchements : composant `StatusEffects` ajoute a BP_SoM_HeroCharacter (+ tag Unblockable) et a BP_Enemy_Base ; BP_SporeCloud.ApplyToTarget pose le Poison une fois par nuage (Power = 1 + 0,1 x (niveau du lanceur - 1), provisoire) ; BP_QuickUseComponent : Herbe (PurgeStatus) = ClearEffects, refusee sans effet actif ; GameMode.ApplyFountainEffects (repos / voyage) et ApplyLoadedSave (mort / chargement) purgent les effets.
+- Tenacite ennemie normalisee en pourcentage (0-100) dans DT_Prog_* : 0,25 -> 25, 0,2 -> 20, boss 0,9 -> 90.
+- Tests PIE : banc d'essai 12 ticks de 3,0 PV (puissance 1) puis 6,0 PV (puissance 2) ; heros : 100 -> 91 PV en 3 s, purge = drain arrete.
+- Bugs resolus : parentheses non equilibrees du DSL (verifier le compte avant envoi) ; Map_Find retourne (valeur, bool) ; ReceiveTick sans DeltaSeconds (utiliser GetWorldDeltaSeconds).
+
+#### Kid Goblin -- IMPORTE UE (a juger par Nico)
+- Boucle auto (concept 20/20, TRELLIS, mesh OK), rig 17 os, 8 clips (Idle, Walk, Run, Attack_Stab, Attack_Sweep, Taunt, Hit, Death), QA anim OK ; assets dans `Content/Art/Mobs/KidGoblin/`, zone 6 de `L_Test_Bestiaire` (45 acteurs, QA OK).
+- Design : `Architecture/Design_Auto_20261220.md` (StatusEffects, WeaponXP, ANIM-Pass1-Tech, Shortcuts, FountainTravel), `Architecture/Zones_C2a_Plans.md` (boucles zones 1-3).
+
+#### Dettes restantes
+- Valeurs de degats / duree du Poison a calibrer (defense, niveau, magie) ; cast `BPI_StatusEffectable` a la place des casts du composant ; effets Burn / Haste non branches (pas de source) ; FX / icone HUD des etats
+- Kid Goblin : pas de BP / ABP ennemi, mesh decentre (pivot), lance sans os, material a assigner a la main apres import_mob.py
+
+#### Etat final
+SYS-StatusEffects fonctionne de bout en bout (poison de spores, purge Herbe / repos / mort) ; reste la validation en jeu par Nico.
+
 ### 20/12/2026 -- ART-Bestiaire (Loup, Taupe, Blob, Chauvesouris, Boss2 + Pretresse : creation, process automatique, rigs v2, clips, import UE, mini-map) -- IMPORTE, a valider en jeu (PIE)
 
 #### Creation et process -- IMPORTE UE
@@ -62,37 +84,3 @@ Bestiaire importe dans UE et teste automatiquement ; seul le jugement en PIE de 
 
 #### Etat final
 Les consommables (Bonbon, Noix : soin ; Plante : mana a venir) s'utilisent via le radial et les raccourcis : 0.6 s, annulable par coup / esquive / attaque, objet consomme a la fin ; icones d'objets dans le HUD.
-
-### 19/12/2026 -- UI-QuickslotAssign (attribution des raccourcis depuis le menu de jeu) -- VALIDE PIE (Nico)
-
-#### Page Raccourcis (nouvel onglet, avant Reglages) -- VALIDE PIE
-- UI_Pg_Shortcuts (/Game/UI/GameMenu/Pages/) : vue par defaut = les 3 slots (Up / Left / Right) via UI_QuickslotRow ; clic sur un slot -> panneau de choix a 2 onglets Magie / Objets (UI_SpellRow / UI_ItemRow, bouton Assigner), Retirer ce raccourci, Retour ; apres choix on revient aux slots
-- Ligne Shortcuts ajoutee dans DT_GameMenuPages (visible des le depart) ; Settings recree apres pour rester en dernier ; UI_GameMenu.Construct : cas Shortcuts du switch
-- Variable Tab (Magic / Items), SelectedKey ; Refresh remplit Box_Choices selon Tab ; BindRows abonne chaque ligne (OnAssign) ; CloseChooser / SelectSlot gerent visibilite et focus manette
-
-#### Widgets partages (nouveaux, /Game/UI/GameMenu/Pages/ sauf le selecteur)
-- UI_QuickslotRow : bouton Btn > Txt_Key + Txt_Content ; Setup(InKey), Refresh (GetQuickslot -> nom DT_Item / DT_Spells, "(vide)" sinon) ; s'abonne a OnQuickslotChanged ; dispatcher OnSlotClicked(SlotKey)
-- UI_SpellRow : icone, nom, Mana / Recharge (DT_Spells), Btn_Assign ; dispatcher OnAssign(SpellID)
-- UI_ItemRow (existant) : + Btn_Assign (visible si Consumable et porte > 0), variable ItemID, dispatcher OnAssign(ItemID)
-- UI_QuickslotPicker (/Game/UI/GameMenu/) : popup 3 slots + Annuler, Open(Kind, SlotID) / Assign(SlotKey) / Close ; utilise par les pages Objets et Magie
-
-#### Pages Objets / Magie
-- UI_Pg_Items : + Picker, BindRows, PgOnAssign -> Picker.Open("Item", id)
-- UI_Pg_Magic (etait un titre) : Box_Spells liste les sorts des deites accessibles (UnlockedSpells + IsDeityAccessible), Assigner -> Picker.Open("Spell", id) ; cachee tant que Menu_Magic est faux
-
-#### Regles et debug
-- BP_QuickUseComponent.SetQuickslot refuse Kind = Weapon (PrintString) : jamais d'arme en raccourci (decision Nico) ; UseSlot(Weapon) reste pour le radial
-- BP_Debug_UnlockDeity (cube de la carte NewMap) : + BeginPlay qui debloque Lumina et Menu_Magic (tests ; a retirer plus tard)
-
-#### Pieges
-- Un delegue (delegate X) ne traverse pas les graphes : l'abonnement se fait dans un evenement de l'EventGraph (BindRows, Construct), pas dans une fonction ; une fonction l'appelle ensuite
-- Pas de :!signature vers le dispatcher d'une AUTRE classe : ecrire un evenement personnalise avec les memes params
-- Python editeur : BlueprintToolset n'expose pas add_event_dispatcher (AddEventDispatcher par call_tool) ; les paths d'objet widget demandent Asset.Asset ; print non renvoye -> ecrire dans un fichier du scratchpad ; widget_name est un Name (str())
-- Un widget supprime laisse son evenement lie : tombstone (event `self.X.OnClicked` :!delete) AVANT RemoveWidget, sinon compile en erreur
-
-#### Dettes restantes
-- Icones d'objets dans le HUD des quickslots et UseItem (stub) -> SYS-Consumables ; 2e page (Fl. Bas) : ajouter des lignes UI_QuickslotRow a UI_Pg_Shortcuts
-- Retour manette (B) dans le panneau de choix ferme tout le menu ; libelles bruts (Up / Left / Right), habillage -> UI-HUDPolish
-
-#### Etat final
-Les raccourcis (sorts et objets, jamais d'armes) s'assignent depuis le menu de jeu (page Raccourcis, ou Assigner dans Objets / Magie) ; valide en jeu par Nico, y compris la migration des quickslots de UI-RadialRefacto2.

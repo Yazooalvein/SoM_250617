@@ -182,3 +182,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 19/12/2026 : UI-RadialRefacto2 (radial 3 onglets valide PIE ; BP_QuickUseComponent cree, quickslots migres hors de MagicComponent, a valider en jeu) ; fiches UI_Radial_Main, PlayerController, MagicComponent, SaveGame, UI_QuickslotIcon mises a jour, BP_QuickUseComponent creee
 - MAJ 19/12/2026 : SYS-Items + UI-Inventory VALIDE PIE (DT_Item, DT_EnemyDrops, AddItem / refill, BP_ItemDrop, page Objets) ; fiches BP_InventoryComponent, BP_ItemDrop, UI_Pg_Items creees / mises a jour
 - MAJ 20/12/2026 : SYS-Consumables livre (compile, coeur valide Nico) ; fiches BP_QuickUseComponent, UI_QuickslotIcon, BP_SoM_HeroCharacter mises a jour ; Decisions.md (CONSOMMABLES), Items_Design.md
+- MAJ 20/12/2026 : SYS-StatusEffects LIVRE (compile + PIE auto) ; fiche BP_StatusEffectComponent creee ; Design_Auto_20261220.md + Zones_C2a_Plans.md ajoutes ; Kid Goblin importe

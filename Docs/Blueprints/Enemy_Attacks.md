@@ -15,7 +15,7 @@
 | ReceiveBeginPlay | SetLifeSpan(Duration), timer DamageTick en boucle |
 | ReceiveTick | Le nuage gonfle en 0.4 s |
 | DamageTick | Heros a moins de Radius (XY) et a moins de 200 en Z -> ApplyToTarget |
-| ApplyToTarget(Target) | BPI_TakeDamage.ReceiveDamage(Damage, Owner, self) : point unique d'application, deviendra l'effet Poison (SYS-StatusEffects) |
+| ApplyToTarget(Target) | BPI_TakeDamage.ReceiveDamage(Damage, Owner, self), puis (une fois par nuage, bPoisonApplied) ApplyEffect("Poison", 1 + 0,1 x (EnemyLevel du lanceur - 1)) sur le BP_StatusEffectComponent de la cible (SYS-StatusEffects 20/12/2026) |
 
 ## BP_EnemyProjectile_Homing (Actor)
 

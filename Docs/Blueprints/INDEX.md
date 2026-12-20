@@ -139,6 +139,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | 10 | BP_Fountain_Actor | Event Tick : dead code (GetComponentByClass orphelin deconnecte) | Faible | Nettoyage C2 |
 | 11 | BP_SoM_PlayerController | InitializeSystems contient DebugPrintVar (macro debug) | CLOS 15/12/2026 : retire | -- |
 
+| BP_StatusEffectComponent | [BP_StatusEffectComponent.md](BP_StatusEffectComponent.md) | 20/12/2026 | SYS-StatusEffects (cree, branche heros + ennemis) | A JOUR |
+
 ---
 
-*Derniere mise a jour : 15/12/2026 -- COMBAT-DegatsCritique + QA-NettoyagePreBoss1*
+*Derniere mise a jour : 20/12/2026 -- SYS-StatusEffects*

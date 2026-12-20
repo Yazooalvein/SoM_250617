@@ -42,6 +42,15 @@ Caractere : lourd, patient, impressionnant ; 6 pattes qui s'articulent une a une
 - Hit : recule d'un pas, faux ramenees devant, tremble.
 - **Death : cri, un bras cristallin se brise (il tombe en premier), les pattes cedent une a une (arriere puis milieu puis avant), le corps s'ecrase au sol, derniere secousse, faux qui retombent.**
 
+## Kid Goblin -- humanoide a lance, 1,1 m (PROPOSITION de Claude, 20/12/2026, a corriger)
+Caractere : petit, vif, malicieux ; renard-chat jaune, lance courte dans la MAIN DROITE ; oreilles expressives (elles se couchent a l'attaque et aux coups).
+- Idle : respire, balancement lent du poids, tete qui tourne, oreilles qui fretillent. Walk : marche alternee, bras opposes aux jambes, leger dandinement. Run : course penchee en avant, bras plies.
+- Attack_Stab : s'accroupit, epaule droite en arriere (anticipation lisible), fente vers l'avant, bras tendu (evenement `lance_impact`), se releve.
+- Attack_Sweep : tourne tout le corps vers sa droite, balayage large de droite a gauche (evenement `lance_impact`).
+- Taunt : deux sauts bras leves, tete qui secoue. Hit : recule, bras ecartes, oreilles couchees.
+- **Death : coup, genoux qui cedent, bascule en arriere sur le dos, bras ecartes, rebond (evenement `impact_sol`).**
+- Os : root, body, body_squash, head, jaw, ear_l/r, arm_up/lo_l/r, leg_up/lo_l/r, foot_l/r (rig v1, skin auto ; la lance suit la main droite, pas d'os propre).
+
 ## Regles communes
 - 30 i/s, sur place (deplacement par le gameplay). Frame de debut et de fin identiques pour les boucles.
 - Evenements (AnimNotify a poser dans UE) : listes dans la cle `evenements` de chaque clip du JSON.
