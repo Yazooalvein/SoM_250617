@@ -42,7 +42,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : SYS-StatusEffects (20/12/2026 ; BP_StatusEffectComponent branche heros + ennemis : Poison des spores, purge Herbe / repos / mort, tenacite en %, Power de la source ; compile + PIE auto OK, a valider en jeu par Nico) + Kid Goblin importe (8 clips, zone 6 de L_Test_Bestiaire). Avant : ART-Bestiaire, SYS-Consumables -- historique complet : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
+- **Dernier jalon** : SYS-StatusEffects (20/12/2026 ; Poison des spores sur heros + ennemis, compile + PIE auto OK, a valider en jeu par Nico) + Kid Goblin importe. Detail : Docs/Journal_Modifications.md ; historique : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
 - **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; avant le greybox MAP-VillageExit : SESSION-ZonesA2 (plans de boucle zones 1-3), SYS-Shortcuts, SYS-FountainTravel (limite a la region)

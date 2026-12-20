@@ -17,7 +17,7 @@ Ce protocole force 4 questions avant tout code.
 
 ## Etape 1 -- Lire les documents de reference
 
-Dans le clone local, lectures **ciblees** (economie de tokens) :
+Lectures **ciblees** (economie de tokens) :
 
 1. `Docs/Architecture/Decisions.md` -- **section PATTERNS ETABLIS seulement** (de `## PATTERNS ETABLIS` au `## ` suivant) ; le reste par grep sur le systeme concerne
 2. `Docs/Roadmap_Gameplay.md` -- section du cycle en cours + cycles suivants (pas l'historique) : jalons a ne pas bloquer
@@ -31,7 +31,11 @@ constitution du projet -- tout nouveau systeme doit les respecter.
 
 ## Etape 2 -- Verification de coherence documentaire
 
-Avant de concevoir quoi que ce soit, verifier que les fichiers existants sont a jour
+**Etape conditionnelle** : la faire seulement si une fiche touchee est marquee PERIME dans
+`Docs/Blueprints/INDEX.md`, si le dernier jalon n'a pas ete documente, ou si une lecture de
+l'etape 1 revele une incoherence. Sinon, passer a l'etape 3.
+
+Quand elle s'applique, verifier que les fichiers existants sont a jour
 par rapport a l'etat reel du projet :
 
 - Le fichier `Docs/Architecture/[Systeme].md` correspondant au jalon est-il a jour ?
@@ -56,7 +60,7 @@ Produire cette fiche et la soumettre a Nico pour validation AVANT tout code :
 (liste exhaustive -- qui va appeler ce systeme ? qui va etre appele ?)
 - [Systeme] : [comment il interagit]
 
-### Systemes futurs concernes (Roadmap C2/C3/C4)
+### Systemes futurs concernes (jalons suivants de la Roadmap)
 (ce qu'on ne fait PAS maintenant mais qu'on ne doit PAS bloquer)
 - [Jalon futur] : [ce dont il aura besoin de ce systeme]
 
@@ -64,7 +68,7 @@ Produire cette fiche et la soumettre a Nico pour validation AVANT tout code :
 (lesquels de Decisions.md s'appliquent ici ?)
 - [Pattern] : [comment il s'applique concretement]
 
-### Perimetre C1 strict
+### Perimetre strict du jalon
 (minimum fonctionnel sans bloquer l'avenir)
 - Ce qu'on fait : [...]
 - Ce qu'on ne fait PAS et pourquoi : [...]
@@ -103,7 +107,7 @@ Une question ou une remarque n'est pas une validation -- affiner la fiche d'abor
   proposer de le mettre a jour en fin de session.
 - Si une nouvelle decision architecturale importante emerge pendant la conception,
   la noter pour l'ajouter a `Decisions.md` en fin de session.
-- Toujours se demander : "si on ajoute [X] en C3, est-ce que ce qu'on construit
+- Toujours se demander : "si on ajoute [X] dans un cycle suivant, est-ce que ce qu'on construit
   maintenant le rend facile ou difficile ?"
 - Si Nico remet en question l'architecture proposee, c'est un signal positif --
   prendre le recul demande et reproposer avant de coder.

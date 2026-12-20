@@ -30,15 +30,7 @@ Pret. Que fait-on aujourd'hui ?
 
 Pas de recapitulatif des dettes ni de l'architecture : Nico connait le projet.
 
-## Etape 3 -- Regles a garder en tete
+## Etape 3 -- Suite
 
-- Ne jamais committer sans confirmation explicite de Nico.
-- Blueprints : Claude Code modifie via le MCP `unreal59` (editeur ouvert), presente le changement AVANT, compile, teste en PIE + logs ; Nico valide en jeu avant tout commit. AnimBlueprints : essai sur copie d'abord.
-- Le mode plan (Opus) sert a concevoir ; l'execution tourne en Sonnet. Proposer `/clear` quand on change de sujet.
-
-## Etape 4 -- Nouveau jalon technique
-
-Si Nico annonce un jalon de CODE ("on attaque X", "on fait X", "go" apres un jalon propose) :
-declencher **som-jalon-design** avant de proposer du code. Session design pur ("on reflechit a...") : pas besoin.
-
-Fin de session / commit : skill **som-commit-protocol**.
+Les regles de modification Blueprint et de commit sont dans CLAUDE.md (deja charge). Proposer `/clear` quand on change de sujet.
+Jalon de CODE annonce -> skill **som-jalon-design** ; fin de session / commit -> skill **som-commit-protocol**.

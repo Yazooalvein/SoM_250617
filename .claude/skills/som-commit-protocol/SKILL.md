@@ -9,12 +9,11 @@ description: "Protocole obligatoire pour toute ecriture, mise a jour ou commit s
 
 Ne jamais committer ni pousser (git local ou GitHub) sans confirmation explicite de Nico dans le chat.
 Preparer et modifier des fichiers locaux est permis ; le commit et le push attendent la confirmation.
-Les confirmations valides sont des formulations comme :
-- "mets a jour la doc"
+Les confirmations valides pour un commit ou un push sont uniquement :
 - "committe"
-- "note ca dans le journal"
-- "pousse ca"
+- "pousse ca" / "committe et pousse"
 
+"Mets a jour la doc" et "note ca dans le journal" autorisent seulement l'edition des fichiers locaux, pas le commit.
 Une discussion sur ce qui *pourrait* etre commite n'est pas une confirmation.
 
 ---
@@ -39,21 +38,6 @@ Appliquer les regles des sections ci-dessous (fichiers a mettre a jour, format d
 
 ### 4. Push
 `git push` seulement apres confirmation ("pousse ca", "committe et pousse"). Puis `git status` doit etre propre et a jour avec origin/main.
-
----
-
-## Format des messages de commit
-
-```
-doc: [fichier] - [description courte]
-```
-
-Exemples :
-```
-doc: Journal_Modifications.md - session 25/05/2026 C1-RadialMagie
-doc: CLAUDE.md - jalons et dettes mis a jour
-doc: Decisions.md - ajout decision architecture BPI_Saveable
-```
 
 ---
 
@@ -108,20 +92,6 @@ et `Project_Architecture_Index.md`, et devient le "Dernier jalon" de la section 
 - Nouvelle entree **en haut** de la section Entrees, pas en bas
 - Garder **3 entrees** dans le journal ; deplacer les plus anciennes en tete de `Docs/Archives/Journal_Modifications_2025-2026.md`
 - `ART_Pipeline_Session.md` : garder 5 lignes dans le tableau Journal ; le reste va dans `Docs/Archives/ART_Pipeline_Session_Journal_2026-12.md`
-
----
-
-## Mise a jour de CLAUDE.md -- sections concernees
-
-CLAUDE.md est charge a chaque session : il reste **sous 6 Ko** (verifier avec `wc -c CLAUDE.md`).
-Quand un jalon est complete, dans le meme commit :
-
-1. **Etat** (CLAUDE.md) : Dernier jalon, Jalon en cours, Prochaine session
-2. **Historique** : ligne du jalon dans `Docs/Roadmap_Gameplay.md` (jamais de liste de jalons dans CLAUDE.md)
-3. **Dettes** : `Docs/Dettes.md` -- supprimer les resolues, ajouter les nouvelles
-4. **Gotchas** : `Docs/Architecture/Regles_BP.md` -- seulement une regle critique qui touche plusieurs systemes
-5. **Carte** : `Docs/Architecture/Carte_Architecture.md` -- une ligne par systeme ; detail dans `Systemes_Reference.md`
-6. **Ligne `Derniere mise a jour`** de CLAUDE.md : date du jour
 
 ---
 
@@ -184,17 +154,3 @@ Avant de clore une session productive, verifier mentalement :
 - [ ] Confirmation explicite de Nico obtenue avant chaque commit
 - [ ] Snapshots Blueprints mis a jour pour tout BP modifie dans le jalon
 - [ ] INDEX.md mis a jour (date snapshot + statut)
----
-
-## Erreurs frequentes a eviter
-
-| Erreur | Consequence | Prevention |
-|---|---|---|
-| Remettre du detail dans CLAUDE.md | Tokens payes a chaque session | Detail dans Docs/, CLAUDE.md < 6 Ko |
-| Committer sans confirmation | Perte de modifs locales de Nico | Attendre formulation explicite |
-| Mettre a jour CLAUDE.md sans le Journal | Documentation incoherente | Checklist fin de session |
-| Oublier Project_Architecture_Index | Statut jalon desynchronise | Checklist fin de session |
-| Fichier d'archi pas mis a jour | Documentation diverge de l'implementation | Checklist fin de session |
-| Incoherence CLAUDE.md / Decisions.md | Prochaine session part sur une base fausse | Comparer les sections concernees |
-| Date incorrecte dans le journal | Historique faux | Utiliser la date reelle du jour |
-| Entree de journal trop vague | Inutilisable en session future | Toujours noter cause + fix des bugs |

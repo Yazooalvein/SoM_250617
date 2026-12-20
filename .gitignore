@@ -19,3 +19,7 @@ Docs/Registry/
 Content/Art/Test/
 __pycache__/
 *.pyc
+
+# Pipeline art : fichiers temporaires et journaux de boucle auto
+Art/Pipeline/auto/_tmp_*
+Art/Pipeline/auto/*.log

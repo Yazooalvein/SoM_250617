@@ -9,7 +9,7 @@ Règles de mise à jour :
 
 ## Objectif
 
-Claude Code orchestre la production d'assets 3D de SoM avec des outils locaux et gratuits, de l'image de concept à l'asset importé dans UE5.7. Pilote : Lapyn. Coût hors abonnement Claude Pro : 0 €.
+Claude Code orchestre la production d'assets 3D de SoM avec des outils locaux et gratuits, de l'image de concept à l'asset importé dans UE5.9. Pilote : Lapyn. Coût hors abonnement Claude Pro : 0 €.
 
 ## Machine et disques
 
@@ -21,7 +21,7 @@ PC Unreal : Ryzen 7 5800X3D, 32 Go DDR4, RTX 3080 Ti (12 Go de VRAM).
 | E: | Réservé aux jeux, rien du pipeline |
 | D: | Archives et sauvegardes (.blend hors repo, anciennes versions UE) |
 
-Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VRAM à la fois (UE5.7, Ollama, ComfyUI, rig auto).
+Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VRAM à la fois (UE5.9, Ollama, ComfyUI, rig auto).
 
 ## Prérequis
 
@@ -39,7 +39,7 @@ Garder au moins 40 Go libres sur C:. Règle GPU : un seul gros occupant de la VR
 
 1. **Phase 1 — Orchestrateur et Blender (environ 2 Go).** Claude Code, Blender 5.3.1, Blender Skills. Tests T01 à T04.
 2. **Phase 2 — Génération locale (environ 19 Go).** ComfyUI, TRELLIS.2 + Pixal3D en int8 (TRELLIS v1 en repli), pont Claude Code → ComfyUI. Tests T05 à T08.
-3. **Phase 3 — Pilote Lapyn (environ 5 Go de travail).** De l'image de concept au clip test dans UE5.7 ; rig avec SkinTokens si retenu, sinon AccuRIG. Tests T09 à T12.
+3. **Phase 3 — Pilote Lapyn (environ 5 Go de travail).** De l'image de concept au clip test dans UE5.9 ; rig avec SkinTokens si retenu, sinon AccuRIG. Tests T09 à T12.
 4. **Phase 4 — Délégation locale (environ 7 Go).** Qwen3.5-9B dans Ollama (`ollama pull qwen3.5:9b`, 6,6 Go), serveur MCP de délégation, règles dans CLAUDE.md. Tests T13 et T14.
 
 ## Cahier de tests
