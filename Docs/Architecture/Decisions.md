@@ -99,6 +99,15 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ---
 
+## ART -- generation automatique du bestiaire (20/12/2026, ART-Bestiaire)
+
+- **Contexte** : les 4 mobs generes de nuit etaient rates (loup a 5 pattes, blob laid, taupe obese, Boss2 sans rapport avec la reference) : prompts inventes au lieu de la capture de Nico, controle trop leger.
+- **Decision** : boucle `Art/Pipeline/auto/` hors Claude : concept Qwen-Image-Edit en img2img sur la reference ; juge VLM local Ollama `qwen2.5vl:7b` par QUESTIONS OUI/NON propres a la creature (les notes 0-10 d'un 7B sont trop genereuses) ; departage par paires a deux ordres ; vues de cote / dos par LoRA Qwen Multiple Angles ; TRELLIS.2 ; controle de maillage Blender ; garde-fous d'animation (`anim_qa.py`, `ue/qa_level.py`). Fiches d'animation ecrites avant les clips. Rigs v2 par skin auto Blender.
+- **Ecarte** : UniRig (WSL2 absent, noeud ComfyUI experimental, noms d'os incompatibles avec les clips) ; CLIP / DINO comme juge (proxys faibles selon la litterature) ; Pixal3D (acces bloque dans l'UE).
+- **Consequences** : toujours partir de l'image de reference ; un nouveau mob = un spec `specs/<nom>.json` + une fiche d'animation ; fermer UE avant ComfyUI (VRAM 12 Go) ; import FBX avec `bake_anim_use_all_actions=True` ; animation de mini-map via `SingleAnimationPlayData` (pas `play()`).
+
+---
+
 ## PLANIFICATION C2 (17/12/2026)
 
 ### [17/12/2026] C2 = deux regions jouables : C2a village, C2b montagne de Gnome
