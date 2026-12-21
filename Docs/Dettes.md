@@ -39,7 +39,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **A verifier en PIE** : taille des arbres de lisiere a hauteur du heros, vue F1 -> F2 (la lisiere la masque-t-elle ?) ; collisions des props et navmesh poses le 21/12 (voir ci-dessous) mais non testes en jeu
 - **Non habille** : vide noir derriere les murs (pas de sol exterieur ni de fond), jonctions herbe / terre nettes, chemin non lisse -> MAP- / ART- sols
 ### MAP-VillageExit-Test (21/12/2026)
-- **PIE** : poursuite reelle des groupes, retour a HomeLocation a la frontiere de zone (NavCut_A_B, NavCut_B_C_Rampe), collision des arbres -> MAP-
 - **Zone C (niveau haut)** : isolee par la coupure de la rampe ; decider si ses mobs peuvent redescendre -> MAP-
 - **Rayon d'agent navmesh** = defaut : a comparer a la capsule des ennemis -> ENEMY-
 - **Volumes de navigation et rampe a 23 degres** : a reporter dans l'original avec l'habillage -> MAP-

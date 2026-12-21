@@ -6,7 +6,7 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
-### 21/12/2026 -- MAP-VillageExit-Test : collisions des props, murs invisibles, navmesh et coupures par zone sur L_C2a_VillageExit_Habille -- VALIDE (Nico) ; chemins navmesh verifies par script ; PIE NON TESTE
+### 21/12/2026 -- MAP-VillageExit-Test : collisions des props, murs invisibles, navmesh et coupures par zone sur L_C2a_VillageExit_Habille -- VALIDE EN JEU (Nico, 22/12/2026) ; chemins navmesh verifies par script
 
 #### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie ; l'original est intact) -- OK
 - Murs gris du greybox (379, tag DressWall) : caches en jeu (set_actor_hidden_in_game), collision BlockAll gardee ; visibles dans l'editeur. Les 379 barrieres invisibles restent. Le tag DressWall est conserve car le PCG s'en sert pour poser la lisiere.
@@ -30,6 +30,9 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Zone C : atteinte par la rampe (coupee) et l'echelle ; a ajuster si les mobs du haut doivent pouvoir redescendre -> MAP-
 - Rayon d'agent du navmesh = defaut, a comparer a la capsule des ennemis (Lapyn, Sporgnon) -> ENEMY-
 - Copie a reporter dans l'original (volumes de navigation inclus) -> MAP-
+
+#### Validation 22/12/2026
+- Nico a valide la map en jeu (test PIE) ; la dette PIE est soldee.
 
 #### Etat final
 La copie habillee est jouable pour un vrai test : props solides, murs gris invisibles, navmesh construit et 3 zones de poursuite.
