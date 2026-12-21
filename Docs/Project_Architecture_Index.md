@@ -186,3 +186,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 20/12/2026 : SYS-Consumables livre (compile, coeur valide Nico) ; fiches BP_QuickUseComponent, UI_QuickslotIcon, BP_SoM_HeroCharacter mises a jour ; Decisions.md (CONSOMMABLES), Items_Design.md
 - MAJ 20/12/2026 : SYS-StatusEffects LIVRE (compile + PIE auto) ; fiche BP_StatusEffectComponent creee ; Design_Auto_20261220.md + Zones_C2a_Plans.md ajoutes ; Kid Goblin importe
 - MAJ 21/12/2026 : MAP-MeshTerrainTest (carte de test Mesh Terrain + PCG + chemin, valide a l'oeil) ; Docs/Architecture/MeshTerrain_PCG.md cree ; Decisions.md, Dettes.md, Regles_BP.md, Roadmap mis a jour ; 5 plugins experimentaux actives
+- MAJ 21/12/2026 : MAP-VillageExit-Habillage (copie habillee du greybox C2a : sols herbe / terre, lisiere, tas de props, arche du raccourci 1 ; valide a l'oeil) ; MeshTerrain_PCG.md (variante greybox), Decisions.md, Dettes.md, Regles_BP.md, Roadmap mis a jour

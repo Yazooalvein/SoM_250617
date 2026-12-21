@@ -6,6 +6,36 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 21/12/2026 -- MAP-VillageExit-Habillage : methode appliquee a une copie du greybox C2a (carte de test) -- VALIDE A L'OEIL (Nico, "pas mal pour du test") ; PIE NON TESTE
+
+#### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie de L_C2a_VillageExit, l'original est intact) -- OK
+- Le greybox n'est pas un terrain (98 blocs de sol, 379 murs de 1 m, 379 barrieres invisibles) : PAS de Mesh Terrain, habillage par-dessus sans deplacer la geometrie validee. Reste hors de l'habillage : vide noir derriere les murs, transitions herbe / terre nettes.
+- Etiquettes d'acteur (copie seulement) : DressFloor (sols, salles, rampe), DressGrass (sols d'herbe), DressWall (murs de 1 m), KeepClear (19 spawns, 2 fontaines, porte, echelle, PlayerStart).
+- Materiaux : sols de moins de 8 m de large (couloirs) = MI_Ground_TerreChemin (60), salles et rampe = MI_Ground_Herbe (38).
+- Bug resolu : le sol de terre clignotait au depart (z-fighting) -> cause : 224 paires de blocs de sol coplanaires et superposes, de materiaux differents -> fix : les 60 blocs de terre abaisses de 2 cm (tag DressLowered), l'herbe passe au-dessus dans les salles.
+- Arche : Arche_Raccourci1 (SM_Prop_ArcheRuine, echelle 1,4, yaw de la porte + 90, sans collision) encadre BP_Shortcut_Door (porte 3 x 3 m) ; ouverture ajustee a l'oeil sur capture.
+
+#### PCG /Game/PCG/PCG_SoM_Level (volume PCGVolume_Habillage, echelle 103 x 73 x 6) -- OK
+- Source des points : World Ray Hit Query avec filtre de tag (Require) : les rayons ne touchent que les blocs etiquetes, donc hauteur = sol reel (niveaux 0 et 4 m), jamais un mur ni une barriere.
+- Lisiere : arbres (ArbreVivantA / B) et rochers (RocheGrosse, AmasPierres, Souche) sur le sommet des murs (DressWall), abaisses de 100 cm = au niveau du sol, cachent le mur ; 93 arbres, 198 pierres / souches.
+- Tas sur l'herbe seulement (DressGrass), un bruit FBM par type : buissons + fougeres (315), herbes hautes (1 209), fleurs (447) ; filler clairseme sur tous les sols. Total 2 262 instances.
+- Exclusion : Get Actor Data (tag KeepClear, GetSinglePoint) -> Extents Modifier 400 / 400 / 2000 -> Difference ; distance mini mesuree a un point KeepClear : 363 cm.
+- Hauteur mesuree : les 345 petits props du premier essai etaient exactement au niveau du sol ; les gros, enfonces de 1 m dans la ligne des murs (voulu).
+
+#### Pieges (detail dans MeshTerrain_PCG.md et Regles_BP.md)
+- unreal.Rotator(a, b, c) = (roll, pitch, yaw) : Rotator(0, yaw, 0) couche l'objet ; affecter .roll / .pitch / .yaw par champs.
+- Les barrieres invisibles se voient dans l'editeur : set_is_temporarily_hidden_in_editor pour les captures (non sauvegarde).
+- Surface Sampler : la grille suit les extents des points (extents 250 = un point tous les 5 m) ; un seuil de bruit eleve donne peu de tas (0,62 -> 39 buissons, 0,45 -> 234).
+- Lire GetNodeDataView relance la generation du graphe (inspection activee).
+
+#### Dettes restantes
+- Taille des arbres de lisiere a verifier a hauteur du heros (PIE) ; vide derriere les murs, jonctions herbe / terre, vue F1 -> F2 masquee par la lisiere ? -> MAP- habillage
+- Copie de la carte : a reporter dans l'original une fois l'habillage valide ; marquages et abaissement de 2 cm a rejouer -> MAP-
+- Navmesh et collision des props non testes (PIE) -> MAP-
+
+#### Etat final
+Copie habillee du greybox C2a (sols herbe / terre, lisiere d'arbres et de pierres, tas de buissons, d'herbes et de fleurs, arche du raccourci 1) ; aucun BP touche ; l'original intact.
+
 ### 21/12/2026 -- MAP-MeshTerrainTest : Mesh Terrain + dressing PCG + chemin en terre (carte de test) -- VALIDE A L'OEIL (Nico, editeur) ; PIE NON TESTE
 
 #### Plugins experimentaux -- OK
@@ -64,28 +94,3 @@ Carte de test avec terrain sculpte, chemin en terre et props poses par PCG hors 
 
 #### Etat final
 Props, armes (importees, non placees), 3 mobs animes et 4 sols sont dans le projet et visibles sur deux cartes de test ; rien n'est branche cote gameplay.
-
-### 21/12/2026 -- SYS-EssenceDrop (Essence lachee a la mort persistee) + correctif respawn a la fontaine -- PIE AUTO OK, VALIDE EN JEU (Nico, 21/12/2026)
-
-#### Persistance du drop d'Essence -- VALIDE EN JEU
-- BP_WorldStateComponent : PendingEssenceAmount (int64), PendingEssenceMap (Name), PendingEssenceLocation (Vector) ; SetEssenceDrop(Amount, MapName, DropLocation) = seul point d'ecriture (remplace TOUJOURS le drop precedent, meme a 0) ; ClearEssenceDrop ; SaveData / LoadData vers BP_SaveGame_SoM.DroppedEssenceAmount / DroppedEssenceMap (champ Name CREE) / DroppedEssenceLocation (champs Amount et Location existaient, jamais ecrits).
-- BP_SoM_GameMode : GetEssenceDropSpot(HeroLocation) -> DropSpot (line trace vers le bas sur 50 m, canal Visibility ; pas de sol -> LastFountainTransform) ; RespawnPendingEssenceDrop (detruit les BP_EssenceDrop existants puis recree celui de la carte courante si montant > 0) appelee par OnHeroDied et en fin d'ApplyLoadedSave (Continue).
-- BP_SoM_PlayerController.OnHeroDied : plus de SpawnActor direct ; SetEssenceDrop(Essence, GetCurrentLevelName, spot + 100 en Z), Essence a 0, RespawnPendingEssenceDrop ; l'AutoSave de RespawnAtLastFountain persiste le tout.
-- BP_EssenceDrop : a la recuperation, WorldState.ClearEssenceDrop + GameMode.AutoSave + destruction ; 3 PrintString de debug retires.
-- Mort dans l'arene d'un boss : le drop reste a l'endroit de la mort (decision Nico : comme Dark Souls, pas de repli a l'entree ; l'arene n'a ni porte ni verrou).
-
-#### Bug trouve par Nico et corrige : heros bloque apres le respawn a la fontaine
-- Symptome : a la 2e mort le heros reapparait et ne bouge plus. Cause : RespawnAtLastFountain et ApplyLoadedSave posaient le heros a l'ORIGINE de l'acteur fontaine, au niveau du sol (z = 0 sur L_C2a_VillageExit) -> capsule a moitie enfoncee. Code d'avant le jalon, revele par la nouvelle carte. Sans save (respawn au PlayerStart, z = 92) le bug n'apparait pas.
-- Fix : position de la fontaine + demi-hauteur de la capsule + 5 (valable quel que soit le z de la fontaine : F2 est a z = 400).
-
-#### Tests PIE auto (L_C2a_VillageExit)
-- Mort via OnHeroDied : drop de 750 a l'endroit de la mort, Essence heros 0, WorldState rempli (carte L_C2a_VillageExit). 2e mort ailleurs (40) : UN seul drop, de 40, au nouvel endroit. SaveData -> LoadData sur un SaveGame en memoire : drop recree au meme endroit. Recuperation : Essence 40, WorldState vide, aucun drop.
-- Mort par le vrai chemin (BPI_TakeDamage.ReceiveDamage) avec fontaine activee : avant le fix heros a z = 0 et immobile (IA_Move sans effet) ; apres le fix z = 92, il avance apres chaque mort.
-- Pieges de test : ActivateFountain et les AutoSave ecrasent Saved/SaveGames/Slot_1.sav -> copie avant, restauration apres (sha256 identique) ; un ApplyInput lance pendant un execute_python long fausse la mesure.
-
-#### Dettes restantes
-- Changement de carte : CurrentSaveGame vit dans le GameMode (perdu au changement de niveau) -> SYS-FountainTravel doit recharger la save a l'entree de carte puis appeler RespawnPendingEssenceDrop.
-- Une mort avec 0 Essence remplace quand meme le drop (comme Dark Souls) ; mort dans le vide (repli sur la fontaine) non testee en jeu.
-
-#### Etat final
-SYS-EssenceDrop complet : l'Essence lachee survit a la mort suivante (remplacee), a la sortie du jeu et au Continue ; le respawn a la fontaine ne bloque plus le heros.

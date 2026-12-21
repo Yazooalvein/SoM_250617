@@ -2,6 +2,31 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 21/12/2026 -- SYS-EssenceDrop (Essence lachee a la mort persistee) + correctif respawn a la fontaine -- PIE AUTO OK, VALIDE EN JEU (Nico, 21/12/2026)
+
+#### Persistance du drop d'Essence -- VALIDE EN JEU
+- BP_WorldStateComponent : PendingEssenceAmount (int64), PendingEssenceMap (Name), PendingEssenceLocation (Vector) ; SetEssenceDrop(Amount, MapName, DropLocation) = seul point d'ecriture (remplace TOUJOURS le drop precedent, meme a 0) ; ClearEssenceDrop ; SaveData / LoadData vers BP_SaveGame_SoM.DroppedEssenceAmount / DroppedEssenceMap (champ Name CREE) / DroppedEssenceLocation (champs Amount et Location existaient, jamais ecrits).
+- BP_SoM_GameMode : GetEssenceDropSpot(HeroLocation) -> DropSpot (line trace vers le bas sur 50 m, canal Visibility ; pas de sol -> LastFountainTransform) ; RespawnPendingEssenceDrop (detruit les BP_EssenceDrop existants puis recree celui de la carte courante si montant > 0) appelee par OnHeroDied et en fin d'ApplyLoadedSave (Continue).
+- BP_SoM_PlayerController.OnHeroDied : plus de SpawnActor direct ; SetEssenceDrop(Essence, GetCurrentLevelName, spot + 100 en Z), Essence a 0, RespawnPendingEssenceDrop ; l'AutoSave de RespawnAtLastFountain persiste le tout.
+- BP_EssenceDrop : a la recuperation, WorldState.ClearEssenceDrop + GameMode.AutoSave + destruction ; 3 PrintString de debug retires.
+- Mort dans l'arene d'un boss : le drop reste a l'endroit de la mort (decision Nico : comme Dark Souls, pas de repli a l'entree ; l'arene n'a ni porte ni verrou).
+
+#### Bug trouve par Nico et corrige : heros bloque apres le respawn a la fontaine
+- Symptome : a la 2e mort le heros reapparait et ne bouge plus. Cause : RespawnAtLastFountain et ApplyLoadedSave posaient le heros a l'ORIGINE de l'acteur fontaine, au niveau du sol (z = 0 sur L_C2a_VillageExit) -> capsule a moitie enfoncee. Code d'avant le jalon, revele par la nouvelle carte. Sans save (respawn au PlayerStart, z = 92) le bug n'apparait pas.
+- Fix : position de la fontaine + demi-hauteur de la capsule + 5 (valable quel que soit le z de la fontaine : F2 est a z = 400).
+
+#### Tests PIE auto (L_C2a_VillageExit)
+- Mort via OnHeroDied : drop de 750 a l'endroit de la mort, Essence heros 0, WorldState rempli (carte L_C2a_VillageExit). 2e mort ailleurs (40) : UN seul drop, de 40, au nouvel endroit. SaveData -> LoadData sur un SaveGame en memoire : drop recree au meme endroit. Recuperation : Essence 40, WorldState vide, aucun drop.
+- Mort par le vrai chemin (BPI_TakeDamage.ReceiveDamage) avec fontaine activee : avant le fix heros a z = 0 et immobile (IA_Move sans effet) ; apres le fix z = 92, il avance apres chaque mort.
+- Pieges de test : ActivateFountain et les AutoSave ecrasent Saved/SaveGames/Slot_1.sav -> copie avant, restauration apres (sha256 identique) ; un ApplyInput lance pendant un execute_python long fausse la mesure.
+
+#### Dettes restantes
+- Changement de carte : CurrentSaveGame vit dans le GameMode (perdu au changement de niveau) -> SYS-FountainTravel doit recharger la save a l'entree de carte puis appeler RespawnPendingEssenceDrop.
+- Une mort avec 0 Essence remplace quand meme le drop (comme Dark Souls) ; mort dans le vide (repli sur la fontaine) non testee en jeu.
+
+#### Etat final
+SYS-EssenceDrop complet : l'Essence lachee survit a la mort suivante (remplacee), a la sortie du jeu et au Continue ; le respawn a la fontaine ne bloque plus le heros.
+
 ### 20/12/2026 -- MAP-VillageExit (greybox C2a) + SYS-ShortcutLadder -- PIE AUTO OK, A VALIDER EN JEU PAR NICO
 
 #### Schema de Nico (schema_c2a.png) -> niveau /Game/Maps/L_C2a_VillageExit

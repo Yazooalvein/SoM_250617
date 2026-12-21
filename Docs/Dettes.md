@@ -34,6 +34,10 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Reglages a l'oeil** : relief (800 cm), taille des arbres, motif d'herbe en damier, bords francs du terrain -> MAP- / ART- sols
 - **Plugins experimentaux** (MeshPartition, MeshTerrainMode, PCGBiomeCore / Sample, PCGMeshPartitionInterop) : surveiller a chaque version ; avertissement editeur Â« transformer pipeline is temporarily disabled Â» non elucide
 - **Nettoyage** : supprimer /Game/PCG/PCG_SoM_Test (premier essai) ; L_Test_MeshTerrain est une carte jetable
+### MAP-VillageExit-Habillage (21/12/2026)
+- **Copie L_C2a_VillageExit_Habille a reporter dans l'original** une fois l'habillage valide (etiquettes, sols abaisses de 2 cm, arche, volume PCG) ; l'original est intact -> MAP-
+- **A verifier en PIE** : taille des arbres de lisiere a hauteur du heros, vue F1 -> F2 (la lisiere la masque-t-elle ?), collision / navmesh des props
+- **Non habille** : vide noir derriere les murs (pas de sol exterieur ni de fond), jonctions herbe / terre nettes, chemin non lisse -> MAP- / ART- sols
 ### C2 et plus
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)

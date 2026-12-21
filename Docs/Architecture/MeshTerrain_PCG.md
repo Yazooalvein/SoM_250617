@@ -39,3 +39,14 @@ Risque : experimental, le comportement peut changer a chaque version. Avertissem
 ## Limites connues et suite
 - Motif d'herbe repetitif (damier), bords du terrain francs, relief (800 cm) a calibrer a l'oeil, taille des arbres vs heros a verifier en PIE.
 - Prochain test : appliquer la methode a une COPIE de `L_C2a_VillageExit` (greybox de Nico), puis navmesh et collision en PIE.
+
+## Variante greybox (L_C2a_VillageExit_Habille, 21/12/2026)
+Greybox = blocs de sol + murs bas + barrieres invisibles : pas de Mesh Terrain, habillage PCG par-dessus (journal 21/12/2026, MAP-VillageExit-Habillage). Graphe : `/Game/PCG/PCG_SoM_Level`, volume `PCGVolume_Habillage` (echelle 103 x 73 x 6).
+- **Etiquettes d'acteur** (a poser par script sur la copie) : `DressFloor` (Greybox/Sols, Salles, Rampes), `DressGrass` (sols en MI_Ground_Herbe), `DressWall` (Greybox/Murs), `KeepClear` (spawns, fontaines, raccourcis, PlayerStart).
+- **Points** : `World Ray Hit Query` (actorTagFilter Require + actorTagsList, canal WorldStatic) -> `Surface Sampler`. Les rayons ne touchent que les acteurs etiquetes : hauteur = sol reel, jamais un mur ni une barriere.
+- **Exclusion** : `Get Actor Data` (AllWorldActors, ByTag KeepClear, bSelectMultiple, mode GetSinglePoint) -> `Extents Modifier` 400 / 400 / 2000 -> `Difference` (meme astuce Tall / Flat que ci-dessus).
+- **Branches** : lisiere arbres (RayWall, offset z -100 absolu, ArbreVivantA / B) ; lisiere roches (RayWall, RocheGrosse / AmasPierres / Souche) ; tas sur l'herbe (RayGrass) : buissons + fougeres, herbes hautes, fleurs, un bruit FBM par type ; filler clairseme sur tous les sols.
+- **Reglages mesures** : bruit FBM, seuil du Density Filter 0,40-0,45 pour des tas (0,55-0,62 en donne trop peu : 39 buissons contre 234) ; Surface Sampler : la grille suit les extents des points (extents 250 = un point tous les 5 m).
+- **Sols** : couloirs (largeur < 8 m) = terre, salles = herbe ; les blocs de terre sont abaisses de 2 cm (tag DressLowered) car les blocs du greybox se chevauchent dans le meme plan (z-fighting).
+- **Arche** : StaticMeshActor `Arche_Raccourci1` (SM_Prop_ArcheRuine, echelle 1,4, yaw de la porte + 90, sans collision) sur BP_Shortcut_Door.
+- `GetNodeDataView` relance la generation (inspection activee) : preferer compter les instances ISM en Python.

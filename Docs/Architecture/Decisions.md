@@ -750,3 +750,8 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Plugins experimentaux UE 5.9 actives dans le projet (MeshPartition, MeshTerrainMode, PCGBiomeCore, PCGBiomeSample, PCGMeshPartitionInterop) pour un terrain et un dressing pilotes par Claude via MCP ; Mesh Terrain a la place de Landscape (la decision ART-Nuit Â« pas de Landscape a couches Â» reste vraie).
 - Adopte pour la carte de test uniquement : a confirmer sur une copie de L_C2a_VillageExit avant de l'imposer au level design. Methode : Docs/Architecture/MeshTerrain_PCG.md.
 - Garde-fous : ne jamais modifier les assets du plugin (copier MPD_Default dans /Game) ; un asset sauve avec ces plugins est illisible sans eux.
+
+### MAP -- habillage d'un greybox par etiquettes + PCG (21/12/2026)
+- Un greybox (blocs, murs bas) n'est pas un terrain : on habille par-dessus avec des etiquettes d'acteur (DressFloor / DressGrass / DressWall / KeepClear) lues par PCG (World Ray Hit Query avec filtre de tag) ; la geometrie validee en jeu ne bouge pas. Mesh Terrain reste pour les cartes sans greybox.
+- Regles de coherence : gros props (arbres, roches) en lisiere seulement, au niveau du sol ; tas de petits props sur l'herbe, terre des couloirs degagee ; rien dans 4 m autour des spawns, fontaines, raccourcis et du depart.
+- Travail sur une COPIE de la carte (L_C2a_VillageExit_Habille) tant que non valide en PIE.

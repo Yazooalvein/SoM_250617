@@ -192,6 +192,7 @@ C4 — Alpha Test
 |---|---|
 | MAP-VillageExit | GREYBOX FAIT 20/12/2026 (L_C2a_VillageExit, schema de Nico, PIE auto OK, a valider en jeu ; reste : habillage, vue vers F2, mini-boss dedie, transition vers la Mante) -- L_C1_Zone01 -> vraie region (greybox puis habillage) : zone Lapyn, zone Sporgnon + Dardelle, arene de la Mante |
 | MAP-MeshTerrainTest | TEST FAIT 21/12/2026 (L_Test_MeshTerrain : Mesh Terrain + PCG + chemin en terre, valide a l'oeil ; PIE non teste) ; methode : Docs/Architecture/MeshTerrain_PCG.md ; reste : l'appliquer a une copie de L_C2a_VillageExit (habillage), navmesh / collision / echelle vs heros |
+| MAP-VillageExit-Habillage | TEST FAIT 21/12/2026 (L_C2a_VillageExit_Habille, copie du greybox : sols herbe / terre, lisiere d'arbres et de pierres, tas de buissons / herbes / fleurs, arche du raccourci 1 ; valide a l'oeil, PIE non teste) ; reste : PIE (echelle, vue F1 -> F2), report dans L_C2a_VillageExit |
 | UI-InteractPriority | Priorite entre interactables superposees (avant d'en poser beaucoup) |
 | SYS-LevelUp | Depense d'Essence a la fontaine sur les 7 stats |
 | SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |

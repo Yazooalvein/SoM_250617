@@ -87,3 +87,10 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Ajouter un composant a un acteur : `unreal.ActorToolset.add_component(owner, classe, nom)` ; un parametre de toolset mal nomme est refuse sans effet (le message donne les noms valides)
 - Une sauvegarde (niveau, assets) lance une Â« slow task Â» qui bloque les appels MCP jusqu'a sa fin
 - PCG (Spatial Noise, Difference, Mesh Partition Query) : voir Docs/Architecture/MeshTerrain_PCG.md
+
+## Gotchas (21/12/2026, MAP-VillageExit-Habillage)
+- Python : `unreal.Rotator(a, b, c)` = (roll, pitch, yaw), pas (pitch, yaw, roll) : `Rotator(0, yaw, 0)` couche l'acteur ; creer `Rotator()` puis affecter `.roll / .pitch / .yaw`
+- `execute_python` renvoie la derniere expression du script ; `print` va au log (LogPython), pas au resultat
+- Une `MaterialInstanceConstant` n'a pas `get_bounding_box` : filtrer les assets par prefixe `SM_` avant de charger un mesh
+- Barrieres invisibles visibles dans l'editeur : `actor.set_is_temporarily_hidden_in_editor(True)` pour une capture (non sauvegarde)
+- Capture : `SceneCaptureToolset.CaptureEditorViewport` apres `EditorAppToolset.SetCameraTransform` (parametres `translation` / `rotation`) ; le fichier image est sous `.claude/projects/.../tool-results` (tiret dans le nom du dossier, pas de souligne)
