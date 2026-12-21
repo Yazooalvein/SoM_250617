@@ -6,6 +6,29 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 21/12/2026 -- MAP-MeshTerrainTest : Mesh Terrain + dressing PCG + chemin en terre (carte de test) -- VALIDE A L'OEIL (Nico, editeur) ; PIE NON TESTE
+
+#### Plugins experimentaux -- OK
+- SoM_250617.uproject : MeshPartition, MeshTerrainMode, PCGBiomeCore, PCGBiomeSample, PCGMeshPartitionInterop (Engine/Plugins/Experimental, 5.9) ; PCG, PCGToolset, Landmass deja actifs. Un asset sauve avec eux reste illisible en 5.7 (deja vrai depuis la migration 5.9).
+- Avertissement editeur « MeshPartition: the transformer pipeline is temporarily disabled » : cause non trouvee dans le log, sans effet visible.
+
+#### Carte /Game/Maps/Test/L_Test_MeshTerrain -- OK
+- Terrain MeshPartition 60 x 60 m (MPD_SoM, copie de MPD_Default) + relief NoiseModifier FBM (800 cm) + chemin SplineModifier (71 m, creuse et ecrit le canal Red).
+- Materiau /Game/Art/Ground/M_Ground_Blend : herbe / terre melangees par le canal Red (ChannelSample) ; UV monde comme M_Ground_Tile.
+- PCG /Game/PCG/PCG_SoM_Scatter : 2 branches (gros : arbres, souche, roche, amas ; petits : buisson, fougere, fleurs, herbe haute), bosquets par bruit FBM, anti-chevauchement, rotation / echelle aleatoires, couloir d'exclusion autour du chemin. Resultat : 187 instances, 0 dans le couloir, ecart prop / sol de -6 a +8 cm. PCG_SoM_Test = premier essai, a supprimer.
+- Recette complete, acteurs et gotchas : Docs/Architecture/MeshTerrain_PCG.md.
+
+#### Bugs resolus / pieges (detail dans MeshTerrain_PCG.md)
+- Props dans le chemin malgre l'exclusion (32 sur 219) : la Difference PCG ne retirait que les points a +-50 cm de z = 0 (plan de la surface) -> extents z allonges avant la difference, restaures apres.
+- Dressing sans clairieres : Spatial Noise Perlin2D renvoyait une constante (0,518) -> FractionalBrownian2D.
+
+#### Dettes restantes
+- Herbe repetitive (damier), bords francs, relief et taille des arbres a calibrer (PIE avec le heros) -> ART- sols / MAP-
+- Methode non appliquee a une vraie map (L_C2a_VillageExit, en copie) ; navmesh et collision non testes -> MAP-
+
+#### Etat final
+Carte de test avec terrain sculpte, chemin en terre et props poses par PCG hors du chemin ; methode documentee ; aucun BP ni systeme de gameplay touche.
+
 ### 21/12/2026 -- ART-Nuit : props C2, armes, 3 mobs + boss, sols (generation locale, import UE, 2 cartes de test) -- A VALIDER EN JEU PAR NICO
 
 #### Generation de nuit (ComfyUI Qwen-Image-Edit + TRELLIS.2 + juge Ollama) -- OK
@@ -66,26 +89,3 @@ Props, armes (importees, non placees), 3 mobs animes et 4 sols sont dans le proj
 
 #### Etat final
 SYS-EssenceDrop complet : l'Essence lachee survit a la mort suivante (remplacee), a la sortie du jeu et au Continue ; le respawn a la fontaine ne bloque plus le heros.
-
-### 20/12/2026 -- MAP-VillageExit (greybox C2a) + SYS-ShortcutLadder -- PIE AUTO OK, A VALIDER EN JEU PAR NICO
-
-#### Schema de Nico (schema_c2a.png) -> niveau /Game/Maps/L_C2a_VillageExit
-- Le schema de Nico remplace les plans papier de Zones_C2a_Plans.md (une seule map, 2 fontaines, pas d'arene) : F1 = depart (equivalent sortie du village), F2 = sortie en haut a gauche (deviendra la F1 de la zone Mantis : fontaine qui s'ecroule avec le heros et la Pretresse). Hache 1H : dans le couloir de la Mante, pas ici. Mini-boss facultatif = ennemi dedie a creer (ENEMY-), placeholder = spawn Sporgnon niv 4.
-- Boucle autour d'un massif : F1 -> sud (salle Lapyn) -> couloir bas -> salle sud-est -> flanc est (rampe 17 deg, +4 m) -> mob / mini-boss -> couloir nord -> pack de mobs -> F2. Raccourci 1 (porte, Shortcut_C2a_Z1_Barre) : couloir F1 -> flanc est, s'ouvre cote est. Raccourci 2 (echelle, Shortcut_C2a_Z2_Echelle) : falaise de 4 m entre F1 et le couloir nord, s'ouvre cote haut. Aucun ne s'ouvre depuis F1.
-- Mobs (19 BP_EnemySpawnPoint) : Lapyn au sud (niv 1-2), Sporgnon au milieu (niv 2), Dardelle + moins de Lapyn en hauteur (niv 3), pack Sporgnon/Dardelle devant F2.
-- Geometrie generee par script Python (echelle 9 cm/pixel du schema, couloirs 6,5 m, salles 20-36 m, murs de 4 m x 19 m) : 98 sols/rampes/salles + 369 murs, dossiers Greybox/* ; acteurs de jeu dans Gameplay/*. IDs : Fountain_C2a_Depart, Fountain_C2a_Fosse (provisoire).
-
-#### SYS-ShortcutLadder
-- BP_Shortcut_Base : + OpenedOffset (Vector) et OpenedRotation (Rotator), appliques dans PlayOpen et ApplyOpenedInstant (defauts nuls : la porte est inchangee). BP_Shortcut_Ladder (enfant) : plan 6,2 x 4 m replie contre la falaise (pose dans UserConstructionScript), se deplie en rampe de 40 deg ; OpenedOffset (-238, 0, -350), OpenedRotation pitch 40. Evenements par defaut du Blueprint (BeginPlay, Tick, overlap) supprimes de l'enfant : ils masquaient ceux de la base. Fiche : Docs/Blueprints/BP_Shortcut.md.
-
-#### Tests PIE auto (niveau L_C2a_VillageExit)
-- Heros a F1, 19 ennemis crees. Porte : cote ouest reste fermee, cote est s'ouvre (Z 150 -> 470). Echelle : cote bas reste fermee, cote haut s'ouvre (plan -238/-200, pitch 40).
-- Bug trouve et corrige : modifier le DoorMesh du BP enfant via SubobjectDataSubsystem a ecrit dans le template de la BASE (la porte a pris la pose de l'echelle) ; base restauree (0,0,150 ; scale 0.2/3/3), pose de l'echelle deplacee dans son UserConstructionScript.
-- Retour de Nico (20/12/2026) : tout ok sauf l'echelle non praticable une fois depliee -> cause : PlayOpen / ApplyOpenedInstant coupaient la collision (logique de la porte) ; ajout de BP_Shortcut_Base.bKeepCollisionWhenOpen (vrai sur l'echelle). Murs abaisses (4 m x 19 m -> sol local + 2,5 m puis + 1 m (2e retour de Nico : voir au-dessus sans pouvoir sauter par-dessus, saut ~25 cm), 379 blocs, hauteur adaptee au niveau du sol) pour voir ou on va.
-- 3e retour : le heros sautait par-dessus les murs de 1 m : saut reel = impulsion (~25 cm) + JumpMaxHoldTime 0.4 s (touche maintenue) = environ 1,6 m. Solution : murs visibles de 1 m + 379 barrieres INVISIBLES (cachees en jeu, collision, ~5,5 m) dans Greybox/BarrieresInvisibles ; a corriger dans Level_Design_DS.md (hauteur de saut reelle).
-- Save des raccourcis (question de Nico) : trou trouve : OpenedShortcutIDs n'etait ecrit que par la prochaine save de fontaine, et la MORT passe par ApplyLoadedSave (relecture de la save) -> un raccourci ouvert puis mort etait referme. Correctif : BP_SoM_GameMode.SaveWorldState (nouveau, point d'entree unique de la save "monde" : WorldState.SaveData dans la save courante + WriteSave ; PV, objets et respawn inchanges ; sans save courante rien) appele par BP_Shortcut_Base.Interact a l'ouverture. Les raccourcis magiques v2 devront l'appeler aussi.
-- DECISION DE NICO (20/12/2026) : coller a Dark Souls : tout changement durable est sauvegarde tout de suite et la mort n'annule rien (sauf ennemis normaux ; Essence lachee au sol). Audit : la mort rechargeait la save de la fontaine (annulait armes, raccourcis, boss) et l'Essence lachee etait aussi restauree par la save (doublon). Fait : GameMode.AutoSave (remplace SaveWorldState, supprime) et GameMode.RespawnAtLastFountain (mort : fontaine, statuts purges, OnWorldReset, AutoSave, SANS rechargement) ; PC.OnHeroDied appelle RespawnAtLastFountain au lieu de ApplyLoadedSave ; ApplyLoadedSave (lancement / Continue) remet PV, endurance, mana au max ; AutoSave branche sur BP_Shortcut_Base.Interact, BP_Enemy_Boss_Base.KillMeNow, BP_WeaponPickup.Interact. Detail et dettes : Decisions.md (Persistance du monde facon Dark Souls). Test PIE auto : mort -> retour a la derniere fontaine, 1 BP_EssenceDrop, porte reste ouverte, liste de raccourcis intacte dans la save ; NON teste : AutoSave via boss et ramassage d'arme (compiles), ni Continue apres AutoSave (PV max).
-- LIMITE NOTEE (Nico, 20/12/2026) : l'Essence lachee a la mort (BP_EssenceDrop) n'est PAS conservee si on quitte le jeu ou change de carte avant de la reprendre ; mecanique principale -> dette prioritaire SYS-EssenceDrop (Dettes.md).
-- Idee de Nico : systeme de minimap pour se reperer (jalon HUD- a planifier, voir Dettes).
-- NON teste : marche reelle sur la rampe de l'echelle, camera dans les couloirs, enchainement complet F1 -> F2, lisibilite du schema (vue vers F2 depuis F1 : a ajouter).
-

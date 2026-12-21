@@ -2,6 +2,28 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 20/12/2026 -- MAP-VillageExit (greybox C2a) + SYS-ShortcutLadder -- PIE AUTO OK, A VALIDER EN JEU PAR NICO
+
+#### Schema de Nico (schema_c2a.png) -> niveau /Game/Maps/L_C2a_VillageExit
+- Le schema de Nico remplace les plans papier de Zones_C2a_Plans.md (une seule map, 2 fontaines, pas d'arene) : F1 = depart (equivalent sortie du village), F2 = sortie en haut a gauche (deviendra la F1 de la zone Mantis : fontaine qui s'ecroule avec le heros et la Pretresse). Hache 1H : dans le couloir de la Mante, pas ici. Mini-boss facultatif = ennemi dedie a creer (ENEMY-), placeholder = spawn Sporgnon niv 4.
+- Boucle autour d'un massif : F1 -> sud (salle Lapyn) -> couloir bas -> salle sud-est -> flanc est (rampe 17 deg, +4 m) -> mob / mini-boss -> couloir nord -> pack de mobs -> F2. Raccourci 1 (porte, Shortcut_C2a_Z1_Barre) : couloir F1 -> flanc est, s'ouvre cote est. Raccourci 2 (echelle, Shortcut_C2a_Z2_Echelle) : falaise de 4 m entre F1 et le couloir nord, s'ouvre cote haut. Aucun ne s'ouvre depuis F1.
+- Mobs (19 BP_EnemySpawnPoint) : Lapyn au sud (niv 1-2), Sporgnon au milieu (niv 2), Dardelle + moins de Lapyn en hauteur (niv 3), pack Sporgnon/Dardelle devant F2.
+- Geometrie generee par script Python (echelle 9 cm/pixel du schema, couloirs 6,5 m, salles 20-36 m, murs de 4 m x 19 m) : 98 sols/rampes/salles + 369 murs, dossiers Greybox/* ; acteurs de jeu dans Gameplay/*. IDs : Fountain_C2a_Depart, Fountain_C2a_Fosse (provisoire).
+
+#### SYS-ShortcutLadder
+- BP_Shortcut_Base : + OpenedOffset (Vector) et OpenedRotation (Rotator), appliques dans PlayOpen et ApplyOpenedInstant (defauts nuls : la porte est inchangee). BP_Shortcut_Ladder (enfant) : plan 6,2 x 4 m replie contre la falaise (pose dans UserConstructionScript), se deplie en rampe de 40 deg ; OpenedOffset (-238, 0, -350), OpenedRotation pitch 40. Evenements par defaut du Blueprint (BeginPlay, Tick, overlap) supprimes de l'enfant : ils masquaient ceux de la base. Fiche : Docs/Blueprints/BP_Shortcut.md.
+
+#### Tests PIE auto (niveau L_C2a_VillageExit)
+- Heros a F1, 19 ennemis crees. Porte : cote ouest reste fermee, cote est s'ouvre (Z 150 -> 470). Echelle : cote bas reste fermee, cote haut s'ouvre (plan -238/-200, pitch 40).
+- Bug trouve et corrige : modifier le DoorMesh du BP enfant via SubobjectDataSubsystem a ecrit dans le template de la BASE (la porte a pris la pose de l'echelle) ; base restauree (0,0,150 ; scale 0.2/3/3), pose de l'echelle deplacee dans son UserConstructionScript.
+- Retour de Nico (20/12/2026) : tout ok sauf l'echelle non praticable une fois depliee -> cause : PlayOpen / ApplyOpenedInstant coupaient la collision (logique de la porte) ; ajout de BP_Shortcut_Base.bKeepCollisionWhenOpen (vrai sur l'echelle). Murs abaisses (4 m x 19 m -> sol local + 2,5 m puis + 1 m (2e retour de Nico : voir au-dessus sans pouvoir sauter par-dessus, saut ~25 cm), 379 blocs, hauteur adaptee au niveau du sol) pour voir ou on va.
+- 3e retour : le heros sautait par-dessus les murs de 1 m : saut reel = impulsion (~25 cm) + JumpMaxHoldTime 0.4 s (touche maintenue) = environ 1,6 m. Solution : murs visibles de 1 m + 379 barrieres INVISIBLES (cachees en jeu, collision, ~5,5 m) dans Greybox/BarrieresInvisibles ; a corriger dans Level_Design_DS.md (hauteur de saut reelle).
+- Save des raccourcis (question de Nico) : trou trouve : OpenedShortcutIDs n'etait ecrit que par la prochaine save de fontaine, et la MORT passe par ApplyLoadedSave (relecture de la save) -> un raccourci ouvert puis mort etait referme. Correctif : BP_SoM_GameMode.SaveWorldState (nouveau, point d'entree unique de la save "monde" : WorldState.SaveData dans la save courante + WriteSave ; PV, objets et respawn inchanges ; sans save courante rien) appele par BP_Shortcut_Base.Interact a l'ouverture. Les raccourcis magiques v2 devront l'appeler aussi.
+- DECISION DE NICO (20/12/2026) : coller a Dark Souls : tout changement durable est sauvegarde tout de suite et la mort n'annule rien (sauf ennemis normaux ; Essence lachee au sol). Audit : la mort rechargeait la save de la fontaine (annulait armes, raccourcis, boss) et l'Essence lachee etait aussi restauree par la save (doublon). Fait : GameMode.AutoSave (remplace SaveWorldState, supprime) et GameMode.RespawnAtLastFountain (mort : fontaine, statuts purges, OnWorldReset, AutoSave, SANS rechargement) ; PC.OnHeroDied appelle RespawnAtLastFountain au lieu de ApplyLoadedSave ; ApplyLoadedSave (lancement / Continue) remet PV, endurance, mana au max ; AutoSave branche sur BP_Shortcut_Base.Interact, BP_Enemy_Boss_Base.KillMeNow, BP_WeaponPickup.Interact. Detail et dettes : Decisions.md (Persistance du monde facon Dark Souls). Test PIE auto : mort -> retour a la derniere fontaine, 1 BP_EssenceDrop, porte reste ouverte, liste de raccourcis intacte dans la save ; NON teste : AutoSave via boss et ramassage d'arme (compiles), ni Continue apres AutoSave (PV max).
+- LIMITE NOTEE (Nico, 20/12/2026) : l'Essence lachee a la mort (BP_EssenceDrop) n'est PAS conservee si on quitte le jeu ou change de carte avant de la reprendre ; mecanique principale -> dette prioritaire SYS-EssenceDrop (Dettes.md).
+- Idee de Nico : systeme de minimap pour se reperer (jalon HUD- a planifier, voir Dettes).
+- NON teste : marche reelle sur la rampe de l'echelle, camera dans les couloirs, enchainement complet F1 -> F2, lisibilite du schema (vue vers F2 depuis F1 : a ajouter).
+
 ### 20/12/2026 -- SYS-Shortcuts (raccourcis de niveau : porte a barre v1) -- PIE AUTO OK, VALIDE EN JEU (Nico, 20/12/2026)
 
 #### Etat du monde

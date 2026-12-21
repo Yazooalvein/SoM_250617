@@ -26,9 +26,14 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 ### ART-Nuit (21/12/2026)
 - **Props a corriger** : Dalle gravee (2,2 m), RocheMousse / RocheMoyenne (trop grosses, plates), BuissonB (13k tris), ArbreVivantB (pale), flammes Brasero / TorchePied (carte noire -> Niagara) -> session ART- props
 - **Jewel Eater** : museau en bec ; Walk / Run non juges -> retour de Nico
-- **Sols** : herbe vive et repetitive, bords nets (decals / transitions), pas de Landscape a couches ni de chemins en spline -> ART- sols
+- **Sols** : herbe vive et repetitive, bords nets (decals / transitions) ; chemins et couches : voir MAP-MeshTerrainTest -> ART- sols
 - **Mobs sans BP / ABP / AnimNotify** (fleche_tir, morsure_impact, griffe_impact, impact_sol) -> ENEMY-Mountain, ENEMY-Boss2 ; armes (fouet, arc) importees, non placees -> jalon dedie
 
+### MAP-MeshTerrainTest (21/12/2026)
+- **Methode non appliquee a une vraie map** : tester sur une COPIE de L_C2a_VillageExit (Docs/Architecture/MeshTerrain_PCG.md) ; navmesh, collision et echelle des props vs heros non testes (PIE) -> MAP- habillage
+- **Reglages a l'oeil** : relief (800 cm), taille des arbres, motif d'herbe en damier, bords francs du terrain -> MAP- / ART- sols
+- **Plugins experimentaux** (MeshPartition, MeshTerrainMode, PCGBiomeCore / Sample, PCGMeshPartitionInterop) : surveiller a chaque version ; avertissement editeur Â« transformer pipeline is temporarily disabled Â» non elucide
+- **Nettoyage** : supprimer /Game/PCG/PCG_SoM_Test (premier essai) ; L_Test_MeshTerrain est une carte jetable
 ### C2 et plus
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)

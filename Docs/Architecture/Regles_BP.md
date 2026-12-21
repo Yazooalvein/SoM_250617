@@ -81,3 +81,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Python PIE : `hero.call_method('ReceiveDamage', (dmg, pc, pc))` tue le heros par le vrai chemin (BPI_TakeDamage ; Instigator ne doit pas etre None) ; `ws.call_method('SaveData', (sg,))` marche avec un SaveGame de `create_save_game_object` ; ne pas lancer ApplyInput pendant un execute_python long (mesure faussee)
 - Test avec fontaine : GameMode.ActivateFountain et les AutoSave ecrivent Saved/SaveGames/Slot_1.sav -> copier le .sav AVANT (scratchpad), le restaurer APRES, verifier par sha256sum
 - L'origine d'un acteur fontaine est au sol : y poser un personnage l'enfonce (capsule) et le bloque -> ajouter la demi-hauteur de capsule (+ 5)
+
+## Gotchas (21/12/2026, MAP-MeshTerrainTest)
+- Python editeur : `Vector3d` et `HitResult` sont opaques -> lire / ecrire les proprietes par `EditorToolset.ObjectToolset.GetProperties / SetProperties` (JSON, champs en camelCase, `ChannelName` = {"name": ...}) ; `HitResult.to_tuple()` : [0] = touche, [5] = impact_point
+- Ajouter un composant a un acteur : `unreal.ActorToolset.add_component(owner, classe, nom)` ; un parametre de toolset mal nomme est refuse sans effet (le message donne les noms valides)
+- Une sauvegarde (niveau, assets) lance une Â« slow task Â» qui bloque les appels MCP jusqu'a sa fin
+- PCG (Spatial Noise, Difference, Mesh Partition Query) : voir Docs/Architecture/MeshTerrain_PCG.md

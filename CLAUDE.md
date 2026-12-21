@@ -36,13 +36,14 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 | Detail d'un systeme | `Docs/Architecture/Systemes_Reference.md` (puis le fichier d'archi du systeme) |
 | Nouveau jalon de code | skill som-jalon-design |
 | Design de niveau / MAP | `Docs/Architecture/Level_Design_DS.md` + `Docs/Architecture/Zones_C2.md` |
+| Habillage (terrain, props, chemin) | `Docs/Architecture/MeshTerrain_PCG.md` |
 | Choix du prochain jalon | `Docs/Dettes.md` + `Docs/Roadmap_Gameplay.md` (section du cycle en cours) |
 | Session art | `Docs/Architecture/ART_Pipeline.md` + entree du haut de `ART_Pipeline_Session.md` |
 | Fin de jalon / doc / commit | skill som-commit-protocol (fichiers a maintenir, snapshots BP) |
 
 ## Etat
 
-- **Dernier jalon** : SYS-EssenceDrop (21/12/2026 ; Essence lachee a la mort persistee dans le WorldState + la save, remplacee a la 2e mort, recreee au Continue ; correctif : heros releve de la demi-capsule au respawn a la fontaine ; PIE auto OK + VALIDE EN JEU par Nico) ; avant lui MAP-VillageExit greybox + SYS-ShortcutLadder (20/12/2026 ; niveau /Game/Maps/L_C2a_VillageExit d'apres le schema de Nico, 2 fontaines, 19 spawns, porte + echelle ; A VALIDER EN JEU par Nico) ; avant lui SYS-Shortcuts (20/12/2026 ; porte a barre, valide en jeu). Detail : Docs/Journal_Modifications.md ; historique : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
+- **Dernier jalon** : MAP-MeshTerrainTest (21/12/2026 ; carte de test L_Test_MeshTerrain : Mesh Terrain + PCG + chemin en terre, valide a l'oeil par Nico, PIE non teste ; methode dans Docs/Architecture/MeshTerrain_PCG.md ; 5 plugins experimentaux actives) ; avant lui ART-Nuit (21/12 ; props, armes, 3 mobs, sols ; cartes de test a valider en jeu), SYS-EssenceDrop (21/12, VALIDE EN JEU), MAP-VillageExit greybox + SYS-ShortcutLadder (20/12, A VALIDER EN JEU). Detail : Docs/Journal_Modifications.md ; historique : Docs/Roadmap_Gameplay.md. CYCLE 1 COMPLET (16/12/2026).
 - **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; avant le greybox MAP-VillageExit : SESSION-ZonesA2 (plans de boucle zones 1-3), SYS-FountainTravel (limite a la region ; doit aussi recharger la save a l'entree de carte, voir Dettes.md) ; SYS-Shortcuts fait (20/12)
@@ -51,4 +52,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit fait le 21/12 (props C2, armes, Chobin Hood / Lullabud / Jewel Eater, sols ; cartes L_Test_Props_C2 + Bestiaire zones 7-9 a valider en jeu ; corrections : Dettes.md ART-Nuit) ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Plus tard** : SYS-ZoneLevel (niveau des ennemis par zone)
 
-*Derniere mise a jour : 21/12/2026 (ART-Nuit)*
+*Derniere mise a jour : 21/12/2026 (MAP-MeshTerrainTest)*

@@ -746,3 +746,7 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Fleche de Chobin Hood = projectile separe (`SM_Arme_Fleche`), retiree du mesh ; tir branche plus tard via l'evenement `fleche_tir`.
 - Sols : un seul materiau parametre `M_Ground_Tile` (UV monde) + une instance par sol ; Landscape a couches et splines repousses (decision Nico, 21/12).
 
+### MAP -- Mesh Terrain + PCG pour l'habillage de niveau (21/12/2026)
+- Plugins experimentaux UE 5.9 actives dans le projet (MeshPartition, MeshTerrainMode, PCGBiomeCore, PCGBiomeSample, PCGMeshPartitionInterop) pour un terrain et un dressing pilotes par Claude via MCP ; Mesh Terrain a la place de Landscape (la decision ART-Nuit Â« pas de Landscape a couches Â» reste vraie).
+- Adopte pour la carte de test uniquement : a confirmer sur une copie de L_C2a_VillageExit avant de l'imposer au level design. Methode : Docs/Architecture/MeshTerrain_PCG.md.
+- Garde-fous : ne jamais modifier les assets du plugin (copier MPD_Default dans /Game) ; un asset sauve avec ces plugins est illisible sans eux.
