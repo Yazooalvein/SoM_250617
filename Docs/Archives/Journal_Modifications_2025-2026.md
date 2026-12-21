@@ -2,6 +2,26 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 20/12/2026 -- SYS-Shortcuts (raccourcis de niveau : porte a barre v1) -- PIE AUTO OK, VALIDE EN JEU (Nico, 20/12/2026)
+
+#### Etat du monde
+- BP_WorldStateComponent : OpenedShortcutIDs (Array Name) ; MarkShortcutOpened (seul point d'ecriture) / IsShortcutOpened / GetOpenedShortcuts ; SaveData / LoadData branches sur BP_SaveGame_SoM.OpenedShortcuts (champ cree). Compile OK.
+
+#### Acteurs
+- /Game/Systems/World/BP_Shortcut_Base (BPI_Interactable ; InteractRange + DoorMesh ; ShortcutID, bOpenFromFront, OpenedHeight, OpenDuration, LockedMessage, bOpened, LastLockedMsgTime) et BP_Shortcut_Door (enfant, v1 identique). Fiche : Docs/Blueprints/BP_Shortcut.md.
+- Cote d'ouverture par produit scalaire (heros - acteur) . forward ; mauvais cote -> UI_TutorialMessage « Cette porte est verrouillee de ce cote. » (1 fois / 2 s).
+
+#### Tests PIE auto (niveau /Game/Maps/Test/L_ShortcutTest, cree ; GameMode BP_SoM_GameMode)
+- Porte A (cote avant) : E ouvre, ID dans WorldState, mesh monte (Z 150 -> 470), collision coupee. Porte B (cote arriere) : reste fermee, message affiche.
+- Nouvelle porte au meme ID -> naissance ouverte ; ID inconnu -> fermee (RefreshFromWorldState).
+- Bug trouve et corrige : IA_Interact est Triggered a chaque tick -> le message s'empilait (21 widgets) ; garde de 2 s (LastLockedMsgTime).
+- NON teste : cycle complet SaveData -> disque -> LoadGame (evite d'ecraser la save de Nico) ; la lecture BP est calquee sur les fontaines.
+
+#### Dettes / suite
+- Valide en jeu par Nico (20/12/2026) : ressenti, cote avant/arriere, message. Niveau de test eclaire (soleil + skylight + atmosphere Movable, ajoutes apres coup : le niveau neuf etait vide).
+- Echelle et ascenseur : enfants de BP_Shortcut_Base (surcharge de PlayOpen) au greybox MAP-VillageExit ; art de la grille a remplacer (cube greybox).
+- Reste a verifier a l'usage : cycle complet Continue (save disque) sur une vraie zone.
+
 ### 20/12/2026 -- MUS-Eval (ACE-Step 1.5 : evaluation basique de la generation musicale) -- OUTIL ADOPTE POUR MAQUETTES
 
 #### ACE-Step 1.5 turbo via ComfyUI -- TESTE (ecoute par Nico)

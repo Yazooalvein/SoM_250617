@@ -6,6 +6,42 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 21/12/2026 -- ART-Nuit : props C2, armes, 3 mobs + boss, sols (generation locale, import UE, 2 cartes de test) -- A VALIDER EN JEU PAR NICO
+
+#### Generation de nuit (ComfyUI Qwen-Image-Edit + TRELLIS.2 + juge Ollama) -- OK
+- 41 specs (`Art/Pipeline/auto/night/make_specs.py`, runner reprenable `run_night.sh`) : 32 props C2, 6 armes (epee bronze 1M, epee 2M, fouet, arc, javelot abime, hache 2M), mobs Chobin Hood et Lullabud, boss Jewel Eater. 40/41 jugees OK (Dalle gravee "a regarder"). Refs mobs = les 3 captures du 21/12.
+- Garde-fous : `auto_gen.py` juge les objets (`kind` != creature : plus de comptage de pattes) ; le script a ete tue une fois par manque de memoire Windows -> relance (reprise par done.flag).
+
+#### Chaine statique props / armes -- OK
+- `prop_chain.sh Nom H tris [res] [minv]` : glb -> nettoyage high/low -> UV -> bake 1024 -> materiau -> `SM_<Nom>.fbx` + T_BC/N/ORM ; `batch_static.py` : 37/37 OK ; import UE `ue/import_static.py` (props -> /Game/Art/Props, armes -> /Game/Art/Weapons, MI sous M_Master_PBR).
+- Fleche projectile separee : `SM_Arme_Fleche` (22 polys, 0,56 m, `Source/Arme_Fleche/`).
+
+#### Mobs : nettoyage + rig + animations + import UE -- OK (BP / ABP non faits)
+- Chobin Hood (1 m, 9000 tris, 7 clips dont Attack_Shoot, evenement `fleche_tir` f25) ; Lullabud (0,9 m, 4 clips, `morsure_impact` f25, `impact_sol`) ; Jewel Eater (1,6 m, 14000 tris, 6 clips, `griffe_impact` f27 ; Walk/Run non juges visuellement).
+- Nouveau canal `gonfle` (echelle uniforme d'os) dans `Art/Pipeline/Blender/anim_build.py` : la tete du Lullabud grossit a l'attaque.
+- Chobin Hood : la fleche etait cuite dans le mesh -> `t02b_retirer_fleche.py` (ajustement RANSAC de la hampe, suppression dans high ET low) puis projectile separe.
+- Assets : `/Game/Art/Mobs/{ChobinHood,Lullabud,JewelEater}/`.
+
+#### Cartes de test -- A VALIDER EN JEU
+- `L_Test_Bestiaire` : zones 7 (Chobin Hood), 8 (Lullabud), 9 (Jewel Eater) ajoutees sans rien detruire (`ue/mk_level_add.py`).
+- `L_Test_Props_C2` (/Game/Maps/Test/) : 32 props en 4 rangees avec etiquettes, collision complexe, PlayerStart (-700,-300,100) (`ue/mk_level_props.py`) ; sol herbe, chemin de terre, place pavee, zone d'herbe fleurie.
+
+#### Sols C2 -- OK (rendu vu en editeur)
+- 4 textures seamless (Qwen vue de dessus + raccord des bords par fondu 2 passes, `night/ground_gen.py`) : Herbe, HerbeFleurie, TerreChemin, Pierre ; `/Game/Art/Ground/` : `M_Ground_Tile` (UV alignees sur le monde, parametres TileSize / Tint / Roughness) + `MI_Ground_*` (`ue/mk_ground.py`).
+- Landscape a couches et chemins en spline : non faits (decision Nico : pas pour l'instant).
+
+#### Bugs resolus
+- Pilier brise et Arbre vivant B "casses" : mesh TRELLIS a faces fines / retournees, Blender les affiche des 2 cotes, UE cachait l'envers -> materiau en double face (`two_sided` sur la MI).
+- Arbre vivant A (feuillage en eclats sombres, non reparable par normales radiales ni double face) : regenere avec un prompt "houppier rond lisse" (ancienne version dans `Art/Source/Prop_ArbreVivantA_old/`) ; `canopy_normals.py` reste comme outil.
+- execute_python : `exec(src)` donne un SyntaxError -> lire en utf-8-sig, remplacer CRLF par LF et passer par `exec(compile(src, nom, "exec"), g)`.
+
+#### Dettes restantes
+- Defauts connus : Dalle gravee 2,2 m (H applique a un objet plat), RocheMousse / RocheMoyenne trop grosses et plates, BuissonB 13k tris, museau en bec du Jewel Eater, flammes Brasero / TorchePied = carte noire (-> effet Niagara), ArbreVivantB pale ; sol herbe vif et un peu repetitif, bords nets sans transition.
+- Mobs sans BP / ABP / AnimNotify (fleche_tir, morsure_impact, griffe_impact, impact_sol) -> ENEMY-Mountain, ENEMY-Boss2 ; fouet et arc (jalon dedie) a decider.
+
+#### Etat final
+Props, armes (importees, non placees), 3 mobs animes et 4 sols sont dans le projet et visibles sur deux cartes de test ; rien n'est branche cote gameplay.
+
 ### 21/12/2026 -- SYS-EssenceDrop (Essence lachee a la mort persistee) + correctif respawn a la fontaine -- PIE AUTO OK, VALIDE EN JEU (Nico, 21/12/2026)
 
 #### Persistance du drop d'Essence -- VALIDE EN JEU
@@ -52,24 +88,4 @@ SYS-EssenceDrop complet : l'Essence lachee survit a la mort suivante (remplacee)
 - LIMITE NOTEE (Nico, 20/12/2026) : l'Essence lachee a la mort (BP_EssenceDrop) n'est PAS conservee si on quitte le jeu ou change de carte avant de la reprendre ; mecanique principale -> dette prioritaire SYS-EssenceDrop (Dettes.md).
 - Idee de Nico : systeme de minimap pour se reperer (jalon HUD- a planifier, voir Dettes).
 - NON teste : marche reelle sur la rampe de l'echelle, camera dans les couloirs, enchainement complet F1 -> F2, lisibilite du schema (vue vers F2 depuis F1 : a ajouter).
-
-### 20/12/2026 -- SYS-Shortcuts (raccourcis de niveau : porte a barre v1) -- PIE AUTO OK, VALIDE EN JEU (Nico, 20/12/2026)
-
-#### Etat du monde
-- BP_WorldStateComponent : OpenedShortcutIDs (Array Name) ; MarkShortcutOpened (seul point d'ecriture) / IsShortcutOpened / GetOpenedShortcuts ; SaveData / LoadData branches sur BP_SaveGame_SoM.OpenedShortcuts (champ cree). Compile OK.
-
-#### Acteurs
-- /Game/Systems/World/BP_Shortcut_Base (BPI_Interactable ; InteractRange + DoorMesh ; ShortcutID, bOpenFromFront, OpenedHeight, OpenDuration, LockedMessage, bOpened, LastLockedMsgTime) et BP_Shortcut_Door (enfant, v1 identique). Fiche : Docs/Blueprints/BP_Shortcut.md.
-- Cote d'ouverture par produit scalaire (heros - acteur) . forward ; mauvais cote -> UI_TutorialMessage « Cette porte est verrouillee de ce cote. » (1 fois / 2 s).
-
-#### Tests PIE auto (niveau /Game/Maps/Test/L_ShortcutTest, cree ; GameMode BP_SoM_GameMode)
-- Porte A (cote avant) : E ouvre, ID dans WorldState, mesh monte (Z 150 -> 470), collision coupee. Porte B (cote arriere) : reste fermee, message affiche.
-- Nouvelle porte au meme ID -> naissance ouverte ; ID inconnu -> fermee (RefreshFromWorldState).
-- Bug trouve et corrige : IA_Interact est Triggered a chaque tick -> le message s'empilait (21 widgets) ; garde de 2 s (LastLockedMsgTime).
-- NON teste : cycle complet SaveData -> disque -> LoadGame (evite d'ecraser la save de Nico) ; la lecture BP est calquee sur les fontaines.
-
-#### Dettes / suite
-- Valide en jeu par Nico (20/12/2026) : ressenti, cote avant/arriere, message. Niveau de test eclaire (soleil + skylight + atmosphere Movable, ajoutes apres coup : le niveau neuf etait vide).
-- Echelle et ascenseur : enfants de BP_Shortcut_Base (surcharge de PlayOpen) au greybox MAP-VillageExit ; art de la grille a remplacer (cube greybox).
-- Reste a verifier a l'usage : cycle complet Continue (save disque) sur une vraie zone.
 

@@ -114,3 +114,10 @@ Enchaîné par Claude Code dans un seul script `execute_python` via le MCP UE5.9
 ## Generation automatique (20/12/2026)
 - Process, specs, juge et garde-fous : `Art/Pipeline/auto/README.md` ; decision : Decisions.md (ART -- generation automatique du bestiaire).
 - Export FBX skeletal : `bake_anim_use_all_actions=True` obligatoire (sinon UE n'importe qu'un clip). Controle des clips : `Art/Pipeline/Blender/anim_qa.py`.
+
+## Props, armes statiques et sols (21/12/2026)
+- Chaine statique : `Art/Pipeline/auto/prop_chain.sh Nom H tris [res] [minv]` (sortie `C:/AI/Blender/<Nom>/export/`), import UE `auto/ue/import_static.py` (MI sous M_Master_PBR). `H` = hauteur : ne convient pas aux objets plats (dalle).
+- Meshes TRELLIS fins (pilier, arbres) : activer **double face** sur la MI (`base_property_overrides.two_sided`), sinon l'envers disparait dans UE.
+- Sols : `/Game/Art/Ground/M_Ground_Tile` (UV alignees monde, `TileSize` en cm, `Tint`) ; nouvelles textures : `auto/night/ground_gen.py` (Qwen vue de dessus + raccord des bords) puis `auto/ue/mk_ground.py`.
+- Canal d'animation `gonfle` (echelle uniforme d'os) dans `anim_build.py` ; fleches / projectiles = asset separe (jamais cuit dans le mesh du mob).
+

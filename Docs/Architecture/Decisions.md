@@ -740,3 +740,9 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Coup subi, esquive et attaque annulent l'usage (CancelItemUse appele dans ReceiveDamage, IA_Dodge, IA_Attack_Light / Heavy) ; pas de deplacement pendant l'usage (Move teste QuickUse.IsBusy) ; pas d'animation du heros, FX NS_Heal_Halo seul
 - Magie : CastSpell est instantane (bIsCasting jamais tenu, CastTime inutilise) -> blocage du deplacement en cast reporte au refactor magie ; IsBusy y ajoutera bIsCasting
 - Effets lus par nom dans DT_Item (HealHP, RestoreMana, PurgeStatus) : un nouvel objet = une ligne de table, un nouvel effet = un cas dans ApplyItemEffect
+
+### ART -- props, mobs et sols generes en local (21/12/2026)
+- Props / armes statiques : chaine `prop_chain.sh` ; meshes TRELLIS fins -> double face sur la MI (au lieu de corriger les normales). Un feuillage "en eclats" n'est pas rattrapable : regenerer avec un prompt de houppier lisse.
+- Fleche de Chobin Hood = projectile separe (`SM_Arme_Fleche`), retiree du mesh ; tir branche plus tard via l'evenement `fleche_tir`.
+- Sols : un seul materiau parametre `M_Ground_Tile` (UV monde) + une instance par sol ; Landscape a couches et splines repousses (decision Nico, 21/12).
+

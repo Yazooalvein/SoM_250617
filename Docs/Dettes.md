@@ -23,6 +23,12 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Focus IA garde apres perte d'aggro** (Dardelle revient en regardant le heros) -> ClearFocus dans BTService_CheckAggroDistance
 - **Montage de roulade sans OnInterrupted** : si un autre montage la coupe, Is Rolling / bIsInvincible restent a true (les attaques sont desormais bloquees pendant la roulade, risque residuel)
 
+### ART-Nuit (21/12/2026)
+- **Props a corriger** : Dalle gravee (2,2 m), RocheMousse / RocheMoyenne (trop grosses, plates), BuissonB (13k tris), ArbreVivantB (pale), flammes Brasero / TorchePied (carte noire -> Niagara) -> session ART- props
+- **Jewel Eater** : museau en bec ; Walk / Run non juges -> retour de Nico
+- **Sols** : herbe vive et repetitive, bords nets (decals / transitions), pas de Landscape a couches ni de chemins en spline -> ART- sols
+- **Mobs sans BP / ABP / AnimNotify** (fleche_tir, morsure_impact, griffe_impact, impact_sol) -> ENEMY-Mountain, ENEMY-Boss2 ; armes (fouet, arc) importees, non placees -> jalon dedie
+
 ### C2 et plus
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)

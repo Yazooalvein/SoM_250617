@@ -48,7 +48,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; avant le greybox MAP-VillageExit : SESSION-ZonesA2 (plans de boucle zones 1-3), SYS-FountainTravel (limite a la region ; doit aussi recharger la save a l'entree de carte, voir Dettes.md) ; SYS-Shortcuts fait (20/12)
   2. En parallele, Phase 1 (som-jalon-design avant chaque jalon ; fiches pretes dans Docs/Architecture/Design_Auto_20261220.md) : ANIM-Pass1-Tech, SYS-WeaponXP, SYS-FountainTravel ; plans de boucle des zones : Zones_C2a_Plans.md
   3. Animations du heros : source ou outil pilotable par Claude (pistes Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
-- **Art a suivre** : musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
+- **Art a suivre** : ART-Nuit fait le 21/12 (props C2, armes, Chobin Hood / Lullabud / Jewel Eater, sols ; cartes L_Test_Props_C2 + Bestiaire zones 7-9 a valider en jeu ; corrections : Dettes.md ART-Nuit) ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Plus tard** : SYS-ZoneLevel (niveau des ennemis par zone)
 
-*Derniere mise a jour : 21/12/2026 (SYS-EssenceDrop)*
+*Derniere mise a jour : 21/12/2026 (ART-Nuit)*
