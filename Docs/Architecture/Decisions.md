@@ -755,3 +755,8 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Un greybox (blocs, murs bas) n'est pas un terrain : on habille par-dessus avec des etiquettes d'acteur (DressFloor / DressGrass / DressWall / KeepClear) lues par PCG (World Ray Hit Query avec filtre de tag) ; la geometrie validee en jeu ne bouge pas. Mesh Terrain reste pour les cartes sans greybox.
 - Regles de coherence : gros props (arbres, roches) en lisiere seulement, au niveau du sol ; tas de petits props sur l'herbe, terre des couloirs degagee ; rien dans 4 m autour des spawns, fontaines, raccourcis et du depart.
 - Travail sur une COPIE de la carte (L_C2a_VillageExit_Habille) tant que non valide en PIE.
+
+### [21/12/2026] Poursuite limitee par zone = NavModifierVolume Null, pas de BP
+- Un seul navmesh par agent : on ne le decoupe pas, on pose des NavModifierVolume (NavArea_Null) aux passages entre zones. Aucun BP touche ; marche avec MoveToActor.
+- Murs gris du greybox caches mais gardes pour la collision (barrieres invisibles conservees) ; seuls arbres et roches des props PCG sont solides.
+- Alternative non retenue : rayon de laisse depuis HomeLocation dans BP_AIController_Enemy_Base (a revoir si le test PIE montre des mobs qui s'etirent trop dans une zone).

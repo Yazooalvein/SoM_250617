@@ -6,6 +6,34 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 21/12/2026 -- MAP-VillageExit-Test : collisions des props, murs invisibles, navmesh et coupures par zone sur L_C2a_VillageExit_Habille -- VALIDE (Nico) ; chemins navmesh verifies par script ; PIE NON TESTE
+
+#### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie ; l'original est intact) -- OK
+- Murs gris du greybox (379, tag DressWall) : caches en jeu (set_actor_hidden_in_game), collision BlockAll gardee ; visibles dans l'editeur. Les 379 barrieres invisibles restent. Le tag DressWall est conserve car le PCG s'en sert pour poser la lisiere.
+- NavMeshBoundsVolume NavBounds_Map (dossier Navigation) sur toute la carte (environ 198 x 137 m) ; RecastNavMesh-Default, agent par defaut. Chemins verifies avec NavMeshToolset.FindPath : spawns du sol tous relies.
+- Rampe Rampe_est_5 : pente 17,4 -> 23 degres, longueur 1334 -> 1024, pied inchange, sommet a (1818, 10669, 398) = dessus de la plateforme ronde. Avant : marche de 93 cm entre la rampe et la plateforme, donc niveau haut hors navmesh (Lapyn_11, mini-boss, Sporgnon 15 / 16).
+- Coupures de poursuite par zone : 2 NavModifierVolume en zone NavArea_Null (dossier Navigation) : NavCut_A_B (couloir y = 7000, zone A = Lapyn 00 a 03, zone B = Lapyn 04 / 05 + Sporgnon 06 a 09) et NavCut_B_C_Rampe (milieu de la rampe, zone C = niveau haut). Le heros passe (pas de collision) ; un ennemi ne peut plus calculer de chemin vers une cible de l'autre zone. Verifie : A3 -> B4 et B9 -> C en echec, A -> A3 et B4 -> B9 en succes.
+- Spawn de Lapyn deplace par Nico (Spawn_Lapyn_00 en -7050 / 1250) : un seul mob au depart, deux ensuite.
+
+#### PCG /Game/PCG/PCG_SoM_Level -- OK
+- Collision BlockAll (body_instance.collision_profile_name + use_default_collision = False + can_ever_affect_navigation) sur SpawnerBig (ArbreVivantA / B : 93) et WRock (RocheGrosse, AmasPierres, Souche : 198) ; buissons, fougeres, herbes, fleurs restent NoCollision (franchissables).
+- Il faut cleanup_local(True) puis ExecuteGraphInstance pour que le changement de descripteur soit applique aux instances (une simple regeneration les laisse en NoCollision).
+
+#### Pieges (detail dans MeshTerrain_PCG.md)
+- Un NavMeshBoundsVolume neuf ne construit rien tant qu'on n'a pas lance la console RebuildNavigation (0 tuile active sinon).
+- spawn_actor_from_class d'EditorLevelLibrary renvoie None pour NavModifierVolume : utiliser EditorActorSubsystem.spawn_actor_from_class.
+- Brosse du NavModifierVolume = 200 cm a l'echelle 1 ; l'axe X local suit le yaw : un yaw de 94 sur un couloir qui suit Y rend la coupure parallele au couloir (inefficace), il faut yaw 0 et la fine epaisseur sur Y.
+- FindPath renvoie Error pour un point hors navmesh (spawns des Dardelle a z 750) et Fail / partiel pour une ile non reliee.
+
+#### Dettes restantes
+- PIE non teste : comportement reel des groupes (poursuite, retour a HomeLocation a la frontiere de zone), collisions des arbres a hauteur du heros -> MAP-
+- Zone C : atteinte par la rampe (coupee) et l'echelle ; a ajuster si les mobs du haut doivent pouvoir redescendre -> MAP-
+- Rayon d'agent du navmesh = defaut, a comparer a la capsule des ennemis (Lapyn, Sporgnon) -> ENEMY-
+- Copie a reporter dans l'original (volumes de navigation inclus) -> MAP-
+
+#### Etat final
+La copie habillee est jouable pour un vrai test : props solides, murs gris invisibles, navmesh construit et 3 zones de poursuite.
+
 ### 21/12/2026 -- MAP-VillageExit-Habillage : methode appliquee a une copie du greybox C2a (carte de test) -- VALIDE A L'OEIL (Nico, "pas mal pour du test") ; PIE NON TESTE
 
 #### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie de L_C2a_VillageExit, l'original est intact) -- OK
@@ -58,39 +86,3 @@ Copie habillee du greybox C2a (sols herbe / terre, lisiere d'arbres et de pierre
 
 #### Etat final
 Carte de test avec terrain sculpte, chemin en terre et props poses par PCG hors du chemin ; methode documentee ; aucun BP ni systeme de gameplay touche.
-
-### 21/12/2026 -- ART-Nuit : props C2, armes, 3 mobs + boss, sols (generation locale, import UE, 2 cartes de test) -- A VALIDER EN JEU PAR NICO
-
-#### Generation de nuit (ComfyUI Qwen-Image-Edit + TRELLIS.2 + juge Ollama) -- OK
-- 41 specs (`Art/Pipeline/auto/night/make_specs.py`, runner reprenable `run_night.sh`) : 32 props C2, 6 armes (epee bronze 1M, epee 2M, fouet, arc, javelot abime, hache 2M), mobs Chobin Hood et Lullabud, boss Jewel Eater. 40/41 jugees OK (Dalle gravee "a regarder"). Refs mobs = les 3 captures du 21/12.
-- Garde-fous : `auto_gen.py` juge les objets (`kind` != creature : plus de comptage de pattes) ; le script a ete tue une fois par manque de memoire Windows -> relance (reprise par done.flag).
-
-#### Chaine statique props / armes -- OK
-- `prop_chain.sh Nom H tris [res] [minv]` : glb -> nettoyage high/low -> UV -> bake 1024 -> materiau -> `SM_<Nom>.fbx` + T_BC/N/ORM ; `batch_static.py` : 37/37 OK ; import UE `ue/import_static.py` (props -> /Game/Art/Props, armes -> /Game/Art/Weapons, MI sous M_Master_PBR).
-- Fleche projectile separee : `SM_Arme_Fleche` (22 polys, 0,56 m, `Source/Arme_Fleche/`).
-
-#### Mobs : nettoyage + rig + animations + import UE -- OK (BP / ABP non faits)
-- Chobin Hood (1 m, 9000 tris, 7 clips dont Attack_Shoot, evenement `fleche_tir` f25) ; Lullabud (0,9 m, 4 clips, `morsure_impact` f25, `impact_sol`) ; Jewel Eater (1,6 m, 14000 tris, 6 clips, `griffe_impact` f27 ; Walk/Run non juges visuellement).
-- Nouveau canal `gonfle` (echelle uniforme d'os) dans `Art/Pipeline/Blender/anim_build.py` : la tete du Lullabud grossit a l'attaque.
-- Chobin Hood : la fleche etait cuite dans le mesh -> `t02b_retirer_fleche.py` (ajustement RANSAC de la hampe, suppression dans high ET low) puis projectile separe.
-- Assets : `/Game/Art/Mobs/{ChobinHood,Lullabud,JewelEater}/`.
-
-#### Cartes de test -- A VALIDER EN JEU
-- `L_Test_Bestiaire` : zones 7 (Chobin Hood), 8 (Lullabud), 9 (Jewel Eater) ajoutees sans rien detruire (`ue/mk_level_add.py`).
-- `L_Test_Props_C2` (/Game/Maps/Test/) : 32 props en 4 rangees avec etiquettes, collision complexe, PlayerStart (-700,-300,100) (`ue/mk_level_props.py`) ; sol herbe, chemin de terre, place pavee, zone d'herbe fleurie.
-
-#### Sols C2 -- OK (rendu vu en editeur)
-- 4 textures seamless (Qwen vue de dessus + raccord des bords par fondu 2 passes, `night/ground_gen.py`) : Herbe, HerbeFleurie, TerreChemin, Pierre ; `/Game/Art/Ground/` : `M_Ground_Tile` (UV alignees sur le monde, parametres TileSize / Tint / Roughness) + `MI_Ground_*` (`ue/mk_ground.py`).
-- Landscape a couches et chemins en spline : non faits (decision Nico : pas pour l'instant).
-
-#### Bugs resolus
-- Pilier brise et Arbre vivant B "casses" : mesh TRELLIS a faces fines / retournees, Blender les affiche des 2 cotes, UE cachait l'envers -> materiau en double face (`two_sided` sur la MI).
-- Arbre vivant A (feuillage en eclats sombres, non reparable par normales radiales ni double face) : regenere avec un prompt "houppier rond lisse" (ancienne version dans `Art/Source/Prop_ArbreVivantA_old/`) ; `canopy_normals.py` reste comme outil.
-- execute_python : `exec(src)` donne un SyntaxError -> lire en utf-8-sig, remplacer CRLF par LF et passer par `exec(compile(src, nom, "exec"), g)`.
-
-#### Dettes restantes
-- Defauts connus : Dalle gravee 2,2 m (H applique a un objet plat), RocheMousse / RocheMoyenne trop grosses et plates, BuissonB 13k tris, museau en bec du Jewel Eater, flammes Brasero / TorchePied = carte noire (-> effet Niagara), ArbreVivantB pale ; sol herbe vif et un peu repetitif, bords nets sans transition.
-- Mobs sans BP / ABP / AnimNotify (fleche_tir, morsure_impact, griffe_impact, impact_sol) -> ENEMY-Mountain, ENEMY-Boss2 ; fouet et arc (jalon dedie) a decider.
-
-#### Etat final
-Props, armes (importees, non placees), 3 mobs animes et 4 sols sont dans le projet et visibles sur deux cartes de test ; rien n'est branche cote gameplay.

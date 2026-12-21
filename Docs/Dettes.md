@@ -36,8 +36,13 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Nettoyage** : supprimer /Game/PCG/PCG_SoM_Test (premier essai) ; L_Test_MeshTerrain est une carte jetable
 ### MAP-VillageExit-Habillage (21/12/2026)
 - **Copie L_C2a_VillageExit_Habille a reporter dans l'original** une fois l'habillage valide (etiquettes, sols abaisses de 2 cm, arche, volume PCG) ; l'original est intact -> MAP-
-- **A verifier en PIE** : taille des arbres de lisiere a hauteur du heros, vue F1 -> F2 (la lisiere la masque-t-elle ?), collision / navmesh des props
+- **A verifier en PIE** : taille des arbres de lisiere a hauteur du heros, vue F1 -> F2 (la lisiere la masque-t-elle ?) ; collisions des props et navmesh poses le 21/12 (voir ci-dessous) mais non testes en jeu
 - **Non habille** : vide noir derriere les murs (pas de sol exterieur ni de fond), jonctions herbe / terre nettes, chemin non lisse -> MAP- / ART- sols
+### MAP-VillageExit-Test (21/12/2026)
+- **PIE** : poursuite reelle des groupes, retour a HomeLocation a la frontiere de zone (NavCut_A_B, NavCut_B_C_Rampe), collision des arbres -> MAP-
+- **Zone C (niveau haut)** : isolee par la coupure de la rampe ; decider si ses mobs peuvent redescendre -> MAP-
+- **Rayon d'agent navmesh** = defaut : a comparer a la capsule des ennemis -> ENEMY-
+- **Volumes de navigation et rampe a 23 degres** : a reporter dans l'original avec l'habillage -> MAP-
 ### C2 et plus
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)

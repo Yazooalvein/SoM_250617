@@ -50,3 +50,11 @@ Greybox = blocs de sol + murs bas + barrieres invisibles : pas de Mesh Terrain, 
 - **Sols** : couloirs (largeur < 8 m) = terre, salles = herbe ; les blocs de terre sont abaisses de 2 cm (tag DressLowered) car les blocs du greybox se chevauchent dans le meme plan (z-fighting).
 - **Arche** : StaticMeshActor `Arche_Raccourci1` (SM_Prop_ArcheRuine, echelle 1,4, yaw de la porte + 90, sans collision) sur BP_Shortcut_Door.
 - `GetNodeDataView` relance la generation (inspection activee) : preferer compter les instances ISM en Python.
+
+## Collision, murs invisibles, navmesh et zones de poursuite (21/12/2026)
+- **Murs gris** : set_actor_hidden_in_game(True) sur les acteurs DressWall ; collision BlockAll gardee ; les barrieres invisibles du greybox restent.
+- **Collision des props PCG** : dans le graphe, SpawnerBig (arbres) et WRock (roches, pierres, souches) : descripteur body_instance.collision_profile_name = BlockAll, use_default_collision = False, can_ever_affect_navigation = True. Petits props (buissons, fougeres, herbes, fleurs) : NoCollision. Pour appliquer : component.cleanup_local(True) puis PCGEditor.PCGEditorSubsystem.ExecuteGraphInstance (une regeneration simple laisse l'ancien profil).
+- **Navmesh** : un NavMeshBoundsVolume couvrant la carte (z de -400 a +1000) ; console RebuildNavigation pour construire ; verifier avec NavMeshToolset (GetNavMeshBuildStatus, FindPath entre spawns). Marche max du navmesh = 35 cm : une marche de greybox plus haute coupe le niveau.
+- **Zones de poursuite** : NavModifierVolume avec area_class = NavArea_Null aux passages entre zones (le heros ne l'utilise pas, les ennemis ne trouvent plus de chemin). Fonctionne avec MoveToActor sans toucher aux BP ; l'ennemi retourne a HomeLocation (Enemy_AI_Behavior.md). Poser avec EditorActorSubsystem.spawn_actor_from_class ; la coupure doit etre mince le long du couloir (yaw 0 pour un couloir sur Y).
+- **L_C2a_VillageExit_Habille** : coupures NavCut_A_B et NavCut_B_C_Rampe ; rampe a 23 degres (sommet a z 398 = dessus de la plateforme).
+
