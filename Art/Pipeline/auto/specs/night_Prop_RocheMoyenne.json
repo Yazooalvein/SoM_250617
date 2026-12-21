@@ -1,0 +1,32 @@
+{
+ "name": "Prop_RocheMoyenne",
+ "ref": "refs/blank_ref.png",
+ "kind": "object",
+ "height_m": 1.2,
+ "tris": 6000,
+ "concept_prompt": "Draw on this blank white canvas: a medium rounded rock of grey stone with patches of moss. stylized 3D-rendered fantasy game asset, polished hand-painted look, soft saturated colors, rounded chunky readable shapes, warm lush fantasy-plains mood, single object centered, three-quarter view, plain pure white background, no shadow, no ground, no text, no frame, no border.",
+ "describe": "a medium rounded rock of grey stone with patches of moss",
+ "count_question": "How many separate objects are drawn? Put the number in legs_count.",
+ "count_expected": null,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.02,
+   3.5
+  ],
+  "d_over_h": [
+   0.01,
+   3.5
+  ]
+ },
+ "checks": [
+  [
+   "Is it a rock?",
+   true
+  ],
+  [
+   "Is there a character, an animal, a landscape or any text in the picture?",
+   false
+  ]
+ ]
+}

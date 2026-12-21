@@ -168,6 +168,8 @@ for clip in spec["clips"]:
                 pb.location = arm.data.bones[o].matrix_local.to_3x3().inverted() @ d0
             else:
                 vers_local(o, rot_arm(pli=pli, lacet=lac), d0)
+            gon = courbe(cles, nm + ".gonfle", 1.0)(i)         # echelle uniforme de l'os (ex. la tete de la Lullabud qui grossit)
+            if gon != 1.0: arm.pose.bones[o].scale = (gon, gon, gon)
         # sol : jamais sous z = 0
         if clip.get("sol", spec.get("sol", True)):
             bpy.context.view_layer.update()

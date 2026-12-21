@@ -1,0 +1,1331 @@
+{
+ "_doc": "Clips du Kid Goblin v1 (fiches Docs/Architecture/Bestiaire_Fiches_Anim.md) pour anim_build.py ; genere par gen_anims_chobinhood.py. 30 i/s, sur place.",
+ "_fichier": "anims_chobinhood.json",
+ "armature": "Armature_ChobinHood",
+ "mesh": "SK_ChobinHood",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "cuisses": {
+   "os_l": [
+    "leg_up_l"
+   ],
+   "os_r": [
+    "leg_up_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  },
+  "tibias": {
+   "os_l": [
+    "leg_lo_l"
+   ],
+   "os_r": [
+    "leg_lo_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  },
+  "pieds": {
+   "os_l": [
+    "foot_l"
+   ],
+   "os_r": [
+    "foot_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  },
+  "bras": {
+   "os_l": [
+    "arm_up_l"
+   ],
+   "os_r": [
+    "arm_up_r"
+   ],
+   "repartition": [
+    1.0
+   ],
+   "suivi": {
+    "raideur": 150,
+    "amorti": 7,
+    "gain": 30,
+    "gain_haut": 1.0
+   }
+  },
+  "avantbras": {
+   "os_l": [
+    "arm_lo_l"
+   ],
+   "os_r": [
+    "arm_lo_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  },
+  "oreilles": {
+   "os_l": [
+    "ear_l"
+   ],
+   "os_r": [
+    "ear_r"
+   ],
+   "repartition": [
+    1.0
+   ],
+   "suivi": {
+    "raideur": 140,
+    "amorti": 6,
+    "gain": 90,
+    "gain_haut": 1.0
+   }
+  }
+ },
+ "simples": {
+  "tete": "head",
+  "queue1": "tail1",
+  "queue2": "tail2",
+  "queue3": "tail3"
+ },
+ "suivis_simples": {
+  "tete": {
+   "raideur": 200,
+   "amorti": 9,
+   "gain": 25
+  }
+ },
+ "qa": {
+  "etirement_p999_max": 2.8
+ },
+ "clips": [
+  {
+   "nom": "A_ChobinHood_Idle",
+   "frames": 96,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "cote": 0.0,
+     "tete.pli": -2,
+     "tete.lacet": 0,
+     "bras.pli_r": 6,
+     "avantbras.pli_r": -26,
+     "avantbras.pli_l": -12,
+     "bras.ecart": 4,
+     "oreilles.pli": 0,
+     "cuisses.pli_l": 0.0,
+     "cuisses.pli_r": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -7.03,
+     "queue3.lacet": -13.714
+    },
+    {
+     "f": 12,
+     "queue1.lacet": 4.95,
+     "queue2.lacet": -0.143,
+     "queue3.lacet": -9.981
+    },
+    {
+     "f": 24,
+     "ecrasement": 1.012,
+     "cote": 0.012,
+     "tete.pli": 3,
+     "tete.lacet": 8,
+     "bras.pli_r": 2,
+     "avantbras.pli_r": -32,
+     "oreilles.pli": 6,
+     "cuisses.pli_l": 2.0,
+     "cuisses.pli_r": -2.0,
+     "queue1.lacet": 7.0,
+     "queue2.lacet": 6.828,
+     "queue3.lacet": -0.401
+    },
+    {
+     "f": 36,
+     "queue1.lacet": 4.95,
+     "queue2.lacet": 9.799,
+     "queue3.lacet": 9.414
+    },
+    {
+     "f": 48,
+     "ecrasement": 1.0,
+     "cote": 0.0,
+     "tete.pli": -2,
+     "tete.lacet": 0,
+     "oreilles.pli": 0,
+     "cuisses.pli_l": 0.0,
+     "cuisses.pli_r": -0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 7.03,
+     "queue3.lacet": 13.714
+    },
+    {
+     "f": 60,
+     "oreilles.pli": -14,
+     "queue1.lacet": -4.95,
+     "queue2.lacet": 0.143,
+     "queue3.lacet": 9.981
+    },
+    {
+     "f": 66,
+     "oreilles.pli": 6
+    },
+    {
+     "f": 72,
+     "ecrasement": 1.012,
+     "cote": -0.012,
+     "tete.pli": 4,
+     "tete.lacet": -9,
+     "bras.pli_r": 8,
+     "avantbras.pli_r": -22,
+     "oreilles.pli": 0,
+     "cuisses.pli_l": -2.0,
+     "cuisses.pli_r": 2.0,
+     "queue1.lacet": -7.0,
+     "queue2.lacet": -6.828,
+     "queue3.lacet": 0.401
+    },
+    {
+     "f": 84,
+     "queue1.lacet": -4.95,
+     "queue2.lacet": -9.799,
+     "queue3.lacet": -9.414
+    },
+    {
+     "f": 96,
+     "ecrasement": 1.0,
+     "cote": 0.0,
+     "tete.pli": -2,
+     "tete.lacet": 0,
+     "bras.pli_r": 6,
+     "avantbras.pli_r": -26,
+     "avantbras.pli_l": -12,
+     "oreilles.pli": 0,
+     "cuisses.pli_l": -0.0,
+     "cuisses.pli_r": 0.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -7.03,
+     "queue3.lacet": -13.714
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_ChobinHood_Walk",
+   "frames": 36,
+   "cles": [
+    {
+     "f": 0,
+     "cuisses.pli_l": 0.0,
+     "tibias.pli_l": 4.0,
+     "pieds.pli_l": -2.0,
+     "bras.pli_l": -0.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": 0.0,
+     "tibias.pli_r": 32.0,
+     "pieds.pli_r": -16.0,
+     "bras.pli_r": -0.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.022,
+     "lacet": 0.0,
+     "roulis": 2.5,
+     "tangage": 0.0,
+     "tete.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -9.019,
+     "queue3.lacet": -19.315
+    },
+    {
+     "f": 2,
+     "queue1.lacet": 7.071,
+     "queue2.lacet": 1.194,
+     "queue3.lacet": -11.302
+    },
+    {
+     "f": 3,
+     "cuisses.pli_l": 13.0,
+     "tibias.pli_l": 5.88,
+     "pieds.pli_l": -9.44,
+     "bras.pli_l": -10.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": -13.0,
+     "tibias.pli_r": 30.12,
+     "pieds.pli_r": -8.56,
+     "bras.pli_r": 10.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.0165,
+     "lacet": 2.5,
+     "roulis": 2.17,
+     "tangage": 0.0
+    },
+    {
+     "f": 4,
+     "tete.pli": 2.0,
+     "queue1.lacet": 10.0,
+     "queue2.lacet": 10.708,
+     "queue3.lacet": 3.331
+    },
+    {
+     "f": 6,
+     "cuisses.pli_l": 22.52,
+     "tibias.pli_l": 11.0,
+     "pieds.pli_l": -16.76,
+     "bras.pli_l": -17.32,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": -22.52,
+     "tibias.pli_r": 25.0,
+     "pieds.pli_r": -1.24,
+     "bras.pli_r": 17.32,
+     "avantbras.pli_r": -18,
+     "haut": 0.0055,
+     "lacet": 4.33,
+     "roulis": 1.25,
+     "tangage": 0.0
+    },
+    {
+     "f": 7,
+     "queue1.lacet": 7.071,
+     "queue2.lacet": 13.949,
+     "queue3.lacet": 16.013
+    },
+    {
+     "f": 9,
+     "cuisses.pli_l": 26.0,
+     "tibias.pli_l": 18.0,
+     "pieds.pli_l": -22.0,
+     "bras.pli_l": -20.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": -26.0,
+     "tibias.pli_r": 18.0,
+     "pieds.pli_r": 4.0,
+     "bras.pli_r": 20.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.0,
+     "lacet": 5.0,
+     "roulis": 0.0,
+     "tangage": 0.0,
+     "tete.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 9.019,
+     "queue3.lacet": 19.315
+    },
+    {
+     "f": 11,
+     "queue1.lacet": -7.071,
+     "queue2.lacet": -1.194,
+     "queue3.lacet": 11.302
+    },
+    {
+     "f": 12,
+     "cuisses.pli_l": 22.52,
+     "tibias.pli_l": 25.0,
+     "pieds.pli_l": -23.76,
+     "bras.pli_l": -17.32,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": -22.52,
+     "tibias.pli_r": 11.0,
+     "pieds.pli_r": 5.76,
+     "bras.pli_r": 17.32,
+     "avantbras.pli_r": -18,
+     "haut": 0.0055,
+     "lacet": 4.33,
+     "roulis": -1.25,
+     "tangage": 0.0
+    },
+    {
+     "f": 14,
+     "tete.pli": -2.0,
+     "queue1.lacet": -10.0,
+     "queue2.lacet": -10.708,
+     "queue3.lacet": -3.331
+    },
+    {
+     "f": 15,
+     "cuisses.pli_l": 13.0,
+     "tibias.pli_l": 30.12,
+     "pieds.pli_l": -21.56,
+     "bras.pli_l": -10.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": -13.0,
+     "tibias.pli_r": 5.88,
+     "pieds.pli_r": 3.56,
+     "bras.pli_r": 10.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.0165,
+     "lacet": 2.5,
+     "roulis": -2.17,
+     "tangage": 0.0
+    },
+    {
+     "f": 16,
+     "queue1.lacet": -7.071,
+     "queue2.lacet": -13.949,
+     "queue3.lacet": -16.013
+    },
+    {
+     "f": 18,
+     "cuisses.pli_l": 0.0,
+     "tibias.pli_l": 32.0,
+     "pieds.pli_l": -16.0,
+     "bras.pli_l": -0.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": -0.0,
+     "tibias.pli_r": 4.0,
+     "pieds.pli_r": -2.0,
+     "bras.pli_r": 0.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.022,
+     "lacet": 0.0,
+     "roulis": -2.5,
+     "tangage": 0.0,
+     "tete.pli": -0.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -9.019,
+     "queue3.lacet": -19.315
+    },
+    {
+     "f": 20,
+     "queue1.lacet": 7.071,
+     "queue2.lacet": 1.194,
+     "queue3.lacet": -11.302
+    },
+    {
+     "f": 21,
+     "cuisses.pli_l": -13.0,
+     "tibias.pli_l": 30.12,
+     "pieds.pli_l": -8.56,
+     "bras.pli_l": 10.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": 13.0,
+     "tibias.pli_r": 5.88,
+     "pieds.pli_r": -9.44,
+     "bras.pli_r": -10.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.0165,
+     "lacet": -2.5,
+     "roulis": -2.17,
+     "tangage": 0.0
+    },
+    {
+     "f": 22,
+     "tete.pli": 2.0,
+     "queue1.lacet": 10.0,
+     "queue2.lacet": 10.708,
+     "queue3.lacet": 3.331
+    },
+    {
+     "f": 24,
+     "cuisses.pli_l": -22.52,
+     "tibias.pli_l": 25.0,
+     "pieds.pli_l": -1.24,
+     "bras.pli_l": 17.32,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": 22.52,
+     "tibias.pli_r": 11.0,
+     "pieds.pli_r": -16.76,
+     "bras.pli_r": -17.32,
+     "avantbras.pli_r": -18,
+     "haut": 0.0055,
+     "lacet": -4.33,
+     "roulis": -1.25,
+     "tangage": 0.0
+    },
+    {
+     "f": 25,
+     "queue1.lacet": 7.071,
+     "queue2.lacet": 13.949,
+     "queue3.lacet": 16.013
+    },
+    {
+     "f": 27,
+     "cuisses.pli_l": -26.0,
+     "tibias.pli_l": 18.0,
+     "pieds.pli_l": 4.0,
+     "bras.pli_l": 20.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": 26.0,
+     "tibias.pli_r": 18.0,
+     "pieds.pli_r": -22.0,
+     "bras.pli_r": -20.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.0,
+     "lacet": -5.0,
+     "roulis": -0.0,
+     "tangage": 0.0,
+     "tete.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 9.019,
+     "queue3.lacet": 19.315
+    },
+    {
+     "f": 29,
+     "queue1.lacet": -7.071,
+     "queue2.lacet": -1.194,
+     "queue3.lacet": 11.302
+    },
+    {
+     "f": 30,
+     "cuisses.pli_l": -22.52,
+     "tibias.pli_l": 11.0,
+     "pieds.pli_l": 5.76,
+     "bras.pli_l": 17.32,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": 22.52,
+     "tibias.pli_r": 25.0,
+     "pieds.pli_r": -23.76,
+     "bras.pli_r": -17.32,
+     "avantbras.pli_r": -18,
+     "haut": 0.0055,
+     "lacet": -4.33,
+     "roulis": 1.25,
+     "tangage": 0.0
+    },
+    {
+     "f": 32,
+     "tete.pli": -2.0,
+     "queue1.lacet": -10.0,
+     "queue2.lacet": -10.708,
+     "queue3.lacet": -3.331
+    },
+    {
+     "f": 33,
+     "cuisses.pli_l": -13.0,
+     "tibias.pli_l": 5.88,
+     "pieds.pli_l": 3.56,
+     "bras.pli_l": 10.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": 13.0,
+     "tibias.pli_r": 30.12,
+     "pieds.pli_r": -21.56,
+     "bras.pli_r": -10.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.0165,
+     "lacet": -2.5,
+     "roulis": 2.17,
+     "tangage": 0.0
+    },
+    {
+     "f": 34,
+     "queue1.lacet": -7.071,
+     "queue2.lacet": -13.949,
+     "queue3.lacet": -16.013
+    },
+    {
+     "f": 36,
+     "cuisses.pli_l": -0.0,
+     "tibias.pli_l": 4.0,
+     "pieds.pli_l": -2.0,
+     "bras.pli_l": 0.0,
+     "avantbras.pli_l": -18,
+     "cuisses.pli_r": 0.0,
+     "tibias.pli_r": 32.0,
+     "pieds.pli_r": -16.0,
+     "bras.pli_r": -0.0,
+     "avantbras.pli_r": -18,
+     "haut": 0.022,
+     "lacet": -0.0,
+     "roulis": 2.5,
+     "tangage": 0.0,
+     "tete.pli": -0.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -9.019,
+     "queue3.lacet": -19.315
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_ChobinHood_Run",
+   "frames": 22,
+   "cles": [
+    {
+     "f": 0,
+     "cuisses.pli_l": 0.0,
+     "tibias.pli_l": 4.0,
+     "pieds.pli_l": -1.6,
+     "bras.pli_l": -0.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": 0.0,
+     "tibias.pli_r": 66.0,
+     "pieds.pli_r": -26.4,
+     "bras.pli_r": -0.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.05,
+     "lacet": 0.0,
+     "roulis": 3.0,
+     "tangage": 12,
+     "oreilles.pli": -22,
+     "tete.pli": -8.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -10.823,
+     "queue3.lacet": -23.178,
+     "queue1.pli": -18.0
+    },
+    {
+     "f": 1,
+     "queue1.lacet": 8.485,
+     "queue2.lacet": 1.433,
+     "queue3.lacet": -13.562
+    },
+    {
+     "f": 2,
+     "cuisses.pli_l": 21.0,
+     "tibias.pli_l": 8.15,
+     "pieds.pli_l": -11.66,
+     "bras.pli_l": -22.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": -21.0,
+     "tibias.pli_r": 61.85,
+     "pieds.pli_r": -16.34,
+     "bras.pli_r": 22.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.0375,
+     "lacet": 4.0,
+     "roulis": 2.6,
+     "tangage": 12
+    },
+    {
+     "f": 3,
+     "tete.pli": -6.0,
+     "queue1.lacet": 12.0,
+     "queue2.lacet": 12.849,
+     "queue3.lacet": 3.998
+    },
+    {
+     "f": 4,
+     "cuisses.pli_l": 36.37,
+     "tibias.pli_l": 19.5,
+     "pieds.pli_l": -22.35,
+     "bras.pli_l": -38.11,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": -36.37,
+     "tibias.pli_r": 50.5,
+     "pieds.pli_r": -5.65,
+     "bras.pli_r": 38.11,
+     "avantbras.pli_r": -70,
+     "haut": 0.0125,
+     "lacet": 6.93,
+     "roulis": 1.5,
+     "tangage": 12,
+     "queue1.lacet": 8.485,
+     "queue2.lacet": 16.739,
+     "queue3.lacet": 19.216
+    },
+    {
+     "f": 6,
+     "cuisses.pli_l": 42.0,
+     "tibias.pli_l": 35.0,
+     "pieds.pli_l": -30.8,
+     "bras.pli_l": -44.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": -42.0,
+     "tibias.pli_r": 35.0,
+     "pieds.pli_r": 2.8,
+     "bras.pli_r": 44.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.0,
+     "lacet": 8.0,
+     "roulis": 0.0,
+     "tangage": 12,
+     "tete.pli": -8.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 10.823,
+     "queue3.lacet": 23.178,
+     "queue1.pli": -18.0
+    },
+    {
+     "f": 7,
+     "cuisses.pli_l": 36.37,
+     "tibias.pli_l": 50.5,
+     "pieds.pli_l": -34.75,
+     "bras.pli_l": -38.11,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": -36.37,
+     "tibias.pli_r": 19.5,
+     "pieds.pli_r": 6.75,
+     "bras.pli_r": 38.11,
+     "avantbras.pli_r": -70,
+     "haut": 0.0125,
+     "lacet": 6.93,
+     "roulis": -1.5,
+     "tangage": 12,
+     "queue1.lacet": -8.485,
+     "queue2.lacet": -1.433,
+     "queue3.lacet": 13.562
+    },
+    {
+     "f": 8,
+     "tete.pli": -10.0,
+     "queue1.lacet": -12.0,
+     "queue2.lacet": -12.849,
+     "queue3.lacet": -3.998
+    },
+    {
+     "f": 9,
+     "cuisses.pli_l": 21.0,
+     "tibias.pli_l": 61.85,
+     "pieds.pli_l": -33.14,
+     "bras.pli_l": -22.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": -21.0,
+     "tibias.pli_r": 8.15,
+     "pieds.pli_r": 5.14,
+     "bras.pli_r": 22.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.0375,
+     "lacet": 4.0,
+     "roulis": -2.6,
+     "tangage": 12
+    },
+    {
+     "f": 10,
+     "queue1.lacet": -8.485,
+     "queue2.lacet": -16.739,
+     "queue3.lacet": -19.216
+    },
+    {
+     "f": 11,
+     "cuisses.pli_l": 0.0,
+     "tibias.pli_l": 66.0,
+     "pieds.pli_l": -26.4,
+     "bras.pli_l": -0.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": -0.0,
+     "tibias.pli_r": 4.0,
+     "pieds.pli_r": -1.6,
+     "bras.pli_r": 0.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.05,
+     "lacet": 0.0,
+     "roulis": -3.0,
+     "tangage": 12,
+     "tete.pli": -8.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -10.823,
+     "queue3.lacet": -23.178,
+     "queue1.pli": -18.0
+    },
+    {
+     "f": 12,
+     "queue1.lacet": 8.485,
+     "queue2.lacet": 1.433,
+     "queue3.lacet": -13.562
+    },
+    {
+     "f": 13,
+     "cuisses.pli_l": -21.0,
+     "tibias.pli_l": 61.85,
+     "pieds.pli_l": -16.34,
+     "bras.pli_l": 22.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": 21.0,
+     "tibias.pli_r": 8.15,
+     "pieds.pli_r": -11.66,
+     "bras.pli_r": -22.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.0375,
+     "lacet": -4.0,
+     "roulis": -2.6,
+     "tangage": 12
+    },
+    {
+     "f": 14,
+     "tete.pli": -6.0,
+     "queue1.lacet": 12.0,
+     "queue2.lacet": 12.849,
+     "queue3.lacet": 3.998
+    },
+    {
+     "f": 15,
+     "cuisses.pli_l": -36.37,
+     "tibias.pli_l": 50.5,
+     "pieds.pli_l": -5.65,
+     "bras.pli_l": 38.11,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": 36.37,
+     "tibias.pli_r": 19.5,
+     "pieds.pli_r": -22.35,
+     "bras.pli_r": -38.11,
+     "avantbras.pli_r": -70,
+     "haut": 0.0125,
+     "lacet": -6.93,
+     "roulis": -1.5,
+     "tangage": 12,
+     "queue1.lacet": 8.485,
+     "queue2.lacet": 16.739,
+     "queue3.lacet": 19.216
+    },
+    {
+     "f": 16,
+     "cuisses.pli_l": -42.0,
+     "tibias.pli_l": 35.0,
+     "pieds.pli_l": 2.8,
+     "bras.pli_l": 44.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": 42.0,
+     "tibias.pli_r": 35.0,
+     "pieds.pli_r": -30.8,
+     "bras.pli_r": -44.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.0,
+     "lacet": -8.0,
+     "roulis": -0.0,
+     "tangage": 12,
+     "tete.pli": -8.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 10.823,
+     "queue3.lacet": 23.178,
+     "queue1.pli": -18.0
+    },
+    {
+     "f": 18,
+     "cuisses.pli_l": -36.37,
+     "tibias.pli_l": 19.5,
+     "pieds.pli_l": 6.75,
+     "bras.pli_l": 38.11,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": 36.37,
+     "tibias.pli_r": 50.5,
+     "pieds.pli_r": -34.75,
+     "bras.pli_r": -38.11,
+     "avantbras.pli_r": -70,
+     "haut": 0.0125,
+     "lacet": -6.93,
+     "roulis": 1.5,
+     "tangage": 12,
+     "queue1.lacet": -8.485,
+     "queue2.lacet": -1.433,
+     "queue3.lacet": 13.562
+    },
+    {
+     "f": 19,
+     "tete.pli": -10.0,
+     "queue1.lacet": -12.0,
+     "queue2.lacet": -12.849,
+     "queue3.lacet": -3.998
+    },
+    {
+     "f": 20,
+     "cuisses.pli_l": -21.0,
+     "tibias.pli_l": 8.15,
+     "pieds.pli_l": 5.14,
+     "bras.pli_l": 22.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": 21.0,
+     "tibias.pli_r": 61.85,
+     "pieds.pli_r": -33.14,
+     "bras.pli_r": -22.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.0375,
+     "lacet": -4.0,
+     "roulis": 2.6,
+     "tangage": 12
+    },
+    {
+     "f": 21,
+     "queue1.lacet": -8.485,
+     "queue2.lacet": -16.739,
+     "queue3.lacet": -19.216
+    },
+    {
+     "f": 22,
+     "cuisses.pli_l": -0.0,
+     "tibias.pli_l": 4.0,
+     "pieds.pli_l": -1.6,
+     "bras.pli_l": 0.0,
+     "avantbras.pli_l": -70,
+     "cuisses.pli_r": 0.0,
+     "tibias.pli_r": 66.0,
+     "pieds.pli_r": -26.4,
+     "bras.pli_r": -0.0,
+     "avantbras.pli_r": -70,
+     "haut": 0.05,
+     "lacet": -0.0,
+     "roulis": 3.0,
+     "tangage": 12,
+     "tete.pli": -8.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -10.823,
+     "queue3.lacet": -23.178,
+     "queue1.pli": -18.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_ChobinHood_Attack_Shoot",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "lacet": 0,
+     "tete.pli": 0,
+     "bras.pli_l": 4,
+     "avantbras.pli_l": -24,
+     "bras.pli_r": 6,
+     "avantbras.pli_r": -26,
+     "bras.ecart": 4,
+     "cuisses.pli_l": 0,
+     "tibias.pli_l": 4,
+     "cuisses.pli_r": 0,
+     "tibias.pli_r": 4,
+     "oreilles.pli": 0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -6.324,
+     "queue3.lacet": -14.614
+    },
+    {
+     "f": 8,
+     "queue1.lacet": 5.657,
+     "queue2.lacet": 2.065,
+     "queue3.lacet": -6.316
+    },
+    {
+     "f": 14,
+     "haut": -0.03,
+     "avant": -0.03,
+     "tangage": -3,
+     "lacet": 14,
+     "interp": "sortie",
+     "tete.pli": -4,
+     "bras.pli_l": -84,
+     "avantbras.pli_l": -4,
+     "bras.pli_r": -40,
+     "avantbras.pli_r": -120,
+     "bras.ecart_l": 4,
+     "bras.ecart_r": 14,
+     "cuisses.pli_l": -12,
+     "tibias.pli_l": 20,
+     "cuisses.pli_r": 14,
+     "tibias.pli_r": 20,
+     "oreilles.pli": -14
+    },
+    {
+     "f": 15,
+     "queue1.lacet": 8.0,
+     "queue2.lacet": 9.244,
+     "queue3.lacet": 5.682
+    },
+    {
+     "f": 22,
+     "haut": -0.035,
+     "avant": -0.035,
+     "tangage": -4,
+     "lacet": 16,
+     "bras.pli_l": -86,
+     "avantbras.pli_l": -3,
+     "bras.pli_r": -46,
+     "avantbras.pli_r": -126,
+     "queue1.lacet": 5.657,
+     "queue2.lacet": 11.008,
+     "queue3.lacet": 14.352
+    },
+    {
+     "f": 25,
+     "haut": -0.02,
+     "avant": -0.01,
+     "tangage": 2,
+     "lacet": 10,
+     "interp": "entree",
+     "tete.pli": 2,
+     "bras.pli_l": -82,
+     "avantbras.pli_l": -6,
+     "bras.pli_r": -22,
+     "avantbras.pli_r": -58,
+     "bras.ecart_r": 34,
+     "cuisses.pli_l": -12,
+     "tibias.pli_l": 20,
+     "cuisses.pli_r": 14,
+     "tibias.pli_r": 20,
+     "oreilles.pli": 12
+    },
+    {
+     "f": 30,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 6.324,
+     "queue3.lacet": 14.614
+    },
+    {
+     "f": 34,
+     "haut": -0.01,
+     "avant": 0,
+     "tangage": 0,
+     "lacet": 6
+    },
+    {
+     "f": 36,
+     "bras.pli_l": -70,
+     "avantbras.pli_l": -10,
+     "bras.pli_r": -10,
+     "avantbras.pli_r": -40,
+     "bras.ecart_r": 20
+    },
+    {
+     "f": 38,
+     "queue1.lacet": -5.657,
+     "queue2.lacet": -2.065,
+     "queue3.lacet": 6.316
+    },
+    {
+     "f": 45,
+     "queue1.lacet": -8.0,
+     "queue2.lacet": -9.244,
+     "queue3.lacet": -5.682
+    },
+    {
+     "f": 52,
+     "queue1.lacet": -5.657,
+     "queue2.lacet": -11.008,
+     "queue3.lacet": -14.352
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "lacet": 0,
+     "tete.pli": 0,
+     "bras.pli_l": 4,
+     "avantbras.pli_l": -24,
+     "bras.pli_r": 6,
+     "avantbras.pli_r": -26,
+     "bras.ecart_l": 4,
+     "bras.ecart_r": 4,
+     "cuisses.pli_l": 0,
+     "tibias.pli_l": 4,
+     "cuisses.pli_r": 0,
+     "tibias.pli_r": 4,
+     "oreilles.pli": 0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -6.324,
+     "queue3.lacet": -14.614
+    }
+   ],
+   "evenements": {
+    "fleche_tir": [
+     25
+    ]
+   }
+  },
+  {
+   "nom": "A_ChobinHood_Taunt",
+   "frames": 72,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "ecrasement": 1.0,
+     "tete.lacet": 0,
+     "tete.pli": 0,
+     "bras.pli": 0,
+     "bras.ecart": 4,
+     "avantbras.pli": -12,
+     "cuisses.pli": 0,
+     "tibias.pli": 4,
+     "oreilles.pli": 0
+    },
+    {
+     "f": 6,
+     "haut": -0.05,
+     "ecrasement": 0.94,
+     "interp": "sortie",
+     "bras.pli": 10,
+     "bras.ecart": 8,
+     "cuisses.pli": -26,
+     "tibias.pli": 46
+    },
+    {
+     "f": 10,
+     "tete.lacet": 14,
+     "tete.pli": -6
+    },
+    {
+     "f": 14,
+     "haut": 0.14,
+     "ecrasement": 1.04,
+     "interp": "sortie",
+     "bras.pli": -150,
+     "bras.ecart": 24,
+     "avantbras.pli": -10,
+     "cuisses.pli": 6,
+     "tibias.pli": 6,
+     "oreilles.pli": 22
+    },
+    {
+     "f": 18,
+     "tete.lacet": -14,
+     "tete.pli": -6
+    },
+    {
+     "f": 22,
+     "haut": 0.0,
+     "ecrasement": 0.95,
+     "interp": "entree",
+     "bras.pli": -20,
+     "bras.ecart": 10,
+     "avantbras.pli": -30,
+     "cuisses.pli": -22,
+     "tibias.pli": 40,
+     "oreilles.pli": -14
+    },
+    {
+     "f": 26,
+     "tete.lacet": 14,
+     "tete.pli": -6
+    },
+    {
+     "f": 28,
+     "haut": -0.05,
+     "ecrasement": 0.94,
+     "cuisses.pli": -26,
+     "tibias.pli": 46
+    },
+    {
+     "f": 34,
+     "tete.lacet": -14,
+     "tete.pli": -6
+    },
+    {
+     "f": 36,
+     "haut": 0.16,
+     "ecrasement": 1.04,
+     "interp": "sortie",
+     "bras.pli": -150,
+     "bras.ecart": 24,
+     "avantbras.pli": -10,
+     "cuisses.pli": 6,
+     "tibias.pli": 6,
+     "oreilles.pli": 22
+    },
+    {
+     "f": 42,
+     "tete.lacet": 14,
+     "tete.pli": -6
+    },
+    {
+     "f": 44,
+     "haut": 0.0,
+     "ecrasement": 0.95,
+     "interp": "entree",
+     "cuisses.pli": -22,
+     "tibias.pli": 40
+    },
+    {
+     "f": 50,
+     "haut": 0,
+     "ecrasement": 1.0,
+     "tete.lacet": -14,
+     "tete.pli": -6,
+     "bras.pli": 0,
+     "bras.ecart": 4,
+     "avantbras.pli": -12,
+     "oreilles.pli": 0
+    },
+    {
+     "f": 56,
+     "cuisses.pli": 0,
+     "tibias.pli": 4
+    },
+    {
+     "f": 72,
+     "haut": 0,
+     "ecrasement": 1.0,
+     "tete.lacet": 0,
+     "tete.pli": 0,
+     "bras.pli": 0,
+     "bras.ecart": 4,
+     "avantbras.pli": -12,
+     "cuisses.pli": 0,
+     "tibias.pli": 4,
+     "oreilles.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_ChobinHood_Hit",
+   "frames": 22,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0,
+     "haut": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "tete.pli": 0,
+     "bras.ecart": 4,
+     "bras.pli_r": 6,
+     "avantbras.pli_r": -26,
+     "bras.pli_l": 0,
+     "avantbras.pli_l": -12,
+     "cuisses.pli": 0,
+     "tibias.pli": 4,
+     "oreilles.pli": 0
+    },
+    {
+     "f": 3,
+     "avant": -0.13,
+     "haut": 0.02,
+     "tangage": -12,
+     "roulis": 7,
+     "interp": "sortie",
+     "tete.pli": -16,
+     "bras.ecart": 30,
+     "bras.pli_r": 24,
+     "avantbras.pli_r": -14,
+     "bras.pli_l": 14,
+     "avantbras.pli_l": -8,
+     "cuisses.pli": 10,
+     "tibias.pli": 24,
+     "oreilles.pli": -32
+    },
+    {
+     "f": 10,
+     "avant": -0.07,
+     "tangage": -5,
+     "roulis": 2
+    },
+    {
+     "f": 14,
+     "oreilles.pli": 6
+    },
+    {
+     "f": 22,
+     "avant": 0,
+     "haut": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "tete.pli": 0,
+     "bras.ecart": 4,
+     "bras.pli_r": 6,
+     "avantbras.pli_r": -26,
+     "bras.pli_l": 0,
+     "avantbras.pli_l": -12,
+     "cuisses.pli": 0,
+     "tibias.pli": 4,
+     "oreilles.pli": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_ChobinHood_Death",
+   "frames": 96,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "tete.pli": 0,
+     "bras.ecart": 4,
+     "bras.pli_r": 6,
+     "avantbras.pli_r": -26,
+     "bras.pli_l": 0,
+     "avantbras.pli_l": -12,
+     "cuisses.pli": 0,
+     "tibias.pli": 4,
+     "pieds.pli": 0,
+     "oreilles.pli": 0
+    },
+    {
+     "f": 5,
+     "haut": 0.02,
+     "avant": -0.12,
+     "tangage": -12,
+     "roulis": 6,
+     "interp": "sortie",
+     "tete.pli": -18,
+     "bras.ecart": 34,
+     "bras.pli_r": 24,
+     "bras.pli_l": 18,
+     "cuisses.pli": 10,
+     "tibias.pli": 24,
+     "oreilles.pli": -32
+    },
+    {
+     "f": 18,
+     "haut": -0.1,
+     "avant": -0.1,
+     "tangage": -8,
+     "roulis": 4,
+     "tete.pli": 4,
+     "bras.ecart": 18,
+     "bras.pli_r": 10,
+     "bras.pli_l": 8,
+     "cuisses.pli": -40,
+     "tibias.pli": 78,
+     "pieds.pli": -20
+    },
+    {
+     "f": 40,
+     "haut": -0.2,
+     "avant": -0.34,
+     "tangage": -84,
+     "roulis": 0,
+     "interp": "entree",
+     "tete.pli": -10,
+     "bras.ecart": 62,
+     "bras.pli_r": 40,
+     "avantbras.pli_r": -8,
+     "bras.pli_l": 30,
+     "avantbras.pli_l": -6,
+     "cuisses.pli": -64,
+     "tibias.pli": 70,
+     "pieds.pli": 8,
+     "oreilles.pli": 10
+    },
+    {
+     "f": 48,
+     "haut": -0.19,
+     "avant": -0.37,
+     "tangage": -80,
+     "tete.pli": 6
+    },
+    {
+     "f": 58,
+     "haut": -0.2,
+     "avant": -0.37,
+     "tangage": -83,
+     "tete.pli": -4,
+     "bras.ecart": 56,
+     "bras.pli_r": 34,
+     "avantbras.pli_r": -10,
+     "bras.pli_l": 26,
+     "cuisses.pli": -50,
+     "tibias.pli": 58,
+     "pieds.pli": 10
+    },
+    {
+     "f": 60,
+     "oreilles.pli": -24
+    },
+    {
+     "f": 96,
+     "haut": -0.2,
+     "avant": -0.37,
+     "tangage": -83,
+     "bras.ecart": 56,
+     "bras.pli_r": 34,
+     "avantbras.pli_r": -10,
+     "bras.pli_l": 26,
+     "cuisses.pli": -50,
+     "tibias.pli": 58,
+     "pieds.pli": 10,
+     "oreilles.pli": -24
+    }
+   ],
+   "evenements": {
+    "impact_sol": 38
+   }
+  }
+ ]
+}

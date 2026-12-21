@@ -1,0 +1,32 @@
+{
+ "name": "Prop_RocheGrosse",
+ "ref": "refs/blank_ref.png",
+ "kind": "object",
+ "height_m": 2.5,
+ "tris": 6000,
+ "concept_prompt": "Draw on this blank white canvas: a large mossy boulder of grey-brown stone with green moss and a few small flowers at its base. stylized 3D-rendered fantasy game asset, polished hand-painted look, soft saturated colors, rounded chunky readable shapes, warm lush fantasy-plains mood, single object centered, three-quarter view, plain pure white background, no shadow, no ground, no text, no frame, no border.",
+ "describe": "a large mossy boulder of grey-brown stone with green moss and a few small flowers at its base",
+ "count_question": "How many separate objects are drawn? Put the number in legs_count.",
+ "count_expected": null,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.02,
+   3.5
+  ],
+  "d_over_h": [
+   0.01,
+   3.5
+  ]
+ },
+ "checks": [
+  [
+   "Is it a large rock or boulder?",
+   true
+  ],
+  [
+   "Is there a character, an animal, a landscape or any text in the picture?",
+   false
+  ]
+ ]
+}

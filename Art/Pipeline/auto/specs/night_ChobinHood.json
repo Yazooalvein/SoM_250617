@@ -1,0 +1,44 @@
+{
+ "name": "ChobinHood",
+ "ref": "refs/chobinhood_ref.png",
+ "height_m": 1.0,
+ "tris": 9000,
+ "kind": "creature",
+ "concept_prompt": "Redraw this creature as a polished cute stylized 3D-rendered game character for an action RPG: full body, front three-quarter view, centered, plain pure white background, no shadow, no text, no frame, no border. Keep the same design as the reference: a small humanoid rodent (raccoon-like) archer standing upright on two legs, orange-brown fur, big round ears sticking out of a pointed orange hood, a green tunic, green tights and brown boots, a long bushy striped tail, holding a wooden bow with an arrow nocked.",
+ "describe": "a small upright rodent archer in an orange hood with round ears, green tunic and tights, bushy tail, holding a bow",
+ "count_question": "How many LEGS (feet touching the ground) does the creature have?",
+ "count_expected": 2,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.3,
+   1.2
+  ],
+  "d_over_h": [
+   0.2,
+   1.2
+  ]
+ },
+ "checks": [
+  [
+   "Is there an orange hood with round animal ears?",
+   true
+  ],
+  [
+   "Is there a green tunic or green clothing?",
+   true
+  ],
+  [
+   "Is it holding a bow?",
+   true
+  ],
+  [
+   "Does it stand upright on two legs?",
+   true
+  ],
+  [
+   "Is it a scary horror monster?",
+   false
+  ]
+ ]
+}

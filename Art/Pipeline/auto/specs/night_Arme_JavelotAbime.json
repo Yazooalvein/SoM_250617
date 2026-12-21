@@ -1,0 +1,32 @@
+{
+ "name": "Arme_JavelotAbime",
+ "ref": "refs/blank_ref.png",
+ "kind": "weapon",
+ "height_m": 1.6,
+ "tris": 3500,
+ "concept_prompt": "Draw on this blank white canvas: a damaged old javelin, wooden shaft slightly cracked and bent, rusty chipped iron spearhead, frayed cloth wrap on the grip, held pointing straight up. stylized 3D-rendered fantasy RPG weapon, polished hand-painted look, simple basic starter-gear design, whole weapon visible, centered, plain pure white background, no hand, no character, no shadow, no text, no frame.",
+ "describe": "a damaged old javelin, wooden shaft slightly cracked and bent, rusty chipped iron spearhead, frayed cloth wrap on the grip, held pointing straight up",
+ "count_question": "How many separate objects are drawn? Put the number in legs_count.",
+ "count_expected": null,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.02,
+   3.5
+  ],
+  "d_over_h": [
+   0.01,
+   3.5
+  ]
+ },
+ "checks": [
+  [
+   "Is it a javelin or short spear?",
+   true
+  ],
+  [
+   "Is there a character, an animal, a landscape or any text in the picture?",
+   false
+  ]
+ ]
+}

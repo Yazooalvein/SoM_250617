@@ -1,0 +1,40 @@
+{
+ "name": "JewelEater",
+ "ref": "refs/jeweleater_ref.png",
+ "height_m": 2.6,
+ "tris": 14000,
+ "kind": "creature",
+ "concept_prompt": "Redraw this creature as a polished cute stylized 3D-rendered game character for an action RPG: full body, front three-quarter view, centered, plain pure white background, no shadow, no text, no frame, no border. Keep the same design as the reference: a huge mole-like beast boss on four legs, shaggy brown fur with a spiky ridge of long fur along its back, a long pointed pale snout with small angry eyes, enormous front paws with long dark curved claws, pale fur tufts on the paws and cheeks, low heavy body close to the ground.",
+ "describe": "a huge shaggy brown mole beast with a spiky fur ridge, long pale snout and enormous clawed front paws",
+ "count_question": "How many LEGS (paws touching the ground) does the creature have?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.5,
+   3.5
+  ],
+  "d_over_h": [
+   0.8,
+   4.0
+  ]
+ },
+ "checks": [
+  [
+   "Is it a mole-like animal with brown shaggy fur?",
+   true
+  ],
+  [
+   "Does it have huge front claws?",
+   true
+  ],
+  [
+   "Is there a spiky ridge of fur on the back?",
+   true
+  ],
+  [
+   "Is it standing on four legs, low to the ground?",
+   true
+  ]
+ ]
+}

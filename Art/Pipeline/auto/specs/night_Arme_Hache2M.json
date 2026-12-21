@@ -1,0 +1,32 @@
+{
+ "name": "Arme_Hache2M",
+ "ref": "refs/blank_ref.png",
+ "kind": "weapon",
+ "height_m": 1.4,
+ "tris": 4000,
+ "concept_prompt": "Draw on this blank white canvas: a basic two-handed battle axe, long wooden haft, one big single-bladed iron axe head slightly notched, held pointing straight up. stylized 3D-rendered fantasy RPG weapon, polished hand-painted look, simple basic starter-gear design, whole weapon visible, centered, plain pure white background, no hand, no character, no shadow, no text, no frame.",
+ "describe": "a basic two-handed battle axe, long wooden haft, one big single-bladed iron axe head slightly notched, held pointing straight up",
+ "count_question": "How many separate objects are drawn? Put the number in legs_count.",
+ "count_expected": null,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.02,
+   3.5
+  ],
+  "d_over_h": [
+   0.01,
+   3.5
+  ]
+ },
+ "checks": [
+  [
+   "Is it a large axe?",
+   true
+  ],
+  [
+   "Is there a character, an animal, a landscape or any text in the picture?",
+   false
+  ]
+ ]
+}

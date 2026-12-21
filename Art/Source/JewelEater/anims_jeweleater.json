@@ -1,0 +1,788 @@
+{
+ "_doc": "Clips du Jewel Eater v1 (boss taupe) pour anim_build.py ; genere par gen_anims_jeweleater.py. 30 i/s, sur place.",
+ "_fichier": "anims_jeweleater.json",
+ "armature": "Armature_JewelEater",
+ "mesh": "SK_JewelEater",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "pattes_av": {
+   "os_l": [
+    "leg_fl_up",
+    "leg_fl_lo"
+   ],
+   "os_r": [
+    "leg_fr_up",
+    "leg_fr_lo"
+   ],
+   "repartition": [
+    1.0,
+    -0.5
+   ]
+  },
+  "pattes_ar": {
+   "os_l": [
+    "leg_bl_up",
+    "leg_bl_lo"
+   ],
+   "os_r": [
+    "leg_br_up",
+    "leg_br_lo"
+   ],
+   "repartition": [
+    1.0,
+    -0.6
+   ]
+  }
+ },
+ "simples": {
+  "cou": "neck",
+  "tete": "head",
+  "queue1": "tail1"
+ },
+ "suivis_simples": {
+  "queue1": {
+   "raideur": 140,
+   "amorti": 7,
+   "gain": 60
+  },
+  "cou": {
+   "raideur": 220,
+   "amorti": 10,
+   "gain": 25
+  },
+  "tete": {
+   "raideur": 180,
+   "amorti": 9,
+   "gain": 35
+  }
+ },
+ "qa": {
+  "etirement_p999_max": 3.0
+ },
+ "clips": [
+  {
+   "nom": "A_JewelEater_Idle",
+   "frames": 96,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "tete.pli": -2,
+     "tete.lacet": -10,
+     "cou.pli": 0,
+     "machoire.ouverture": 0,
+     "oreilles.pli_l": 0,
+     "oreilles.pli_r": 0,
+     "cote": -0.008,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -8.716,
+     "queue3.lacet": -16.396
+    },
+    {
+     "f": 6,
+     "queue1.lacet": 6.364,
+     "queue2.lacet": -0.177,
+     "queue3.lacet": -11.932
+    },
+    {
+     "f": 12,
+     "queue1.lacet": 9.0,
+     "queue2.lacet": 8.465,
+     "queue3.lacet": -0.479
+    },
+    {
+     "f": 18,
+     "queue1.lacet": 6.364,
+     "queue2.lacet": 12.149,
+     "queue3.lacet": 11.255
+    },
+    {
+     "f": 24,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 8.716,
+     "queue3.lacet": 16.396
+    },
+    {
+     "f": 30,
+     "queue1.lacet": -6.364,
+     "queue2.lacet": 0.177,
+     "queue3.lacet": 11.932
+    },
+    {
+     "f": 32,
+     "ecrasement": 1.03,
+     "tete.pli": 3,
+     "tete.lacet": 12,
+     "cou.pli": -3,
+     "machoire.ouverture": 5,
+     "oreilles.pli_l": 10,
+     "cote": 0.008
+    },
+    {
+     "f": 36,
+     "queue1.lacet": -9.0,
+     "queue2.lacet": -8.465,
+     "queue3.lacet": 0.479
+    },
+    {
+     "f": 42,
+     "queue1.lacet": -6.364,
+     "queue2.lacet": -12.149,
+     "queue3.lacet": -11.255
+    },
+    {
+     "f": 44,
+     "ecrasement": 1.03,
+     "oreilles.pli_l": -4,
+     "oreilles.pli_r": 12
+    },
+    {
+     "f": 48,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -8.716,
+     "queue3.lacet": -16.396
+    },
+    {
+     "f": 54,
+     "queue1.lacet": 6.364,
+     "queue2.lacet": -0.177,
+     "queue3.lacet": -11.932
+    },
+    {
+     "f": 60,
+     "queue1.lacet": 9.0,
+     "queue2.lacet": 8.465,
+     "queue3.lacet": -0.479
+    },
+    {
+     "f": 64,
+     "ecrasement": 1.0,
+     "tete.pli": -3,
+     "tete.lacet": -14,
+     "cou.pli": 2,
+     "machoire.ouverture": 0,
+     "oreilles.pli_l": 0,
+     "oreilles.pli_r": 0,
+     "cote": -0.008
+    },
+    {
+     "f": 66,
+     "queue1.lacet": 6.364,
+     "queue2.lacet": 12.149,
+     "queue3.lacet": 11.255
+    },
+    {
+     "f": 72,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 8.716,
+     "queue3.lacet": 16.396
+    },
+    {
+     "f": 78,
+     "queue1.lacet": -6.364,
+     "queue2.lacet": 0.177,
+     "queue3.lacet": 11.932
+    },
+    {
+     "f": 84,
+     "queue1.lacet": -9.0,
+     "queue2.lacet": -8.465,
+     "queue3.lacet": 0.479
+    },
+    {
+     "f": 90,
+     "queue1.lacet": -6.364,
+     "queue2.lacet": -12.149,
+     "queue3.lacet": -11.255
+    },
+    {
+     "f": 96,
+     "ecrasement": 1.0,
+     "tete.pli": -2,
+     "tete.lacet": -10,
+     "cou.pli": 0,
+     "oreilles.pli_l": 0,
+     "cote": -0.008,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -8.716,
+     "queue3.lacet": -16.396
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_JewelEater_Walk",
+   "frames": 56,
+   "cles": [
+    {
+     "f": 0,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": 0.0,
+     "haut": 0.0,
+     "tangage": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -8.773,
+     "queue3.lacet": -15.27,
+     "cou.pli": 0.0,
+     "tete.lacet": 4.207,
+     "queue1.pli": 6
+    },
+    {
+     "f": 7,
+     "queue1.lacet": 5.657,
+     "queue2.lacet": -1.281,
+     "queue3.lacet": -13.317,
+     "cou.pli": 3.0
+    },
+    {
+     "f": 14,
+     "pattes_av.pli_l": 20.0,
+     "pattes_av.pli_r": -20.0,
+     "pattes_ar.pli_l": -20.0,
+     "pattes_ar.pli_r": 20.0,
+     "haut": 0.03,
+     "tangage": 0.0,
+     "queue1.lacet": 8.0,
+     "queue2.lacet": 6.962,
+     "queue3.lacet": -3.563,
+     "cou.pli": 0.0,
+     "tete.lacet": 2.702
+    },
+    {
+     "f": 21,
+     "queue1.lacet": 5.657,
+     "queue2.lacet": 11.127,
+     "queue3.lacet": 8.278,
+     "cou.pli": -3.0
+    },
+    {
+     "f": 28,
+     "pattes_av.pli_l": 0.0,
+     "pattes_av.pli_r": -0.0,
+     "pattes_ar.pli_l": -0.0,
+     "pattes_ar.pli_r": 0.0,
+     "haut": 0.0,
+     "tangage": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 8.773,
+     "queue3.lacet": 15.27,
+     "cou.pli": -0.0,
+     "tete.lacet": -4.207
+    },
+    {
+     "f": 35,
+     "queue1.lacet": -5.657,
+     "queue2.lacet": 1.281,
+     "queue3.lacet": 13.317,
+     "cou.pli": 3.0
+    },
+    {
+     "f": 42,
+     "pattes_av.pli_l": -20.0,
+     "pattes_av.pli_r": 20.0,
+     "pattes_ar.pli_l": 20.0,
+     "pattes_ar.pli_r": -20.0,
+     "haut": 0.03,
+     "tangage": 0.0,
+     "queue1.lacet": -8.0,
+     "queue2.lacet": -6.962,
+     "queue3.lacet": 3.563,
+     "cou.pli": 0.0,
+     "tete.lacet": -2.702
+    },
+    {
+     "f": 49,
+     "queue1.lacet": -5.657,
+     "queue2.lacet": -11.127,
+     "queue3.lacet": -8.278,
+     "cou.pli": -3.0
+    },
+    {
+     "f": 56,
+     "pattes_av.pli_l": -0.0,
+     "pattes_av.pli_r": 0.0,
+     "pattes_ar.pli_l": 0.0,
+     "pattes_ar.pli_r": -0.0,
+     "haut": 0.0,
+     "tangage": 0.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -8.773,
+     "queue3.lacet": -15.27,
+     "cou.pli": -0.0,
+     "tete.lacet": 4.207,
+     "queue1.pli": 6
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_JewelEater_Run",
+   "frames": 24,
+   "cles": [
+    {
+     "f": 0,
+     "pattes_av.pli": 0.0,
+     "pattes_ar.pli": 0.0,
+     "tangage": 4.66,
+     "haut": 0.034,
+     "cou.pli": 15.592,
+     "machoire.ouverture": 6.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -5.89,
+     "queue3.lacet": -8.911,
+     "queue1.pli": 14,
+     "oreilles.pli": -14,
+     "tete.pli": 8
+    },
+    {
+     "f": 3,
+     "queue1.lacet": 3.536,
+     "queue2.lacet": -1.491,
+     "queue3.lacet": -9.185
+    },
+    {
+     "f": 6,
+     "pattes_av.pli": 40.0,
+     "pattes_ar.pli": -42.0,
+     "tangage": 1.812,
+     "haut": 0.159,
+     "cou.pli": 12.174,
+     "machoire.ouverture": 11.0,
+     "queue1.lacet": 5.0,
+     "queue2.lacet": 3.782,
+     "queue3.lacet": -4.078
+    },
+    {
+     "f": 9,
+     "queue1.lacet": 3.536,
+     "queue2.lacet": 6.839,
+     "queue3.lacet": 3.417
+    },
+    {
+     "f": 12,
+     "pattes_av.pli": 0.0,
+     "pattes_ar.pli": -0.0,
+     "tangage": -4.66,
+     "haut": 0.186,
+     "cou.pli": 4.408,
+     "machoire.ouverture": 6.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 5.89,
+     "queue3.lacet": 8.911
+    },
+    {
+     "f": 15,
+     "queue1.lacet": -3.536,
+     "queue2.lacet": 1.491,
+     "queue3.lacet": 9.185
+    },
+    {
+     "f": 18,
+     "pattes_av.pli": -40.0,
+     "pattes_ar.pli": 42.0,
+     "tangage": -1.812,
+     "haut": 0.061,
+     "cou.pli": 7.826,
+     "machoire.ouverture": 1.0,
+     "queue1.lacet": -5.0,
+     "queue2.lacet": -3.782,
+     "queue3.lacet": 4.078
+    },
+    {
+     "f": 21,
+     "queue1.lacet": -3.536,
+     "queue2.lacet": -6.839,
+     "queue3.lacet": -3.417
+    },
+    {
+     "f": 24,
+     "pattes_av.pli": -0.0,
+     "pattes_ar.pli": 0.0,
+     "tangage": 4.66,
+     "haut": 0.034,
+     "cou.pli": 15.592,
+     "machoire.ouverture": 6.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -5.89,
+     "queue3.lacet": -8.911,
+     "queue1.pli": 14,
+     "oreilles.pli": -14,
+     "tete.pli": 8
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_JewelEater_Hit",
+   "frames": 24,
+   "cles": [
+    {
+     "f": 0,
+     "avant": 0.0,
+     "haut": 0.0,
+     "tangage": 0,
+     "roulis": 0,
+     "cou.pli": 0,
+     "tete.pli": 0,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0,
+     "pattes_av.pli": 0,
+     "queue1.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": 0.0,
+     "queue2.lacet": 0.0,
+     "queue3.pli": 0.0,
+     "queue3.lacet": 0.0
+    },
+    {
+     "f": 3,
+     "avant": -0.484,
+     "haut": 0.066,
+     "tangage": -13,
+     "roulis": 9,
+     "interp": "sortie",
+     "cou.pli": -12,
+     "tete.pli": -20,
+     "machoire.ouverture": 16,
+     "oreilles.pli": -26,
+     "pattes_av.pli": 18,
+     "queue1.pli": -13.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": -19.5,
+     "queue2.lacet": 0.0,
+     "queue3.pli": -26.0,
+     "queue3.lacet": 0.0
+    },
+    {
+     "f": 9,
+     "avant": -0.396,
+     "haut": 0.0,
+     "tangage": -6,
+     "roulis": 4,
+     "machoire.ouverture": 6
+    },
+    {
+     "f": 15,
+     "avant": -0.088,
+     "tangage": 2,
+     "roulis": -1,
+     "cou.pli": 2,
+     "tete.pli": 3,
+     "machoire.ouverture": 0
+    },
+    {
+     "f": 24,
+     "avant": 0.0,
+     "haut": 0.0,
+     "tangage": 0,
+     "roulis": 0,
+     "cou.pli": 0,
+     "tete.pli": 0,
+     "oreilles.pli": 0,
+     "pattes_av.pli": 0,
+     "queue1.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": 0.0,
+     "queue2.lacet": 0.0,
+     "queue3.pli": 0.0,
+     "queue3.lacet": 0.0
+    }
+   ]
+  },
+  {
+   "nom": "A_JewelEater_Death",
+   "frames": 90,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.0,
+     "avant": 0.0,
+     "roulis": 0,
+     "tangage": 0,
+     "ecrasement": 1.0,
+     "cou.pli": 0,
+     "tete.pli": 0,
+     "tete.lacet": 0,
+     "machoire.ouverture": 0,
+     "oreilles.pli": 0,
+     "pattes_av.ecart": 0,
+     "pattes_ar.ecart": 0,
+     "pattes_av.pli": 0,
+     "pattes_ar.pli": 0,
+     "queue1.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": 0.0,
+     "queue2.lacet": 0.0,
+     "queue3.pli": 0.0,
+     "queue3.lacet": 0.0
+    },
+    {
+     "f": 4,
+     "haut": 0.11,
+     "avant": -0.44,
+     "tangage": -15,
+     "roulis": 8,
+     "interp": "sortie",
+     "cou.pli": -16,
+     "tete.pli": -24,
+     "machoire.ouverture": 32,
+     "oreilles.pli": -28
+    },
+    {
+     "f": 6,
+     "queue1.pli": 12.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": 18.0,
+     "queue2.lacet": 0.0,
+     "queue3.pli": 24.0,
+     "queue3.lacet": 0.0
+    },
+    {
+     "f": 11,
+     "haut": 0.308,
+     "avant": -1.1,
+     "tangage": -6,
+     "roulis": 24,
+     "machoire.ouverture": 20
+    },
+    {
+     "f": 19,
+     "haut": 0.0,
+     "avant": -1.364,
+     "tangage": 2,
+     "roulis": 62,
+     "interp": "entree",
+     "cou.pli": 4,
+     "tete.pli": 8,
+     "machoire.ouverture": 6,
+     "pattes_av.ecart": -30,
+     "pattes_ar.ecart": -26,
+     "pattes_av.pli": -12,
+     "pattes_ar.pli": 10,
+     "queue1.pli": -3.0,
+     "queue1.lacet": 10.0,
+     "queue2.pli": -4.5,
+     "queue2.lacet": 15.0,
+     "queue3.pli": -6.0,
+     "queue3.lacet": 20.0
+    },
+    {
+     "f": 23,
+     "haut": 0.11,
+     "avant": -1.408,
+     "roulis": 80,
+     "interp": "sortie"
+    },
+    {
+     "f": 28,
+     "haut": 0.0,
+     "avant": -1.452,
+     "roulis": 86,
+     "interp": "entree",
+     "tete.pli": 14,
+     "tete.lacet": 8
+    },
+    {
+     "f": 35,
+     "queue1.pli": -17.0,
+     "queue1.lacet": 5.0,
+     "queue2.pli": -25.5,
+     "queue2.lacet": 7.5,
+     "queue3.pli": -34.0,
+     "queue3.lacet": 10.0
+    },
+    {
+     "f": 40,
+     "pattes_av.pli_l": 0
+    },
+    {
+     "f": 44,
+     "pattes_av.pli_l": 24,
+     "pattes_ar.pli_r": -22
+    },
+    {
+     "f": 48,
+     "pattes_av.pli_l": 4,
+     "pattes_ar.pli_r": -2
+    },
+    {
+     "f": 58,
+     "pattes_av.pli_l": 4
+    },
+    {
+     "f": 61,
+     "pattes_av.pli_l": 14,
+     "pattes_ar.pli_r": -12
+    },
+    {
+     "f": 65,
+     "pattes_av.pli_l": 2,
+     "pattes_ar.pli_r": 0
+    },
+    {
+     "f": 66,
+     "machoire.ouverture": 0
+    },
+    {
+     "f": 74,
+     "machoire.ouverture": 12
+    },
+    {
+     "f": 90,
+     "haut": 0.0,
+     "avant": -1.452,
+     "roulis": 86,
+     "ecrasement": 0.97,
+     "cou.pli": 8,
+     "tete.pli": 16,
+     "tete.lacet": 10,
+     "machoire.ouverture": 0,
+     "pattes_av.ecart": -38,
+     "pattes_ar.ecart": -32,
+     "pattes_av.pli": -12,
+     "pattes_ar.pli": 10,
+     "queue1.pli": -20.0,
+     "queue1.lacet": 4.0,
+     "queue2.pli": -30.0,
+     "queue2.lacet": 6.0,
+     "queue3.pli": -40.0,
+     "queue3.lacet": 8.0
+    }
+   ]
+  },
+  {
+   "nom": "A_JewelEater_Attack_Claw",
+   "frames": 72,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "cou.pli": 0,
+     "tete.pli": 0,
+     "tete.lacet": 0,
+     "pattes_av.pli": 0,
+     "pattes_av.ecart": 0,
+     "pattes_ar.pli": 0,
+     "queue1.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": 0.0,
+     "queue2.lacet": 0.0,
+     "queue3.pli": 0.0,
+     "queue3.lacet": 0.0
+    },
+    {
+     "f": 16,
+     "haut": 0.26,
+     "avant": -0.22,
+     "tangage": -14,
+     "roulis": -4,
+     "ecrasement": 1.0,
+     "interp": "sortie",
+     "cou.pli": -8,
+     "tete.pli": -12,
+     "tete.lacet": 8,
+     "pattes_av.pli_r": -72,
+     "pattes_av.ecart_r": 22,
+     "pattes_av.pli_l": 14,
+     "pattes_ar.pli": 14,
+     "queue1.pli": 9.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": 13.5,
+     "queue2.lacet": 0.0,
+     "queue3.pli": 18.0,
+     "queue3.lacet": 0.0
+    },
+    {
+     "f": 22,
+     "haut": 0.28,
+     "avant": -0.24,
+     "tangage": -15,
+     "roulis": -4,
+     "cou.pli": -9,
+     "tete.pli": -14,
+     "tete.lacet": 10,
+     "pattes_av.pli_r": -78,
+     "pattes_av.ecart_r": 26
+    },
+    {
+     "f": 27,
+     "haut": -0.1,
+     "avant": 0.7,
+     "tangage": 10,
+     "roulis": 3,
+     "ecrasement": 0.96,
+     "interp": "entree",
+     "cou.pli": 8,
+     "tete.pli": 12,
+     "tete.lacet": -6,
+     "pattes_av.pli_r": 26,
+     "pattes_av.ecart_r": -8,
+     "pattes_av.pli_l": 6,
+     "pattes_ar.pli": -8,
+     "queue1.pli": -5.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": -7.5,
+     "queue2.lacet": 0.0,
+     "queue3.pli": -10.0,
+     "queue3.lacet": 0.0
+    },
+    {
+     "f": 36,
+     "haut": -0.06,
+     "avant": 0.6,
+     "tangage": 8,
+     "roulis": 2,
+     "ecrasement": 0.97,
+     "pattes_av.pli_r": 16,
+     "pattes_av.ecart_r": -4
+    },
+    {
+     "f": 54,
+     "haut": 0.0,
+     "avant": 0.2,
+     "tangage": 2,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "pattes_av.pli_r": 4,
+     "pattes_av.ecart_r": 0,
+     "pattes_av.pli_l": 0,
+     "pattes_ar.pli": 0
+    },
+    {
+     "f": 72,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "cou.pli": 0,
+     "tete.pli": 0,
+     "tete.lacet": 0,
+     "pattes_av.pli": 0,
+     "pattes_av.ecart": 0,
+     "pattes_ar.pli": 0,
+     "queue1.pli": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.pli": 0.0,
+     "queue2.lacet": 0.0,
+     "queue3.pli": 0.0,
+     "queue3.lacet": 0.0
+    }
+   ],
+   "evenements": {
+    "griffe_impact": [
+     27
+    ]
+   }
+  }
+ ]
+}

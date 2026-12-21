@@ -117,15 +117,17 @@ def _eval_checks(spec, j, tolerate=0):
 
 
 def judge_concept(spec, cand):
-    p = f"""You are a strict QA reviewer for video-game creature concept art. Image 1 is the REFERENCE design. Image 2 is a CANDIDATE redraw of it.
+    p = f"""You are a strict QA reviewer for video-game {spec.get('kind','creature')} concept art. Image 1 is the REFERENCE design. Image 2 is a CANDIDATE redraw of it.
 Look at IMAGE 2 only to answer the questions below, with true or false, honestly and strictly (do not be generous).
-Return ONLY a JSON object: {{"legs_count": integer ({spec['count_question']}), "single_creature": true/false (exactly one creature, whole body visible, plain white background, no text or frame),
+Return ONLY a JSON object: {{"legs_count": integer ({spec['count_question']}), "single_creature": true/false (exactly one {spec.get('kind','creature')}, whole object visible, plain white background, no text or frame),
 "answers": {{"c0": bool, "c1": bool, ...}}, "appeal": 0-10, "defects": [short strings], "fix": "one short English sentence to ADD to the drawing prompt to fix the main defect, empty if none"}}
 Questions:
 {_checks_block(spec)}"""
     j = vlm_json(p, [os.path.join(HERE, spec["ref"]), cand])
     good, miss = _eval_checks(spec, j)
-    ok = good and j.get("single_creature") is True and j.get("appeal", 0) >= 6 and (spec.get("count_expected") is None or j.get("legs_count") == spec["count_expected"])
+    notcr = spec.get("kind", "creature") != "creature"
+    if notcr and "leg" in str(j.get("fix", "")).lower(): j["fix"] = ""
+    ok = good and (notcr or j.get("single_creature") is True) and j.get("appeal", 0) >= 6 and (spec.get("count_expected") is None or j.get("legs_count") == spec["count_expected"])
     n_ok = len(spec["checks"]) - len(miss)
     score = n_ok * 2 + j.get("appeal", 0) if "parse_error" not in j else 0
     if miss and not j.get("fix"): j["fix"] = "Make sure: " + "; ".join(("yes: " if w else "no: ") + q for q, w in spec["checks"] if q in miss[:2])
@@ -137,7 +139,7 @@ def judge_mesh(spec, concept, rendus, metrics):
     sheet = Image.new("RGB", (4 * 512, 512))
     for i, r in enumerate(rendus): sheet.paste(Image.open(r).convert("RGB").resize((512, 512)), (i * 512, 0))
     sp = os.path.join(os.path.dirname(rendus[0]), "sheet.png"); sheet.save(sp)
-    p = f"""You are a strict QA reviewer for a 3D model of a video-game creature. Image 1 is the intended concept. Image 2 shows 4 renders of the generated 3D model
+    p = f"""You are a strict QA reviewer for a 3D model of a video-game {spec.get('kind','creature')}. Image 1 is the intended concept. Image 2 shows 4 renders of the generated 3D model
 (front, side, back, three-quarter). Judge IMAGE 2 only, with true or false, honestly and strictly.
 Return ONLY a JSON object: {{"legs_count": integer ({spec['count_question']}), "extra_or_missing_limbs": true/false (compared with the concept),
 "floating_or_broken_parts": true/false (detached pieces, holes, melted or merged shapes), "answers": {{"c0": bool, ...}}, "cleanliness": 0-10, "defects": [short strings]}}

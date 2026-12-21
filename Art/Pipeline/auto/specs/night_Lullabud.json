@@ -1,0 +1,40 @@
+{
+ "name": "Lullabud",
+ "ref": "refs/lullabud_ref.png",
+ "height_m": 0.9,
+ "tris": 9000,
+ "kind": "creature",
+ "concept_prompt": "Redraw this creature as a polished cute stylized 3D-rendered game character for an action RPG: full body, front three-quarter view, centered, plain pure white background, no shadow, no text, no frame, no border. Keep the same design as the reference: a carnivorous flower monster rooted on the ground: a huge pink flower head with big layered pink petals and a yellow face-like center with a wide mouth and sharp teeth, on a short thick green stem with two green leaves and a few small roots; the head is large and round, ready to bite.",
+ "describe": "a carnivorous plant with a big pink petalled flower head, a yellow toothy mouth in the center, short green stem and leaves",
+ "count_question": "How many LEGS or feet does the creature have? Answer 0 if it is a plant rooted in the ground.",
+ "count_expected": null,
+ "contacts_expected": null,
+ "ratios": {
+  "w_over_h": [
+   0.3,
+   2.0
+  ],
+  "d_over_h": [
+   0.3,
+   2.0
+  ]
+ },
+ "checks": [
+  [
+   "Is there a big pink flower head with petals?",
+   true
+  ],
+  [
+   "Is there a yellow center with a mouth or face?",
+   true
+  ],
+  [
+   "Is there a green stem or leaves?",
+   true
+  ],
+  [
+   "Is it a plant monster rather than an animal or humanoid?",
+   true
+  ]
+ ]
+}
