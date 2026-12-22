@@ -6,6 +6,13 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 22/12/2026 -- Heros : squelette et retargeter corriges -- VALIDE (Nico, apercu des animations) ; a tester en PIE
+- Retour de Nico : decalage de la tete / des epaules sur les poses, corps deforme.
+- Bug corrige : epaules a 27 cm (Manny 36) et colonne le long de l'avant du corps -> cause : mesures de t07_02_squelette.py -> fix : reperes `epaule_x` 0.18 et `axe_centre` (ajoutes par chaine_hero.sh), skin refait, SK_Hero reimporte.
+- Bug corrige : bras vrilles de 11 a 17 deg -> RTG_Manny_To_Hero realigne (torsion 0 ; buste, cou et tete sans decalage).
+- Modele Rodin v1 essaye puis retire (chaine_rodin.sh non commitee). Essai des doigts sur une copie dans Content/_Tests/Doigts (non commite).
+- Dettes restantes : ecart de 6 deg sur la direction des bras ; RTG Kimodo -> Manny (test) garde une torsion d'environ 25 deg -> ANIM-Pass1-Hero.
+
 ### 22/12/2026 -- MAP-VillageExit-Plaine : habillage "plaine aeree" de la copie Habille -- TESTE (Nico) ; report dans l'original reporte a plus tard
 - Retour de Nico sur l'habillage du 21/12 : trop charge (surtout le chemin principal), vide hors zone ; demande : terrain visible inaccessible, montagne de Gnome a l'horizon, chemin continu, bordure discrete, pas de chute hors limites.
 - L_C2a_VillageExit_Habille : PCG desactive ; terrain vallonne + montagne (GeometryScript, sans collision, /Game/Art/Horizon), brume ; decor clairseme ; chemin en terre F1 -> F2 (tous les Greybox/Sols en herbe) ; bordure le long des murs ; 13 barrieres invisibles ajoutees (controle par balayage, pas de test PIE).
@@ -15,8 +22,3 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 ### 22/12/2026 -- Bouton "Utiliser" dans la page Objets -- VALIDE (Nico)
 - UI_ItemRow : Btn_Use (consommables portes) -> OnUse ; UI_Pg_Items : BP_QuickUseComponent.UseItem (meme point d'usage que le radial), message Txt_Msg.
 - Bug corrige : Fragment d'Essence consomme sans effet -> cause : EssenceGain absent d'ApplyItemEffect -> fix : ajoute (radial et menu).
-
-### 22/12/2026 -- Lisibilite page Objets et radial Objets -- VALIDE (Nico, commit demande)
-- Page Objets : noms et quantites fonces.
-- Radial : quantite sur chaque case (onglet Objets) ; texte central agrandi (Roboto, police propre au radial, DT_HUD_RichTextStyle inchange) ; "Quantite" retiree du centre.
-
