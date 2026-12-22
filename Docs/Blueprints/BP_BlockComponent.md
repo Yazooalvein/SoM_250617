@@ -31,3 +31,6 @@ Etat et resolution de la garde du heros (hors HC, pattern etat metier). Pas de B
 
 ## Dettes
 Voir Dettes.md section COMBAT-Block (HeroLevel, 2M, DT_Weapons, pose de garde, regen stamina).
+
+## MAJ 22/12/2026 (SYS-LevelUp / FountainTravel / ZoneLevel)
+- GetLevelDelta(Attacker) = niveau heros - EnemyLevel (0 si pas un BP_Enemy_Base), utilise par ResolveBlock ; variable HeroLevel provisoire supprimee

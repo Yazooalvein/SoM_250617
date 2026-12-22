@@ -13,13 +13,13 @@ Root (Overlay) > [Veil (Border, noir 60 %, plein ecran), Split (HorizontalBox, F
 Variables widget : TabBar, Pages, PanelBg.
 
 ## Variables (UI_GameMenu)
-- VisiblePageIDs (Array Name) : index 0 = "Home" (accueil, sans onglet), puis une entree par page visible ; l'index = celui du WidgetSwitcher
+- VisiblePageIDs (Array Name) : une entree par page visible, index 0 = "Stats" (onglet Personnage, page d'ouverture) ; l'index = celui du WidgetSwitcher
 - bInPage (bool) : true dans une page, false sur l'accueil
 - bClosing (bool) : fermeture en cours (camera de retour)
 - CamTargetY (float, -280) : decalage lateral du CameraBoom ; CamSpeed (float, 8)
 
 ## Fonctions / evenements
-- Construct : cree la page Home, boucle sur DT_GameMenuPages (FeatureRequired == None ou WorldState.IsFeatureUnlocked) -> UI_GameMenuTab (Setup, OnTabClicked -> OnTabPressed) + page ; masque le HUD (UI_HUD_Main) ; ShowHome
+- Construct : boucle sur DT_GameMenuPages (FeatureRequired == None ou WorldState.IsFeatureUnlocked) -> UI_GameMenuTab (Setup, OnTabClicked -> OnTabPressed) + page ; masque le HUD (UI_HUD_Main) ; ShowHome (= page Personnage)
 - Tick : decale CameraBoom.SocketOffset.Y vers CamBaseY + CamTargetY (retour x2.5 si bClosing) ; en fermeture, a CamBaseY -> RemoveFromParent
 - OnTabPressed(PageID) -> SelectPage + EnterPage ; SelectPage(PageID) (Array_Find -> SetActiveWidgetIndex)
 - EnterPage / ShowHome : bInPage, visibilite, RefreshTabHighlight, focus du 1er onglet (UI_GameMenuTab.FocusBtn)
@@ -36,8 +36,8 @@ Button Btn > TextBlock Txt_Label (police 28) ; PageID (Name) ; dispatcher OnTabC
 - DT_GameMenuPages : Stats (None), Weapons (None depuis 22/12/2026), Magic (Menu_Magic), Items (Menu_Items), Shortcuts (None), Settings (None) ; ordre des lignes = ordre des onglets (Settings en dernier)
 
 ## Pages
-- UI_Pg_Home : resume ; Stats (PV / endurance / mana / essence / corruption via OnStatChanged -> RefreshStats), RefreshWeapon (CurrentWeapon.WeaponData.Name), deite du jour provisoire
-- UI_Pg_Stats : stats detaillees (doublon de l'accueil pour l'instant) ; UI_Pg_Settings : plein ecran (console fullscreen), Btn_Load "Charger la derniere sauvegarde" (GameMode.LoadGame + ApplyLoadedSave + PC.CloseGameMenu), Quitter avec confirmation -> L_MainMenu ; UI_Pg_Items = page Objets (voir BP_ItemDrop.md) ; UI_Pg_Magic = liste des sorts + Assigner et UI_Pg_Shortcuts = voir UI_Shortcuts.md (UI-QuickslotAssign) ; UI_Pg_Weapons : liste des armes (UI_WeaponRow, SYS-WeaponXP 22/12/2026), debloquee des le depart
+- UI_Pg_Home : SUPPRIMEE le 22/12/2026, fusionnee dans UI_Pg_Stats
+- UI_Pg_Stats : page "Personnage" (niveau + points en reserve, PV, endurance, mana, attaque, defense, critique, essence, corruption, arme, deite provisoire) ; rafraichie par OnStatChanged et par UI_GameMenu.RefreshTabHighlight. UI_Pg_Settings : plein ecran (console fullscreen), Btn_Load "Charger la derniere sauvegarde" (GameMode.LoadGame + ApplyLoadedSave + PC.CloseGameMenu), Quitter avec confirmation -> L_MainMenu ; UI_Pg_Items = page Objets (voir BP_ItemDrop.md) ; UI_Pg_Magic = liste des sorts + Assigner et UI_Pg_Shortcuts = voir UI_Shortcuts.md (UI-QuickslotAssign) ; UI_Pg_Weapons : liste des armes (UI_WeaponRow, SYS-WeaponXP 22/12/2026), debloquee des le depart
 
 ## Dependances
 - Appele par : BP_SoM_PlayerController (OpenGameMenu, CloseGameMenu, IA_UI_Back -> HandleBack, IA_UI_TabPrev / TabNext -> SwitchTab)

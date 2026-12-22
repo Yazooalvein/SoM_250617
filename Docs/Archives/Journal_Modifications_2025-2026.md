@@ -2,6 +2,44 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 22/12/2026 -- SYS-WeaponXP + SYS-ZoneLevel (lot SYS de C2a) -- COMPILE, PIE AUTO PARTIEL ; A VALIDER EN JEU PAR NICO
+
+#### SYS-WeaponXP -- PIE AUTO OK (composant) ; coup reel et save NON TESTES
+- Nouveau BP_WeaponProgressComponent (sur BP_SoM_HeroCharacter, BPI_Saveable) : WeaponProgress = Map<String WeaponID, FSoM_WeaponProgress{Level, XP}> ; GrantWeaponXP(WeaponID) = unique point d'entree ; GetWeaponXP / GetWeaponLevel ; dispatchers OnWeaponXPChanged / OnWeaponLevelReady ; SaveData / LoadData (champ WeaponProgress ajoute a BP_SaveGame_SoM, LoadData remplace l'etat).
+- DT_WeaponXP (niveaux 1-9 : XPBar = 100 x niveau, GainPercent = 9 - niveau) et DT_WeaponXPMult (multiplicateur par arme, 1.0 pour Sword_01, 2HSword_01, Axe_01, Dagger_01) dans /Game/Systems/WeaponProgress/.
+- BP_Weapon_Base.WeaponCollisionBox.OnComponentBeginOverlap : GrantWeaponXP(CurrentWeaponID) apres ReceiveDamage (cible qui encaisse seulement ; une fois par cible et par coup grace a TouchedActors).
+- Regle : XP plafonnee a 100 % de la barre ; le niveau reste a 1 (la montee est la forge, C2b) ; CurrentWeaponLevel du ComboManager non migre.
+- Test PIE auto sur L_C2a_VillageExit_Habille : 3 appels = 8 / 16 / 24 XP (8 % de la barre niveau 1), plafond 100 apres 40 appels, Axe_01 = 8.
+- Piege : les appels MCP en parallele se bloquent entre eux (editeur en tache lente) : les enchainer dans un seul execute_python. Piege : AddStructVariable avec conteneur Map donne une cle String.
+
+#### SYS-ZoneLevel -- applique sur L_C2a_VillageExit_Habille (carte sauvegardee)
+- DT_ZoneLevels (/Game/Systems/Zones/, struct FSoM_ZoneLevelRow{MinLevel, MaxLevel}) : ZoneA 1-2, ZoneB 2-3, ZoneC 3-3.
+- Script Outils/zone_level.py : EnemyLevel de chaque BP_EnemySpawnPoint = round(Min + t x (Max - Min)), t = distance au point d'entree de la zone / distance du spawn le plus lointain ; tag de zone pose sur chaque spawn ; mini-boss non touche (reste a 4). Relancable apres deplacement de spawns.
+- Resultat : Lapyn 00-02 = 1, Lapyn 03 = 2 ; Lapyn 04 / 05 + Sporgnon 06 = 2, Sporgnon 07-09 = 3 ; zone C = 3.
+
+#### HUD : essence deplacee, arme ronde + anneau d'XP a 10 segments -- COMPILE, PIE AUTO OK ; A VALIDER A L'OEIL PAR NICO
+- UI_HUD_Main : Row_Essence (point lumineux Img_EssenceDot + TextBlock_Essence a sa droite) sous les icones d'etat, dans HUD_Main_VertBox ; a l'ancien emplacement (SizeBox_Weapon 64x64) : Overlay_Weapon = Image_XPRing (anneau) + Image_WeaponIcon (arme ronde).
+- Materiaux UI /Game/UI/Materials : M_UI_XPRing10 (parametre Progress 0..1, 10 arcs separes, dore / gris) et M_UI_RoundIcon (parametre Icon, masque circulaire).
+- RefreshWeaponWidget : icone = DT_Weapons.Icons de l'arme equipee (images deja utilisees par le radial) ; Progress = GetWeaponXP / XPBar du niveau ; appele au Construct, sur BP_WeaponProgressComponent.OnWeaponXPChanged et sur le nouveau dispatcher BP_ComboManagerComponent.OnWeaponChanged (fin de EquipWeapon).
+- Test PIE auto : 5 appels a GrantWeaponXP = Progress 0.40 sur l'anneau, texture Sword_test_icon sur l'icone. Rendu visuel des materiaux non verifie.
+
+#### Page Armes du menu + recalibrage de l'XP d'arme -- COMPILE, PIE AUTO OK ; A VALIDER EN JEU
+- Retour de Nico : 3 mobs = 100 % d'XP epee -> DT_WeaponXP.GainPercent divise par ~16 (niveau 1 : 0,48 % de la barre par touche, ~210 touches ; niveau n : (9-n) x 0,06). Valeurs provisoires a regler au playtest.
+- DT_GameMenuPages : Weapons FeatureRequired = None (page debloquee des le depart).
+- UI_WeaponRow (nouveau, /Game/UI/GameMenu/Pages/) : icone ronde (M_UI_RoundIcon), nom, "Niv. / Puissance / Vitesse", barre d'XP + pourcentage, mention "Equipee". Setup(WeaponID).
+- UI_Pg_Weapons : ScrollBox Box_Weapons ; Refresh = une ligne par arme de InventoryComponent.GetWeapons (armes disponibles a cet instant) ; rafraichie sur OnWeaponXPChanged et OnWeaponChanged.
+- PIE auto : menu ouvert, 10 touches -> 1 ligne "Epee courte, Niv. 1, XP 4 %, Equipee".
+- Non fait : detail des stats par arme, habillage (polices / couleurs a l'oeil), navigation manette dans la liste.
+
+#### Dettes restantes
+- Coup reel (arme sur Lapyn) et aller-retour sauvegarde / chargement de WeaponProgress a tester -> SYS-WeaponXP
+- Nouvelle arme = nouvelle ligne dans DT_WeaponXPMult -> chaque jalon d'arme
+- HeroLevel provisoire de BP_BlockComponent, table EssenceDrop par niveau (Economy_Drops 10.2) -> SYS-LevelUp / SYS-ZoneLevel
+- Comportement des mobs aux nouveaux niveaux : non joue -> MAP-
+
+#### Etat final
+L'XP d'arme s'accumule et se sauvegarde ; les ennemis de la carte habillee ont des niveaux 1 a 3 par zone.
+
 ### 21/12/2026 -- MAP-VillageExit-Test : collisions des props, murs invisibles, navmesh et coupures par zone sur L_C2a_VillageExit_Habille -- VALIDE EN JEU (Nico, 22/12/2026) ; chemins navmesh verifies par script
 
 #### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie ; l'original est intact) -- OK

@@ -2,6 +2,13 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### SYS-LevelUp / SYS-FountainTravel / ZoneLevel (22/12/2026)
+- **Calibrage** : couts purge et Fragments (Economy_Drops 10) non appliques ; Boss1 donne 500 (doc : ~600) -> SYS-Items / playtest
+- **UI_LevelUp / Voyager** : habillage et navigation manette non faits -> UI-GameMenu
+- **Magie / Resistance / Vitesse** : a proposer au level up quand elles auront un effet
+- **Changement de carte** : voyage limite a la carte courante ; transitions entre cartes a tester -> MAP-
+- **Mort a 0 Essence** remplace le drop precedent (regle actuelle) ; mort dans le vide non testee en jeu
+
 ### ART-Fontaines (22/12/2026)
 - Liseret dore et lumiere discrets en plein jour ; eau stylisee ; fontaine de 1,50 m (plus petite que le heros) -> a juger au playtest
 - Corrompue : normale plate et AO retouchee a la main (a refaire si regeneree) ; gemmes violettes absentes ; sommet de la sacree different du concept
@@ -14,7 +21,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
 
 ### COMBAT-Block -- reglages restants
-- **HeroLevel** (variable provisoire de BP_BlockComponent) et niveau du mob fixe a 1 -> lire les vrais niveaux (SYS-ZoneLevel)
 - **AbsorptionBase2H non lue** (pas d'arme 2M) ; reglages de garde dans le composant, pas dans DT_Weapons -> armes 2M / evolutions du bouclier
 - **Regeneration de stamina non suspendue pendant la garde** ; **PlayGuardPose absente** (pas de pose de garde) -> ANIM-Pass1-Hero
 - **Strafe du lock-on = BS_Unarmed_Strafe** (anim sans arme, placeholder) -> ANIM-Pass1-Hero
@@ -47,10 +53,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Rayon d'agent navmesh** = defaut : a comparer a la capsule des ennemis -> ENEMY-
 - **Volumes de navigation et rampe a 23 degres** : a reporter dans l'original avec l'habillage -> MAP-
 ### SYS-WeaponXP / SYS-ZoneLevel (22/12/2026)
-- **PIE direct** : la save n'est pas chargee au lancement ; se reposer avant "Charger la derniere sauvegarde" (Reglages) l'ecrase avec un etat vierge -> SYS-FountainTravel
 - **Bouton "Charger la derniere sauvegarde"** : outil de test, a garder ou retirer du jeu final ; manette non testee -> UI-GameMenu
 - **DT_WeaponXPMult** : une ligne par nouvelle arme (sinon multiplicateur non garanti) -> chaque jalon d'arme
-- **EssenceDrop par niveau** : table de reference Economy_Drops 10.2 pas encore creee (valeurs POC 15 / 20 / 27) -> SYS-ZoneLevel
 - **Niveaux de zone** : mobs aux nouveaux niveaux non joues ; mini-boss (niveau 4) hors script -> MAP-
 ### C2 et plus
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
@@ -59,11 +63,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
 - **Composants d'armes niv 7-9** (sources, noms, quantites ; niv 9 = Arme Mana limite, lie au lore) -> sessions lore actes 3-4
 - **Quetes de communion par deite** (contenu) -> SESSION-ZonesA2+
-- **Appliquer le calibrage Economie** (courbe 50*N^1.8 dans le level-up, couts purge, Fragments, DT_Prog_* par niveau) -> SYS-Items / SYS-ZoneLevel (Economy_Drops.md 10)
 - **ANIM-DeathMontage** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Mob porteur Essence** -> SYS-EssenceMana-Full (C2a)
-- **Teleportation entre fontaines** : limitee a la region (une carte par region ; voyage global = Flammy en fin de jeu) ; a concevoir : source des positions/noms (DT_Fountains ou recherche d'acteur), UI dans UI_FountainMenu, regles combat/boss/reset ennemis -> SYS-FountainTravel (avant MAP-VillageExit) ; GetActivatedFountains() est pret
-- **Save entre cartes + Essence (21/12/2026)** : GameMode.CurrentSaveGame vit dans le GameMode donc est perdu au changement de niveau ; SYS-FountainTravel doit recharger la save a l'entree de carte puis appeler GameMode.RespawnPendingEssenceDrop (le drop d'Essence est deja ecrit avec sa carte : SYS-EssenceDrop fait le 21/12/2026) ; une mort a 0 Essence remplace quand meme le drop ; mort dans le vide (repli sur la fontaine) non testee en jeu
 - **Persistance DS (20/12/2026)** : brancher GameMode.AutoSave sur les coffres, mini-boss dedie, murs illusoires, raccourcis magiques ; drops d'objets des ennemis non persistes si on quitte (Essence : fait, SYS-EssenceDrop 21/12/2026) ; ne pas brancher AddItem tel quel (BeginPlay avant LoadData) ; BP_Weapon / ComboManager : arme equipee conservee a la mort (plus de rechargement)
 - **Minimap** (idee de Nico, 20/12/2026) : systeme de minimap pour se reperer dans les zones en boucle -> jalon HUD- a concevoir (SceneCapture ortho ou carte dessinee, fontaines/raccourcis decouverts) ; a poser avant le habillage des cartes C2
 - **Raccourcis (SYS-Shortcuts)** : echelle faite (greybox : plan incline, pas d'animation de grimpe -> ANIM) ; ascenseur a faire si besoin ; mesh de la porte = cube greybox a remplacer par l'art ; message de verrouillage = UI_TutorialMessage (banniere) a revoir avec UI-HUDPolish ; cycle Continue (save disque) a confirmer sur une vraie zone
@@ -71,7 +72,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **2HSword_01** : plus donnee au depart, mecanisme de deblocage a definir (ramassage, quete ou forge)
 - **GameMode.CollectSaveData** : `CurrentSlotName = SaveSlotName` de la save neuve ; sans danger (defaut "Slot_1") mais fragile quand les 3 slots arriveront
 - **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
-- **EssenceDrop par niveau ennemi** : valeurs POC C1 a remplacer par la table de reference (Economy_Drops.md 10.2) -> SYS-ZoneLevel
 - **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority (C2a)
 - **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + arbres de talents d'armes (SYS-TalentTree / FORGE-Draft, C2b)
 

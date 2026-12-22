@@ -70,3 +70,6 @@
 
 - SetStatBounds(StatName, Min, Max) : UNIQUE point d'ecriture de StatMinValues / StatMaxValues (Map_Add). Le clamp de SetStatValue lit ces bornes.
 - Usage : plancher de PV du heros a 1 pendant un combat tutoriel (BP_Enemy_Boss_Base.SetHeroHealthFloor), remis a 0 a la fin de la rencontre.
+
+## MAJ 22/12/2026 (SYS-LevelUp / FountainTravel / ZoneLevel)
+- Events BPI_Saveable morts supprimes (l'Essence est sauvegardee par BP_ProgressionComponent) ; nouvelle stat Defense dans DT_StatList (base 5)

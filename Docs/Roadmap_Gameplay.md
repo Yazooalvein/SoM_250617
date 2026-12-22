@@ -182,7 +182,7 @@ C4 — Alpha Test
 | SESSION-ZonesA2 | Plans papier des zones 1 a 3 (boucle, raccourcis, vue vers la fontaine suivante), avant le greybox |
 | SYS-EssenceDrop | FAIT 21/12/2026 (PIE auto OK + VALIDE en jeu par Nico) -- Essence lachee a la mort persistee : WorldState.SetEssenceDrop / ClearEssenceDrop, GameMode.RespawnPendingEssenceDrop, save (DroppedEssenceMap cree) ; 2e mort remplace le drop ; correctif du respawn a la fontaine (heros enfonce dans le sol) |
 | SYS-Shortcuts | FAIT 20/12/2026 (porte a barre ; PIE auto OK + VALIDE en jeu par Nico ; echelle / ascenseur : enfants de BP_Shortcut_Base a faire au greybox) -- Portes a barre, echelles, ascenseurs ; OpenedShortcutIDs dans le WorldState (rafraichi sur OnGameLoaded) ; raccourcis nes de la magie en v2 |
-| SYS-FountainTravel | Teleportation entre fontaines activees LIMITEE A LA REGION (le voyage global est reserve a Flammy), interdite en combat (a confirmer) ; GetActivatedFountains() deja disponible ; design avant MAP-VillageExit |
+| SYS-FountainTravel | FAIT 22/12/2026 (valide) : voyage entre fontaines de la carte, hors combat ; save rechargee a chaque entree de carte |
 | SYS-WeaponXP | FAIT 22/12/2026 (VALIDE en jeu par Nico ; save differee de 5 s apres une touche) -- BP_WeaponProgressComponent, DT_WeaponXP / DT_WeaponXPMult ; XP par touche, plafonnee a 100 % jusqu'a la forge (C2b) |
 | ANIM-Pass1-Tech | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage |
 
@@ -195,9 +195,9 @@ C4 — Alpha Test
 | MAP-VillageExit-Habillage | TEST FAIT 21/12/2026 (L_C2a_VillageExit_Habille, copie du greybox : sols herbe / terre, lisiere d'arbres et de pierres, tas de buissons / herbes / fleurs, arche du raccourci 1 ; valide a l'oeil, PIE non teste) ; reste : PIE (echelle, vue F1 -> F2), report dans L_C2a_VillageExit |
 | MAP-VillageExit-Test | TEST FAIT 21/12/2026 (L_C2a_VillageExit_Habille : props solides, murs gris invisibles, navmesh, rampe a 23 degres, 2 coupures de poursuite : zones A / B / C ; chemins verifies par script ; VALIDE EN JEU par Nico le 22/12/2026) ; reste : report dans L_C2a_VillageExit |
 | UI-InteractPriority | Priorite entre interactables superposees (avant d'en poser beaucoup) |
-| SYS-LevelUp | Depense d'Essence a la fontaine sur les 7 stats |
+| SYS-LevelUp | FAIT 22/12/2026 (valide) : niveaux 1-10, gains automatiques + 2 points (PV, Endurance, Mana, Attaque, Defense) |
 | SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |
-| SYS-ZoneLevel | FAIT 22/12/2026 sur L_C2a_VillageExit_Habille (DT_ZoneLevels A 1-2 / B 2-3 / C 3 ; Outils/zone_level.py) ; reste : HeroLevel du Block, table EssenceDrop par niveau, equilibrage |
+| SYS-ZoneLevel | FAIT 22/12/2026 (valide) : niveaux de zone sur L_C2a_VillageExit_Habille, EssenceDrop par niveau, garde selon l'ecart de niveau ; reste : equilibrage |
 | ART-Fontaines | FAIT 22/12/2026 : fontaines corrompue / sacree + transition d'activation |
 | **=> C2a jouable** | Village -> Mante dans une vraie region, avec progression et objets |
 

@@ -724,6 +724,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Raison** : esprit DS ; UIOnly (decisions 07/06 et 06/06) bloquerait les actions IMC (Retour, onglets) qui doivent atteindre le PlayerController ; IMC_Menu est un reste du template TPS (Jump / Move / Look) et n'est pas utilisable.
 **Consequences** : decision du 17/12 (vraie pause) abandonnee pour le menu ; un futur jalon peut reutiliser le pattern pour d'autres ecrans ; le fond d'ecran du Menu Inventaire de la fontaine reste un stub -> UI-Inventory ; camera decalee par CameraBoom.SocketOffset.Y (CamBaseY memorise sur le PC) ; HUD principal masque pendant le menu.
 
+## PROGRESSION / VOYAGE (22/12/2026, SYS-LevelUp + SYS-FountainTravel)
+- Monter de niveau donne des gains automatiques sur toutes les stats ; les 2 points ne sont qu'un bonus de personnalisation. Ouvrir "Monter de niveau" vaut repos.
+- Stats derivees recalculees (base + table + points), jamais sauvegardees.
+- Voyage limite a la carte courante ; la save est chargee a chaque entree de carte.
+- Menu : pas de page Resume, ouverture sur "Personnage".
+
 ## ITEMS -- objets et butin (19/12/2026, SYS-Items + UI-Inventory)
 - Option A : tout dans BP_InventoryComponent (maps CarriedItems / StoredItems) ; source de verite des objets, UI en lecture + dispatcher OnInventoryChanged
 - Butin par ennemi dans une DataTable separee (DT_EnemyDrops, une ligne par EnemyID x ItemID, cle BP_Enemy_Base.DropID) ; DT_Item = catalogue (StackSize 0 = sans limite)

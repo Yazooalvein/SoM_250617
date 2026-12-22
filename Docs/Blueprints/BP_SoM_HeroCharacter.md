@@ -116,3 +116,6 @@
 - Fiche toujours PERIME (voir INDEX) : a regenerer depuis le graphe reel
 
 - (20/12/2026, SYS-StatusEffects) composant `StatusEffects` (BP_StatusEffectComponent) + tag Unblockable sur le CDO.
+
+## MAJ 22/12/2026 (SYS-LevelUp / FountainTravel / ZoneLevel)
+- Composant ProgressionComponent ; ReceiveDamage : ResolveBlock puis ProgressionComponent.ApplyDefense

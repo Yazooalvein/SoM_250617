@@ -71,3 +71,8 @@ Aucune variable Blueprint declaree.
 
 ## Mise a jour 19/12/2026 -- SYS-Items + UI-Inventory
 - Btn_MenuInventaire : ferme le menu, restaure IMC_Gameplay, puis PlayerController.OpenGameMenu + UI_GameMenu.SelectPage("Items") + EnterPage (plus de stub)
+
+## MAJ 22/12/2026 (SYS-LevelUp / FountainTravel / ZoneLevel)
+- Btn_LevelUp : repos (GameMode.OnFountainRest) puis UI_LevelUp ; Btn_Travel -> UI_FountainTravel
+- UI_LevelUp : "Monter au niveau N" (LevelUp + repos), repartition des points puis "Valider les points" (SpendPoints + repos)
+- UI_FountainTravel + UI_TravelRow : fontaines activees de la carte (sauf la courante), noms dans DT_Fountains (FSoM_FountainRow), refus en combat

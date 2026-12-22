@@ -60,3 +60,6 @@
 
 ## Mise a jour 22/12/2026 -- SYS-WeaponXP
 - **WeaponProgress** (Map String -> FSoM_WeaponProgress{Level, XP}) : ecrit / lu par BP_WeaponProgressComponent (BPI_Saveable)
+
+## MAJ 22/12/2026 (SYS-LevelUp / FountainTravel / ZoneLevel)
+- Ajouts : LastFountainMap, UnspentPoints, PointsHealth / Stamina / Mana / Attack / Defense ; HeroLevel desormais utilise (LastFountainMap et HeroLevel "Instance Editable" pour les tests)
