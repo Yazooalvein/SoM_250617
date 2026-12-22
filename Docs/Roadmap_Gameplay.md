@@ -182,6 +182,8 @@ C4 — Alpha Test
 | SESSION-ZonesA2 | Plans papier des zones 1 a 3 (boucle, raccourcis, vue vers la fontaine suivante), avant le greybox |
 | SYS-EssenceDrop | FAIT 21/12/2026 (PIE auto OK + VALIDE en jeu par Nico) -- Essence lachee a la mort persistee : WorldState.SetEssenceDrop / ClearEssenceDrop, GameMode.RespawnPendingEssenceDrop, save (DroppedEssenceMap cree) ; 2e mort remplace le drop ; correctif du respawn a la fontaine (heros enfonce dans le sol) |
 | SYS-Shortcuts | FAIT 20/12/2026 (porte a barre ; PIE auto OK + VALIDE en jeu par Nico ; echelle / ascenseur : enfants de BP_Shortcut_Base a faire au greybox) -- Portes a barre, echelles, ascenseurs ; OpenedShortcutIDs dans le WorldState (rafraichi sur OnGameLoaded) ; raccourcis nes de la magie en v2 |
+| SYS-ShortcutRockfall | FAIT 23/12/2026 (VALIDE Nico) -- eboulis declenche d'en haut, remplace l'echelle sur C2a habillee |
+| UI-InteractPrompt | DESIGN VALIDE 23/12/2026 -- invite contextuelle standard (verbe par BPI_Interactable, une seule cible) ; absorbe UI-InteractPriority |
 | SYS-FountainTravel | FAIT 22/12/2026 (valide) : voyage entre fontaines de la carte, hors combat ; save rechargee a chaque entree de carte |
 | SYS-WeaponXP | FAIT 22/12/2026 (VALIDE en jeu par Nico ; save differee de 5 s apres une touche) -- BP_WeaponProgressComponent, DT_WeaponXP / DT_WeaponXPMult ; XP par touche, plafonnee a 100 % jusqu'a la forge (C2b) |
 | SYS-WeaponData | FAIT 22/12/2026 (valide) : visuel, boite de frappe et socket des armes lus dans DT_Weapons ; prealable a la forge et aux nouvelles armes |

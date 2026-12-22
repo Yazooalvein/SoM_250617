@@ -35,11 +35,18 @@
 
 ## Intentions et gotchas
 - Raccourcis magiques (v2) : le declencheur appelle WorldState.MarkShortcutOpened(ID) puis RefreshFromWorldState sur l'acteur.
-- Echelle : BP_Shortcut_Ladder (fait 20/12/2026), enfant sans surcharge : pose repliee dans son UserConstructionScript, defauts OpenedOffset (-238,0,-350) / OpenedRotation pitch 40 ; PlayOpen est un evenement personnalise (non surchargeable), d'ou les variables de la base. Ascenseur : pas fait.
+- Echelle : BP_Shortcut_Ladder (fait 20/12/2026), enfant sans surcharge : pose repliee dans son UserConstructionScript, defauts OpenedOffset (-238,0,-350) / OpenedRotation pitch 40 ; l'echelle passe par les variables de la base. Ascenseur : pas fait.
 - Gotcha : un enfant ne doit PAS modifier son composant herite via SubobjectDataSubsystem (ecrit dans le template de la base) ; un enfant cree par Blueprint.Create contient des evenements vides (BeginPlay/Tick/overlap) qui masquent ceux du parent : les supprimer.
 - IA_Interact est Triggered a chaque tick tant que la touche est tenue : toute action non idempotente doit etre gardee (ici bOpened + delai du message).
 - Le cote se calcule depuis la position du heros, pas depuis la boite : une seule boite couvre les deux faces.
 - Niveau de test : `/Game/Maps/Test/L_ShortcutTest` (GameMode BP_SoM_GameMode, PlayerStart cote avant de la porte A ; porte B retournee = cote verrouille).
+
+## BP_Shortcut_Rockfall (23/12/2026, SYS-ShortcutRockfall)
+- Enfant de BP_Shortcut_Base ; composants Rock0..2 (SM_Prop_AmasPierres, NoCollision) ; LockedMessage = "Des rochers bloquent le passage."
+- UserConstructionScript : DoorMesh masque, (-45, 0, 80), echelle (0.6, 6, 2.8) = bloqueur en haut de la pente
+- PlayOpen et ApplyOpenedInstant surcharges (les evenements personnalises de la base SONT surchargeables, via `self.NomEvenement`) : bloqueur sans collision, amas en bas de pente
+- Positions finales en dur, relatives a l'acteur (chute de 400 cm, pente vers -X) : a adapter si une autre instance a une autre geometrie
+- Pose : acteur au bord haut, +X vers le cote ouvrable ; la pente est un acteur de la map
 
 ## Dependances
 **Appelle** : BP_WorldStateComponent (IsShortcutOpened / MarkShortcutOpened), BP_SoM_GameMode.OnGameLoaded, UI_TutorialMessage

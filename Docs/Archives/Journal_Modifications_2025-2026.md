@@ -2,6 +2,13 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 22/12/2026 -- Heros : squelette et retargeter corriges -- VALIDE (Nico, apercu des animations) ; a tester en PIE
+- Retour de Nico : decalage de la tete / des epaules sur les poses, corps deforme.
+- Bug corrige : epaules a 27 cm (Manny 36) et colonne le long de l'avant du corps -> cause : mesures de t07_02_squelette.py -> fix : reperes `epaule_x` 0.18 et `axe_centre` (ajoutes par chaine_hero.sh), skin refait, SK_Hero reimporte.
+- Bug corrige : bras vrilles de 11 a 17 deg -> RTG_Manny_To_Hero realigne (torsion 0 ; buste, cou et tete sans decalage).
+- Modele Rodin v1 essaye puis retire (chaine_rodin.sh non commitee). Essai des doigts sur une copie dans Content/_Tests/Doigts (non commite).
+- Dettes restantes : ecart de 6 deg sur la direction des bras ; RTG Kimodo -> Manny (test) garde une torsion d'environ 25 deg -> ANIM-Pass1-Hero.
+
 ### 22/12/2026 -- MAP-VillageExit-Plaine : habillage "plaine aeree" de la copie Habille -- TESTE (Nico) ; report dans l'original reporte a plus tard
 - Retour de Nico sur l'habillage du 21/12 : trop charge (surtout le chemin principal), vide hors zone ; demande : terrain visible inaccessible, montagne de Gnome a l'horizon, chemin continu, bordure discrete, pas de chute hors limites.
 - L_C2a_VillageExit_Habille : PCG desactive ; terrain vallonne + montagne (GeometryScript, sans collision, /Game/Art/Horizon), brume ; decor clairseme ; chemin en terre F1 -> F2 (tous les Greybox/Sols en herbe) ; bordure le long des murs ; 13 barrieres invisibles ajoutees (controle par balayage, pas de test PIE).
