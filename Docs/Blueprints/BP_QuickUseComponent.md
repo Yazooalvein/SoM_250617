@@ -48,3 +48,4 @@
 - Bouton Utiliser (page Objets), quantite HUD, FX de debut d'usage, 2e page (Fl. Bas) ; purge de l'Herbe -> SYS-StatusEffects ; blocage du deplacement en magie -> refactor magie ; assignation faite par les pages du menu (UI-QuickslotAssign, fiche UI_Shortcuts)
 
 - (20/12/2026, SYS-StatusEffects) PurgeStatus : UseItem refuse si le heros n'a aucun effet actif (HasAnyEffect) ; ApplyItemEffect -> StatusEffects.ClearEffects + halo.
+- (22/12/2026) ApplyItemEffect : EssenceGain ajoute ; UseItem est aussi appele par UI_Pg_Items (bouton Utiliser)
