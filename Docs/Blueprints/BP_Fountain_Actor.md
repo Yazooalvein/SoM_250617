@@ -83,8 +83,8 @@
 | ApplyLook(T) | Regle Front / VeinStrength (2 fontaines), Flow (eau), Glow (eclats), lumiere violet 500 -> dore 2000 |
 | PlayActivation | 1re activation : montre tout, T = 0, bTransition |
 | ShowSacred | Etat final direct (rechargement, fin de transition) ; ApplyLook(10) |
-| Event Tick | Si bTransition : avance T, ApplyLook ; a 4,5 s -> ShowSacred |
+| Event Tick | Si bTransition : avance T, ApplyLook ; avance T de 1,8 x DeltaSeconds ; a T = 4,5 (2,5 s reelles) -> ShowSacred |
 
 - Begin / EndOverlap : ne font plus que bPlayerInRange (la lumiere suit l'etat d'activation)
-- Chronologie : 0-1,2 s veines ; 1,2-3,6 s front -40 -> 190 cm ; 3,2-4,2 s eau
+- Chronologie (en T ; diviser par 1,8 pour les secondes reelles) : 0-1,2 s veines ; 1,2-3,6 s front -40 -> 190 cm ; 3,2-4,2 s eau
 - Materiaux et composants regeneres par `Art/Source/Prop_FontaineSacree/ue_fontaine_materiaux.py`

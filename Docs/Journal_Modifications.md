@@ -13,12 +13,12 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Bug resolu : corrompue noire -> cause : normales du bake a l'envers (37 %, faces retournees du maillage TRELLIS) -> fix : normale plate + AO relevee (retouche hors `prop_chain.sh`).
 
 #### En jeu -- BP_Fountain_Actor / BP_FountainComponent
-- 1re activation : transition 4,5 s (veines, front dore, eau, eclats, lumiere violette -> doree) ; rechargement : etat sacre direct (`ShowSacred`).
+- 1re activation : transition 2,5 s (4,5 s jugee trop lente, avance du temps x1,8 au Tick ; veines, front dore, eau, eclats, lumiere violette -> doree) ; rechargement : etat sacre direct (`ShowSacred`).
 - Overlap ne change plus la lumiere (dette "remise a 500 bleu" resolue).
 - PIE auto L_Boss1Test (interaction par script, save restauree ensuite) : transition complete, fontaine activee. Valide par Nico.
 
 #### Dettes restantes
-- Rechargement (`ShowSacred` via LightUp) non teste par script ; liseret et lumiere discrets en plein jour ; eau stylisee -> Dettes.md
+- Rechargement teste en jeu par Nico (la fontaine reste activee) ; liseret et lumiere discrets en plein jour ; eau stylisee -> Dettes.md
 
 #### Etat final
 Toutes les fontaines du jeu ont leur mesh et leur animation d'activation.

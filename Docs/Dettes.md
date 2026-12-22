@@ -3,7 +3,6 @@
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
 ### ART-Fontaines (22/12/2026)
-- Rechargement d'une fontaine activee (ShowSacred) non teste par script
 - Liseret dore et lumiere discrets en plein jour ; eau stylisee ; fontaine de 1,50 m (plus petite que le heros) -> a juger au playtest
 - Corrompue : normale plate et AO retouchee a la main (a refaire si regeneree) ; gemmes violettes absentes ; sommet de la sacree different du concept
 
