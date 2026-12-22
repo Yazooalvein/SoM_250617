@@ -51,6 +51,7 @@ BP_MagicComponent (sorts+deites), BP_CorruptionComponent (corruption), BP_Combat
 | Raccourcis ouverts | BP_WorldStateComponent.OpenedShortcutIDs (BP_Shortcut_Base.bOpened n'est qu'un reflet lu au BeginPlay / OnGameLoaded) |
 | Fontaines activees | BP_WorldStateComponent.ActivatedFountainIDs (BP_FountainComponent.bIsActivated n'est qu'un reflet lu au BeginPlay / OnGameLoaded) |
 | Essence lachee a la mort (valeur, carte, position) | BP_WorldStateComponent.PendingEssenceAmount / Map / Location (ecriture : SetEssenceDrop ; effacement : ClearEssenceDrop) ; BP_EssenceDrop n'est qu'un reflet, recree par GameMode.RespawnPendingEssenceDrop |
+| XP et niveau par arme | BP_WeaponProgressComponent.WeaponProgress (ecriture : GrantWeaponXP uniquement) |
 | Etat lock-on | BP_CombatLockOnComponent |
 | Stats ennemi | BP_EnemyStatsComponent (sur chaque ennemi) |
 | Boss vaincus (etat du monde) | BP_WorldStateComponent.DefeatedBossIDs (sur HC) |
@@ -760,3 +761,7 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Un seul navmesh par agent : on ne le decoupe pas, on pose des NavModifierVolume (NavArea_Null) aux passages entre zones. Aucun BP touche ; marche avec MoveToActor.
 - Murs gris du greybox caches mais gardes pour la collision (barrieres invisibles conservees) ; seuls arbres et roches des props PCG sont solides.
 - Alternative non retenue : rayon de laisse depuis HomeLocation dans BP_AIController_Enemy_Base (a revoir si le test PIE montre des mobs qui s'etirent trop dans une zone).
+
+### [22/12/2026] XP d'arme : sauvegarde differee + rechargement depuis le menu
+- AutoSave au plus une fois toutes les 5 s apres une touche (pas d'ecriture disque a chaque coup ; les coups suivants ne repoussent pas l'echeance). Perte acceptee : quitter moins de 5 s apres une touche.
+- "Charger la derniere sauvegarde" (page Reglages) reutilise le chemin de "Reprendre" (LoadGame + ApplyLoadedSave) : ajoute pour tester en PIE, sort dans le jeu final a decider.

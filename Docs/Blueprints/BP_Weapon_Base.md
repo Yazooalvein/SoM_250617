@@ -57,3 +57,7 @@
 - Critique : bLastHitCrit = RandomFloat < min(0.75, ChanceCritique + Stats.ChanceCrit) ; x(1 + DamageCrit/100) ; ecrit ComboManager.LastCritHitTime
 - Anti multi-touche corrige : cible ignoree si deja dans TouchedActors, sinon ajoutee (liste videe par EnableWeaponCollision) -- dette "TouchedActors jamais rempli" close
 - Nouvelle variable : bLastHitCrit (bool, cat. Combat)
+
+## Ajouts 22/12/2026 -- SYS-WeaponXP
+
+- Overlap : apres le `message ReceiveDamage` (cible qui encaisse, degats > 0), appel de `BP_WeaponProgressComponent.GrantWeaponXP(CurrentWeaponID)` sur le composant du heros (cast pur du porteur vers BP_SoM_HeroCharacter). TryDealDamage inchange.

@@ -54,3 +54,7 @@
 
 ## Ajouts 20/12/2026 -- SYS-StatusEffects
 - HorizontalBox `StatusIcons` en bas de HUD_Main_VertBox : Images `Icon_Poison` / `Icon_Burn` / `Icon_Haste` (32 px, Collapsed par defaut) ; fonction `SetStatusIcons(bPoison, bBurn, bHaste)` appelee par BP_StatusEffectComponent.PushStatusUI.
+
+## Ajouts 22/12/2026 -- SYS-WeaponXP (HUD)
+- Row_Essence (Img_EssenceDot + TextBlock_Essence) sous StatusIcons ; SizeBox_Weapon (ex SizeBox_Essence) > Overlay_Weapon > Image_XPRing (M_UI_XPRing10) + Image_WeaponIcon (M_UI_RoundIcon), les deux en variables
+- RefreshWeaponWidget : MID dynamiques (Progress, Icon) ; bind dans Construct sur WeaponProgressComponent.OnWeaponXPChanged et ComboManager.OnWeaponChanged (handlers HUD_OnWeaponXP / HUD_OnWeaponChanged)

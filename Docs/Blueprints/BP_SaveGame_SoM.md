@@ -57,3 +57,6 @@
 ## Mise a jour 19/12/2026 -- UI-RadialRefacto2
 - **QuickUseSlots** (Map String -> FSoM_UseSlot) : ecrit par BP_QuickUseComponent.SaveData, lu par LoadData
 - **Quickslots** (ancien champ, Map -> Name) : plus ecrit ; lu seulement si QuickUseSlots est vide (conversion des anciennes saves en emplacements Spell) -> a retirer plus tard
+
+## Mise a jour 22/12/2026 -- SYS-WeaponXP
+- **WeaponProgress** (Map String -> FSoM_WeaponProgress{Level, XP}) : ecrit / lu par BP_WeaponProgressComponent (BPI_Saveable)

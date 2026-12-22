@@ -53,7 +53,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 16/12/2026 | ENEMY-Boss1 (BT du pion) | A JOUR |
-| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 16/12/2026 | COMBAT-Hache1H (WeaponStaticMesh, BP_Weapon_Axe) | A JOUR |
+| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 22/12/2026 | COMBAT-Hache1H ; SYS-WeaponXP (GrantWeaponXP a l'overlap) | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |
@@ -64,9 +64,10 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
 | UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 20/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) ; UI-RadialRefacto2 (lit QuickUseComponent) ; SYS-Consumables (icones d'objets) | A JOUR |
 | UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 19/12/2026 | UI-RadialRefacto ; UI-RadialRefacto2 (CurrentTab, PopulateItemSlots, sorts complets) | A JOUR |
+| BP_WeaponProgressComponent | [BP_WeaponProgressComponent.md](BP_WeaponProgressComponent.md) | 22/12/2026 | SYS-WeaponXP (cree ; FlushSave) | A JOUR |
 | BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 20/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 16/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) | A JOUR |
-| UI_GameMenu (+ Tab, pages) | [UI_GameMenu.md](UI_GameMenu.md) | 19/12/2026 | UI-QuickslotAssign | A JOUR |
+| UI_GameMenu (+ Tab, pages) | [UI_GameMenu.md](UI_GameMenu.md) | 22/12/2026 | UI-QuickslotAssign ; SYS-WeaponXP (bouton de rechargement) | A JOUR |
 | UI_Pg_Shortcuts (+ QuickslotRow, SpellRow, QuickslotPicker) | [UI_Shortcuts.md](UI_Shortcuts.md) | 19/12/2026 | UI-QuickslotAssign (cree) | A JOUR |
 
 ---
@@ -145,3 +146,4 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 ---
 
 *Derniere mise a jour : 20/12/2026 -- SYS-StatusEffects*
+| UI_WeaponRow | [UI_WeaponRow.md](UI_WeaponRow.md) | 22/12/2026 | SYS-WeaponXP | A JOUR |

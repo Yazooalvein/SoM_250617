@@ -6,6 +6,63 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 22/12/2026 -- SYS-WeaponXP : sauvegarde de l'XP + bouton "Charger la derniere sauvegarde" -- VALIDE EN JEU (Nico)
+
+#### Test de Nico
+- XP d'arme (anneau HUD + page Armes) : montee OK a l'oeil ; test de sauvegarde / rechargement confirme.
+
+#### Correctif -- XP non ecrite apres un combat
+- Bug resolu : un coup ne declenchait aucune sauvegarde (XP perdue en quittant) -> cause : GrantWeaponXP n'appelait pas AutoSave -> fix : timer "FlushSave" de 5 s (pose s'il n'est pas actif) -> GameMode.AutoSave (BP_WeaponProgressComponent).
+- PIE auto : fichier .sav inchange juste apres la touche, reecrit 7 s apres.
+
+#### Outil de test -- page Reglages du menu
+- UI_Pg_Settings : bouton "Charger la derniere sauvegarde" -> GameMode.LoadGame + ApplyLoadedSave + fermeture du menu ("Aucune sauvegarde" sinon). En PIE direct la save n'est PAS chargee au lancement (seulement via Reprendre au menu principal).
+
+#### Dettes restantes
+- Charger avant tout repos en PIE direct : sinon la fontaine ecrase la save avec un etat vierge -> SYS-FountainTravel (chargement a l'entree de carte)
+- Bouton a garder ou retirer du jeu final ; navigation manette non testee -> UI-GameMenu
+
+#### Etat final
+L'XP d'arme s'ecrit sur disque au plus 5 s apres une touche et se recharge depuis le menu.
+
+### 22/12/2026 -- SYS-WeaponXP + SYS-ZoneLevel (lot SYS de C2a) -- COMPILE, PIE AUTO PARTIEL ; A VALIDER EN JEU PAR NICO
+
+#### SYS-WeaponXP -- PIE AUTO OK (composant) ; coup reel et save NON TESTES
+- Nouveau BP_WeaponProgressComponent (sur BP_SoM_HeroCharacter, BPI_Saveable) : WeaponProgress = Map<String WeaponID, FSoM_WeaponProgress{Level, XP}> ; GrantWeaponXP(WeaponID) = unique point d'entree ; GetWeaponXP / GetWeaponLevel ; dispatchers OnWeaponXPChanged / OnWeaponLevelReady ; SaveData / LoadData (champ WeaponProgress ajoute a BP_SaveGame_SoM, LoadData remplace l'etat).
+- DT_WeaponXP (niveaux 1-9 : XPBar = 100 x niveau, GainPercent = 9 - niveau) et DT_WeaponXPMult (multiplicateur par arme, 1.0 pour Sword_01, 2HSword_01, Axe_01, Dagger_01) dans /Game/Systems/WeaponProgress/.
+- BP_Weapon_Base.WeaponCollisionBox.OnComponentBeginOverlap : GrantWeaponXP(CurrentWeaponID) apres ReceiveDamage (cible qui encaisse seulement ; une fois par cible et par coup grace a TouchedActors).
+- Regle : XP plafonnee a 100 % de la barre ; le niveau reste a 1 (la montee est la forge, C2b) ; CurrentWeaponLevel du ComboManager non migre.
+- Test PIE auto sur L_C2a_VillageExit_Habille : 3 appels = 8 / 16 / 24 XP (8 % de la barre niveau 1), plafond 100 apres 40 appels, Axe_01 = 8.
+- Piege : les appels MCP en parallele se bloquent entre eux (editeur en tache lente) : les enchainer dans un seul execute_python. Piege : AddStructVariable avec conteneur Map donne une cle String.
+
+#### SYS-ZoneLevel -- applique sur L_C2a_VillageExit_Habille (carte sauvegardee)
+- DT_ZoneLevels (/Game/Systems/Zones/, struct FSoM_ZoneLevelRow{MinLevel, MaxLevel}) : ZoneA 1-2, ZoneB 2-3, ZoneC 3-3.
+- Script Outils/zone_level.py : EnemyLevel de chaque BP_EnemySpawnPoint = round(Min + t x (Max - Min)), t = distance au point d'entree de la zone / distance du spawn le plus lointain ; tag de zone pose sur chaque spawn ; mini-boss non touche (reste a 4). Relancable apres deplacement de spawns.
+- Resultat : Lapyn 00-02 = 1, Lapyn 03 = 2 ; Lapyn 04 / 05 + Sporgnon 06 = 2, Sporgnon 07-09 = 3 ; zone C = 3.
+
+#### HUD : essence deplacee, arme ronde + anneau d'XP a 10 segments -- COMPILE, PIE AUTO OK ; A VALIDER A L'OEIL PAR NICO
+- UI_HUD_Main : Row_Essence (point lumineux Img_EssenceDot + TextBlock_Essence a sa droite) sous les icones d'etat, dans HUD_Main_VertBox ; a l'ancien emplacement (SizeBox_Weapon 64x64) : Overlay_Weapon = Image_XPRing (anneau) + Image_WeaponIcon (arme ronde).
+- Materiaux UI /Game/UI/Materials : M_UI_XPRing10 (parametre Progress 0..1, 10 arcs separes, dore / gris) et M_UI_RoundIcon (parametre Icon, masque circulaire).
+- RefreshWeaponWidget : icone = DT_Weapons.Icons de l'arme equipee (images deja utilisees par le radial) ; Progress = GetWeaponXP / XPBar du niveau ; appele au Construct, sur BP_WeaponProgressComponent.OnWeaponXPChanged et sur le nouveau dispatcher BP_ComboManagerComponent.OnWeaponChanged (fin de EquipWeapon).
+- Test PIE auto : 5 appels a GrantWeaponXP = Progress 0.40 sur l'anneau, texture Sword_test_icon sur l'icone. Rendu visuel des materiaux non verifie.
+
+#### Page Armes du menu + recalibrage de l'XP d'arme -- COMPILE, PIE AUTO OK ; A VALIDER EN JEU
+- Retour de Nico : 3 mobs = 100 % d'XP epee -> DT_WeaponXP.GainPercent divise par ~16 (niveau 1 : 0,48 % de la barre par touche, ~210 touches ; niveau n : (9-n) x 0,06). Valeurs provisoires a regler au playtest.
+- DT_GameMenuPages : Weapons FeatureRequired = None (page debloquee des le depart).
+- UI_WeaponRow (nouveau, /Game/UI/GameMenu/Pages/) : icone ronde (M_UI_RoundIcon), nom, "Niv. / Puissance / Vitesse", barre d'XP + pourcentage, mention "Equipee". Setup(WeaponID).
+- UI_Pg_Weapons : ScrollBox Box_Weapons ; Refresh = une ligne par arme de InventoryComponent.GetWeapons (armes disponibles a cet instant) ; rafraichie sur OnWeaponXPChanged et OnWeaponChanged.
+- PIE auto : menu ouvert, 10 touches -> 1 ligne "Epee courte, Niv. 1, XP 4 %, Equipee".
+- Non fait : detail des stats par arme, habillage (polices / couleurs a l'oeil), navigation manette dans la liste.
+
+#### Dettes restantes
+- Coup reel (arme sur Lapyn) et aller-retour sauvegarde / chargement de WeaponProgress a tester -> SYS-WeaponXP
+- Nouvelle arme = nouvelle ligne dans DT_WeaponXPMult -> chaque jalon d'arme
+- HeroLevel provisoire de BP_BlockComponent, table EssenceDrop par niveau (Economy_Drops 10.2) -> SYS-LevelUp / SYS-ZoneLevel
+- Comportement des mobs aux nouveaux niveaux : non joue -> MAP-
+
+#### Etat final
+L'XP d'arme s'accumule et se sauvegarde ; les ennemis de la carte habillee ont des niveaux 1 a 3 par zone.
+
 ### 21/12/2026 -- MAP-VillageExit-Test : collisions des props, murs invisibles, navmesh et coupures par zone sur L_C2a_VillageExit_Habille -- VALIDE EN JEU (Nico, 22/12/2026) ; chemins navmesh verifies par script
 
 #### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie ; l'original est intact) -- OK
@@ -37,55 +94,3 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 #### Etat final
 La copie habillee est jouable pour un vrai test : props solides, murs gris invisibles, navmesh construit et 3 zones de poursuite.
 
-### 21/12/2026 -- MAP-VillageExit-Habillage : methode appliquee a une copie du greybox C2a (carte de test) -- VALIDE A L'OEIL (Nico, "pas mal pour du test") ; PIE NON TESTE
-
-#### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie de L_C2a_VillageExit, l'original est intact) -- OK
-- Le greybox n'est pas un terrain (98 blocs de sol, 379 murs de 1 m, 379 barrieres invisibles) : PAS de Mesh Terrain, habillage par-dessus sans deplacer la geometrie validee. Reste hors de l'habillage : vide noir derriere les murs, transitions herbe / terre nettes.
-- Etiquettes d'acteur (copie seulement) : DressFloor (sols, salles, rampe), DressGrass (sols d'herbe), DressWall (murs de 1 m), KeepClear (19 spawns, 2 fontaines, porte, echelle, PlayerStart).
-- Materiaux : sols de moins de 8 m de large (couloirs) = MI_Ground_TerreChemin (60), salles et rampe = MI_Ground_Herbe (38).
-- Bug resolu : le sol de terre clignotait au depart (z-fighting) -> cause : 224 paires de blocs de sol coplanaires et superposes, de materiaux differents -> fix : les 60 blocs de terre abaisses de 2 cm (tag DressLowered), l'herbe passe au-dessus dans les salles.
-- Arche : Arche_Raccourci1 (SM_Prop_ArcheRuine, echelle 1,4, yaw de la porte + 90, sans collision) encadre BP_Shortcut_Door (porte 3 x 3 m) ; ouverture ajustee a l'oeil sur capture.
-
-#### PCG /Game/PCG/PCG_SoM_Level (volume PCGVolume_Habillage, echelle 103 x 73 x 6) -- OK
-- Source des points : World Ray Hit Query avec filtre de tag (Require) : les rayons ne touchent que les blocs etiquetes, donc hauteur = sol reel (niveaux 0 et 4 m), jamais un mur ni une barriere.
-- Lisiere : arbres (ArbreVivantA / B) et rochers (RocheGrosse, AmasPierres, Souche) sur le sommet des murs (DressWall), abaisses de 100 cm = au niveau du sol, cachent le mur ; 93 arbres, 198 pierres / souches.
-- Tas sur l'herbe seulement (DressGrass), un bruit FBM par type : buissons + fougeres (315), herbes hautes (1 209), fleurs (447) ; filler clairseme sur tous les sols. Total 2 262 instances.
-- Exclusion : Get Actor Data (tag KeepClear, GetSinglePoint) -> Extents Modifier 400 / 400 / 2000 -> Difference ; distance mini mesuree a un point KeepClear : 363 cm.
-- Hauteur mesuree : les 345 petits props du premier essai etaient exactement au niveau du sol ; les gros, enfonces de 1 m dans la ligne des murs (voulu).
-
-#### Pieges (detail dans MeshTerrain_PCG.md et Regles_BP.md)
-- unreal.Rotator(a, b, c) = (roll, pitch, yaw) : Rotator(0, yaw, 0) couche l'objet ; affecter .roll / .pitch / .yaw par champs.
-- Les barrieres invisibles se voient dans l'editeur : set_is_temporarily_hidden_in_editor pour les captures (non sauvegarde).
-- Surface Sampler : la grille suit les extents des points (extents 250 = un point tous les 5 m) ; un seuil de bruit eleve donne peu de tas (0,62 -> 39 buissons, 0,45 -> 234).
-- Lire GetNodeDataView relance la generation du graphe (inspection activee).
-
-#### Dettes restantes
-- Taille des arbres de lisiere a verifier a hauteur du heros (PIE) ; vide derriere les murs, jonctions herbe / terre, vue F1 -> F2 masquee par la lisiere ? -> MAP- habillage
-- Copie de la carte : a reporter dans l'original une fois l'habillage valide ; marquages et abaissement de 2 cm a rejouer -> MAP-
-- Navmesh et collision des props non testes (PIE) -> MAP-
-
-#### Etat final
-Copie habillee du greybox C2a (sols herbe / terre, lisiere d'arbres et de pierres, tas de buissons, d'herbes et de fleurs, arche du raccourci 1) ; aucun BP touche ; l'original intact.
-
-### 21/12/2026 -- MAP-MeshTerrainTest : Mesh Terrain + dressing PCG + chemin en terre (carte de test) -- VALIDE A L'OEIL (Nico, editeur) ; PIE NON TESTE
-
-#### Plugins experimentaux -- OK
-- SoM_250617.uproject : MeshPartition, MeshTerrainMode, PCGBiomeCore, PCGBiomeSample, PCGMeshPartitionInterop (Engine/Plugins/Experimental, 5.9) ; PCG, PCGToolset, Landmass deja actifs. Un asset sauve avec eux reste illisible en 5.7 (deja vrai depuis la migration 5.9).
-- Avertissement editeur « MeshPartition: the transformer pipeline is temporarily disabled » : cause non trouvee dans le log, sans effet visible.
-
-#### Carte /Game/Maps/Test/L_Test_MeshTerrain -- OK
-- Terrain MeshPartition 60 x 60 m (MPD_SoM, copie de MPD_Default) + relief NoiseModifier FBM (800 cm) + chemin SplineModifier (71 m, creuse et ecrit le canal Red).
-- Materiau /Game/Art/Ground/M_Ground_Blend : herbe / terre melangees par le canal Red (ChannelSample) ; UV monde comme M_Ground_Tile.
-- PCG /Game/PCG/PCG_SoM_Scatter : 2 branches (gros : arbres, souche, roche, amas ; petits : buisson, fougere, fleurs, herbe haute), bosquets par bruit FBM, anti-chevauchement, rotation / echelle aleatoires, couloir d'exclusion autour du chemin. Resultat : 187 instances, 0 dans le couloir, ecart prop / sol de -6 a +8 cm. PCG_SoM_Test = premier essai, a supprimer.
-- Recette complete, acteurs et gotchas : Docs/Architecture/MeshTerrain_PCG.md.
-
-#### Bugs resolus / pieges (detail dans MeshTerrain_PCG.md)
-- Props dans le chemin malgre l'exclusion (32 sur 219) : la Difference PCG ne retirait que les points a +-50 cm de z = 0 (plan de la surface) -> extents z allonges avant la difference, restaures apres.
-- Dressing sans clairieres : Spatial Noise Perlin2D renvoyait une constante (0,518) -> FractionalBrownian2D.
-
-#### Dettes restantes
-- Herbe repetitive (damier), bords francs, relief et taille des arbres a calibrer (PIE avec le heros) -> ART- sols / MAP-
-- Methode non appliquee a une vraie map (L_C2a_VillageExit, en copie) ; navmesh et collision non testes -> MAP-
-
-#### Etat final
-Carte de test avec terrain sculpte, chemin en terre et props poses par PCG hors du chemin ; methode documentee ; aucun BP ni systeme de gameplay touche.

@@ -95,3 +95,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Barrieres invisibles visibles dans l'editeur : `actor.set_is_temporarily_hidden_in_editor(True)` pour une capture (non sauvegarde)
 - Capture : `SceneCaptureToolset.CaptureEditorViewport` apres `EditorAppToolset.SetCameraTransform` (parametres `translation` / `rotation`) ; le fichier image est sous `.claude/projects/.../tool-results` (tiret dans le nom du dossier, pas de souligne)
 - **Python editeur / navigation (21/12/2026)** : NavMeshBoundsVolume neuf = rien de construit sans console RebuildNavigation ; NavModifierVolume se pose par EditorActorSubsystem.spawn_actor_from_class (EditorLevelLibrary renvoie None) ; PCGComponent.dirty_generated / regenerate_in_editor sont des booleens, pas des fonctions ; pour changer la collision d'un spawner PCG : modifier le descripteur dans mesh_entries, puis cleanup_local(True) et PCGEditorSubsystem.ExecuteGraphInstance ; ne pas assigner mesh_selector_parameters (lecture seule, l'objet est modifie en place).
+
+## Gotchas (22/12/2026, sauvegarde / widgets)
+- PIE lance directement sur une carte : la save n'est pas chargee (GameMode.BeginPlay ne charge que si LaunchIntent = Reprendre) ; AutoSave ne fait rien sans CurrentSaveGame
+- Un widget cree par CreateAndAddWidget (ex. TextBlock) n'est pas une variable : ToggleWidgetAsVariable puis compiler avant d'ecrire le DSL
+- Test PIE auto : verifier la carte ouverte dans l'editeur avant StartPIE (le menu principal peut l'etre) et copier Saved/SaveGames avant, restaurer apres

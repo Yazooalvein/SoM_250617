@@ -80,3 +80,6 @@
 ## 17/12/2026 -- QA-DettesC1
 
 - Variable CanAttack supprimee (toujours true) : retiree de EquipWeapon, ResetCombo et HandleAttack (le `elif CanAttack` devient `else`). Le heros bloque IA_Attack_Light/Heavy pendant roulade/dash (Is Rolling / Is Dashing).
+
+## Ajout 22/12/2026
+- Dispatcher OnWeaponChanged : appele en fin de EquipWeapon (HUD : image d'arme et anneau d'XP)

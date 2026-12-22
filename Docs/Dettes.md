@@ -42,6 +42,12 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Zone C (niveau haut)** : isolee par la coupure de la rampe ; decider si ses mobs peuvent redescendre -> MAP-
 - **Rayon d'agent navmesh** = defaut : a comparer a la capsule des ennemis -> ENEMY-
 - **Volumes de navigation et rampe a 23 degres** : a reporter dans l'original avec l'habillage -> MAP-
+### SYS-WeaponXP / SYS-ZoneLevel (22/12/2026)
+- **PIE direct** : la save n'est pas chargee au lancement ; se reposer avant "Charger la derniere sauvegarde" (Reglages) l'ecrase avec un etat vierge -> SYS-FountainTravel
+- **Bouton "Charger la derniere sauvegarde"** : outil de test, a garder ou retirer du jeu final ; manette non testee -> UI-GameMenu
+- **DT_WeaponXPMult** : une ligne par nouvelle arme (sinon multiplicateur non garanti) -> chaque jalon d'arme
+- **EssenceDrop par niveau** : table de reference Economy_Drops 10.2 pas encore creee (valeurs POC 15 / 20 / 27) -> SYS-ZoneLevel
+- **Niveaux de zone** : mobs aux nouveaux niveaux non joues ; mini-boss (niveau 4) hors script -> MAP-
 ### C2 et plus
 - **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)
