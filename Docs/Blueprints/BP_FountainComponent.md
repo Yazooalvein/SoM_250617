@@ -63,3 +63,8 @@ Branch(bIsActivated)
 - **LightUp** (fonction) : PointLight du BP_Fountain_Actor a 2000, couleur chaude (1.0, 0.625, 0) ; utilise aussi par OnPlayerInteract
 - Gotcha DSL : dans un composant, `Actor.GetComponentByClass` (pas `self.`)
 - Note : BP_Fountain_Actor.ReceiveActorEndOverlap remet la lumiere a 500 bleu meme pour une fontaine activee (comportement d'avant, a revoir -> Dettes)
+
+
+## Mise a jour 22/12/2026 -- ART-Fontaines
+- OnPlayerInteract, 1re activation : bIsActivated, puis BP_Fountain_Actor.**PlayActivation** (au lieu de LightUp), puis GameMode.ActivateFountain
+- **LightUp** (rechargement, RefreshFromWorldState) : appelle BP_Fountain_Actor.**ShowSacred** (ne regle plus la lumiere lui-meme)

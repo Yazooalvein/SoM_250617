@@ -2,6 +2,11 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### ART-Fontaines (22/12/2026)
+- Rechargement d'une fontaine activee (ShowSacred) non teste par script
+- Liseret dore et lumiere discrets en plein jour ; eau stylisee ; fontaine de 1,50 m (plus petite que le heros) -> a juger au playtest
+- Corrompue : normale plate et AO retouchee a la main (a refaire si regeneree) ; gemmes violettes absentes ; sommet de la sacree different du concept
+
 ### C1 -- reglages restants (a l'oeil, jalons dedies)
 - **COMBAT-ArmesTuning** : Hache1H (boite de frappe, position sur HandGrip_R), fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique -- a refaire si nouvelles animations
 - **Lapyn** : pas de son ni de VFX ; equilibrage -> SYS-ZoneLevel
@@ -65,7 +70,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Raccourcis (SYS-Shortcuts)** : echelle faite (greybox : plan incline, pas d'animation de grimpe -> ANIM) ; ascenseur a faire si besoin ; mesh de la porte = cube greybox a remplacer par l'art ; message de verrouillage = UI_TutorialMessage (banniere) a revoir avec UI-HUDPolish ; cycle Continue (save disque) a confirmer sur une vraie zone
 - **Nettoyage du heros apres COMBAT-MovementFeel** (19/12/2026) : variables du saut mural / double saut inutilisees (Wall Jump *, Has Wall Jumped, Has Double Jumped, Delay Between Wall Jumps) a supprimer ; distances reelles (roulade ~3.3 m estimee, vitesses) a mesurer en PIE puis reporter dans Level_Design_DS.md ; fonction ShadowDash a creer (Eveil) avec version courte du dash aerien (~3-4 m) ; timers de sprint vises sur GetPlayerCharacter(0), acceptable en solo ; ressenti final lie a ANIM-Pass1-Hero
 - **2HSword_01** : plus donnee au depart, mecanisme de deblocage a definir (ramassage, quete ou forge)
-- **BP_Fountain_Actor.ReceiveActorEndOverlap** remet la lumiere a 500 bleu meme pour une fontaine activee -> a revoir (lumiere chaude permanente ?)
 - **GameMode.CollectSaveData** : `CurrentSlotName = SaveSlotName` de la save neuve ; sans danger (defaut "Slot_1") mais fragile quand les 3 slots arriveront
 - **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
 - **EssenceDrop par niveau ennemi** : valeurs POC C1 a remplacer par la table de reference (Economy_Drops.md 10.2) -> SYS-ZoneLevel

@@ -34,8 +34,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (UnlockFeature) ; SYS-LoadGame (OnGameLoaded) | A JOUR |
 | UI_TutorialMessage | [UI_TutorialMessage.md](UI_TutorialMessage.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (temps reel) | A JOUR |
 | BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 21/12/2026 | UI-RadialRefacto2 (QuickUseSlots) ; UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) ; UI-RadialRefacto (UnlockedFeatures) ; SYS-FixSaveMagie ; SYS-Items (CarriedItems, StoredItems) ; SYS-EssenceDrop (DroppedEssenceMap) | A JOUR |
-| BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 16/12/2026 | UI-FountainMenu ; MAP-C1Level (RequiredBossID) | A JOUR |
-| BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 19/12/2026 | UI-FountainMenu ; MAP-C1Level (ActivateFountain, FountainID par instance) ; SYS-FixSaveFontaines (RefreshFromWorldState, BPI_Saveable retire) | A JOUR |
+| BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (RequiredBossID) ; ART-Fontaines (22/12/2026) | A JOUR |
+| BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (ActivateFountain, FountainID par instance) ; SYS-FixSaveFontaines (RefreshFromWorldState, BPI_Saveable retire) ; ART-Fontaines | A JOUR |
 | BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 19/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau ; MAP-C1Level (montages, DoContactHit, debug retire) ; HUD-LockOutline (GetLockMeshes) ; SYS-Items (DropID, RollDrops) | A JOUR |
 | BP_Enemy_Lapyn (+ ABP_Lapyn, AM_Lapyn_*, DT_Prog_Lapyn, AN_EnemyContactHit) | [BP_Enemy_Lapyn.md](BP_Enemy_Lapyn.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_Enemy_Sporgnon (+ ABP_Sporgnon, AM_Sporgnon_*, DT_Prog_Sporgnon) | [BP_Enemy_Sporgnon.md](BP_Enemy_Sporgnon.md) | 17/12/2026 | ART-Mobs (cree) ; ENEMY-Types (patterns, spores) | A JOUR |
@@ -138,7 +138,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | 7 | BP_SaveGame_SoM | Variable `CurrentSaveGame` auto-referentielle dans le SaveGame | A verifier | Avant prochain SYS-Save |
 | 8 | UI_HUD_Main | `PlayerCharacterRef` de type vide (vestige debug) | Faible | UI-HUDPolish C4 |
 | 9 | BP_SaveGame_SoM | ~~`SpellUsageCounters` type FName~~ CLOS 16/12/2026 (SYS-FixSaveMagie) : bien une Map Name->Integer, ecrite/lue par BP_MagicComponent | -- | -- |
-| 10 | BP_Fountain_Actor | Event Tick : dead code (GetComponentByClass orphelin deconnecte) | Faible | Nettoyage C2 |
+| 10 | BP_Fountain_Actor | ~~Event Tick : dead code~~ CLOS 22/12/2026 (le Tick pilote la transition) | -- | -- |
 | 11 | BP_SoM_PlayerController | InitializeSystems contient DebugPrintVar (macro debug) | CLOS 15/12/2026 : retire | -- |
 
 | BP_StatusEffectComponent | [BP_StatusEffectComponent.md](BP_StatusEffectComponent.md) | 20/12/2026 | SYS-StatusEffects (cree, branche heros + ennemis) | A JOUR |

@@ -198,6 +198,7 @@ C4 — Alpha Test
 | SYS-LevelUp | Depense d'Essence a la fontaine sur les 7 stats |
 | SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |
 | SYS-ZoneLevel | FAIT 22/12/2026 sur L_C2a_VillageExit_Habille (DT_ZoneLevels A 1-2 / B 2-3 / C 3 ; Outils/zone_level.py) ; reste : HeroLevel du Block, table EssenceDrop par niveau, equilibrage |
+| ART-Fontaines | FAIT 22/12/2026 : fontaines corrompue / sacree + transition d'activation |
 | **=> C2a jouable** | Village -> Mante dans une vraie region, avec progression et objets |
 
 ### Phase 3 — C2b Montagne de Gnome

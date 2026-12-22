@@ -765,3 +765,9 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 ### [22/12/2026] XP d'arme : sauvegarde differee + rechargement depuis le menu
 - AutoSave au plus une fois toutes les 5 s apres une touche (pas d'ecriture disque a chaque coup ; les coups suivants ne repoussent pas l'echeance). Perte acceptee : quitter moins de 5 s apres une touche.
 - "Charger la derniere sauvegarde" (page Reglages) reutilise le chemin de "Reprendre" (LoadGame + ApplyLoadedSave) : ajoute pour tester en PIE, sort dans le jeu final a decider.
+
+
+### [22/12/2026] Fontaines : transition par dissolution entre deux meshes statiques
+- Les maillages TRELLIS sont d'un seul bloc (pas de racines animables) : deux SM superposes, front par hauteur dans un materiau masque (`M_Fontaine`), pilote au Tick (pas de Timeline ni de Sequencer).
+- Eau et eclats = meshes + materiaux (WPO), pas de Niagara.
+- L'animation ne joue qu'a la 1re activation ; au chargement, etat sacre direct (persistance facon Dark Souls).

@@ -100,3 +100,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - PIE lance directement sur une carte : la save n'est pas chargee (GameMode.BeginPlay ne charge que si LaunchIntent = Reprendre) ; AutoSave ne fait rien sans CurrentSaveGame
 - Un widget cree par CreateAndAddWidget (ex. TextBlock) n'est pas une variable : ToggleWidgetAsVariable puis compiler avant d'ecrire le DSL
 - Test PIE auto : verifier la carte ouverte dans l'editeur avant StartPIE (le menu principal peut l'etre) et copier Saved/SaveGames avant, restaurer apres
+
+- DSL : sur une autre cible, `SceneComponent.SetVisibility` demande les 3 arguments (cible, valeur, propagate), sinon la cible est prise pour la valeur
+- Mesh TRELLIS noir apres bake : verifier la carte de normales (part de texels bleu < 128) ; EEVEE / UE, pas le rendu de la chaine
+- `run_prompt.py` controle la VRAM avec `ollama ps` : Ollama ferme + sortie capturee = blocage ; lancer l'application Ollama avant

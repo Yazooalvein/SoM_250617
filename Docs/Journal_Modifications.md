@@ -6,6 +6,23 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 22/12/2026 -- ART-Fontaines : fontaine corrompue / sacree + transition d'activation -- VALIDE (Nico)
+
+#### Assets
+- `SM_Prop_FontaineCorrompue` / `SM_Prop_FontaineSacree` (images de Nico, Qwen + TRELLIS essai 100, 12 000 tris, 1,50 m), vasques alignees ; `SM_FontaineJets`, `SM_FontaineEclats` ; `M_Fontaine`, `M_FontaineEau`, `M_FontaineEclats` (/Game/Art/Props).
+- Bug resolu : corrompue noire -> cause : normales du bake a l'envers (37 %, faces retournees du maillage TRELLIS) -> fix : normale plate + AO relevee (retouche hors `prop_chain.sh`).
+
+#### En jeu -- BP_Fountain_Actor / BP_FountainComponent
+- 1re activation : transition 4,5 s (veines, front dore, eau, eclats, lumiere violette -> doree) ; rechargement : etat sacre direct (`ShowSacred`).
+- Overlap ne change plus la lumiere (dette "remise a 500 bleu" resolue).
+- PIE auto L_Boss1Test (interaction par script, save restauree ensuite) : transition complete, fontaine activee. Valide par Nico.
+
+#### Dettes restantes
+- Rechargement (`ShowSacred` via LightUp) non teste par script ; liseret et lumiere discrets en plein jour ; eau stylisee -> Dettes.md
+
+#### Etat final
+Toutes les fontaines du jeu ont leur mesh et leur animation d'activation.
+
 ### 22/12/2026 -- SYS-WeaponXP : sauvegarde de l'XP + bouton "Charger la derniere sauvegarde" -- VALIDE EN JEU (Nico)
 
 #### Test de Nico
@@ -62,35 +79,3 @@ L'XP d'arme s'ecrit sur disque au plus 5 s apres une touche et se recharge depui
 
 #### Etat final
 L'XP d'arme s'accumule et se sauvegarde ; les ennemis de la carte habillee ont des niveaux 1 a 3 par zone.
-
-### 21/12/2026 -- MAP-VillageExit-Test : collisions des props, murs invisibles, navmesh et coupures par zone sur L_C2a_VillageExit_Habille -- VALIDE EN JEU (Nico, 22/12/2026) ; chemins navmesh verifies par script
-
-#### Carte /Game/Maps/Test/L_C2a_VillageExit_Habille (copie ; l'original est intact) -- OK
-- Murs gris du greybox (379, tag DressWall) : caches en jeu (set_actor_hidden_in_game), collision BlockAll gardee ; visibles dans l'editeur. Les 379 barrieres invisibles restent. Le tag DressWall est conserve car le PCG s'en sert pour poser la lisiere.
-- NavMeshBoundsVolume NavBounds_Map (dossier Navigation) sur toute la carte (environ 198 x 137 m) ; RecastNavMesh-Default, agent par defaut. Chemins verifies avec NavMeshToolset.FindPath : spawns du sol tous relies.
-- Rampe Rampe_est_5 : pente 17,4 -> 23 degres, longueur 1334 -> 1024, pied inchange, sommet a (1818, 10669, 398) = dessus de la plateforme ronde. Avant : marche de 93 cm entre la rampe et la plateforme, donc niveau haut hors navmesh (Lapyn_11, mini-boss, Sporgnon 15 / 16).
-- Coupures de poursuite par zone : 2 NavModifierVolume en zone NavArea_Null (dossier Navigation) : NavCut_A_B (couloir y = 7000, zone A = Lapyn 00 a 03, zone B = Lapyn 04 / 05 + Sporgnon 06 a 09) et NavCut_B_C_Rampe (milieu de la rampe, zone C = niveau haut). Le heros passe (pas de collision) ; un ennemi ne peut plus calculer de chemin vers une cible de l'autre zone. Verifie : A3 -> B4 et B9 -> C en echec, A -> A3 et B4 -> B9 en succes.
-- Spawn de Lapyn deplace par Nico (Spawn_Lapyn_00 en -7050 / 1250) : un seul mob au depart, deux ensuite.
-
-#### PCG /Game/PCG/PCG_SoM_Level -- OK
-- Collision BlockAll (body_instance.collision_profile_name + use_default_collision = False + can_ever_affect_navigation) sur SpawnerBig (ArbreVivantA / B : 93) et WRock (RocheGrosse, AmasPierres, Souche : 198) ; buissons, fougeres, herbes, fleurs restent NoCollision (franchissables).
-- Il faut cleanup_local(True) puis ExecuteGraphInstance pour que le changement de descripteur soit applique aux instances (une simple regeneration les laisse en NoCollision).
-
-#### Pieges (detail dans MeshTerrain_PCG.md)
-- Un NavMeshBoundsVolume neuf ne construit rien tant qu'on n'a pas lance la console RebuildNavigation (0 tuile active sinon).
-- spawn_actor_from_class d'EditorLevelLibrary renvoie None pour NavModifierVolume : utiliser EditorActorSubsystem.spawn_actor_from_class.
-- Brosse du NavModifierVolume = 200 cm a l'echelle 1 ; l'axe X local suit le yaw : un yaw de 94 sur un couloir qui suit Y rend la coupure parallele au couloir (inefficace), il faut yaw 0 et la fine epaisseur sur Y.
-- FindPath renvoie Error pour un point hors navmesh (spawns des Dardelle a z 750) et Fail / partiel pour une ile non reliee.
-
-#### Dettes restantes
-- PIE non teste : comportement reel des groupes (poursuite, retour a HomeLocation a la frontiere de zone), collisions des arbres a hauteur du heros -> MAP-
-- Zone C : atteinte par la rampe (coupee) et l'echelle ; a ajuster si les mobs du haut doivent pouvoir redescendre -> MAP-
-- Rayon d'agent du navmesh = defaut, a comparer a la capsule des ennemis (Lapyn, Sporgnon) -> ENEMY-
-- Copie a reporter dans l'original (volumes de navigation inclus) -> MAP-
-
-#### Validation 22/12/2026
-- Nico a valide la map en jeu (test PIE) ; la dette PIE est soldee.
-
-#### Etat final
-La copie habillee est jouable pour un vrai test : props solides, murs gris invisibles, navmesh construit et 3 zones de poursuite.
-

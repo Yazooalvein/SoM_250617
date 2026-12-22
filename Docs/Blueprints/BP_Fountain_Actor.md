@@ -71,3 +71,20 @@
 - BeginPlay (si RequiredBossID != None) : bind GameMode.OnGameLoaded -> RefreshAvailability, bind WorldState.OnBossDefeated -> HandleBossDefeated, RefreshAvailability
 - RefreshAvailability : IsBossDefeated(RequiredBossID) -> SetActorHiddenInGame(non vaincu) + SetActorEnableCollision(vaincu)
 - Usage : Fountain_C1_Boss1 (RequiredBossID = Boss1_Mante) au centre de l'arene de L_C1_Zone01
+
+
+## Mise a jour 22/12/2026 -- ART-Fontaines (remplace les descriptions de lumiere et de Tick ci-dessus)
+
+**Composants** : FountainMesh (SM_Prop_FontaineCorrompue, porte la collision), MeshSacred, WaterPool (cylindre moteur aplati), WaterJets, Sparkles, SphereInteraction (150), PointLight (z 200)
+**Variables** : bTransition (bool), TransitionTime (float)
+
+| Fonction / evenement | Role |
+|---|---|
+| ApplyLook(T) | Regle Front / VeinStrength (2 fontaines), Flow (eau), Glow (eclats), lumiere violet 500 -> dore 2000 |
+| PlayActivation | 1re activation : montre tout, T = 0, bTransition |
+| ShowSacred | Etat final direct (rechargement, fin de transition) ; ApplyLook(10) |
+| Event Tick | Si bTransition : avance T, ApplyLook ; a 4,5 s -> ShowSacred |
+
+- Begin / EndOverlap : ne font plus que bPlayerInRange (la lumiere suit l'etat d'activation)
+- Chronologie : 0-1,2 s veines ; 1,2-3,6 s front -40 -> 190 cm ; 3,2-4,2 s eau
+- Materiaux et composants regeneres par `Art/Source/Prop_FontaineSacree/ue_fontaine_materiaux.py`

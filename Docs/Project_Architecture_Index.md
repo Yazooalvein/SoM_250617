@@ -190,3 +190,5 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 21/12/2026 : MAP-VillageExit-Test (collisions des props, murs gris invisibles, navmesh, rampe a 23 degres, coupures de poursuite par zone sur L_C2a_VillageExit_Habille ; valide en jeu par Nico le 22/12/2026) ; MeshTerrain_PCG.md, Decisions.md, Dettes.md, Regles_BP.md, Roadmap mis a jour
 - MAJ 22/12/2026 : XP d'arme validee en jeu, save differee (BP_WeaponProgressComponent.FlushSave), bouton "Charger la derniere sauvegarde" (UI_Pg_Settings)
 - MAJ 22/12/2026 : SYS-WeaponXP (BP_WeaponProgressComponent, DT_WeaponXP / DT_WeaponXPMult) et SYS-ZoneLevel (DT_ZoneLevels, Outils/zone_level.py) ; Journal, Roadmap, Carte_Architecture, Decisions, fiches Blueprints mis a jour
+
+- MAJ 22/12/2026 : ART-Fontaines VALIDE (fontaines corrompue / sacree, M_Fontaine, transition dans BP_Fountain_Actor) ; Journal, Roadmap, fiches BP
