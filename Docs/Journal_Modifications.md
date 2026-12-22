@@ -6,7 +6,7 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
-### 22/12/2026 -- MAP-VillageExit-Plaine : habillage "plaine aeree" de la copie Habille -- A VALIDER en jeu
+### 22/12/2026 -- MAP-VillageExit-Plaine : habillage "plaine aeree" de la copie Habille -- TESTE (Nico) ; report dans l'original reporte a plus tard
 - Retour de Nico sur l'habillage du 21/12 : trop charge (surtout le chemin principal), vide hors zone ; demande : terrain visible inaccessible, montagne de Gnome a l'horizon, chemin continu, bordure discrete, pas de chute hors limites.
 - L_C2a_VillageExit_Habille : PCG desactive ; terrain vallonne + montagne (GeometryScript, sans collision, /Game/Art/Horizon), brume ; decor clairseme ; chemin en terre F1 -> F2 (tous les Greybox/Sols en herbe) ; bordure le long des murs ; 13 barrieres invisibles ajoutees (controle par balayage, pas de test PIE).
 - Bug resolu : plantage editeur (assert NumUVs > 0) -> mesh GeometryScript cree sans UV -> uv0 ajoutes.

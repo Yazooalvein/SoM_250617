@@ -194,7 +194,7 @@ C4 — Alpha Test
 | MAP-MeshTerrainTest | TEST FAIT 21/12/2026 (L_Test_MeshTerrain : Mesh Terrain + PCG + chemin en terre, valide a l'oeil ; PIE non teste) ; methode : Docs/Architecture/MeshTerrain_PCG.md ; reste : l'appliquer a une copie de L_C2a_VillageExit (habillage), navmesh / collision / echelle vs heros |
 | MAP-VillageExit-Habillage | TEST FAIT 21/12/2026 (L_C2a_VillageExit_Habille, copie du greybox : sols herbe / terre, lisiere d'arbres et de pierres, tas de buissons / herbes / fleurs, arche du raccourci 1 ; valide a l'oeil, PIE non teste) ; reste : PIE (echelle, vue F1 -> F2), report dans L_C2a_VillageExit |
 | MAP-VillageExit-Test | TEST FAIT 21/12/2026 (L_C2a_VillageExit_Habille : props solides, murs gris invisibles, navmesh, rampe a 23 degres, 2 coupures de poursuite : zones A / B / C ; chemins verifies par script ; VALIDE EN JEU par Nico le 22/12/2026) ; reste : report dans L_C2a_VillageExit |
-| MAP-VillageExit-Plaine | FAIT 22/12/2026, a valider en jeu (L_C2a_VillageExit_Habille : plaine aeree, terrain et montagne de Gnome hors zone, chemin F1 -> F2, bordure, barrieres anti-chute) ; reste : report dans L_C2a_VillageExit |
+| MAP-VillageExit-Plaine | FAIT 22/12/2026, teste par Nico (L_C2a_VillageExit_Habille : plaine aeree, terrain et montagne de Gnome hors zone, chemin F1 -> F2, bordure, barrieres anti-chute) ; reste : report dans L_C2a_VillageExit |
 | UI-InteractPriority | Priorite entre interactables superposees (avant d'en poser beaucoup) |
 | SYS-LevelUp | FAIT 22/12/2026 (valide) : niveaux 1-10, gains automatiques + 2 points (PV, Endurance, Mana, Attaque, Defense) |
 | SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |

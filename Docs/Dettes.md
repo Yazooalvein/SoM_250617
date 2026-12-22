@@ -48,7 +48,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Plugins experimentaux** (MeshPartition, MeshTerrainMode, PCGBiomeCore / Sample, PCGMeshPartitionInterop) : surveiller a chaque version ; avertissement editeur Â« transformer pipeline is temporarily disabled Â» non elucide
 - **Nettoyage** : supprimer /Game/PCG/PCG_SoM_Test (premier essai) ; L_Test_MeshTerrain est une carte jetable
 ### MAP-VillageExit-Plaine (22/12/2026, remplace l'habillage du 21/12)
-- **A valider en jeu** : sauts le long des bords (hauteurs, rampe, echelle), vue F1 -> F2, lisibilite du chemin et de la bordure -> MAP-
+- **Teste par Nico (22/12)** ; report dans la map principale volontairement differe -> MAP-
 - **Copie L_C2a_VillageExit_Habille a reporter dans l'original** apres validation (decor, terrain, chemin, barrieres, etiquettes, volumes de navigation) -> MAP-
 - **Visuel** : faces grises du greybox (arche, bloc sureleve), damier de l'herbe sur les grandes surfaces -> MAP- / ART- sols
 - **~900 StaticMeshActor de decor** : passer en instances si les performances le demandent ; PCG_SoM_Level inutilise -> MAP-
