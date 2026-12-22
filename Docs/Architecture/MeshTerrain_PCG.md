@@ -58,3 +58,7 @@ Greybox = blocs de sol + murs bas + barrieres invisibles : pas de Mesh Terrain, 
 - **Zones de poursuite** : NavModifierVolume avec area_class = NavArea_Null aux passages entre zones (le heros ne l'utilise pas, les ennemis ne trouvent plus de chemin). Fonctionne avec MoveToActor sans toucher aux BP ; l'ennemi retourne a HomeLocation (Enemy_AI_Behavior.md). Poser avec EditorActorSubsystem.spawn_actor_from_class ; la coupure doit etre mince le long du couloir (yaw 0 pour un couloir sur Y).
 - **L_C2a_VillageExit_Habille** : coupures NavCut_A_B et NavCut_B_C_Rampe ; rampe a 23 degres (sommet a z 398 = dessus de la plateforme).
 
+## Variante "plaine aeree" (22/12/2026, remplace l'habillage PCG de la copie C2a)
+- Pas de Mesh Terrain ni de PCG : `Art/Pipeline/auto/ue/mk_plaine.py` (terrain et montagne en GeometryScript sans collision, decor pose par script) puis `mk_chemin.py` (chemin, bordure, barrieres).
+- Limites reelles = murs du greybox (`Greybox/Murs`, `BarrieresInvisibles`), PAS le contour des sols : partir d'un remplissage depuis F1, et verifier les trous par balayage physique.
+- **GeometryScript** : toujours fournir `uv0`, sinon `create_new_static_mesh_asset_from_mesh` plante l'editeur (assert NumUVs > 0). Triangles (a, c, b) pour une face vers le haut sur une grille X/Y.

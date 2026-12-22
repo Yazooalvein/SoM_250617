@@ -2,6 +2,13 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 22/12/2026 -- Retours de playtest : butin, ramassage, onglets Objets, spores -- VALIDE (Nico)
+- Butin : un seul tirage par ennemi (RollDrops), chaque ligne de DT_EnemyDrops garde sa chance.
+- Ramassage : BP_ItemDrop implemente BPI_Interactable ; texte "Ramasser" (UI_PickupPrompt) a portee ; plus de ramassage au contact.
+- Page Objets : onglets Tous / Consommables / Composants / Quete (filtre sur DT_Item.Category), "Aucun objet" si vide.
+- Sporgnon : spores cooldown 6 -> 12 s, portee 230-600 -> 230-450.
+- Page Objets : descriptions foncees (UI_ItemRow).
+
 ### 22/12/2026 -- SYS-LevelUp + SYS-FountainTravel + SYS-ZoneLevel (reste) + menu Personnage -- VALIDE (Nico)
 
 #### SYS-LevelUp

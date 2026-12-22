@@ -47,10 +47,11 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Reglages a l'oeil** : relief (800 cm), taille des arbres, motif d'herbe en damier, bords francs du terrain -> MAP- / ART- sols
 - **Plugins experimentaux** (MeshPartition, MeshTerrainMode, PCGBiomeCore / Sample, PCGMeshPartitionInterop) : surveiller a chaque version ; avertissement editeur Â« transformer pipeline is temporarily disabled Â» non elucide
 - **Nettoyage** : supprimer /Game/PCG/PCG_SoM_Test (premier essai) ; L_Test_MeshTerrain est une carte jetable
-### MAP-VillageExit-Habillage (21/12/2026)
-- **Copie L_C2a_VillageExit_Habille a reporter dans l'original** une fois l'habillage valide (etiquettes, sols abaisses de 2 cm, arche, volume PCG) ; l'original est intact -> MAP-
-- **A verifier en PIE** : taille des arbres de lisiere a hauteur du heros, vue F1 -> F2 (la lisiere la masque-t-elle ?) ; collisions des props et navmesh poses le 21/12 (voir ci-dessous) mais non testes en jeu
-- **Non habille** : vide noir derriere les murs (pas de sol exterieur ni de fond), jonctions herbe / terre nettes, chemin non lisse -> MAP- / ART- sols
+### MAP-VillageExit-Plaine (22/12/2026, remplace l'habillage du 21/12)
+- **A valider en jeu** : sauts le long des bords (hauteurs, rampe, echelle), vue F1 -> F2, lisibilite du chemin et de la bordure -> MAP-
+- **Copie L_C2a_VillageExit_Habille a reporter dans l'original** apres validation (decor, terrain, chemin, barrieres, etiquettes, volumes de navigation) -> MAP-
+- **Visuel** : faces grises du greybox (arche, bloc sureleve), damier de l'herbe sur les grandes surfaces -> MAP- / ART- sols
+- **~900 StaticMeshActor de decor** : passer en instances si les performances le demandent ; PCG_SoM_Level inutilise -> MAP-
 ### MAP-VillageExit-Test (21/12/2026)
 - **Zone C (niveau haut)** : isolee par la coupure de la rampe ; decider si ses mobs peuvent redescendre -> MAP-
 - **Rayon d'agent navmesh** = defaut : a comparer a la capsule des ennemis -> ENEMY-

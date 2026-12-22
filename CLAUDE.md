@@ -50,6 +50,6 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
   2. En parallele, Phase 1 (som-jalon-design avant chaque jalon ; fiches pretes dans Docs/Architecture/Design_Auto_20261220.md) : ANIM-Pass1-Tech ; plans de boucle des zones : Zones_C2a_Plans.md
   3. Animations du heros : source ou outil pilotable par Claude (pistes Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero (Phase 4) ; COMBAT-ArmesTuning toujours apres
 - **Art a suivre** : ART-Nuit fait le 21/12 (props C2, armes, Chobin Hood / Lullabud / Jewel Eater, sols ; cartes L_Test_Props_C2 + Bestiaire zones 7-9 a valider en jeu ; corrections : Dettes.md ART-Nuit) ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
-- **Reprise** : schema de la 1re map C2a a recevoir de Nico (greybox) ; EssenceMana-Full de cote
+- **Reprise** : valider en jeu la plaine de L_C2a_VillageExit_Habille (22/12), puis report dans L_C2a_VillageExit ; reste vue vers F2, mini-boss dedie, transition vers la Mante ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 22/12/2026 (retours playtest valides)*
+*Derniere mise a jour : 22/12/2026 (habillage plaine C2a)*
