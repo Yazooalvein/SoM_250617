@@ -64,7 +64,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | UI_TargetFrame | [UI_TargetFrame.md](UI_TargetFrame.md) | 15/12/2026 | HUD-LockOnTarget (cree) | A JOUR |
 | UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
 | UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 20/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) ; UI-RadialRefacto2 (lit QuickUseComponent) ; SYS-Consumables (icones d'objets) | A JOUR |
-| UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 19/12/2026 | UI-RadialRefacto ; UI-RadialRefacto2 (CurrentTab, PopulateItemSlots, sorts complets) | A JOUR |
+| UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 22/12/2026 | UI-RadialRefacto ; UI-RadialRefacto2 (CurrentTab, PopulateItemSlots, sorts complets) | A JOUR |
 | BP_WeaponProgressComponent | [BP_WeaponProgressComponent.md](BP_WeaponProgressComponent.md) | 22/12/2026 | SYS-WeaponXP (cree ; FlushSave) | A JOUR |
 | BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 20/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |

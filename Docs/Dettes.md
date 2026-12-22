@@ -2,6 +2,9 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### Radial objets (demande de Nico, 22/12/2026)
+- Fait : quantite sur chaque case, texte central agrandi. A discuter : acces direct aux objets (sans passer par les armes), radial verrouille sur une carte de test sans son deblocage -> UI-
+
 ### SYS-LevelUp / SYS-FountainTravel / ZoneLevel (22/12/2026)
 - **Calibrage** : couts purge et Fragments (Economy_Drops 10) non appliques ; Boss1 donne 500 (doc : ~600) -> SYS-Items / playtest
 - **UI_LevelUp / Voyager** : habillage et navigation manette non faits -> UI-GameMenu

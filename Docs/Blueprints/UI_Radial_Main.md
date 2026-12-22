@@ -49,3 +49,9 @@
 - **UpdateCenterInfo** : Text_Category = Armes / Objets / Magie / "Magie - [CurrentMagicSchool]"
 - ValidateSelectedWeapon : plus appelee (UseSlot la remplace), conservee -> dette
 - Dependances ajoutees : lit DT_Item, DT_Spells, InventoryComponent ; la validation est dans BP_SoM_PlayerController.ValidateRadial
+
+## Mise a jour 22/12/2026
+- UI_RadialSlot : Text_Qty + SetQuantity(Qty), appelee par GenerateSlots sur l'onglet Objets
+- Textes centraux : override_default_style (Roboto 20 / 28 / 18, blanc, ombre), centres ; PopulateItemSlots : description sans la quantite
+- Gotcha : un override de style RichText sans font_object affiche des carres
+

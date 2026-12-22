@@ -6,6 +6,10 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 22/12/2026 -- Lisibilite page Objets et radial Objets -- VALIDE (Nico, commit demande)
+- Page Objets : noms et quantites fonces.
+- Radial : quantite sur chaque case (onglet Objets) ; texte central agrandi (Roboto, police propre au radial, DT_HUD_RichTextStyle inchange) ; "Quantite" retiree du centre.
+
 ### 22/12/2026 -- Retours de playtest : butin, ramassage, onglets Objets, spores -- VALIDE (Nico)
 - Butin : un seul tirage par ennemi (RollDrops), chaque ligne de DT_EnemyDrops garde sa chance.
 - Ramassage : BP_ItemDrop implemente BPI_Interactable ; texte "Ramasser" (UI_PickupPrompt) a portee ; plus de ramassage au contact.
@@ -36,21 +40,4 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 #### Tests PIE auto (L_C2a_VillageExit_Habille, save restauree)
 - Niveaux achetes, refus sans Essence, rechargement identique ; voyage, refus en combat, entree de carte (meme / autre carte) ; delta de niveau et degats.
 - Non testes : mort puis reapparition, Reprendre depuis le menu principal, manette.
-
-### 22/12/2026 -- ART-Fontaines : fontaine corrompue / sacree + transition d'activation -- VALIDE (Nico)
-
-#### Assets
-- `SM_Prop_FontaineCorrompue` / `SM_Prop_FontaineSacree` (images de Nico, Qwen + TRELLIS essai 100, 12 000 tris, 1,50 m), vasques alignees ; `SM_FontaineJets`, `SM_FontaineEclats` ; `M_Fontaine`, `M_FontaineEau`, `M_FontaineEclats` (/Game/Art/Props).
-- Bug resolu : corrompue noire -> cause : normales du bake a l'envers (37 %, faces retournees du maillage TRELLIS) -> fix : normale plate + AO relevee (retouche hors `prop_chain.sh`).
-
-#### En jeu -- BP_Fountain_Actor / BP_FountainComponent
-- 1re activation : transition 2,5 s (4,5 s jugee trop lente, avance du temps x1,8 au Tick ; veines, front dore, eau, eclats, lumiere violette -> doree) ; rechargement : etat sacre direct (`ShowSacred`).
-- Overlap ne change plus la lumiere (dette "remise a 500 bleu" resolue).
-- PIE auto L_Boss1Test (interaction par script, save restauree ensuite) : transition complete, fontaine activee. Valide par Nico.
-
-#### Dettes restantes
-- Rechargement teste en jeu par Nico (la fontaine reste activee) ; liseret et lumiere discrets en plein jour ; eau stylisee -> Dettes.md
-
-#### Etat final
-Toutes les fontaines du jeu ont leur mesh et leur animation d'activation.
 

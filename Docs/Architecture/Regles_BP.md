@@ -104,3 +104,4 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - DSL : sur une autre cible, `SceneComponent.SetVisibility` demande les 3 arguments (cible, valeur, propagate), sinon la cible est prise pour la valeur
 - Mesh TRELLIS noir apres bake : verifier la carte de normales (part de texels bleu < 128) ; EEVEE / UE, pas le rendu de la chaine
 - `run_prompt.py` controle la VRAM avec `ollama ps` : Ollama ferme + sortie capturee = blocage ; lancer l'application Ollama avant
+- Python UMG : get_editor_property d'une struct (font...) renvoie une reference ; la modifier sur un widget "modele" modifie cet asset -> ne modifier que la struct du widget cible, puis verifier get_dirty_content_packages
