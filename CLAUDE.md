@@ -43,7 +43,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : SYS-LevelUp + SYS-FountainTravel + reste SYS-ZoneLevel + retours playtest (menu Personnage, butin / ramassage, onglets Objets, spores, radial Objets, bouton Utiliser) + squelette / retargeter du heros -- 22/12, valides ; avant : ART-Fontaines, SYS-WeaponXP. Encore a valider : ART-Nuit, SYS-ShortcutLadder. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
+- **Dernier jalon** : SYS-LevelUp + SYS-FountainTravel + reste SYS-ZoneLevel + retours playtest (menu Personnage, butin / ramassage, onglets Objets, spores, radial Objets, bouton Utiliser) + squelette, retargeter et doigts du heros + SYS-WeaponData (armes pilotees par DT_Weapons) -- 22/12, valides ; avant : ART-Fontaines, SYS-WeaponXP. Encore a valider : ART-Nuit, SYS-ShortcutLadder. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
 - **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; SESSION-ZonesA2 (plans de boucle zones 1-3)
@@ -52,4 +52,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit fait le 21/12 (props C2, armes, Chobin Hood / Lullabud / Jewel Eater, sols ; cartes L_Test_Props_C2 + Bestiaire zones 7-9 a valider en jeu ; corrections : Dettes.md ART-Nuit) ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : plaine de L_C2a_VillageExit_Habille testee (22/12), report dans L_C2a_VillageExit plus tard ; reste vue vers F2, mini-boss dedie, transition vers la Mante ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 22/12/2026 (squelette et retargeter du heros)*
+*Derniere mise a jour : 22/12/2026 (SYS-WeaponData)*

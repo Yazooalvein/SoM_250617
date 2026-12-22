@@ -3,7 +3,7 @@
 **Path UE5 :** `/Game/Weapons/Blueprints/BP_Weapon_Base`
 **Parent :** Actor
 **Role :** Arme du hero : collision de frappe, calcul des degats depuis DT_Weapons, envoi de BPI_TakeDamage.
-**Dernier snapshot :** 15/12/2026 -- ENEMY-Base
+**Dernier snapshot :** 22/12/2026 -- SYS-WeaponData
 
 ---
 
@@ -28,9 +28,9 @@
 
 ## Sous-classes
 
-- **BP_Weapon_Sword** / **BP_Weapon_2HSword** : variable unique `RowName (FName)` -- identifiant DT_Weapons ; visuel = WeaponMesh (SkeletalMesh)
-- **BP_Weapon_Axe** (16/12/2026, copie de Sword) : RowName Axe_01 ; WeaponMesh vide, WeaponStaticMesh = SM_Hache1H ; WeaponCollisionBox 6x14x10 a Z -75 (sur le fer, ~46 cm de la main en PIE)
-- Le visuel ne vient PAS de DT_Weapons.Mesh (champ SkeletalMesh informatif) : chaque enfant regle son composant
+- **BP_Weapon_Sword** / **BP_Weapon_2HSword** : variable unique `RowName (FName)` -- identifiant DT_Weapons ; visuel et boite de frappe fournis par DT_Weapons
+- **BP_Weapon_Axe** (16/12/2026, copie de Sword) : RowName Axe_01
+- Le visuel vient de DT_Weapons.VisualMesh (22/12/2026). Les maillages restes dans les BP enfants ne servent qu'a leur apercu ; DT_Weapons.Mesh (SkeletalMesh) n'est pas lu
 
 ## Intentions et gotchas
 
@@ -61,3 +61,10 @@
 ## Ajouts 22/12/2026 -- SYS-WeaponXP
 
 - Overlap : apres le `message ReceiveDamage` (cible qui encaisse, degats > 0), appel de `BP_WeaponProgressComponent.GrantWeaponXP(CurrentWeaponID)` sur le composant du heros (cast pur du porteur vers BP_SoM_HeroCharacter). TryDealDamage inchange.
+
+## Ajouts 22/12/2026 -- SYS-WeaponData
+
+- UserConstructionScript : si WeaponData.VisualMesh est valide -> WeaponStaticMesh (maillage, Z = GripOffset), WeaponMesh vide et remis a zero (position, rotation), WeaponCollisionBox (position = HitBoxCenter, extent = HitBoxExtent). Sinon les composants du BP enfant restent tels quels.
+- Convention : maillage SM_ avec la prise a l'origine et la lame vers +Z ; HitBoxCenter / HitBoxExtent dans le repere de l'arme.
+- La remise a zero de la position de WeaponMesh est obligatoire : le visuel et la boite en heritent (Sword et Axe la deplacent).
+- Ajouter une arme : une ligne DT_Weapons + un BP enfant (RowName) ; aucun composant a regler.

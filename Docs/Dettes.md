@@ -17,7 +17,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - Corrompue : normale plate et AO retouchee a la main (a refaire si regeneree) ; gemmes violettes absentes ; sommet de la sacree different du concept
 
 ### C1 -- reglages restants (a l'oeil, jalons dedies)
-- **COMBAT-ArmesTuning** : Hache1H (boite de frappe, position sur HandGrip_R), fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique -- a refaire si nouvelles animations
+- **COMBAT-ArmesTuning** : positions en main et boites de frappe (colonnes DT_Weapons GripOffset / HitBox*, HandGrip_R) avec le modele final du heros ; fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique -- a refaire si nouvelles animations
+- **Restes d'avant SYS-WeaponData** : maillages et reglages de boite dans BP_Weapon_Sword / 2HSword / Axe, colonne DT_Weapons.Mesh non lue, deux branches identiques dans EquipWeapon -> a retirer au prochain jalon armes
 - **Lapyn** : pas de son ni de VFX ; equilibrage -> SYS-ZoneLevel
 - **L_C1_Zone01** : geometrie placeholder (rectangles) -> vraie region MAP-VillageExit (C2a)
 - **Boss1 polish** : Eclats (HomingDuration 0.5 / HomingAcceleration 3000) et Fauche (3.2 s) a affiner a l'oeil

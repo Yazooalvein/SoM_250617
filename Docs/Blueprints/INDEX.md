@@ -54,7 +54,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 16/12/2026 | ENEMY-Boss1 (BT du pion) | A JOUR |
-| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 22/12/2026 | COMBAT-Hache1H ; SYS-WeaponXP (GrantWeaponXP a l'overlap) | A JOUR |
+| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 22/12/2026 | COMBAT-Hache1H ; SYS-WeaponXP (GrantWeaponXP a l'overlap) ; SYS-WeaponData | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |

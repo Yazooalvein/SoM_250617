@@ -194,3 +194,4 @@ A mettre a jour a chaque creation ou modification de document.
 
 - MAJ 22/12/2026 : ART-Fontaines VALIDE (fontaines corrompue / sacree, M_Fontaine, transition 2,5 s dans BP_Fountain_Actor) ; Journal, Roadmap, fiches BP
 - MAJ 22/12/2026 : SYS-LevelUp (BP_ProgressionComponent, DT_HeroLevel), SYS-FountainTravel (DT_Fountains, UI_FountainTravel), reste SYS-ZoneLevel, menu "Personnage" -- VALIDES ; Journal, Roadmap, Carte_Architecture, Decisions, fiches Blueprints mis a jour
+- MAJ 22/12/2026 : SYS-WeaponData (DT_Weapons source unique du visuel et de la boite de frappe) -- VALIDE ; Journal, Roadmap, Carte_Architecture, Decisions, Dettes, fiches Blueprints mis a jour

@@ -6,6 +6,16 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 22/12/2026 -- SYS-WeaponData : visuel et boite de frappe des armes dans DT_Weapons -- VALIDE (Nico)
+- FWeaponData : colonnes ajoutees VisualMesh (StaticMesh), GripOffset, HitBoxCenter, HitBoxExtent.
+- DT_Weapons : Sword_01 = SM_Arme_EpeeBronze1M, 2HSword_01 = SM_Arme_Epee2M, Axe_01 = SM_Hache1H (GripOffset 16) ; Dagger_01 vide.
+- BP_Weapon_Base : Construction Script applique la ligne et remet a zero WeaponMesh (position / rotation heritees des BP enfants).
+- BP_SoM_HeroCharacter.EquipWeapon : socket lu dans DT_Weapons.Socket.
+- L_C2a_VillageExit_Habille : deux ramassages de test (2H, hache) devant PlayerStart_F1, dossier Outliner Test_Armes.
+- Bug resolu : epee courte et hache decalees de 30 cm -> cause : position relative de WeaponMesh posee par le BP enfant -> fix : remise a zero dans la base.
+- Allonge de l'epee courte : environ 168 cm -> 90 cm (boite calee sur le nouveau visuel).
+- Positions des armes en main : a affiner avec le modele final du heros.
+
 ### 22/12/2026 -- Heros : doigts riggues et prise d'arme -- VALIDE (Nico, editeur)
 - SK_Hero passe a 56 os (15 os de doigts par main, noms Manny) : t07_06_doigts.py (ajoute a chaine_hero.sh), chaines de doigts dans IK_SK_Hero et RTG_Manny_To_Hero.
 - HandGrip_R regle a la main par Nico avec SM_Arme_EpeeBronze1M.
@@ -18,9 +28,3 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Bug corrige : bras vrilles de 11 a 17 deg -> RTG_Manny_To_Hero realigne (torsion 0 ; buste, cou et tete sans decalage).
 - Modele Rodin v1 essaye puis retire (chaine_rodin.sh non commitee). Essai des doigts sur une copie dans Content/_Tests/Doigts (non commite).
 - Dettes restantes : ecart de 6 deg sur la direction des bras ; RTG Kimodo -> Manny (test) garde une torsion d'environ 25 deg -> ANIM-Pass1-Hero.
-
-### 22/12/2026 -- MAP-VillageExit-Plaine : habillage "plaine aeree" de la copie Habille -- TESTE (Nico) ; report dans l'original reporte a plus tard
-- Retour de Nico sur l'habillage du 21/12 : trop charge (surtout le chemin principal), vide hors zone ; demande : terrain visible inaccessible, montagne de Gnome a l'horizon, chemin continu, bordure discrete, pas de chute hors limites.
-- L_C2a_VillageExit_Habille : PCG desactive ; terrain vallonne + montagne (GeometryScript, sans collision, /Game/Art/Horizon), brume ; decor clairseme ; chemin en terre F1 -> F2 (tous les Greybox/Sols en herbe) ; bordure le long des murs ; 13 barrieres invisibles ajoutees (controle par balayage, pas de test PIE).
-- Bug resolu : plantage editeur (assert NumUVs > 0) -> mesh GeometryScript cree sans UV -> uv0 ajoutes.
-- Scripts relancables : Art/Pipeline/auto/ue/mk_plaine.py puis mk_chemin.py. Original L_C2a_VillageExit intact.

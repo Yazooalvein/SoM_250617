@@ -777,3 +777,8 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Les maillages TRELLIS sont d'un seul bloc (pas de racines animables) : deux SM superposes, front par hauteur dans un materiau masque (`M_Fontaine`), pilote au Tick (pas de Timeline ni de Sequencer).
 - Eau et eclats = meshes + materiaux (WPO), pas de Niagara.
 - L'animation ne joue qu'a la 1re activation ; au chargement, etat sacre direct (persistance facon Dark Souls).
+
+### [22/12/2026] Armes : DT_Weapons source unique du visuel et de la boite de frappe
+**Decision** : FWeaponData porte VisualMesh (StaticMesh), GripOffset, HitBoxCenter, HitBoxExtent ; le Construction Script de BP_Weapon_Base les applique ; EquipWeapon lit Socket. Les BP enfants ne gardent que RowName.
+**Raison** : le visuel etait fixe dans chaque BP, DT_Weapons.Mesh / Socket n'etaient pas lus, et la boite ne suivait pas le maillage.
+
