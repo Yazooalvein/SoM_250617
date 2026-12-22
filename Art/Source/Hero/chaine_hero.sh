@@ -15,6 +15,8 @@ if [[ "${1:-}" == "--outil" ]]; then
 fi
 echo "1/7 assemblage";  run --blend SK_Hero_T06_corps_import.blend "$S/t06_01_assemblage_col.py" -- $B/SK_Hero_T02_tete_proj.blend $B/SK_Hero_T06b_assemblage.blend $B/renders_t06b
 echo "2/7 nettoyage";   run --blend SK_Hero_T06b_assemblage.blend "$S/t07_01_nettoyage.py" -- $B/SK_Hero_T07_01_clean.blend $B/textures
+# epaules a 36 cm et axe au milieu du volume (22/12) : ajoute aux reperes ecrits par l'assemblage
+python -c "import json; p='SK_Hero_reperes.json'; d=json.load(open(p)); d.update(epaule_x=0.18, axe_centre=True); json.dump(d, open(p,'w'))"
 echo "3/7 squelette";   run --blend SK_Hero_T07_01_clean.blend "$S/t07_02_squelette.py" -- $B/SK_Hero_T07_02_squelette.blend
 echo "4/7 skin";        run --blend SK_Hero_T07_02_squelette.blend --tool bind_mesh -- --armature Armature --meshes SK_Hero --limit 4 --save $B/SK_Hero_T07_03_skin.blend
 echo "5/7 preparation"; run --blend SK_Hero_T07_03_skin.blend "$S/t07_04_preparer_export.py" -- $B/SK_Hero_T07_export.blend

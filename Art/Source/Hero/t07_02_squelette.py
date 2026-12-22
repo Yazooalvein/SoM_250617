@@ -46,12 +46,6 @@ def arm_pt(x):
 skin = (col[:, 0] > 0.6) & (col[:, 0] > col[:, 1]) & (col[:, 1] > col[:, 2]) & ((col[:, 0] - col[:, 2]) > 0.1) & ((col[:, 0] - col[:, 2]) < 0.45)
 mchin = skin & (np.abs(C[:, 0]) < 0.08) & (C[:, 2] > za)
 zchin = float(np.percentile(C[mchin, 2], 2)) if mchin.sum() > 20 else za + 0.08
-# repere exact ecrit par l'assemblage (t06_01) : prioritaire, le cou de la tete cache dans le col fausse la detection par la couleur
-_rep = os.path.join(os.path.dirname(bpy.data.filepath), "SK_Hero_reperes.json")
-if os.path.exists(_rep):
-    with open(_rep, encoding="utf-8") as _f:
-        zchin = float(json.load(_f)["menton_ratio"]) * (H - C[:, 2].min()) + C[:, 2].min()
-    rep["menton_source"] = "reperes"
 # --- jambes
 def leg_pt(z, side):
     m = (np.abs(C[:, 2] - z) < 0.015) & (C[:, 0] * side > 0.01) & (np.abs(C[:, 0]) < 0.3)
@@ -61,6 +55,17 @@ pied = (C[:, 2] < 0.06)
 rep["mesures"] = {"H": round(H, 3), "bras_z": round(za, 3), "torse_demi": round(torse, 3), "menton_z": round(zchin, 3),
                   "epaule_x": round(sh_x, 3), "coude_x": round(el_x, 3), "poignet_x": round(wr_x, 3)}
 
+# repere exact ecrit par l'assemblage (t06_01) : prioritaire, le cou de la tete cache dans le col fausse la detection par la couleur
+_rep = os.path.join(os.path.dirname(bpy.data.filepath), "SK_Hero_reperes.json")
+if os.path.exists(_rep):
+    with open(_rep, encoding="utf-8") as _f:
+        _r = json.load(_f)
+    zchin = float(_r["menton_ratio"]) * (H - C[:, 2].min()) + C[:, 2].min()
+    if "epaule_x" in _r:   # veste / epaulettes qui faussent la mesure du torse (modele Rodin, 22/12)
+        sh_x = float(_r["epaule_x"])
+        el_x = sh_x + 0.50 * (wr_x - sh_x)
+        rep["mesures"].update(epaule_x=round(sh_x, 3), coude_x=round(el_x, 3))
+    rep["menton_source"] = "reperes"
 arm_ob = bpy.data.objects.new("Armature", bpy.data.armatures.new("Armature"))
 bpy.context.scene.collection.objects.link(arm_ob)
 for o in bpy.context.view_layer.objects: o.select_set(False)
@@ -75,6 +80,15 @@ def bone(name, h, t, parent=None, up=(0, -1, 0), deform=True, connect=False):
     return b
 
 yc = float(np.median(C[(C[:, 2] > zhip) & (C[:, 2] < za) & (np.abs(C[:, 0]) < 0.1), 1]))
+ycou = yc
+if os.path.exists(_rep) and _r.get("axe_centre"):   # axe au milieu du volume (la mediane des sommets tirait vers l'avant, 22/12)
+    def milieu_y(m):
+        a, b = np.percentile(C[m, 1], [2, 98])
+        return float((a + b) / 2)
+    ax = np.abs(C[:, 0]) < 0.08
+    yc = milieu_y(ax & (C[:, 2] > zhip) & (C[:, 2] < za - 0.08))
+    ycou = milieu_y(ax & (np.abs(C[:, 2] - (zchin - 0.01)) < 0.03))
+    rep["mesures"].update(axe_y=round(yc, 3), cou_y=round(ycou, 3))
 hipL = leg_pt(zhip, 1); hipR = leg_pt(zhip, -1)
 zpel = zhip + 0.04
 bone("root", (0, 0, 0), (0, 0.15, 0), up=(0, 0, 1), deform=False)
@@ -87,9 +101,10 @@ for i in range(5):
     n = f"spine_0{i + 1}"
     bone(n, (0, yc, zs[i]), (0, yc, zs[i + 1]), prev, connect=(i > 0)); prev = n
 zhead = zchin - 0.01
-bone("neck_01", (0, yc, zneck0), (0, yc, zneck0 + 0.5 * (zhead - zneck0)), "spine_05")
-bone("neck_02", (0, yc, zneck0 + 0.5 * (zhead - zneck0)), (0, yc, zhead), "neck_01", connect=True)
-bone("head", (0, yc, zhead), (0, yc, H), "neck_02", connect=True)
+ymid = (yc + ycou) / 2
+bone("neck_01", (0, yc, zneck0), (0, ymid, zneck0 + 0.5 * (zhead - zneck0)), "spine_05")
+bone("neck_02", (0, ymid, zneck0 + 0.5 * (zhead - zneck0)), (0, ycou, zhead), "neck_01", connect=True)
+bone("head", (0, ycou, zhead), (0, ycou, H), "neck_02", connect=True)
 for side, sfx in ((1, "l"), (-1, "r")):
     ys, zsh = arm_pt(sh_x); ye, ze = arm_pt(el_x); yw, zw = arm_pt(wr_x)
     ye += 0.01   # coude legerement en arriere : plan de flexion
