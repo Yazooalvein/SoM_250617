@@ -20,7 +20,7 @@
 
 - Composant EnemyPatterns (BP_EnemyPatternComponent), variable Patterns (S_EnemyPattern) :
   - Coup de tete 0-170, cooldown 1.2, poids 2 : AM_Sporgnon_Headbutt (AN_EnemyContactHit -> DoContactHit)
-  - Spores 230-600, cooldown 6, poids 3 : AM_Sporgnon_Spores (AN_EnemyEvent "Spores" a f20)
+  - Spores 230-450, cooldown 12, poids 3 : AM_Sporgnon_Spores (AN_EnemyEvent "Spores" a f20)
 - SporeDamageMul 0.4 : degats par tick du nuage = Attaque x 0.4
 
 ## Events / fonctions

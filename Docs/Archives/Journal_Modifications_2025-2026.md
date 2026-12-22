@@ -2,6 +2,25 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 22/12/2026 -- SYS-WeaponXP : sauvegarde de l'XP + bouton "Charger la derniere sauvegarde" -- VALIDE EN JEU (Nico)
+
+#### Test de Nico
+- XP d'arme (anneau HUD + page Armes) : montee OK a l'oeil ; test de sauvegarde / rechargement confirme.
+
+#### Correctif -- XP non ecrite apres un combat
+- Bug resolu : un coup ne declenchait aucune sauvegarde (XP perdue en quittant) -> cause : GrantWeaponXP n'appelait pas AutoSave -> fix : timer "FlushSave" de 5 s (pose s'il n'est pas actif) -> GameMode.AutoSave (BP_WeaponProgressComponent).
+- PIE auto : fichier .sav inchange juste apres la touche, reecrit 7 s apres.
+
+#### Outil de test -- page Reglages du menu
+- UI_Pg_Settings : bouton "Charger la derniere sauvegarde" -> GameMode.LoadGame + ApplyLoadedSave + fermeture du menu ("Aucune sauvegarde" sinon). En PIE direct la save n'est PAS chargee au lancement (seulement via Reprendre au menu principal).
+
+#### Dettes restantes
+- Charger avant tout repos en PIE direct : sinon la fontaine ecrase la save avec un etat vierge -> SYS-FountainTravel (chargement a l'entree de carte)
+- Bouton a garder ou retirer du jeu final ; navigation manette non testee -> UI-GameMenu
+
+#### Etat final
+L'XP d'arme s'ecrit sur disque au plus 5 s apres une touche et se recharge depuis le menu.
+
 ### 22/12/2026 -- SYS-WeaponXP + SYS-ZoneLevel (lot SYS de C2a) -- COMPILE, PIE AUTO PARTIEL ; A VALIDER EN JEU PAR NICO
 
 #### SYS-WeaponXP -- PIE AUTO OK (composant) ; coup reel et save NON TESTES

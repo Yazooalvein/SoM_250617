@@ -6,6 +6,13 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 22/12/2026 -- Retours de playtest : butin, ramassage, onglets Objets, spores -- VALIDE (Nico)
+- Butin : un seul tirage par ennemi (RollDrops), chaque ligne de DT_EnemyDrops garde sa chance.
+- Ramassage : BP_ItemDrop implemente BPI_Interactable ; texte "Ramasser" (UI_PickupPrompt) a portee ; plus de ramassage au contact.
+- Page Objets : onglets Tous / Consommables / Composants / Quete (filtre sur DT_Item.Category), "Aucun objet" si vide.
+- Sporgnon : spores cooldown 6 -> 12 s, portee 230-600 -> 230-450.
+- Page Objets : descriptions foncees (UI_ItemRow).
+
 ### 22/12/2026 -- SYS-LevelUp + SYS-FountainTravel + SYS-ZoneLevel (reste) + menu Personnage -- VALIDE (Nico)
 
 #### SYS-LevelUp
@@ -46,23 +53,4 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 #### Etat final
 Toutes les fontaines du jeu ont leur mesh et leur animation d'activation.
-
-### 22/12/2026 -- SYS-WeaponXP : sauvegarde de l'XP + bouton "Charger la derniere sauvegarde" -- VALIDE EN JEU (Nico)
-
-#### Test de Nico
-- XP d'arme (anneau HUD + page Armes) : montee OK a l'oeil ; test de sauvegarde / rechargement confirme.
-
-#### Correctif -- XP non ecrite apres un combat
-- Bug resolu : un coup ne declenchait aucune sauvegarde (XP perdue en quittant) -> cause : GrantWeaponXP n'appelait pas AutoSave -> fix : timer "FlushSave" de 5 s (pose s'il n'est pas actif) -> GameMode.AutoSave (BP_WeaponProgressComponent).
-- PIE auto : fichier .sav inchange juste apres la touche, reecrit 7 s apres.
-
-#### Outil de test -- page Reglages du menu
-- UI_Pg_Settings : bouton "Charger la derniere sauvegarde" -> GameMode.LoadGame + ApplyLoadedSave + fermeture du menu ("Aucune sauvegarde" sinon). En PIE direct la save n'est PAS chargee au lancement (seulement via Reprendre au menu principal).
-
-#### Dettes restantes
-- Charger avant tout repos en PIE direct : sinon la fontaine ecrase la save avec un etat vierge -> SYS-FountainTravel (chargement a l'entree de carte)
-- Bouton a garder ou retirer du jeu final ; navigation manette non testee -> UI-GameMenu
-
-#### Etat final
-L'XP d'arme s'ecrit sur disque au plus 5 s apres une touche et se recharge depuis le menu.
 
