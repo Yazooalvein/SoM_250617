@@ -18,7 +18,8 @@ echo "2/7 nettoyage";   run --blend SK_Hero_T06b_assemblage.blend "$S/t07_01_net
 # epaules a 36 cm et axe au milieu du volume (22/12) : ajoute aux reperes ecrits par l'assemblage
 python -c "import json; p='SK_Hero_reperes.json'; d=json.load(open(p)); d.update(epaule_x=0.18, axe_centre=True); json.dump(d, open(p,'w'))"
 echo "3/7 squelette";   run --blend SK_Hero_T07_01_clean.blend "$S/t07_02_squelette.py" -- $B/SK_Hero_T07_02_squelette.blend
-echo "4/7 skin";        run --blend SK_Hero_T07_02_squelette.blend --tool bind_mesh -- --armature Armature --meshes SK_Hero --limit 4 --save $B/SK_Hero_T07_03_skin.blend
+echo "3b  doigts";        run --blend SK_Hero_T07_02_squelette.blend "$S/t07_06_doigts.py" -- $B/SK_Hero_T07_02b_doigts.blend
+echo "4/7 skin";        run --blend SK_Hero_T07_02b_doigts.blend --tool bind_mesh -- --armature Armature --meshes SK_Hero --limit 4 --save $B/SK_Hero_T07_03_skin.blend
 echo "5/7 preparation"; run --blend SK_Hero_T07_03_skin.blend "$S/t07_04_preparer_export.py" -- $B/SK_Hero_T07_export.blend
 echo "6/7 centimetres"; run --blend SK_Hero_T07_export.blend "$S/t07_05_echelle_cm.py" -- $B/SK_Hero_T07_export_cm.blend
 echo "7/7 export FBX";  run --blend SK_Hero_T07_export_cm.blend --tool export_asset -- --objects Armature SK_Hero --preset unreal_skeletal --no-anim --out $B/export/SK_Hero.fbx --set mesh_smooth_type=FACE use_armature_deform_only=False add_leaf_bones=False apply_scale_options=FBX_SCALE_NONE
