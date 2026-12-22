@@ -2,6 +2,10 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 22/12/2026 -- Bouton "Utiliser" dans la page Objets -- VALIDE (Nico)
+- UI_ItemRow : Btn_Use (consommables portes) -> OnUse ; UI_Pg_Items : BP_QuickUseComponent.UseItem (meme point d'usage que le radial), message Txt_Msg.
+- Bug corrige : Fragment d'Essence consomme sans effet -> cause : EssenceGain absent d'ApplyItemEffect -> fix : ajoute (radial et menu).
+
 ### 22/12/2026 -- Lisibilite page Objets et radial Objets -- VALIDE (Nico, commit demande)
 - Page Objets : noms et quantites fonces.
 - Radial : quantite sur chaque case (onglet Objets) ; texte central agrandi (Roboto, police propre au radial, DT_HUD_RichTextStyle inchange) ; "Quantite" retiree du centre.
