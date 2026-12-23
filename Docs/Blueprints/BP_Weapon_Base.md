@@ -72,3 +72,7 @@
 ## Ajouts 23/12/2026 -- FORGE-Draft
 
 - TryDealDamage lit self.WeaponData (donnees effectives passees au spawn) au lieu de DT_Weapons
+
+## Ajouts 23/12/2026 -- SYS-TalentTree
+
+- TryDealDamage : + bonus Attack, CritChance, CritDamage de BP_TalentComponent

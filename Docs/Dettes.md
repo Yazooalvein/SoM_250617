@@ -58,6 +58,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Rayon d'agent navmesh** = defaut : a comparer a la capsule des ennemis -> ENEMY-
 - **Volumes de navigation et rampe a 23 degres** : a reporter dans l'original avec l'habillage -> MAP-
 ### SYS-WeaponXP / SYS-ZoneLevel (22/12/2026)
+- **SYS-TalentTree (23/12)** : design de UI_WeaponTree a faire avec l'art (demande de Nico) ; manette / clavier non geres ; recette Sword_01_3 PROVISOIRE a remplacer (Boss2) ; 3e coup = coup lourd recycle (epee, hache) -> animations heros ; la page Armes affiche la vitesse sans le bonus de talent ; hache et epee 2M non jouees avec talents
 - **FORGE-Draft (23/12)** : forge = PNJ forgeron a faire (BP_Forge_Actor provisoire) ; UI_Forge a refaire avec l'art (images, evolutions visibles, animations) -> ART-NPC / UI-
 - **Hache forgee decalee de 16 cm** : GripOffset 16 de Axe_01 applique au mesh N2 (origine au bas du manche) -> mettre 0 pour le niveau forge ; rotation / placement des armes en main -> COMBAT-ArmesTuning
 - **Forge** : multiplicateur x1.1 provisoire ; recette niveau 3 a creer avec les mobs de C2b

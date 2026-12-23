@@ -112,3 +112,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - execute_python + call_tool : resultat renvoye sans enveloppe returnValue ; la valeur retournee est la derniere expression (print va au log)
 - CreateNode : lecture de variable = "Chemin/BP.Variable" (pas "get ...")
 - BP duplique : reecrire un event d'interface existant echoue (nom en double) -> supprimer les noeuds d'abord
+
+## Gotchas (23/12/2026, SYS-TalentTree)
+- Ajouter un membre a une structure utilisee par des DataTables peut VIDER leurs colonnes Map (FComboStep.NextSteps) : exporter les tables avant, comparer apres (git permet aussi de relire l'original)
+- Une ligne NextSteps vers un coup filtre par LevelMin doit etre testee (Map_Contains dans HandleAttack), sinon le heros reste bloque

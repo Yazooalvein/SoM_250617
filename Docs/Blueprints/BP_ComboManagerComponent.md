@@ -87,3 +87,8 @@
 ## Ajouts 23/12/2026 -- FORGE-Draft
 
 - UpgradeWeaponLevel supprimee (jamais appelee) ; EquipWeapon recoit le vrai niveau (GetWeaponLevel)
+
+## Ajouts 23/12/2026 -- SYS-TalentTree
+
+- PlayAttackMontage : vitesse = base x PlayRateMult du coup x (1 + bonus AttackSpeed)
+- HandleAttack : coup suivant exige dans ComboStepMap ; LevelMin >= 2 exige le noeud Combo

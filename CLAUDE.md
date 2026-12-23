@@ -44,9 +44,9 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : FORGE-Draft POC (forge arme 1 -> 2, 23/12, valide) ; 23/12 : ANIM-Pass1-Tech, UI-InteractPrompt, ART-V2 ; 22/12 : SYS-LevelUp, FountainTravel, WeaponData. Encore a valider : ART-Nuit. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
+- **Dernier jalon** : SYS-TalentTree POC (points + arbre par arme, 23/12, valide) ; 23/12 : FORGE-Draft, ANIM-Pass1-Tech, UI-InteractPrompt, ART-V2 ; 22/12 : SYS-LevelUp, FountainTravel, WeaponData. Encore a valider : ART-Nuit. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 (V1 intact, V2 cataclysme) ; armes N2 = niveau 2 forge
-- **Jalon en cours** : SYS-TalentTree (design a faire). CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
+- **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; SESSION-ZonesA2 (plans de boucle zones 1-3)
   2. En parallele, Phase 1 (som-jalon-design avant chaque jalon ; fiches pretes dans Docs/Architecture/Design_Auto_20261220.md) ; plans de boucle des zones : Zones_C2a_Plans.md
@@ -54,4 +54,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit fait le 21/12 (props C2, armes, Chobin Hood / Lullabud / Jewel Eater, sols ; cartes L_Test_Props_C2 + Bestiaire zones 7-9 a valider en jeu ; corrections : Dettes.md ART-Nuit) ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : plaine de L_C2a_VillageExit_Habille testee (22/12), report dans L_C2a_VillageExit plus tard ; reste vue vers F2, mini-boss dedie, transition vers la Mante ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 23/12/2026 (FORGE-Draft)*
+*Derniere mise a jour : 23/12/2026 (SYS-TalentTree)*

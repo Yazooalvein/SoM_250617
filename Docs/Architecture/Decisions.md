@@ -787,3 +787,6 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ### [23/12/2026] Forge d'arme, XP d'arme et orientation des talents
 **Decision** : (1) la forge finale passe par un PNJ forgeron ; (2) les stats d'une arme forgee se lisent uniquement par BP_WeaponProgressComponent.GetEffectiveWeaponData ; pas de BP_ForgeComponent (la forge n'a pas d'etat) ; (3) barre d'XP pleine exigee pour forger ; (4) XP d'arme : 0,48 % par touche conserve ; (5) passives modifiables. Orientation a figer a SYS-TalentTree : niveaux pairs = actif (enchainement / attaque speciale), impairs = passif au choix.
+
+### [23/12/2026] Arbre de talents d'arme a points
+**Decision** : 1 point par niveau forge ; l'enchainement et les passives sont des noeuds achetables (le joueur peut ignorer l'enchainement) ; points rendus gratuitement ; depense dans la page Armes du menu. Remplace la regle du 19/12 (niveaux pairs = passive au choix) et l'idee pair = actif / impair = passif.

@@ -9,3 +9,5 @@
 
 **Donnees :** DT_ForgeRecipes (FSoM_ForgeRecipe : RequiredBossID, EssenceCost, MaterialIDs, MaterialQty, DamageMult, VisualMesh)
 **Dettes :** UI a refaire (art), manette non testee.
+
+**SYS-TalentTree (23/12)** : aucun talent ici, la forge ne fait que forger.

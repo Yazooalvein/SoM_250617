@@ -75,6 +75,8 @@ Le contenu exact de chaque arbre est défini par arme dans un jalon dédié.
 
 ## 5. Decisions SESSION-ArmesMana (19/12/2026)
 
+> **23/12/2026** : la regle "niveaux pairs = choix d'une passive" est remplacee par des points de talent (1 par niveau forge) et un arbre : niveau 2 Enchainement +1 ; niveau 3 Attaque +5, Vitesse +5 %.
+
 ### Armes
 - Total prevu : 7 a 10 armes (liste complete = session dediee ulterieure).
 - **C2 (5 armes, pour developper les specificites)** : epee 1M, hache 1M, arc, fouet, javelot.

@@ -8,3 +8,7 @@
 ## Ajouts 23/12/2026 -- FORGE-Draft
 
 - Setup lit GetEffectiveWeaponData (puissance avec bonus de forge)
+
+## Ajouts 23/12/2026 -- SYS-TalentTree
+
+- Ligne cliquable (Btn_Row -> UI_Pg_Weapons.OpenTree) ; affiche les points de talent

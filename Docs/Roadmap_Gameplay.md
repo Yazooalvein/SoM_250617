@@ -210,7 +210,7 @@ C4 — Alpha Test
 | Jalon | Contenu |
 |---|---|
 | MAP-Mountain | 2 zones + arene Boss2 (greybox puis habillage) |
-| SYS-TalentTree | Systeme d'arbre generique (noeuds en DataTable + composant + widget), sert aux armes et a la magie |
+| SYS-TalentTree | POC armes FAIT 23/12/2026 (points par niveau forge, arbre depuis la page Armes, VALIDE Nico) ; reste : design de la page, niveaux 4-9, magie (MAGIC-TreeModule) |
 | MAGIC-TreeModule + MAGIC-Gnome | Arbres Lumina + Gnome, deblocage de Gnome |
 | FORGE-Draft + ART-NPC Forgeron | POC forge 1 -> 2 FAIT 23/12/2026 (VALIDE Nico) ; reste : PNJ forgeron, ecran avec art, arbres de talents (SYS-TalentTree), fabrication de consommables |
 | COMBAT-BowPOC | Arc, tir sur la cible verrouillee ; le changement d'arme est deja assure par le radial (ex COMBAT-WeaponSwitching) |

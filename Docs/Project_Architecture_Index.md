@@ -124,6 +124,7 @@ A mettre a jour a chaque creation ou modification de document.
 | UI-InteractPrompt | ✅ VALIDE (23/12/2026) | BP_InteractionComponent + BPI_Interactable.GetInteractPrompt |
 | ANIM-Pass1-Tech | ✅ VALIDE (23/12/2026) | ABP_Hero, HC.Die + AM_Death_FallForward / FallBackward |
 | FORGE-Draft | ✅ VALIDE POC (23/12/2026) | DT_ForgeRecipes, WeaponProgress.UpgradeWeapon, BP_Forge_Actor, UI_Forge |
+| SYS-TalentTree | ✅ VALIDE POC (23/12/2026) | DT_Talents, BP_TalentComponent, UI_WeaponTree |
 | ART-Pipeline Phase 1 | ✅ COMPLET (14/12/2026) | T01/T03/T04 OK -- voir ART_Pipeline_Session.md |
 | ART-Pipeline Phase 2 | ✅ COMPLET (14/12/2026) | T05 a T08 OK -- ComfyUI + TRELLIS.2, scripts dans Art/Pipeline/ComfyUI/ |
 | ART-Pipeline Phase 3 | ✅ COMPLET (15/12/2026) | T09 a T12 OK -- pilote Lapyn, rig/anim par script (Art/Pipeline/Blender/), assets /Game/Art/Mobs/Lapyn/ |

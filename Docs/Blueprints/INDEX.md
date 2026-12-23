@@ -16,13 +16,13 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 23/12/2026 | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) ; UI-InteractPrompt ; ANIM-Pass1-Tech ; FORGE-Draft | PERIME -- regenerer depuis le graphe |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 23/12/2026 | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) ; UI-InteractPrompt ; ANIM-Pass1-Tech ; FORGE-Draft ; SYS-TalentTree | PERIME -- regenerer depuis le graphe |
 | BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 23/12/2026 | UI-RadialRefacto2 (ValidateRadial, Cancel, ChangeCat, quickslots) ; COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) ; QA-DettesC1 (Tick : point de lock pendant l'esquive) ; HUD-LockOutline (halo, point masque) ; UI-GameMenu (GameMenuRef, Open / Close / ToggleGameMenu, IA_UI_*) ; SYS-EssenceDrop (OnHeroDied : SetEssenceDrop + RespawnPendingEssenceDrop ; RespawnAtLastFountain) ; UI-InteractPrompt ; ANIM-Pass1-Tech | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 22/12/2026 | SYS-LoadGame (HasSave, LoadGame, DeleteSave, ApplyLoadedSave, OnGameLoaded) ; MAP-C1Level (OnWorldReset, ActivateFountain, CollectFountainTransform par ID) ; SYS-FixSaveFontaines (ActivateFountain -> MarkFountainActivated) ; SYS-EssenceDrop (GetEssenceDropSpot, RespawnPendingEssenceDrop ; heros releve de la demi-capsule au respawn) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_SoM_GameInstance (+ E_SoM_LaunchIntent, BP_SoM_GameMode_Menu) | [BP_SoM_GameInstance.md](BP_SoM_GameInstance.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | UI_MainMenu + UI_ConfirmDialog | [UI_MainMenu.md](UI_MainMenu.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 22/12/2026 | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
-| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 23/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) ; QA-DettesC1 (CanAttack supprime) ; FORGE-Draft | A JOUR |
+| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 23/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) ; QA-DettesC1 (CanAttack supprime) ; FORGE-Draft ; SYS-TalentTree | A JOUR |
 | BP_BlockComponent | [BP_BlockComponent.md](BP_BlockComponent.md) | 22/12/2026 | COMBAT-Block ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_ProgressionComponent | [BP_ProgressionComponent.md](BP_ProgressionComponent.md) | 22/12/2026 | SYS-LevelUp (cree) | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
@@ -54,7 +54,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 16/12/2026 | ENEMY-Boss1 (BT du pion) | A JOUR |
-| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 23/12/2026 | COMBAT-Hache1H ; SYS-WeaponXP (GrantWeaponXP a l'overlap) ; SYS-WeaponData ; FORGE-Draft | A JOUR |
+| BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 23/12/2026 | COMBAT-Hache1H ; SYS-WeaponXP (GrantWeaponXP a l'overlap) ; SYS-WeaponData ; FORGE-Draft ; SYS-TalentTree | A JOUR |
 | BP_Spell_Base | [BP_Spell_Base.md](BP_Spell_Base.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Heal | [BP_Spell_Heal.md](BP_Spell_Heal.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |
@@ -67,6 +67,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 23/12/2026 | UI-RadialRefacto ; UI-RadialRefacto2 (CurrentTab, PopulateItemSlots, sorts complets) ; FORGE-Draft | A JOUR |
 | BP_WeaponProgressComponent | [BP_WeaponProgressComponent.md](BP_WeaponProgressComponent.md) | 23/12/2026 | SYS-WeaponXP (cree ; FlushSave) ; FORGE-Draft | A JOUR |
 | BP_Forge_Actor / UI_Forge / UI_ForgeRow | [UI_Forge.md](UI_Forge.md) | 23/12/2026 | FORGE-Draft (cree) | A JOUR |
+| BP_TalentComponent / UI_WeaponTree / UI_TalentNode | [BP_TalentComponent.md](BP_TalentComponent.md) | 23/12/2026 | SYS-TalentTree (cree) | A JOUR |
 | BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 20/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | UI_GameMenu (+ Tab, pages) | [UI_GameMenu.md](UI_GameMenu.md) | 22/12/2026 | UI-QuickslotAssign ; SYS-WeaponXP (bouton de rechargement) | A JOUR |
@@ -148,4 +149,4 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 ---
 
 *Derniere mise a jour : 20/12/2026 -- SYS-StatusEffects*
-| UI_WeaponRow | [UI_WeaponRow.md](UI_WeaponRow.md) | 23/12/2026 | SYS-WeaponXP ; FORGE-Draft | A JOUR |
+| UI_WeaponRow | [UI_WeaponRow.md](UI_WeaponRow.md) | 23/12/2026 | SYS-WeaponXP ; FORGE-Draft ; SYS-TalentTree | A JOUR |

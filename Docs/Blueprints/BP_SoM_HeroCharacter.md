@@ -130,3 +130,7 @@
 ## Ajouts 23/12/2026 -- FORGE-Draft
 
 - EquipWeapon : GetEffectiveWeaponData au lieu de DT_Weapons ; niveau transmis au ComboManager
+
+## Ajouts 23/12/2026 -- SYS-TalentTree
+
+- Composant TalentComponent ajoute
