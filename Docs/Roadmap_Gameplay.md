@@ -269,6 +269,7 @@ C4 — Alpha Test
 | NAR-MoralFlag | Choix moral General fin A2 |
 | SYS-SaveGame-Full | Save complete avec flags narratifs, etat monde |
 | FORGE-Full | Forge complete avec Armes Mana et materiaux narratifs |
+| ART-PropsPass | Fin de C3 (avant l'alpha) : passe de design globale, tous les props repris un par un ; inclut les corrections ART-Nuit (Dettes.md) -- decide le 23/12/2026 |
 
 ---
 
