@@ -187,7 +187,7 @@ C4 — Alpha Test
 | SYS-FountainTravel | FAIT 22/12/2026 (valide) : voyage entre fontaines de la carte, hors combat ; save rechargee a chaque entree de carte |
 | SYS-WeaponXP | FAIT 22/12/2026 (VALIDE en jeu par Nico ; save differee de 5 s apres une touche) -- BP_WeaponProgressComponent, DT_WeaponXP / DT_WeaponXPMult ; XP par touche, plafonnee a 100 % jusqu'a la forge (C2b) |
 | SYS-WeaponData | FAIT 22/12/2026 (valide) : visuel, boite de frappe et socket des armes lus dans DT_Weapons ; prealable a la forge et aux nouvelles armes |
-| ANIM-Pass1-Tech | Rename ABP_Manny_Platforming -> ABP_Hero, decalage tete/col, DeathMontage |
+| ANIM-Pass1-Tech | VALIDE PIE (23/12/2026) : ABP_Hero, mort avant / arriere, tete/col juge OK |
 
 ### Phase 2 — C2a Sortie du village
 

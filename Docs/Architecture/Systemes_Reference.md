@@ -113,7 +113,7 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 - GOTCHA : feedback PointLight doit etre pousse directement depuis FountainComponent a l'activation (pas seulement via BeginOverlap)
 
 ### Flux mort / respawn -- VALIDE PIE (03/06/2026)
-- HC : bIsDead=true -> DisableInput -> PlayAnimMontage(AM_Death) -> Delay(0.2s) -> Call OnPlayerDeath
+- HC : Die(DamageSource) : bIsDead=true -> DisableInput -> AM_Death_FallForward / FallBackward -> FinishDeath : Delay(1.8s) -> Call OnPlayerDeath (PC arrete le montage sous le fondu) -- 23/12/2026
 - PC BeginPlay : Cast HC -> SET PlayerCharacterRef -> Bind OnPlayerDeath -> OnHeroDied
 - OnHeroDied : SpawnActor(BP_EssenceDrop) -> EssenceValue -> SetStatValue(EssenceValue, 0) -> CameraFade(noir) -> Delay(1.5s) -> SetStatValue(HP/ST/MP = GetStatValue(Max)) -> SET bIsDead=false -> IsValid(SaveGame) ? Fontaine : PlayerStart -> CameraFade(retour) -> EnableInput
 
@@ -157,7 +157,7 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 - Copie de test SoM_250617_UE59 supprimee le 15/12/2026 (contenu reporte dans le projet)
 
 ### Hero 3D
-- ABP actif : ABP_Manny_Platforming (pas ABP_Unarmed)
+- ABP actif : ABP_Hero (pas ABP_Unarmed)
 - Mesh : Meshy_AI_Crimson_Scarf_Adventu_0513214252_texture
 - Rotation Rate Z = -1
 
@@ -205,7 +205,7 @@ A maintenir : ajouter ici les gotchas decouverts (CLAUDE.md ne garde que les reg
 - BP_EssenceDrop = drop passif sol, mort hero. BP_EssenceOrb = drop actif vol, mort ennemi. NE PAS confondre.
 - BP_EssenceOrb : utiliser VInterpTo (pas VLerp -- alpha > 1 depasse la cible)
 - BP_EssenceOrb : condition arrivee = VSize < ArrivalThreshold (pas >)
-- ABP_Manny_Platforming = ABP du HERO (pas ABP_Unarmed)
+- ABP_Hero = ABP du HERO (pas ABP_Unarmed)
 - SwitchCooldown = dans BP_CombatLockOnComponent UNIQUEMENT
 - Lecture Blueprint : BlueprintDslToolset.Read (parametre assetPath, scope = nom de graphe/fonction) -- remplace l'export T3D
 - DSL : (range stop) est exclusif -> parcourir un tableau = (range (Array_Length X)) ; (range (- Length 1)) saute le dernier element (bug des Eclats 17/12/2026). Une condition de Tick qui coupe tout pendant la roulade coupe aussi le HUD (point de lock fige, 17/12/2026)

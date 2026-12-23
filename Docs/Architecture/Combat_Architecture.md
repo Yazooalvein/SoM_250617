@@ -54,7 +54,7 @@ Event ReceiveDamage
 → SetStatValue("HealthCurrent", HealthCurrent - DamageAmount)
 → HitFlash ON (0.12s) → HitFlash OFF
 → Branch (HealthCurrent == 0?)
-  → True : SET bIsDead → DisableInput → AM_Death → Delay → CallOnPlayerDeath
+  → True : SET bIsDead → Die(Causer) : DisableInput → AM_Death_Fall* → Delay 1.8 → CallOnPlayerDeath
 ```
 
 ### Pipeline dégâts par collision

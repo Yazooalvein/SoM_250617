@@ -123,3 +123,6 @@
 
 ## MAJ 23/12/2026 (UI-InteractPrompt)
 - IA_Interact : Started -> HC.InteractionComponent.TryInteract (remplace OnInteract : Triggered + Interact sur tous les overlaps)
+
+## Mise a jour 23/12/2026 -- ANIM-Pass1-Tech
+- OnHeroDied : StopAnimMontage sur le heros juste apres le Delay 1.5 (ecran noir), avant la restauration des stats

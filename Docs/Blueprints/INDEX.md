@@ -16,8 +16,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 23/12/2026 | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) ; UI-InteractPrompt | PERIME -- regenerer depuis le graphe |
-| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 23/12/2026 | UI-RadialRefacto2 (ValidateRadial, Cancel, ChangeCat, quickslots) ; COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) ; QA-DettesC1 (Tick : point de lock pendant l'esquive) ; HUD-LockOutline (halo, point masque) ; UI-GameMenu (GameMenuRef, Open / Close / ToggleGameMenu, IA_UI_*) ; SYS-EssenceDrop (OnHeroDied : SetEssenceDrop + RespawnPendingEssenceDrop ; RespawnAtLastFountain) ; UI-InteractPrompt | A JOUR |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 23/12/2026 | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) ; UI-InteractPrompt ; ANIM-Pass1-Tech | PERIME -- regenerer depuis le graphe |
+| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 23/12/2026 | UI-RadialRefacto2 (ValidateRadial, Cancel, ChangeCat, quickslots) ; COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) ; QA-DettesC1 (Tick : point de lock pendant l'esquive) ; HUD-LockOutline (halo, point masque) ; UI-GameMenu (GameMenuRef, Open / Close / ToggleGameMenu, IA_UI_*) ; SYS-EssenceDrop (OnHeroDied : SetEssenceDrop + RespawnPendingEssenceDrop ; RespawnAtLastFountain) ; UI-InteractPrompt ; ANIM-Pass1-Tech | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 22/12/2026 | SYS-LoadGame (HasSave, LoadGame, DeleteSave, ApplyLoadedSave, OnGameLoaded) ; MAP-C1Level (OnWorldReset, ActivateFountain, CollectFountainTransform par ID) ; SYS-FixSaveFontaines (ActivateFountain -> MarkFountainActivated) ; SYS-EssenceDrop (GetEssenceDropSpot, RespawnPendingEssenceDrop ; heros releve de la demi-capsule au respawn) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_SoM_GameInstance (+ E_SoM_LaunchIntent, BP_SoM_GameMode_Menu) | [BP_SoM_GameInstance.md](BP_SoM_GameInstance.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | UI_MainMenu + UI_ConfirmDialog | [UI_MainMenu.md](UI_MainMenu.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
@@ -97,7 +97,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_Debug_Fountain / BP_Debug_UnlockDeity | Assets debug -- hors scope doc |
 | BP_WobbleTarget / BP_JumpPad / BP_DoorFrame | Prototypage niveau -- hors scope doc |
 | CS_EnemyDeath / CS_HitReceived | CameraShake -- pas de variables exposees |
-| ABP_Manny_Platforming / ABP_Unarmed | AnimBlueprint -- audit visuel UE5 requis |
+| ABP_Hero / ABP_Unarmed | AnimBlueprint -- audit visuel UE5 requis |
 | CR_Mannequin_* | ControlRig -- hors scope doc |
 
 ---

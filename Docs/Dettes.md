@@ -62,13 +62,11 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **DT_WeaponXPMult** : une ligne par nouvelle arme (sinon multiplicateur non garanti) -> chaque jalon d'arme
 - **Niveaux de zone** : mobs aux nouveaux niveaux non joues ; mini-boss (niveau 4) hors script -> MAP-
 ### C2 et plus
-- **Rename ABP_Manny_Platforming -> ABP_Hero** -> ANIM-Pass1-Tech (C2, Phase 1)
-- **Decalage tete/col du hero en posture epee** : reduire la rotation du cou dans les ops du retarget (reglages par chaine obsoletes en 5.9) -> ANIM-Pass1-Tech (C2, Phase 1)
+- **Mort du heros contre un mur** (ANIM-Pass1-Tech 23/12) : le corps traverse le decor (~1.2-1.8 m, capsule immobile) ; piste : dans HC.Die, trace ~1.8 m dans le sens de la chute et jouer l'autre si bloque ; couloir etroit = 3e anim d'affaissement ou ragdoll -> avant la premiere zone interieure (chateau, grotte)
 - **BP_StatusEffectComponent** -> SYS-StatusEffects (C2, Phase 1)
 - **HUD Designer : TextBlock_Essence et CorruptionBar hors Overlay/SizeBox standard** -> UI-HUDPolish (C4)
 - **Composants d'armes niv 7-9** (sources, noms, quantites ; niv 9 = Arme Mana limite, lie au lore) -> sessions lore actes 3-4
 - **Quetes de communion par deite** (contenu) -> SESSION-ZonesA2+
-- **ANIM-DeathMontage** -> ANIM-Pass1-Tech (C2, Phase 1)
 - **Mob porteur Essence** -> SYS-EssenceMana-Full (C2a)
 - **Persistance DS (20/12/2026)** : brancher GameMode.AutoSave sur les coffres, mini-boss dedie, murs illusoires, raccourcis magiques ; drops d'objets des ennemis non persistes si on quitte (Essence : fait, SYS-EssenceDrop 21/12/2026) ; ne pas brancher AddItem tel quel (BeginPlay avant LoadData) ; BP_Weapon / ComboManager : arme equipee conservee a la mort (plus de rechargement)
 - **Minimap** (idee de Nico, 20/12/2026) : systeme de minimap pour se reperer dans les zones en boucle -> jalon HUD- a concevoir (SceneCapture ortho ou carte dessinee, fontaines/raccourcis decouverts) ; a poser avant le habillage des cartes C2

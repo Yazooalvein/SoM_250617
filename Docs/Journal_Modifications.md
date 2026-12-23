@@ -6,6 +6,16 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 23/12/2026 -- ANIM-Pass1-Tech : mort du heros et ABP_Hero -- VALIDE PIE (Nico)
+- Mort : deux chutes (A_Hero_Death_FallForward / FallBackward, clips Kimodo sans les 0.8 s d'immobilite) ; AM_Death_* sans blend out auto ; AM_Death supprime.
+- HC : evenement Die(DamageSource) remplace les deux branches en double ; coup de face = chute arriere, coup de dos = chute avant, sans source = arriere ; FinishDeath = 1.8 s puis OnPlayerDeath. PC.OnHeroDied : StopAnimMontage apres le fondu.
+- Bug resolu : le heros se relevait pendant le fondu (blend out auto a ~0.85 s, delai 0.2 s).
+- ABP_Manny_Platforming renomme ABP_Hero. Decalage tete/col : aucun changement (os du cou alignes sur le torse au repos), juge OK en jeu.
+- Gotcha : changer un segment de montage en Python ne recalcule pas sa duree -> raccourcir la sequence (controller.resize_number_of_frames) puis recreer le montage.
+
+#### Dettes restantes
+- Corps a travers les murs a la mort (capsule immobile) -> avant la premiere zone interieure.
+
 ### 23/12/2026 -- UI-InteractPrompt : invite contextuelle standard -- VALIDE (Nico)
 - BPI_Interactable : + GetInteractPrompt(Instigator) -> Prompt (Text ; vide = non interactif).
 - BP_InteractionComponent (nouveau, sur le heros) : cible unique (la plus proche, bonus devant), invite "[E]  verbe" au-dessus (UI_PickupPrompt), masquee si curseur visible ou pause.
@@ -20,14 +30,3 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Test PIE par script : ferme = bloque depuis le bas, pas d'ouverture de ce cote ; ouverture depuis le haut puis montee complete.
 - Gotcha : PIE sur la map habillee charge Slot_1 ; un Interact de test y ecrit (AutoSave).
 - Suite : UI-InteractPrompt (invite contextuelle standard, design valide 23/12).
-
-### 22/12/2026 -- SYS-WeaponData : visuel et boite de frappe des armes dans DT_Weapons -- VALIDE (Nico)
-- FWeaponData : colonnes ajoutees VisualMesh (StaticMesh), GripOffset, HitBoxCenter, HitBoxExtent.
-- DT_Weapons : Sword_01 = SM_Arme_EpeeBronze1M, 2HSword_01 = SM_Arme_Epee2M, Axe_01 = SM_Hache1H (GripOffset 16) ; Dagger_01 vide.
-- BP_Weapon_Base : Construction Script applique la ligne et remet a zero WeaponMesh (position / rotation heritees des BP enfants).
-- BP_SoM_HeroCharacter.EquipWeapon : socket lu dans DT_Weapons.Socket.
-- L_C2a_VillageExit_Habille : deux ramassages de test (2H, hache) devant PlayerStart_F1, dossier Outliner Test_Armes.
-- Bug resolu : epee courte et hache decalees de 30 cm -> cause : position relative de WeaponMesh posee par le BP enfant -> fix : remise a zero dans la base.
-- Allonge de l'epee courte : environ 168 cm -> 90 cm (boite calee sur le nouveau visuel).
-- Positions des armes en main : a affiner avec le modele final du heros.
-

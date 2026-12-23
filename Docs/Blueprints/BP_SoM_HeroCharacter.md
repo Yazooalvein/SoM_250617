@@ -45,7 +45,7 @@
 ## Composants
 
 - CapsuleComponent (root)
-- SkeletalMeshComponent Mesh : SKM_Manny_Simple INVISIBLE, porte ABP_Manny_Platforming (VisibilityBasedAnimTickOption = AlwaysTickPoseAndRefreshBones) -- depuis 15/12/2026
+- SkeletalMeshComponent Mesh : SKM_Manny_Simple INVISIBLE, porte ABP_Hero (VisibilityBasedAnimTickOption = AlwaysTickPoseAndRefreshBones) -- depuis 15/12/2026
 - SkeletalMeshComponent HeroVisual (enfant de Mesh) : SK_Hero, anim class ABP_Hero_RetargetFromParent (retarget a l'execution depuis Mesh) -- 15/12/2026
 - CameraBoom (SpringArmComponent ; SocketOffset.Y decale par UI_GameMenu quand le menu est ouvert) -- le composant s'appelle CameraBoom, pas SpringArmComponent
 - CameraComponent
@@ -122,3 +122,7 @@
 
 ## MAJ 23/12/2026 (UI-InteractPrompt)
 - Nouveau composant InteractionComponent (BP_InteractionComponent)
+
+## MAJ 23/12/2026 (ANIM-Pass1-Tech)
+- Die(DamageSource:Actor) : bIsDead, DisableInput, AM_Death_FallBackward (coup de face ou source invalide) / FallForward (coup de dos), puis FinishDeath
+- FinishDeath : Delay 1.8 -> OnPlayerDeath ; ReceiveDamage appelle Die(Causer) dans ses deux branches
