@@ -91,3 +91,8 @@
 
 ## MAJ 23/12/2026 (UI-InteractPrompt)
 - GetInteractPrompt = "Se reposer" si FountainComponent.bIsActivated, sinon "Activer"
+
+## MAJ 23/12/2026 (ART-V2)
+- FountainMesh = SM_Fontaine_Corrompue_V2, MeshSacred = SM_Fontaine_Sacree_V2 (`/Game/Art/_V2/Fontaine/`, instances de M_Fontaine, Nanite coupe) ; graphe inchange
+- ApplyLook passe par SetScalarParameterValueOnMaterials : agit sur tous les slots (cristaux et racines compris)
+- Collision = celle de l'ancienne fontaine : les grandes racines ne bloquent pas
