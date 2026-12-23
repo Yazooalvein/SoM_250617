@@ -6,6 +6,21 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 23/12/2026 -- ART-V2 : props, vegetation, armes niveau 2 et sols -- VALIDE (Nico, carte de test ; pas teste en jeu)
+
+#### Contenu `/Game/Art/_V2/`
+- 26 props (dont fontaines sacree / corrompue), 9 vegetaux en geometrie, 7 armes niveau 2 + fleche, 3 sols anti-repetition (`M_V2_Sol`, couleur seule)
+- Carte de comparaison `L_Test_V2` ; scripts `Art/Pipeline/auto/v2/`, planches `Art/Source/_V2_planches/`
+- Decision Nico : les V2 ne remplacent pas les V1 (V1 = intact, V2 = touche par le cataclysme mana)
+- Heros V2 (vetements projetes sur corps de base) refuse : non committe, heros actuel garde
+
+#### Dettes restantes
+- Fontaine V2 et armes N2 non branchees -> a presenter avant modification
+- Flammes des torches / brasero absentes ; sols sans normal map
+
+#### Etat final
+Assets V2 disponibles a cote des V1, aucun Blueprint modifie.
+
 ### 23/12/2026 -- ANIM-Pass1-Tech : mort du heros et ABP_Hero -- VALIDE PIE (Nico)
 - Mort : deux chutes (A_Hero_Death_FallForward / FallBackward, clips Kimodo sans les 0.8 s d'immobilite) ; AM_Death_* sans blend out auto ; AM_Death supprime.
 - HC : evenement Die(DamageSource) remplace les deux branches en double ; coup de face = chute arriere, coup de dos = chute avant, sans source = arriere ; FinishDeath = 1.8 s puis OnPlayerDeath. PC.OnHeroDied : StopAnimMontage apres le fondu.
@@ -24,9 +39,3 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - BP_ItemDrop : composant Prompt et overlaps retires.
 - Absorbe UI-InteractPriority.
 
-### 23/12/2026 -- SYS-ShortcutRockfall : eboulis a la place de l'echelle (C2a habillee) -- VALIDE (Nico)
-- BP_Shortcut_Rockfall (enfant de BP_Shortcut_Base) : DoorMesh = bloqueur invisible, 3 amas SM_Prop_AmasPierres ; PlayOpen / ApplyOpenedInstant surcharges ; base inchangee.
-- L_C2a_VillageExit_Habille : echelle retiree, pente fixe (Pente_Eboulis, 34 deg), ShortcutID Shortcut_C2a_Z2_Rockfall ; L_C2a_VillageExit inchangee.
-- Test PIE par script : ferme = bloque depuis le bas, pas d'ouverture de ce cote ; ouverture depuis le haut puis montee complete.
-- Gotcha : PIE sur la map habillee charge Slot_1 ; un Interact de test y ecrit (AutoSave).
-- Suite : UI-InteractPrompt (invite contextuelle standard, design valide 23/12).

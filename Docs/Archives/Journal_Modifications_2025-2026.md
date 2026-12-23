@@ -2,6 +2,13 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 23/12/2026 -- SYS-ShortcutRockfall : eboulis a la place de l'echelle (C2a habillee) -- VALIDE (Nico)
+- BP_Shortcut_Rockfall (enfant de BP_Shortcut_Base) : DoorMesh = bloqueur invisible, 3 amas SM_Prop_AmasPierres ; PlayOpen / ApplyOpenedInstant surcharges ; base inchangee.
+- L_C2a_VillageExit_Habille : echelle retiree, pente fixe (Pente_Eboulis, 34 deg), ShortcutID Shortcut_C2a_Z2_Rockfall ; L_C2a_VillageExit inchangee.
+- Test PIE par script : ferme = bloque depuis le bas, pas d'ouverture de ce cote ; ouverture depuis le haut puis montee complete.
+- Gotcha : PIE sur la map habillee charge Slot_1 ; un Interact de test y ecrit (AutoSave).
+- Suite : UI-InteractPrompt (invite contextuelle standard, design valide 23/12).
+
 ### 22/12/2026 -- SYS-WeaponData : visuel et boite de frappe des armes dans DT_Weapons -- VALIDE (Nico)
 - FWeaponData : colonnes ajoutees VisualMesh (StaticMesh), GripOffset, HitBoxCenter, HitBoxExtent.
 - DT_Weapons : Sword_01 = SM_Arme_EpeeBronze1M, 2HSword_01 = SM_Arme_Epee2M, Axe_01 = SM_Hache1H (GripOffset 16) ; Dagger_01 vide.
