@@ -55,3 +55,6 @@
 - Textes centraux : override_default_style (Roboto 20 / 28 / 18, blanc, ombre), centres ; PopulateItemSlots : description sans la quantite
 - Gotcha : un override de style RichText sans font_object affiche des carres
 
+## Ajouts 23/12/2026 -- FORGE-Draft
+
+- PopulateWeaponSlots lit GetEffectiveWeaponData

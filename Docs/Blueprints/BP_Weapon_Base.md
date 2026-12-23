@@ -68,3 +68,7 @@
 - Convention : maillage SM_ avec la prise a l'origine et la lame vers +Z ; HitBoxCenter / HitBoxExtent dans le repere de l'arme.
 - La remise a zero de la position de WeaponMesh est obligatoire : le visuel et la boite en heritent (Sword et Axe la deplacent).
 - Ajouter une arme : une ligne DT_Weapons + un BP enfant (RowName) ; aucun composant a regler.
+
+## Ajouts 23/12/2026 -- FORGE-Draft
+
+- TryDealDamage lit self.WeaponData (donnees effectives passees au spawn) au lieu de DT_Weapons

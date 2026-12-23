@@ -785,3 +785,5 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 **Decision** : FWeaponData porte VisualMesh (StaticMesh), GripOffset, HitBoxCenter, HitBoxExtent ; le Construction Script de BP_Weapon_Base les applique ; EquipWeapon lit Socket. Les BP enfants ne gardent que RowName.
 **Raison** : le visuel etait fixe dans chaque BP, DT_Weapons.Mesh / Socket n'etaient pas lus, et la boite ne suivait pas le maillage.
 
+### [23/12/2026] Forge d'arme, XP d'arme et orientation des talents
+**Decision** : (1) la forge finale passe par un PNJ forgeron ; (2) les stats d'une arme forgee se lisent uniquement par BP_WeaponProgressComponent.GetEffectiveWeaponData ; pas de BP_ForgeComponent (la forge n'a pas d'etat) ; (3) barre d'XP pleine exigee pour forger ; (4) XP d'arme : 0,48 % par touche conserve ; (5) passives modifiables. Orientation a figer a SYS-TalentTree : niveaux pairs = actif (enchainement / attaque speciale), impairs = passif au choix.

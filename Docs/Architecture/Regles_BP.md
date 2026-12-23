@@ -106,3 +106,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Mesh TRELLIS noir apres bake : verifier la carte de normales (part de texels bleu < 128) ; EEVEE / UE, pas le rendu de la chaine
 - `run_prompt.py` controle la VRAM avec `ollama ps` : Ollama ferme + sortie capturee = blocage ; lancer l'application Ollama avant
 - Python UMG : get_editor_property d'une struct (font...) renvoie une reference ; la modifier sur un widget "modele" modifie cet asset -> ne modifier que la struct du widget cible, puis verifier get_dirty_content_packages
+
+## Gotchas (23/12/2026, FORGE-Draft)
+- DSL Write / Edit sur un SpawnActorFromClass dont la source de Class change : pins exposes perdus (echec, rien d'ecrit) -> recabler noeud par noeud (BlueprintToolset CreateNode / ConnectPins / DeleteNode)
+- execute_python + call_tool : resultat renvoye sans enveloppe returnValue ; la valeur retournee est la derniere expression (print va au log)
+- CreateNode : lecture de variable = "Chemin/BP.Variable" (pas "get ...")
+- BP duplique : reecrire un event d'interface existant echoue (nom en double) -> supprimer les noeuds d'abord

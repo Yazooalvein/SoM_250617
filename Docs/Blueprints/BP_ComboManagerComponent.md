@@ -83,3 +83,7 @@
 
 ## Ajout 22/12/2026
 - Dispatcher OnWeaponChanged : appele en fin de EquipWeapon (HUD : image d'arme et anneau d'XP)
+
+## Ajouts 23/12/2026 -- FORGE-Draft
+
+- UpgradeWeaponLevel supprimee (jamais appelee) ; EquipWeapon recoit le vrai niveau (GetWeaponLevel)

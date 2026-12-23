@@ -2,6 +2,14 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 23/12/2026 -- UI-InteractPrompt : invite contextuelle standard -- VALIDE (Nico)
+- BPI_Interactable : + GetInteractPrompt(Instigator) -> Prompt (Text ; vide = non interactif).
+- BP_InteractionComponent (nouveau, sur le heros) : cible unique (la plus proche, bonus devant), invite "[E]  verbe" au-dessus (UI_PickupPrompt), masquee si curseur visible ou pause.
+- PC : IA_Interact Started -> TryInteract (avant : Triggered sur tous les overlaps).
+- Verbes : Ramasser, Activer / Se reposer, Ouvrir, Faire ebouler, Examiner (raccourci cote bloque), rien si deja ouvert.
+- BP_ItemDrop : composant Prompt et overlaps retires.
+- Absorbe UI-InteractPriority.
+
 ### 23/12/2026 -- SYS-ShortcutRockfall : eboulis a la place de l'echelle (C2a habillee) -- VALIDE (Nico)
 - BP_Shortcut_Rockfall (enfant de BP_Shortcut_Base) : DoorMesh = bloqueur invisible, 3 amas SM_Prop_AmasPierres ; PlayOpen / ApplyOpenedInstant surcharges ; base inchangee.
 - L_C2a_VillageExit_Habille : echelle retiree, pente fixe (Pente_Eboulis, 34 deg), ShortcutID Shortcut_C2a_Z2_Rockfall ; L_C2a_VillageExit inchangee.

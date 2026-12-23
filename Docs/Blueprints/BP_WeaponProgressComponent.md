@@ -32,3 +32,10 @@
 
 ## Dettes actives
 - Quitter moins de 5 s apres une touche perd les derniers gains
+
+## Ajouts 23/12/2026 -- FORGE-Draft
+
+- GetEffectiveWeaponData(WeaponID) -> FWeaponData : DT_Weapons + DT_ForgeRecipes du niveau (WeaponCoeff x DamageMult, VisualMesh)
+- CanUpgrade(WeaponID) -> (bCan, Reason) ; UpgradeWeapon(WeaponID) -> bSuccess (Essence, materiaux, niveau +1, XP 0, reequipe, FlushSave)
+- LoadData reequipe SaveGame.CurrentWeaponID (niveau applique quel que soit l'ordre des LoadData)
+- Le niveau n'est plus bloque a 1

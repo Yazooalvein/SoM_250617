@@ -6,6 +6,22 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 23/12/2026 -- FORGE-Draft : forge et niveau d'arme 1 -> 2 -- VALIDE (Nico, POC)
+
+#### Forge
+- DT_ForgeRecipes (FSoM_ForgeRecipe) : Sword_01_2, Axe_01_2, 2HSword_01_2 = Boss1_Mante, 150 Essence, 2 x 3 materiaux, degats x1.1, mesh N2
+- BP_WeaponProgressComponent : GetEffectiveWeaponData (source unique), CanUpgrade, UpgradeWeapon (paie, niveau +1, XP 0, reequipe, AutoSave) ; LoadData reequipe l'arme
+- Consommateurs : HC.EquipWeapon (vrai niveau transmis au ComboManager), BP_Weapon_Base.TryDealDamage (self.WeaponData), UI_WeaponRow, UI_Radial_Main
+- BP_Forge_Actor + UI_Forge / UI_ForgeRow ; acteur Forge_Test_F1 sur L_C2a_VillageExit_Habille ; ComboManager.UpgradeWeaponLevel supprimee
+- Teste en PIE par script (niveau, cout, refus, rechargement) puis en jeu par Nico
+
+#### Retours Nico / dettes
+- Forge finale = PNJ forgeron (l'acteur brasero est un placeholder) ; ecran de forge a refaire avec l'art
+- Placement des armes en main (rotation) et hache forgee decalee -> Dettes.md
+
+#### Etat final
+Forge jouable en POC ; suite : SYS-TalentTree.
+
 ### 23/12/2026 -- ART-V2 : props, vegetation, armes niveau 2 et sols -- VALIDE (Nico ; fontaine validee en jeu)
 
 #### Contenu `/Game/Art/_V2/`
@@ -30,12 +46,3 @@ Fontaine V2 branchee dans BP_Fountain_Actor (maillages `/Game/Art/_V2/Fontaine/`
 
 #### Dettes restantes
 - Corps a travers les murs a la mort (capsule immobile) -> avant la premiere zone interieure.
-
-### 23/12/2026 -- UI-InteractPrompt : invite contextuelle standard -- VALIDE (Nico)
-- BPI_Interactable : + GetInteractPrompt(Instigator) -> Prompt (Text ; vide = non interactif).
-- BP_InteractionComponent (nouveau, sur le heros) : cible unique (la plus proche, bonus devant), invite "[E]  verbe" au-dessus (UI_PickupPrompt), masquee si curseur visible ou pause.
-- PC : IA_Interact Started -> TryInteract (avant : Triggered sur tous les overlaps).
-- Verbes : Ramasser, Activer / Se reposer, Ouvrir, Faire ebouler, Examiner (raccourci cote bloque), rien si deja ouvert.
-- BP_ItemDrop : composant Prompt et overlaps retires.
-- Absorbe UI-InteractPriority.
-

@@ -88,6 +88,9 @@ Le contenu exact de chaque arbre est défini par arme dans un jalon dédié.
 - **Plafond C2 : niveau 3** (un niveau par boss : Boss1 debloque 1->2, Boss2 debloque 2->3). La forge est au hub des Gnomes, avant l'arene Boss2 : le joueur y revient apres la victoire.
 
 ### XP d'arme (meme formule que la magie)
+
+> **23/12/2026 (Nico)** : la formule (9 - niveau) % ci-dessous est ABANDONNEE pour les armes (~13 touches = moins de 4 mobs, trop rapide). On garde DT_WeaponXP : 0,48 % par touche au niveau 1 (~190 touches), a ajuster au playtest.
+> Forge 1 -> 2 implementee (POC) : barre pleine + Boss1 + 150 Essence + materiaux (DT_ForgeRecipes).
 - Gain par attaque portee = (9 - niveau) % de la barre du niveau courant.
 - Coups pour remplir : N1->2 ~13 ; 2->3 ~15 ; 3->4 ~17 ; 5->6 25 ; 8->9 100.
 - Multiplicateur de cout par arme, 1 par defaut, a regler au playtest.

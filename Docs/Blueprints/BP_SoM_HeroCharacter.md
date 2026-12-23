@@ -126,3 +126,7 @@
 ## MAJ 23/12/2026 (ANIM-Pass1-Tech)
 - Die(DamageSource:Actor) : bIsDead, DisableInput, AM_Death_FallBackward (coup de face ou source invalide) / FallForward (coup de dos), puis FinishDeath
 - FinishDeath : Delay 1.8 -> OnPlayerDeath ; ReceiveDamage appelle Die(Causer) dans ses deux branches
+
+## Ajouts 23/12/2026 -- FORGE-Draft
+
+- EquipWeapon : GetEffectiveWeaponData au lieu de DT_Weapons ; niveau transmis au ComboManager
