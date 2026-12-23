@@ -16,8 +16,8 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 
 | Blueprint | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
-| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 05/06/2026 (+15-17/12/2026 partiels, +19/12/2026 COMBAT-MovementFeel, COMBAT-Block, +20/12/2026 SYS-Consumables) | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) | PERIME -- regenerer depuis le graphe |
-| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 21/12/2026 | UI-RadialRefacto2 (ValidateRadial, Cancel, ChangeCat, quickslots) ; COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) ; QA-DettesC1 (Tick : point de lock pendant l'esquive) ; HUD-LockOutline (halo, point masque) ; UI-GameMenu (GameMenuRef, Open / Close / ToggleGameMenu, IA_UI_*) ; SYS-EssenceDrop (OnHeroDied : SetEssenceDrop + RespawnPendingEssenceDrop ; RespawnAtLastFountain) | A JOUR |
+| BP_SoM_HeroCharacter | [BP_SoM_HeroCharacter.md](BP_SoM_HeroCharacter.md) | 23/12/2026 | Audit global ; ART-Hero ; ENEMY-Boss1 (WorldState, arme de depart) ; UI-RadialRefacto (bRadialUnlocked supprime) ; QA-DettesC1 (attaques, roulade) ; HUD-LockOutline (camera : MI_PP_LockHalo) ; UI-InteractPrompt | PERIME -- regenerer depuis le graphe |
+| BP_SoM_PlayerController | [BP_SoM_PlayerController.md](BP_SoM_PlayerController.md) | 23/12/2026 | UI-RadialRefacto2 (ValidateRadial, Cancel, ChangeCat, quickslots) ; COMBAT-LockOnRefacto ; HUD-LockOnTarget (UpdateLockOnUIIndicator) ; UI-RadialRefacto (OpenRadial, raccourcis) ; SYS-LoadGame (OnHeroDied -> ApplyLoadedSave) ; QA-DettesC1 (Tick : point de lock pendant l'esquive) ; HUD-LockOutline (halo, point masque) ; UI-GameMenu (GameMenuRef, Open / Close / ToggleGameMenu, IA_UI_*) ; SYS-EssenceDrop (OnHeroDied : SetEssenceDrop + RespawnPendingEssenceDrop ; RespawnAtLastFountain) ; UI-InteractPrompt | A JOUR |
 | BP_SoM_GameMode | [BP_SoM_GameMode.md](BP_SoM_GameMode.md) | 22/12/2026 | SYS-LoadGame (HasSave, LoadGame, DeleteSave, ApplyLoadedSave, OnGameLoaded) ; MAP-C1Level (OnWorldReset, ActivateFountain, CollectFountainTransform par ID) ; SYS-FixSaveFontaines (ActivateFountain -> MarkFountainActivated) ; SYS-EssenceDrop (GetEssenceDropSpot, RespawnPendingEssenceDrop ; heros releve de la demi-capsule au respawn) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_SoM_GameInstance (+ E_SoM_LaunchIntent, BP_SoM_GameMode_Menu) | [BP_SoM_GameInstance.md](BP_SoM_GameInstance.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | UI_MainMenu + UI_ConfirmDialog | [UI_MainMenu.md](UI_MainMenu.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
@@ -28,14 +28,14 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 19/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; UI-RadialRefacto2 (Quickslots supprimes) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 19/12/2026 | Audit global ; SYS-LoadGame (LoadData remplace) ; SYS-FixSaveFontaines (Sword_01 au BeginPlay) ; SYS-Items (objets, stock, AddItem) | A JOUR |
-| BP_ItemDrop (+ UI_ItemRow, UI_Pg_Items) | [BP_ItemDrop.md](BP_ItemDrop.md) | 22/12/2026 | UI-QuickslotAssign | A JOUR |
+| BP_ItemDrop (+ UI_ItemRow, UI_Pg_Items) | [BP_ItemDrop.md](BP_ItemDrop.md) | 23/12/2026 | UI-QuickslotAssign ; UI-InteractPrompt | A JOUR |
 | BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_EssenceDrop | [BP_EssenceDrop.md](BP_EssenceDrop.md) | 21/12/2026 | ENEMY-DropSystem ; SYS-EssenceDrop (reflet du WorldState, ClearEssenceDrop + AutoSave a la recuperation) | A JOUR |
 | BP_EssenceOrb | [BP_EssenceOrb.md](BP_EssenceOrb.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
-| BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (UnlockFeature) ; SYS-LoadGame (OnGameLoaded) | A JOUR |
+| BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 23/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (UnlockFeature) ; SYS-LoadGame (OnGameLoaded) ; UI-InteractPrompt | A JOUR |
 | UI_TutorialMessage | [UI_TutorialMessage.md](UI_TutorialMessage.md) | 16/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (temps reel) | A JOUR |
 | BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 22/12/2026 | UI-RadialRefacto2 (QuickUseSlots) ; UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) ; UI-RadialRefacto (UnlockedFeatures) ; SYS-FixSaveMagie ; SYS-Items (CarriedItems, StoredItems) ; SYS-EssenceDrop (DroppedEssenceMap) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
-| BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (RequiredBossID) ; ART-Fontaines (22/12/2026) | A JOUR |
+| BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 23/12/2026 | UI-FountainMenu ; MAP-C1Level (RequiredBossID) ; ART-Fontaines (22/12/2026) ; UI-InteractPrompt | A JOUR |
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (ActivateFountain, FountainID par instance) ; SYS-FixSaveFontaines (RefreshFromWorldState, BPI_Saveable retire) ; ART-Fontaines | A JOUR |
 | BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 22/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau ; MAP-C1Level (montages, DoContactHit, debug retire) ; HUD-LockOutline (GetLockMeshes) ; SYS-Items (DropID, RollDrops) | A JOUR |
 | BP_Enemy_Lapyn (+ ABP_Lapyn, AM_Lapyn_*, DT_Prog_Lapyn, AN_EnemyContactHit) | [BP_Enemy_Lapyn.md](BP_Enemy_Lapyn.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
@@ -78,7 +78,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | Asset | Fichier | Dernier snapshot | Jalon | Statut |
 |---|---|---|---|---|
 | BPI_Lockable | [BPI_Lockable.md](BPI_Lockable.md) | 17/12/2026 | HUD-LockOnTarget (GetTargetInfo, GetLockDotLocation) ; HUD-LockOutline (GetLockMeshes, convention de stencil) | A JOUR |
-| BPI_Interactable | *(snapshot a creer)* | -- | UI-FountainMenu | MANQUANT |
+| BPI_Interactable + BP_InteractionComponent | [BP_InteractionComponent.md](BP_InteractionComponent.md) | 23/12/2026 | UI-InteractPrompt (cree) | A JOUR |
 | BPI_Saveable | *(snapshot a creer)* | -- | SYS-SaveGame | MANQUANT |
 
 ---

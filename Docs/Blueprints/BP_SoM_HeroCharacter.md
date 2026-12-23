@@ -119,3 +119,6 @@
 
 ## MAJ 22/12/2026 (SYS-LevelUp / FountainTravel / ZoneLevel)
 - Composant ProgressionComponent ; ReceiveDamage : ResolveBlock puis ProgressionComponent.ApplyDefense
+
+## MAJ 23/12/2026 (UI-InteractPrompt)
+- Nouveau composant InteractionComponent (BP_InteractionComponent)

@@ -88,3 +88,6 @@
 - Begin / EndOverlap : ne font plus que bPlayerInRange (la lumiere suit l'etat d'activation)
 - Chronologie (en T ; diviser par 1,8 pour les secondes reelles) : 0-1,2 s veines ; 1,2-3,6 s front -40 -> 190 cm ; 3,2-4,2 s eau
 - Materiaux et composants regeneres par `Art/Source/Prop_FontaineSacree/ue_fontaine_materiaux.py`
+
+## MAJ 23/12/2026 (UI-InteractPrompt)
+- GetInteractPrompt = "Se reposer" si FountainComponent.bIsActivated, sinon "Activer"

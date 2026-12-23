@@ -2,6 +2,12 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 22/12/2026 -- Heros : doigts riggues et prise d'arme -- VALIDE (Nico, editeur)
+- SK_Hero passe a 56 os (15 os de doigts par main, noms Manny) : t07_06_doigts.py (ajoute a chaine_hero.sh), chaines de doigts dans IK_SK_Hero et RTG_Manny_To_Hero.
+- HandGrip_R regle a la main par Nico avec SM_Arme_EpeeBronze1M.
+- Constat (armes) : visuel fixe dans chaque BP_Weapon_*, DT_Weapons.Mesh / Socket non utilises ; boite de l'epee calee sur le Knight Sword (62-168 cm) ; 2H et hache a revoir avec le nouveau HandGrip_R.
+- Dettes restantes : annulaire / auriculaire soudes par endroits sur le maillage -> ANIM-Pass1-Hero.
+
 ### 22/12/2026 -- Heros : squelette et retargeter corriges -- VALIDE (Nico, apercu des animations) ; a tester en PIE
 - Retour de Nico : decalage de la tete / des epaules sur les poses, corps deforme.
 - Bug corrige : epaules a 27 cm (Manny 36) et colonne le long de l'avant du corps -> cause : mesures de t07_02_squelette.py -> fix : reperes `epaule_x` 0.18 et `axe_centre` (ajoutes par chaine_hero.sh), skin refait, SK_Hero reimporte.

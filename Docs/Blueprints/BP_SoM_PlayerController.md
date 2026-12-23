@@ -120,3 +120,6 @@
 ## Mise a jour 21/12/2026 -- SYS-EssenceDrop
 - OnHeroDied : plus de SpawnActorFromClass de BP_EssenceDrop ; l'Essence du heros va dans WorldState.SetEssenceDrop (position = GameMode.GetEssenceDropSpot(position du heros) + 100 en Z, carte = GetCurrentLevelName), puis Essence = 0 et GameMode.RespawnPendingEssenceDrop recree l'acteur ; le chemin de respawn est GameMode.RespawnAtLastFountain (plus ApplyLoadedSave, voir la mise a jour 20/12/2026 de la persistance Dark Souls)
 - Edit du graphe : OnHeroDied partage des noeuds avec d'autres evenements -> pas d'ecriture scopee (voir Regles_BP.md)
+
+## MAJ 23/12/2026 (UI-InteractPrompt)
+- IA_Interact : Started -> HC.InteractionComponent.TryInteract (remplace OnInteract : Triggered + Interact sur tous les overlaps)

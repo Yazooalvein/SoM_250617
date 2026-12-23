@@ -36,3 +36,6 @@
 **Appelle :** BP_InventoryComponent.AddWeapon/GetWeapons, BP_WorldStateComponent.UnlockFeature, UI_TutorialMessage, BP_SoM_PlayerController.OpenRadial
 **Appele par :** BP_SoM_PlayerController (IA_Interact -> BPI_Interactable.Interact)
 **Place dans :** L_Boss1Test (Pickup_Hache1H, x=300 devant le PlayerStart)
+
+## MAJ 23/12/2026 (UI-InteractPrompt)
+- GetInteractPrompt = "Ramasser"

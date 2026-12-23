@@ -9,6 +9,9 @@ Format : chaque decision = date + contexte + decision + raison + consequences.
 
 ## PATTERNS ETABLIS -- Constitution technique du projet
 
+### [PERMANENT] Actions contextuelles (23/12/2026, demande de Nico)
+**Regle** : toute action contextuelle (ramasser, ouvrir, activer, parler...) passe par BPI_Interactable : GetInteractPrompt donne le verbe (vide = pas d'invite), Interact execute. Aucun widget d'invite ni ecoute de la touche propre a un acteur : BP_InteractionComponent choisit la cible et affiche l'invite.
+
 Ces regles s'appliquent a TOUT nouveau systeme. Les lire avant de concevoir quoi que ce soit.
 
 ### [PERMANENT] Persistance -- BPI_Saveable
@@ -81,7 +84,7 @@ Ne jamais contourner ces points d'entree, meme "pour aller plus vite".
 | Ajouter une arme connue | InventoryComponent.AddWeapon(WeaponID) |
 | Gagner un objet (drop, coffre, achat) | InventoryComponent.AddItem(ItemID, Qty) |
 | Utiliser un emplacement sort / objet / arme (radial, quickslots, menu) | BP_QuickUseComponent.UseSlot(Kind, SlotID) ; UseQuickslot(SlotKey) pour un raccourci |
-| Interagir avec un Actor | BPI_Interactable.Interact(Instigator) |
+| Interagir avec un Actor | BP_InteractionComponent.TryInteract -> BPI_Interactable.Interact(Instigator) |
 | Activer le lock-on | BP_CombatLockOnComponent.ActivateLockOn |
 **Ne pas faire** : Appeler SaveGameToSlot directement depuis un Blueprint quelconque.
 

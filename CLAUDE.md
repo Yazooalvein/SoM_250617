@@ -24,6 +24,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 ## Conventions imperatives
 - `SetStatValue(StatName, Value)` = UNIQUE point de modification des stats ; `GetStatValue(StatName)` = UNIQUE point de lecture ; `OnStatChanged` = dispatcher
 - `BP_SoM_GameMode` : Player Controller Class = BP_SoM_PlayerController
+- Action contextuelle = BPI_Interactable (GetInteractPrompt + Interact), jamais d'invite propre a un acteur
 - Inputs : source unique Content/Input/InputActions/
 - Jalons : prefixes COMBAT- MAGIC- SYS- ENEMY- MAP- HUD- ANIM- DESIGN- ART- MUS- SESSION- NAR- FORGE- AUDIO- UI- QA- BUILD- ; cycles jouables C1..C4
 
@@ -43,8 +44,8 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : SYS-ShortcutRockfall (23/12, eboulis sur C2a habillee, valide) ; 22/12 : SYS-LevelUp + SYS-FountainTravel + reste SYS-ZoneLevel + retours playtest (menu Personnage, butin / ramassage, onglets Objets, spores, radial Objets, bouton Utiliser) + squelette, retargeter et doigts du heros + SYS-WeaponData (armes pilotees par DT_Weapons) -- 22/12, valides ; avant : ART-Fontaines, SYS-WeaponXP. Encore a valider : ART-Nuit. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
-- **Jalon en cours** : UI-InteractPrompt (design valide 23/12). CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
+- **Dernier jalon** : UI-InteractPrompt + SYS-ShortcutRockfall (23/12, valides) ; 22/12 : SYS-LevelUp + SYS-FountainTravel + reste SYS-ZoneLevel + retours playtest (menu Personnage, butin / ramassage, onglets Objets, spores, radial Objets, bouton Utiliser) + squelette, retargeter et doigts du heros + SYS-WeaponData (armes pilotees par DT_Weapons) -- 22/12, valides ; avant : ART-Fontaines, SYS-WeaponXP. Encore a valider : ART-Nuit. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
+- **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
   1. **Phase 0 design TERMINEE (19/12/2026)** : Zones_C2.md, Weapons_Progression.md, Items_Design.md, Economy_Drops.md (section 10, calibrage), Magic_Progression.md (deites). Cadre de level design pose (Level_Design_DS.md) ; SESSION-ZonesA2 (plans de boucle zones 1-3)
   2. En parallele, Phase 1 (som-jalon-design avant chaque jalon ; fiches pretes dans Docs/Architecture/Design_Auto_20261220.md) : ANIM-Pass1-Tech ; plans de boucle des zones : Zones_C2a_Plans.md
@@ -52,4 +53,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit fait le 21/12 (props C2, armes, Chobin Hood / Lullabud / Jewel Eater, sols ; cartes L_Test_Props_C2 + Bestiaire zones 7-9 a valider en jeu ; corrections : Dettes.md ART-Nuit) ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : plaine de L_C2a_VillageExit_Habille testee (22/12), report dans L_C2a_VillageExit plus tard ; reste vue vers F2, mini-boss dedie, transition vers la Mante ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 23/12/2026 (SYS-ShortcutRockfall)*
+*Derniere mise a jour : 23/12/2026 (UI-InteractPrompt)*

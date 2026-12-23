@@ -24,3 +24,6 @@
 - BP_Enemy_Base.RollDrops : un seul tirage, au plus un objet par ennemi
 - UI_Pg_Items : variable Filter, Btn_Cat* + RefreshTabs, Txt_Empty
 - (22/12/2026) UI_ItemRow : Btn_Use + dispatcher OnUse ; UI_Pg_Items : PgOnUse, Txt_Msg
+
+## MAJ 23/12/2026 (UI-InteractPrompt)
+- Composant Prompt et evenements Begin / EndOverlap retires ; GetInteractPrompt = "Ramasser"

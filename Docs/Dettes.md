@@ -77,7 +77,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **2HSword_01** : plus donnee au depart, mecanisme de deblocage a definir (ramassage, quete ou forge)
 - **GameMode.CollectSaveData** : `CurrentSlotName = SaveSlotName` de la save neuve ; sans danger (defaut "Slot_1") mais fragile quand les 3 slots arriveront
 - **MAGIC-TreeModule** -> C2b, sur le systeme generique SYS-TalentTree
-- **BPI_Interactable : priorite entre interactables superposees** -> UI-InteractPriority (C2a)
+- **Invite d'interaction (UI-InteractPrompt)** : IA_Interact sans bouton manette ; style / icone de touche -> UI-HUDPolish ; doublon inutilise Content/Systems/BPI_Interactable (le bon est Systems/BPI/) a supprimer
 - **Bonus coup parfait en variables ComboManager** (PerfectHitPlayRate / PerfectHitDamageMultiplier) -> stats + arbres de talents d'armes (SYS-TalentTree / FORGE-Draft, C2b)
 
 ### UI-GameMenu -- reglages restants

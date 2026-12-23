@@ -51,3 +51,6 @@
 ## Dependances
 **Appelle** : BP_WorldStateComponent (IsShortcutOpened / MarkShortcutOpened), BP_SoM_GameMode.OnGameLoaded, UI_TutorialMessage
 **Appele par** : BP_SoM_PlayerController (IA_Interact -> BPI_Interactable.Interact)
+
+## MAJ 23/12/2026 (UI-InteractPrompt)
+- Base : variable ActionText (instance editable, "Ouvrir" ; Rockfall "Faire ebouler") ; GetInteractPrompt = vide si ouvert, ActionText du cote ouvrable, "Examiner" sinon
