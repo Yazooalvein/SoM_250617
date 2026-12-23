@@ -111,7 +111,7 @@ A mettre a jour a chaque creation ou modification de document.
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
-| SYS-Consumables | ✅ COMPILE, coeur valide Nico (20/12/2026) | UseItem reel (0.6 s, annulable), HealHP / RestoreMana, IsBusy -> Move, icones HUD ; bouton Utiliser en dette |
+| SYS-Consumables | ✅ VALIDE PIE (24/12/2026) | UseItem reel (0.6 s, annulable), bouton Utiliser, quantite + voile sur les raccourcis, sauvegarde apres usage |
 | SYS-Items + UI-Inventory | ✅ VALIDE PIE (19/12/2026) | DT_Item, DT_EnemyDrops, inventaire porte / stock sauvegarde, BP_ItemDrop, page Objets |
 | UI-RadialRefacto2 | ✅ VALIDE PIE (19/12/2026) | 3 onglets, BP_QuickUseComponent (UseSlot), quickslots generiques sauvegardes |
 | UI-QuickslotAssign | ✅ VALIDE PIE (19/12/2026) | page Raccourcis, Assigner dans Objets / Magie, UI_QuickslotPicker, pas d'arme en raccourci |
@@ -200,3 +200,5 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 22/12/2026 : ART-Fontaines VALIDE (fontaines corrompue / sacree, M_Fontaine, transition 2,5 s dans BP_Fountain_Actor) ; Journal, Roadmap, fiches BP
 - MAJ 22/12/2026 : SYS-LevelUp (BP_ProgressionComponent, DT_HeroLevel), SYS-FountainTravel (DT_Fountains, UI_FountainTravel), reste SYS-ZoneLevel, menu "Personnage" -- VALIDES ; Journal, Roadmap, Carte_Architecture, Decisions, fiches Blueprints mis a jour
 - MAJ 22/12/2026 : SYS-WeaponData (DT_Weapons source unique du visuel et de la boite de frappe) -- VALIDE ; Journal, Roadmap, Carte_Architecture, Decisions, Dettes, fiches Blueprints mis a jour
+
+- MAJ 24/12/2026 : SYS-Consumables termine (valide Nico)

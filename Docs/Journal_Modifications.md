@@ -6,6 +6,18 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 24/12/2026 -- SYS-Consumables : finitions -- VALIDE PIE (Nico)
+
+#### Changements
+- UI_QuickslotIcon : quantite (Text_Count), icone grisee a 0, rafraichie sur OnInventoryChanged / OnQuickslotChanged
+- Voile sur le raccourci pendant l'usage puis le delai entre deux objets : BP_QuickUseComponent.GetItemLockPercent
+- FinishItemUse appelle GameMode.AutoSave (objet consomme = sauvegarde immediate)
+- Accueil du menu : nom lisible de l'arme (DisplayName de DT_Weapons)
+- Deja presents avant ce jalon (notes perimees) : bouton Utiliser (22/12), purge par l'Herbe
+
+#### Etat final
+Consommables complets pour C2a ; Miel / Plante (C2b), animation d'usage (ANIM-Pass1-Hero) et 2e page de raccourcis restent.
+
 ### 23/12/2026 -- SYS-TalentTree : points de talent et arbre par arme (POC) -- VALIDE (Nico ; design de page a revoir)
 
 #### Regles
@@ -37,18 +49,3 @@ Arbre jouable en POC, epee / hache / epee 2M ; seule l'epee courte a ete jouee.
 
 #### Etat final
 Forge jouable en POC ; suite : SYS-TalentTree.
-
-### 23/12/2026 -- ART-V2 : props, vegetation, armes niveau 2 et sols -- VALIDE (Nico ; fontaine validee en jeu)
-
-#### Contenu `/Game/Art/_V2/`
-- 26 props (dont fontaines sacree / corrompue), 9 vegetaux en geometrie, 7 armes niveau 2 + fleche, 3 sols anti-repetition (`M_V2_Sol`, couleur seule)
-- Carte de comparaison `L_Test_V2` ; scripts `Art/Pipeline/auto/v2/`, planches `Art/Source/_V2_planches/`
-- Decision Nico : les V2 ne remplacent pas les V1 (V1 = intact, V2 = touche par le cataclysme mana)
-- Heros V2 (vetements projetes sur corps de base) refuse : non committe, heros actuel garde
-
-#### Dettes restantes
-- Armes N2 non branchees -> avec la forge (FORGE-, C2b)
-- Flammes des torches / brasero absentes ; sols sans normal map
-
-#### Etat final
-Fontaine V2 branchee dans BP_Fountain_Actor (maillages `/Game/Art/_V2/Fontaine/`, composants seuls, aucun graphe) : etats superposes, decalage au deblocage corrige. Autres V2 disponibles a cote des V1.

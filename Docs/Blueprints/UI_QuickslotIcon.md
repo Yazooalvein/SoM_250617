@@ -44,3 +44,8 @@
 ## Mise a jour 20/12/2026 -- SYS-Consumables
 - Tick : lit BP_QuickUseComponent.GetQuickslot(SlotKey) ; si Kind = Item : icone depuis DT_Item (FSoM_Item.Icon, ShownSpellID sert de cache), voile et texte vides ; sinon branche sort inchangee
 - Dette : quantite non affichee (pas de TextBlock dedie) ; voile de recharge d'objet absent
+
+## Mise a jour 24/12/2026 -- SYS-Consumables finitions
+- Text_Count (bas droite) : quantite si Kind = Item, icone grisee a 0 ; evenement RefreshCount, abonne une fois au premier Tick (bCountBound) a InventoryComponent.OnInventoryChanged et QuickUseComponent.OnQuickslotChanged
+- ProgressBar_Cooldown pour un objet = QuickUseComponent.GetItemLockPercent
+- Dettes de quantite et de voile resolues

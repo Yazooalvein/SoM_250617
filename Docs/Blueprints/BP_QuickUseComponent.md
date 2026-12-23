@@ -3,7 +3,7 @@
 **Path UE5 :** `/Game/Systems/QuickUse/BP_QuickUseComponent`
 **Parent :** ActorComponent (sur BP_SoM_HeroCharacter, variable `QuickUseComponent`)
 **Role :** point d'usage UNIQUE d'un emplacement sort / objet / arme (radial, raccourcis, plus tard menu) + proprietaire des quickslots
-**Dernier snapshot :** 20/12/2026 -- SYS-Consumables (compile, coeur valide Nico)
+**Dernier snapshot :** 24/12/2026 -- SYS-Consumables finitions (VALIDE Nico)
 
 ## Variables
 | Nom | Type | Notes |
@@ -13,6 +13,7 @@
 | ItemCooldownEnd | float | instant (GetRealTimeSeconds) avant lequel UseItem refuse |
 | bUsingItem | bool | vrai pendant l'usage d'un objet (lu par IsBusy) |
 | PendingItemID | Name | objet en cours d'usage |
+| ItemUseStartTime | float | debut de l'usage (temps de jeu) |
 | ItemUseDuration | float (0.6) | duree provisoire de l'usage (s), avant ANIM-Pass1-Hero |
 | OnQuickslotChanged | Dispatcher | envoye par SetQuickslot et LoadData |
 
@@ -20,9 +21,10 @@
 | Nom | Notes |
 |---|---|
 | UseSlot(Kind, SlotID) -> Success | Weapon -> HC.EquipWeapon ; Spell -> MagicComponent.CastSpell ; Item -> UseItem ; autre -> false |
-| UseItem(ItemID) -> Success | gardes : pas deja en usage, cooldown, quantite > 0 ; refuse HealHP a PV pleins, RestoreMana a mana plein, PurgeStatus (log, objet conserve) ; sinon bUsingItem = true, PendingItemID, timer K2_SetTimer "FinishItemUse" (ItemUseDuration) |
-| FinishItemUse | fin du timer : RemoveItem(ID, 1) puis ApplyItemEffect(Effect, Value), cooldown, bUsingItem = false |
-| ApplyItemEffect(Effect, Value) | HealHP / RestoreMana -> SetStatValue (borne par Max) + NS_Heal_Halo sur le heros ; autre -> PrintString |
+| UseItem(ItemID) -> Success | gardes : pas deja en usage, cooldown, quantite > 0 ; refuse HealHP a PV pleins, RestoreMana a mana plein, PurgeStatus sans effet actif (log, objet conserve) ; sinon bUsingItem = true, PendingItemID, timer K2_SetTimer "FinishItemUse" (ItemUseDuration) |
+| FinishItemUse | fin du timer : RemoveItem(ID, 1), ApplyItemEffect(Effect, Value), GameMode.AutoSave, cooldown, bUsingItem = false |
+| ApplyItemEffect(Effect, Value) | HealHP / RestoreMana (borne par Max), PurgeStatus (StatusEffects.ClearEffects), EssenceGain ; NS_Heal_Halo sauf EssenceGain |
+| GetItemLockPercent (pure) -> Percent | part restante de usage + cooldown (1 -> 0), pour le voile du HUD ; usage en temps de jeu, cooldown en temps reel |
 | CancelItemUse | si bUsingItem : K2_ClearTimer "FinishItemUse", bUsingItem = false ; rien consomme, pas de cooldown |
 | IsBusy (pure) -> Busy | = bUsingItem (bIsCasting s'y ajoutera avec le refactor magie) |
 | GetQuickslot(SlotKey) -> Kind, SlotID | None / None si vide |
@@ -42,10 +44,7 @@
 
 ## Dependances
 **Appele par :** BP_SoM_HeroCharacter (Move : IsBusy ; ReceiveDamage, IA_Dodge, IA_Attack_Light / Heavy : CancelItemUse), BP_SoM_PlayerController (ValidateRadial, IA_Quickslot_*), UI_QuickslotIcon (GetQuickslot), UI_QuickslotRow / UI_QuickslotPicker / UI_Pg_Shortcuts (GetQuickslot, SetQuickslot)
-**Appelle :** BP_SoM_HeroCharacter.EquipWeapon, BP_MagicComponent.CastSpell, BP_InventoryComponent.GetCount
+**Appelle :** BP_SoM_HeroCharacter.EquipWeapon, BP_MagicComponent.CastSpell, BP_InventoryComponent.GetCount / RemoveItem, BP_SoM_GameMode.AutoSave, BP_StatusEffectComponent
 
 ## Dettes actives
-- Bouton Utiliser (page Objets), quantite HUD, FX de debut d'usage, 2e page (Fl. Bas) ; purge de l'Herbe -> SYS-StatusEffects ; blocage du deplacement en magie -> refactor magie ; assignation faite par les pages du menu (UI-QuickslotAssign, fiche UI_Shortcuts)
-
-- (20/12/2026, SYS-StatusEffects) PurgeStatus : UseItem refuse si le heros n'a aucun effet actif (HasAnyEffect) ; ApplyItemEffect -> StatusEffects.ClearEffects + halo.
-- (22/12/2026) ApplyItemEffect : EssenceGain ajoute ; UseItem est aussi appele par UI_Pg_Items (bouton Utiliser)
+- 2e page (Fl. Bas) ; blocage du deplacement en magie -> refactor magie ; animation d'usage -> ANIM-Pass1-Hero

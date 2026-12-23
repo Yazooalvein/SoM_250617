@@ -44,7 +44,7 @@
 ## Dependances
 
 **Appelle :** BP_SaveGame_SoM, BPI_Saveable (GetComponentsByInterface), BP_AttributeSet_Base (SetStatValue), BP_CorruptionComponent (PurgeCorruption), BP_SoM_GameInstance (LaunchIntent)
-**Appele par :** BP_FountainComponent.OnPlayerInteract, UI_FountainMenu (Se reposer), BP_SoM_PlayerController.OnHeroDied (RespawnAtLastFountain, RespawnPendingEssenceDrop, GetEssenceDropSpot), BP_EssenceDrop (AutoSave), UI_MainMenu (HasSave, DeleteSave via le GameMode du menu)
+**Appele par :** BP_FountainComponent.OnPlayerInteract, UI_FountainMenu (Se reposer), BP_SoM_PlayerController.OnHeroDied (RespawnAtLastFountain, RespawnPendingEssenceDrop, GetEssenceDropSpot), BP_EssenceDrop (AutoSave), BP_QuickUseComponent (AutoSave), UI_MainMenu (HasSave, DeleteSave via le GameMode du menu)
 
 ## Dettes actives
 

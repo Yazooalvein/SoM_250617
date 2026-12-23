@@ -44,7 +44,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : SYS-TalentTree POC (points + arbre par arme, 23/12, valide) ; 23/12 : FORGE-Draft, ANIM-Pass1-Tech, UI-InteractPrompt, ART-V2 ; 22/12 : SYS-LevelUp, FountainTravel, WeaponData. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
+- **Dernier jalon** : SYS-Consumables finitions (24/12, valide) ; SYS-TalentTree POC (points + arbre par arme, 23/12, valide) ; 23/12 : FORGE-Draft, ANIM-Pass1-Tech, UI-InteractPrompt, ART-V2 ; 22/12 : SYS-LevelUp, FountainTravel, WeaponData. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 (V1 intact, V2 cataclysme) ; armes N2 = niveau 2 forge
 - **Jalon en cours** : aucun. CYCLE 2 planifie le 17/12/2026 : C2a Sortie du village (2 zones + Boss1) puis C2b Montagne de Gnome (2 zones + Boss2, forge, arc) -- plan en 6 phases : Docs/Roadmap_Gameplay.md, section CYCLE 2. INFRA-EconomieTokens applique le 19/12/2026, a valider a l'usage.
 - **Prochaine session** :
@@ -54,4 +54,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit (21/12) mis de cote : props repris un par un en ART-PropsPass (fin C3), reste dans Dettes.md ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : plaine de L_C2a_VillageExit_Habille testee (22/12), report dans L_C2a_VillageExit plus tard ; reste vue vers F2, mini-boss dedie, transition vers la Mante ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 23/12/2026 (SYS-TalentTree)*
+*Derniere mise a jour : 24/12/2026 (SYS-Consumables)*

@@ -63,14 +63,14 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | UI_HUD_Main | [UI_HUD_Main.md](UI_HUD_Main.md) | 05/06/2026 (+15/12/2026 partiel) | HUD-LockOnTarget / HUD-Quickslots | A JOUR |
 | UI_TargetFrame | [UI_TargetFrame.md](UI_TargetFrame.md) | 15/12/2026 | HUD-LockOnTarget (cree) | A JOUR |
 | UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
-| UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 20/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) ; UI-RadialRefacto2 (lit QuickUseComponent) ; SYS-Consumables (icones d'objets) | A JOUR |
+| UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 24/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) ; UI-RadialRefacto2 (lit QuickUseComponent) ; SYS-Consumables (icones d'objets) ; SYS-Consumables finitions | A JOUR |
 | UI_Radial_Main | [UI_Radial_Main.md](UI_Radial_Main.md) | 23/12/2026 | UI-RadialRefacto ; UI-RadialRefacto2 (CurrentTab, PopulateItemSlots, sorts complets) ; FORGE-Draft | A JOUR |
 | BP_WeaponProgressComponent | [BP_WeaponProgressComponent.md](BP_WeaponProgressComponent.md) | 23/12/2026 | SYS-WeaponXP (cree ; FlushSave) ; FORGE-Draft | A JOUR |
 | BP_Forge_Actor / UI_Forge / UI_ForgeRow | [UI_Forge.md](UI_Forge.md) | 23/12/2026 | FORGE-Draft (cree) | A JOUR |
 | BP_TalentComponent / UI_WeaponTree / UI_TalentNode | [BP_TalentComponent.md](BP_TalentComponent.md) | 23/12/2026 | SYS-TalentTree (cree) | A JOUR |
-| BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 20/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) | A JOUR |
+| BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 24/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) ; SYS-Consumables finitions | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
-| UI_GameMenu (+ Tab, pages) | [UI_GameMenu.md](UI_GameMenu.md) | 22/12/2026 | UI-QuickslotAssign ; SYS-WeaponXP (bouton de rechargement) | A JOUR |
+| UI_GameMenu (+ Tab, pages) | [UI_GameMenu.md](UI_GameMenu.md) | 24/12/2026 | UI-QuickslotAssign ; SYS-WeaponXP (bouton de rechargement) ; nom d'arme | A JOUR |
 | UI_Pg_Shortcuts (+ QuickslotRow, SpellRow, QuickslotPicker) | [UI_Shortcuts.md](UI_Shortcuts.md) | 19/12/2026 | UI-QuickslotAssign (cree) | A JOUR |
 
 ---

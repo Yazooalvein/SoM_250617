@@ -116,3 +116,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 ## Gotchas (23/12/2026, SYS-TalentTree)
 - Ajouter un membre a une structure utilisee par des DataTables peut VIDER leurs colonnes Map (FComboStep.NextSteps) : exporter les tables avant, comparer apres (git permet aussi de relire l'original)
 - Une ligne NextSteps vers un coup filtre par LevelMin doit etre testee (Map_Contains dans HandleAttack), sinon le heros reste bloque
+
+## Gotchas (24/12/2026, SYS-Consumables)
+- MCP : les appels unreal59 partent en tache de fond -> grouper lectures et ecritures dans un execute_python (call_tool) ; get_symbol prend `name`
+- Test PIE de sauvegarde : GameMode.CurrentSaveGame n'est pas modifiable sur l'instance -> `gm.call_method('LoadGame')` (copier puis restaurer Saved/SaveGames)

@@ -85,17 +85,15 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 ### UI-GameMenu -- reglages restants
 - **Volume** : option absente, pas de mix audio dans le projet -> AUDIO-
 - **Deite du jour** : texte provisoire sur l'accueil -> lore a fixer (Magic_Progression.md / Lore)
-- **Nom d'arme affiche** : l'accueil montre le nom de ligne (Sword_01) -> champ nom d'affichage dans DT_Weapons
 - **Pages Armes / Magie** : placeholders caches par DT_GameMenuPages -> SYS-WeaponXP / SYS-TalentTree (debloquer Menu_Weapons / Menu_Magic) ; page Stats = doublon de l'accueil, a detailler
 - **Habillage** : texture de parchemin, onglets plus grands / espaces, separateur, police -> UI-HUDPolish / UI-Full (C4)
 - **Tests manquants** : focus manette (stick + A), retour de camera dans un couloir etroit, rouvrir pendant la fermeture
 - **IMC_Menu** : reste du template TPS (Jump / Move / Look), utilise par le menu de fontaine -> a nettoyer
-- **Consommables et mort** : la save n'a pas lieu a la mort -> les consommables reviennent a l'etat de la derniere save (design : ils restent sur le heros) -> a verifier avec SYS-Consumables livre (20/12/2026)
 - **Radial / quickslots** : ValidateSelectedWeapon inutilisee (a supprimer) ; ancien champ SaveGame.Quickslots a retirer une fois les saves converties ; sens de Z/S dans IMC_Radial non verifie ; icones d'ecoles / sorts -> ART-MagicIcons ; assignation depuis le radial et 2e page (Fl. Bas) -> C2
 - **Raccourcis (UI-QuickslotAssign)** : Retour manette (B) dans le panneau de choix ferme tout le menu (devrait revenir aux slots) ; libelles bruts (Up / Left / Right) et habillage -> UI-HUDPolish ; page Raccourcis a 3 slots codes en dur (ajouter des UI_QuickslotRow pour la 2e page) ; cube BP_Debug_UnlockDeity (BeginPlay) a retirer ; pages Objets / Magie : bande des raccourcis non faite (la page Raccourcis la remplace)
 - **Items : valeurs provisoires** (soin Bonbon 30 / Noix 70, prix, taux de DT_EnemyDrops, noms, icones placeholder) -> SESSION-Economie / Lore / ART
 - **Refill fontaine** seulement sur "Se reposer" (pas a l'activation) ; refill, bouton Inventaire de la fontaine et plafond 5/5 non testes en PIE
-- **Consommables (SYS-Consumables, 20/12/2026)** : bouton Utiliser (UI_ItemRow / page Objets, dispatcher OnUse -> UseSlot) ; quantite dans le HUD des quickslots ; FX des le debut de l'usage (halo a la fin des 0.6 s seulement) ; Miel / Plante = lignes DT_Item a ajouter (C2b) ; blocage du deplacement pendant un sort (CastSpell n'utilise ni bIsCasting ni CastTime) -> refactor magie ; animation d'usage -> ANIM-Pass1-Hero ; EventGraph du heros reconstruit par le serveur (Started) : surveiller roulade / dash / attaques
+- **Consommables** : Miel / Plante = lignes DT_Item a ajouter (C2b) ; animation d'usage -> ANIM-Pass1-Hero ; blocage du deplacement pendant un sort (CastSpell n'utilise ni bIsCasting ni CastTime) -> refactor magie ; 2e page de raccourcis (Fl. Bas) -> jalon dedie ; aucun retour visuel si l'objet est utilise hors raccourci (radial / menu) avant la fin de l'usage
 - **Bestiaire (ART-Bestiaire, 20/12/2026)** : BP / ABP d'ennemis et AnimNotify (cle `evenements` des `anims_*.json`) -> ENEMY-Mountain / ENEMY-Boss2 ; mort de la Chauvesouris (l'acteur doit tomber, gravite via BP_FlyingComponent) et de la Taupe (passe sous z = 0, dissolution) ; fiches d'animation a valider par Nico ; Kid Goblin, baton et animations de la Pretresse ; mort du Blob / etirement p99,9 du Blob Death (2,36) tolere
 | Particules des etats (NS_Status_Poison...) + pulsation de la teinte, pastilles Burn / Haste ennemies | SYS-StatusEffects | Ouvert (20/12/2026) |
 

@@ -37,7 +37,7 @@ Button Btn > TextBlock Txt_Label (police 28) ; PageID (Name) ; dispatcher OnTabC
 
 ## Pages
 - UI_Pg_Home : SUPPRIMEE le 22/12/2026, fusionnee dans UI_Pg_Stats
-- UI_Pg_Stats : page "Personnage" (niveau + points en reserve, PV, endurance, mana, attaque, defense, critique, essence, corruption, arme, deite provisoire) ; rafraichie par OnStatChanged et par UI_GameMenu.RefreshTabHighlight. UI_Pg_Settings : plein ecran (console fullscreen), Btn_Load "Charger la derniere sauvegarde" (GameMode.LoadGame + ApplyLoadedSave + PC.CloseGameMenu), Quitter avec confirmation -> L_MainMenu ; UI_Pg_Items = page Objets (voir BP_ItemDrop.md) ; UI_Pg_Magic = liste des sorts + Assigner et UI_Pg_Shortcuts = voir UI_Shortcuts.md (UI-QuickslotAssign) ; UI_Pg_Weapons : liste des armes (UI_WeaponRow, SYS-WeaponXP 22/12/2026), debloquee des le depart
+- UI_Pg_Stats : page "Personnage" (niveau + points en reserve, PV, endurance, mana, attaque, defense, critique, essence, corruption, arme, deite provisoire ; arme = DisplayName de WeaponData depuis le 24/12/2026) ; rafraichie par OnStatChanged et par UI_GameMenu.RefreshTabHighlight. UI_Pg_Settings : plein ecran (console fullscreen), Btn_Load "Charger la derniere sauvegarde" (GameMode.LoadGame + ApplyLoadedSave + PC.CloseGameMenu), Quitter avec confirmation -> L_MainMenu ; UI_Pg_Items = page Objets (voir BP_ItemDrop.md) ; UI_Pg_Magic = liste des sorts + Assigner et UI_Pg_Shortcuts = voir UI_Shortcuts.md (UI-QuickslotAssign) ; UI_Pg_Weapons : liste des armes (UI_WeaponRow, SYS-WeaponXP 22/12/2026), debloquee des le depart
 
 ## Dependances
 - Appele par : BP_SoM_PlayerController (OpenGameMenu, CloseGameMenu, IA_UI_Back -> HandleBack, IA_UI_TabPrev / TabNext -> SwitchTab)

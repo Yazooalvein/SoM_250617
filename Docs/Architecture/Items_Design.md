@@ -49,4 +49,5 @@ Champs : RowName, DisplayName, Categorie, Icone, Effet, Valeur, TaillePile (5 / 
 
 ## Implementation SYS-Consumables (20/12/2026)
 - Fait : usage reel via QuickUseComponent (Bonbon / Noix : HealHP ; RestoreMana pret pour la Plante), 0.6 s, annulable (coup / esquive / attaque), pas de deplacement pendant l'usage, icones d'objets du HUD ; details : Decisions.md (CONSOMMABLES) et Journal du 20/12/2026
-- Reste : bouton Utiliser de la page Objets, quantite HUD, purge de l'Herbe (StatusEffects), 2e page de raccourcis, Miel / Plante
+- Finitions (24/12/2026) : bouton Utiliser, quantite et voile sur les raccourcis, purge de l'Herbe, AutoSave apres usage
+- Reste : 2e page de raccourcis, Miel / Plante
