@@ -2,6 +2,14 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### MAP-Mantis (24/12/2026)
+- **Attaques Mante** (demande de Nico) : AOE eboulement en phase 1, AOE cristaux de mana sortant de terre en phase 2, avec signal au sol -> ENEMY-
+- **Placeholders** : arene, porte et couloir en blocs ; squelette en formes simples ; toute la zone en caverne a terme, sortie qui remonte vers un eboulement cote C2b -> MAP- / ART-
+- **Cinematique d'effondrement** (fee, chute, decouverte du boss) -> BP_CollapseFloor.PlayCollapse
+- **Mini-boss facultatif** en haut de map (materiau de craft non indispensable)
+- **A verifier en jeu** : portee des coups de la Mante a l'echelle 1.4 ; message de la porte actionnee trop tot ; texte du tuto hache
+- **Scripts Art/Pipeline/auto/ue/mk_*.py** : attendent encore l'ancien nom L_C2a_VillageExit_Habille
+
 ### Radial objets (demande de Nico, 22/12/2026)
 - Fait : quantite sur chaque case, texte central agrandi. A discuter : acces direct aux objets (sans passer par les armes), radial verrouille sur une carte de test sans son deblocage -> UI-
 
@@ -20,7 +28,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **COMBAT-ArmesTuning** : positions en main et boites de frappe (colonnes DT_Weapons GripOffset / HitBox*, HandGrip_R) avec le modele final du heros ; fenetres ANS_PerfectWindow (0.2 s), reperes de collision des coups lourds et 2HSword (35-55 %), taux de critique -- a refaire si nouvelles animations
 - **Restes d'avant SYS-WeaponData** : maillages et reglages de boite dans BP_Weapon_Sword / 2HSword / Axe, colonne DT_Weapons.Mesh non lue, deux branches identiques dans EquipWeapon -> a retirer au prochain jalon armes
 - **Lapyn** : pas de son ni de VFX ; equilibrage -> SYS-ZoneLevel
-- **L_C1_Zone01** : geometrie placeholder (rectangles) -> vraie region MAP-VillageExit (C2a)
 - **Boss1 polish** : Eclats (HomingDuration 0.5 / HomingAcceleration 3000) et Fauche (3.2 s) a affiner a l'oeil
 - **Placeholders Boss1** : eclats (cone moteur), animation + VFX de soin, modele de la Pretresse
 

@@ -54,3 +54,7 @@
 
 ## MAJ 23/12/2026 (UI-InteractPrompt)
 - Base : variable ActionText (instance editable, "Ouvrir" ; Rockfall "Faire ebouler") ; GetInteractPrompt = vide si ouvert, ActionText du cote ouvrable, "Examiner" sinon
+
+## MAJ 24/12/2026 (MAP-Mantis)
+- Base : RequiredBossID (Name, instance, defaut None) + IsBossLocked() ; boss vivant : GetInteractPrompt = "Examiner", Interact = LockedMessage (quel que soit le cote)
+- Instance Arene_Porte_Montagne : ShortcutID Shortcut_C2a_SortieMante, RequiredBossID Boss1_Mante, bOpenFromFront false, OpenedHeight 800, OpenDuration 3, DoorMesh (0.5, 6, 8)

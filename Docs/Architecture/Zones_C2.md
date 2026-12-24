@@ -7,9 +7,9 @@ Statut : DESIGN valide par Nico. Greybox : MAP-VillageExit (zones 1-3) puis MAP-
 | # | Zone | Mobs | Contenu cle | Fontaine |
 |---|---|---|---|---|
 | **C2a -- Sortie du village** | | | | |
-| 1 | Sortie du village | Lapyn | Apprentissage : deplacement, lock-on, combo | F1 a l'entree (depart) |
-| 2 | Fosse et couloir | Sporgnon + Dardelle | Remontee du couloir ; squelette + **hache 1H** (tuto radial) | F2 juste avant l'arene |
-| 3 | Arene de la Mante | Mante de quartz (Boss1) | Pretresse soigne a 10 % PV, mort impossible (Boss1_Design.md) | **apparait apres la victoire** |
+| 1 | Sortie du village | Lapyn | Apprentissage : deplacement, lock-on, combo | aucune (point de respawn au depart) |
+| 2 | Fosse et couloir | Sporgnon + Dardelle | Remontee du couloir | F2 (premiere fontaine) : l'activer effondre le sol |
+| 3 | Arene de la Mante (souterraine) | Mante de quartz (Boss1) | Pretresse soigne a 10 % PV, mort impossible (Boss1_Design.md) ; porte, squelette + **hache 1H** apres la victoire | tombee avec le heros, **ravivee apres la victoire** |
 | **C2b -- Montagne de Gnome** | | | | |
 | 4 | Pied des monts | Loups sauvages + quelques blobs | Premieres resistances / patterns | F3 a l'entree |
 | 5 | Mines | Taupes + loups + blobs | Zone la plus dure, mobs porteurs d'Essence | F4 au milieu |
@@ -19,14 +19,14 @@ Statut : DESIGN valide par Nico. Greybox : MAP-VillageExit (zones 1-3) puis MAP-
 Le hub est place entre la derniere zone de mobs (5) et l'arene Boss2 (6).
 
 ## Regles de fontaines
-- Fontaines de zone : F1, F2 (C2a) ; F3, F4, F5 (C2b).
+- Fontaines de zone : F2 (C2a, premiere du jeu) ; F3, F4, F5 (C2b). F1 = simple point de respawn (24/12/2026).
 - **Fontaines d'arene** : une fontaine apparait dans l'arene de chaque boss une fois le boss vaincu (pas avant). Pas de fontaine pendant le combat.
 - Chaque fontaine : 1ere interaction = activation + sauvegarde sans menu ; ensuite mini-menu (Systemes_Reference.md, Fontaine de Fee).
 - Dependance : SYS-FixSaveFontaines (ActivatedFountains cumulatif) avant MAP-VillageExit.
 
 ## Armes
 - Epee 1M : acquise des le depart.
-- **Hache 1H** : zone 2, pres du squelette, juste avant l'arene (tuto du menu radial).
+- **Hache 1H** : dans l'arene de la Mante, pres du squelette devant la sortie, apres la victoire. Le radial est actif des le debut (objets) ; la hache introduit le changement d'arme (texte a valider).
 - **Arc** : pose a cote de la forge (hub) **pour les tests seulement**. Provenance reelle (pas le Forgeron) = a definir en lore.
 - **Fouet** : coffre en zone 4. **Javelot** : coffre en zone 5 (fouet et javelot servent a developper les specificites d'armes ; detail : Weapons_Progression.md).
 - Forge (hub) : evolution niveau 1 -> 2, arbres de talents d'armes, fabrication de consommables (FORGE-Draft). Pas accessible avant le hub : le joueur arrive au Boss2 avec des armes niveau 1-2 -> SYS-WeaponXP compte l'XP d'arme des C2a.
@@ -46,3 +46,9 @@ Z1 : 1-2 ; Z2 : 2-3 ; Boss1 : 5 ; Z4 : 4-5 ; Z5 : 5-7 ; Boss2 : 8.
 
 ## Level design
 Principes (boucles, raccourcis, verticalite, mesures du heros, checklist de playtest) : Level_Design_DS.md. Une carte par region (C2a, C2b) ; plans de boucle des zones 1 a 3 : SESSION-ZonesA2.
+
+## MAP-Mantis (24/12/2026, remplace les zones 2-3 ci-dessus en cas d'ecart)
+- F2 : activer -> effondrement, le heros tombe directement dans la grande salle (pas de couloir). Plus tard : cinematique (fee, eboulement, chute, decouverte du boss), point d'entree unique BP_CollapseFloor.PlayCollapse
+- Fermeture du jeu : reprise au depart de zone tant qu'aucune fontaine n'est activee ; le trou reste ouvert, le raccourci eboulis ramene vite
+- A terme toute la zone est une caverne ; le couloir de sortie remonte vers la surface (pas une rampe pure) jusqu'a une sorte d'eboulement cote C2b
+- Mini-boss facultatif en haut de map : materiau de craft utile mais non indispensable (facon lezard de cristal de DS3) -> jalon suivant

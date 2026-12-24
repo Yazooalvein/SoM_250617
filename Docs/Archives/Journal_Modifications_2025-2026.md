@@ -2,6 +2,22 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 23/12/2026 -- FORGE-Draft : forge et niveau d'arme 1 -> 2 -- VALIDE (Nico, POC)
+
+#### Forge
+- DT_ForgeRecipes (FSoM_ForgeRecipe) : Sword_01_2, Axe_01_2, 2HSword_01_2 = Boss1_Mante, 150 Essence, 2 x 3 materiaux, degats x1.1, mesh N2
+- BP_WeaponProgressComponent : GetEffectiveWeaponData (source unique), CanUpgrade, UpgradeWeapon (paie, niveau +1, XP 0, reequipe, AutoSave) ; LoadData reequipe l'arme
+- Consommateurs : HC.EquipWeapon (vrai niveau transmis au ComboManager), BP_Weapon_Base.TryDealDamage (self.WeaponData), UI_WeaponRow, UI_Radial_Main
+- BP_Forge_Actor + UI_Forge / UI_ForgeRow ; acteur Forge_Test_F1 sur L_C2a_VillageExit_Habille ; ComboManager.UpgradeWeaponLevel supprimee
+- Teste en PIE par script (niveau, cout, refus, rechargement) puis en jeu par Nico
+
+#### Retours Nico / dettes
+- Forge finale = PNJ forgeron (l'acteur brasero est un placeholder) ; ecran de forge a refaire avec l'art
+- Placement des armes en main (rotation) et hache forgee decalee -> Dettes.md
+
+#### Etat final
+Forge jouable en POC ; suite : SYS-TalentTree.
+
 ### 23/12/2026 -- ART-V2 : props, vegetation, armes niveau 2 et sols -- VALIDE (Nico ; fontaine validee en jeu)
 
 #### Contenu `/Game/Art/_V2/`

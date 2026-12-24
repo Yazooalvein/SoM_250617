@@ -96,3 +96,7 @@
 - FountainMesh = SM_Fontaine_Corrompue_V2, MeshSacred = SM_Fontaine_Sacree_V2 (`/Game/Art/_V2/Fontaine/`, instances de M_Fontaine, Nanite coupe) ; graphe inchange
 - ApplyLook passe par SetScalarParameterValueOnMaterials : agit sur tous les slots (cristaux et racines compris)
 - Collision = celle de l'ancienne fontaine : les grandes racines ne bloquent pas
+
+## MAJ 24/12/2026 (MAP-Mantis)
+- bShowWhileLocked (bool, instance) : avec RequiredBossID, la fontaine reste visible et solide (corrompue) tant que le boss vit ; bLocked (bool) : Interact sans effet et invite vide
+- Instance F2_Arene (L_C2a_VillageExit) : RequiredBossID = Boss1_Mante, FountainID = Fountain_C2a_F2, bShowWhileLocked = true

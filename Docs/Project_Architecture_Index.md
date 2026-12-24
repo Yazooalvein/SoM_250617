@@ -202,3 +202,5 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 22/12/2026 : SYS-WeaponData (DT_Weapons source unique du visuel et de la boite de frappe) -- VALIDE ; Journal, Roadmap, Carte_Architecture, Decisions, Dettes, fiches Blueprints mis a jour
 
 - MAJ 24/12/2026 : SYS-Consumables termine (valide Nico)
+
+- MAJ 24/12/2026 : MAP-Mantis VALIDE (L_C2a_VillageExit canonique, BP_CollapseFloor, verrous de boss sur fontaine / porte / pickup, sauvegarde des la nouvelle partie) ; Journal, Zones_C2, Roadmap, Decisions, Dettes, fiches Blueprints mis a jour

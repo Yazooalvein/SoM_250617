@@ -85,3 +85,8 @@
 - Variable bMapEntry ; save chargee a chaque entree de carte (BeginPlay, delai 0,1 s)
 - CanSpawnAtSavedFountain (fontaine sauvegardee sur la carte courante, SaveGame.LastFountainMap), IsHeroInCombat (un AIController avec HasAggro), TravelToFountain(FountainID) (hors combat, fontaine activee ; = repos), FaceFountain (voyage, mort, chargement)
 - CollectSaveData conserve la fontaine precedente ; CollectFountainTransform n'ecrit que la fontaine correspondante
+
+## MAJ 24/12/2026 (MAP-Mantis)
+- CreateInitialSave : CreateSaveGameObject -> CurrentSaveGame -> WorldState.UnlockFeature("Radial") -> CollectSaveData("None") -> WriteSave
+- BeginPlay (branche sans chargement) : si not HasSave -> CreateInitialSave
+- CanSpawnAtSavedFountain : la branche carte "None" exige aussi LastFountainID != "None"

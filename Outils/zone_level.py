@@ -5,7 +5,7 @@ Source des plages : /Game/Systems/Zones/DT_ZoneLevels (ZoneA / ZoneB / ZoneC : M
 Methode : chaque spawn a un tag de zone ; niveau = round(Min + t * (Max - Min)),
 t = distance au point d'entree de la zone / distance du spawn le plus lointain (0 = debut, 1 = fin).
 Les spawns tagues "ZoneSkip" (mini-boss) ne sont pas touches.
-Carte : L_C2a_VillageExit_Habille. Pour une autre carte, adapter ZONE_OF et ENTRY.
+Carte : L_C2a_VillageExit. Pour une autre carte, adapter ZONE_OF et ENTRY.
 """
 import json
 import math

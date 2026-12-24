@@ -287,3 +287,8 @@ Fountain_C1_Depart / Fountain_C1_Boss1   (carte C1, 16/12/2026)
 - MAJ 03/06/2026 -- SYS-SaveGame VALIDE PIE : architecture BPI_Saveable implementee, flux complets documentes, dettes C2 listees
 - MAJ 16/12/2026 -- MAP-C1Level VALIDE PIE : activation = save seule, repos = soin + reapparition (OnWorldReset), fontaine contextuelle post-boss, FountainID par instance
 - MAJ 16/12/2026 -- SYS-LoadGame VALIDE PIE : page d'accueil, chargement au lancement, LoadData remplace l'etat, arme equipee restituee
+
+## MAJ 24/12/2026 (MAP-Mantis)
+- GameMode.CreateInitialSave : au BeginPlay sans chargement et sans save existante (nouvelle partie, PIE direct) -> objet SaveGame, Radial debloque, CollectSaveData("None"), WriteSave. Les autosaves ont donc toujours ou ecrire
+- CanSpawnAtSavedFountain (saves anciennes sans carte) exige LastFountainID != None ; sinon reprise au PlayerStart
+- Effondrement de F2 : WorldState.UnlockFeature("C2a_F2_Effondre") ; porte de sortie : OpenedShortcutIDs ("Shortcut_C2a_SortieMante")

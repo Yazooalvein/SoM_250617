@@ -198,6 +198,7 @@ C4 — Alpha Test
 | MAP-VillageExit-Habillage | TEST FAIT 21/12/2026 (L_C2a_VillageExit_Habille, copie du greybox : sols herbe / terre, lisiere d'arbres et de pierres, tas de buissons / herbes / fleurs, arche du raccourci 1 ; valide a l'oeil, PIE non teste) ; reste : PIE (echelle, vue F1 -> F2), report dans L_C2a_VillageExit |
 | MAP-VillageExit-Test | TEST FAIT 21/12/2026 (L_C2a_VillageExit_Habille : props solides, murs gris invisibles, navmesh, rampe a 23 degres, 2 coupures de poursuite : zones A / B / C ; chemins verifies par script ; VALIDE EN JEU par Nico le 22/12/2026) ; reste : report dans L_C2a_VillageExit |
 | MAP-VillageExit-Plaine | FAIT 22/12/2026, teste par Nico (L_C2a_VillageExit_Habille : plaine aeree, terrain et montagne de Gnome hors zone, chemin F1 -> F2, bordure, barrieres anti-chute) ; reste : report dans L_C2a_VillageExit |
+| MAP-Mantis | FAIT 24/12/2026 (valide) : L_C2a_VillageExit = carte habillee ; effondrement a F2, arene de la Mante, fontaine ravivee, sortie verrouillee + hache ; reste : mini-boss, caverne, cinematique, attaques Mante |
 | UI-InteractPriority | FAIT 23/12/2026 (absorbe par UI-InteractPrompt) |
 | SYS-LevelUp | FAIT 22/12/2026 (valide) : niveaux 1-10, gains automatiques + 2 points (PV, Endurance, Mana, Attaque, Defense) |
 | SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |
@@ -371,6 +372,7 @@ C4 — Alpha Test
 ---
 
 ## Historique
+- MAJ 24/12/2026 : MAP-Mantis VALIDE
 - MAJ 17/12/2026 : planification C2 -- C2a Sortie du village / C2b Montagne de Gnome, 6 phases
 - MAJ 16/12/2026 : MAP-C1Level VALIDE PIE -- C1 COMPLET
 

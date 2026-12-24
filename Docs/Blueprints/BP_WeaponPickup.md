@@ -39,3 +39,7 @@
 
 ## MAJ 23/12/2026 (UI-InteractPrompt)
 - GetInteractPrompt = "Ramasser"
+
+## MAJ 24/12/2026 (MAP-Mantis)
+- RequiredBossID (Name, instance, defaut None) + IsBossLocked() : boss vivant -> invite vide, Interact sans effet (arme visible)
+- Instance Arene_Hache (L_C2a_VillageExit) : Axe_01, RequiredBossID Boss1_Mante, message "Nouvelle arme ! Vous pouvez changer d'arme avec le menu radial." (texte a valider) ; bUnlockRadial reste a true (ouvre le radial)

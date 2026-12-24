@@ -790,3 +790,9 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ### [23/12/2026] Arbre de talents d'arme a points
 **Decision** : 1 point par niveau forge ; l'enchainement et les passives sont des noeuds achetables (le joueur peut ignorer l'enchainement) ; points rendus gratuitement ; depense dans la page Armes du menu. Remplace la regle du 19/12 (niveaux pairs = passive au choix) et l'idee pair = actif / impair = passif.
+
+## 24/12/2026 -- MAP-Mantis
+- Arene dans la meme carte, sous la zone : fondu + teleportation (BP_CollapseFloor.PlayCollapse, point d'entree unique pour la future cinematique)
+- Verrou de boss = variable optionnelle RequiredBossID sur l'acteur existant (fontaine, raccourci, pickup), pas de nouvelle variante
+- La partie a une sauvegarde des sa creation (LastFountainID None = reprise au PlayerStart) ; persistance facon Dark Souls
+- Radial debloque des la nouvelle partie

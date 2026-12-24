@@ -134,3 +134,6 @@
 ## Ajouts 23/12/2026 -- SYS-TalentTree
 
 - Composant TalentComponent ajoute
+
+## MAJ 24/12/2026 (MAP-Mantis)
+- ReceiveDamage (BPI_TakeDamage) : les deux tests de mort sont GetStatValue(HealthCurrent) <= 0 apres SetStatValue (remplace PV - FinalDamage, qui soustrayait deux fois)
