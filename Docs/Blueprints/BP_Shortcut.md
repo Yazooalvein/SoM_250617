@@ -58,3 +58,11 @@
 ## MAJ 24/12/2026 (MAP-Mantis)
 - Base : RequiredBossID (Name, instance, defaut None) + IsBossLocked() ; boss vivant : GetInteractPrompt = "Examiner", Interact = LockedMessage (quel que soit le cote)
 - Instance Arene_Porte_Montagne : ShortcutID Shortcut_C2a_SortieMante, RequiredBossID Boss1_Mante, bOpenFromFront false, OpenedHeight 800, OpenDuration 3, DoorMesh (0.5, 6, 8)
+
+## BP_Shortcut_Lift (25/12/2026, SYS-ShortcutLift)
+**Path** : `/Game/Systems/World/BP_Shortcut_Lift` ; enfant de BP_Shortcut_Base. L'acteur = station haute ; DoorMesh = plateforme 4 x 4 m qui se deplace jusqu'a TravelOffset.
+- Composants ajoutes : BottomRange (interaction station basse), Rail_N/S/E/W (actifs en trajet, attaches a DoorMesh), TopBlock / BottomBlock (ferment le puits de la station sans plateforme)
+- Variables : TravelOffset (Vector local, instance), TravelSpeed (cm/s, instance), bAtBottom, bMoving, LastMoveTime
+- Fonctions / evenements : UpdateBlockers, IsOnPlatform, IsHeroAtBottom, MoveLift(bToBottom) ; surcharges Interact, GetInteractPrompt ("Examiner" / ActionText / "Monter" / "Descendre" / "Appeler" / vide), ApplyOpenedInstant (plateforme en bas)
+- Gotchas : activation seulement depuis le haut ; delai de 1 s entre deux trajets (IA_Interact est Triggered a chaque tick) ; l'extent d'InteractRange est porte a 330 dans le UserConstructionScript (invite depuis le sol, a cote de la plateforme) ; les evenements vides crees avec l'enfant ont ete supprimes
+- Instances : L_C2b_Greybox, R2_MonteCharge (Shortcut_C2b_MonteCharge, 300 cm/s), R3_Nacelle (Shortcut_C2b_Telepherique, 2200 cm/s)

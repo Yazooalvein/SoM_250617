@@ -32,3 +32,12 @@ F1 -> pres -> gorge -> (pont coupe) -> ravin -> levier R1 -> corniches -> carrie
 ## Questions ouvertes
 1. Zones_C2.md place les **Mines** (zone 5 : taupes, F4, coffre Javelot) entre le pied des monts et le village. La grotte de fin = entree des Mines (carte suivante, proposition) ou tunnel direct vers le village ?
 2. Pont-levis, monte-charge, nacelle : a creer (enfants de BP_Shortcut_Base).
+
+## Mise a jour 25/12/2026 -- greybox v1 (fait foi sur le tableau ci-dessus ; le SVG montre l'ancien trace)
+Carte : /Game/Maps/Test/L_C2b_Greybox (Outils/greybox_c2b.py).
+- Approche a plat allongee en prairie (~290 m) avant l'ascension ; F1 a son debut ; ~1030 m au total (longueur validee)
+- Ascension a flanc de falaise : paroi cote montagne, a-pic cote vide
+- R2 = monte-charge vertical rive haute <-> balcon de la carriere
+- R3 = nacelle **parvis <-> clairiere de la prairie** (remplace gorge <-> fin de carriere)
+- **Boss a l'entree de la grotte** (arene de 36 m), d'ou l'interet de R3 ; la Pretresse ne doit pas pouvoir sauver le heros cette fois (raison a trouver)
+- Mobs : Lapyn / Dardelle au depart seulement, ensuite loups, blobs, taupes

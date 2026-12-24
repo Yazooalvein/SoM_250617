@@ -126,3 +126,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - PIE lance sur la carte : un AutoSave (mort d'un boss) peut ecrire Slot_1.sav -> copier avant tout test, restaurer apres
 - Test d'attaque forcee : arreter le BT (brain_component.stop_logic), ne pas deposseder l'ennemi (le mouvement s'arrete)
 - execute_python : {script: {language: "Python", content}} ; la valeur renvoyee est la derniere expression
+
+## Gotchas (25/12/2026, SYS-ShortcutLift)
+- Python sur un acteur de niveau : chaque set_editor_property sur un composant relance la construction -> reprendre le composant (get_editor_property) avant l'ecriture suivante
+- Surcharger une fonction d'interface du parent : AddFunctionGraph(nom) puis BlueprintDsl Write
+- Test d'un MoveComponentTo en PIE par script : attendre la fin sur la variable d'etat, pas sur une duree (le temps de jeu retarde sur le temps reel)

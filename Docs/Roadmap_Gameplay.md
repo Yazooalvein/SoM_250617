@@ -211,7 +211,8 @@ C4 — Alpha Test
 
 | Jalon | Contenu |
 |---|---|
-| MAP-Mountain | 2 zones + arene Boss2 (greybox puis habillage) ; plan du pied des monts : Architecture/Zones_C2b_Plans.md |
+| MAP-Mountain | EN COURS : greybox de test v1 FAIT 25/12/2026 (L_C2b_Greybox, premier draft valide) ; reste : affiner, integrer a la carte C2 globale, habillage ; plan : Architecture/Zones_C2b_Plans.md |
+| SYS-ShortcutLift | FAIT 25/12/2026 (BP_Shortcut_Lift : monte-charge et nacelle ; PIE auto OK, vitesse et camera validees par Nico) ; reste : barrieres de station (design dedie) |
 | SYS-Equipment | A DESIGNER (24/12/2026) : equipement du heros ; premier usage = coffre des corniches (C2b) |
 | SYS-TalentTree | POC armes FAIT 23/12/2026 (points par niveau forge, arbre depuis la page Armes, VALIDE Nico) ; reste : design de la page, niveaux 4-9, magie (MAGIC-TreeModule) |
 | MAGIC-TreeModule + MAGIC-Gnome | Arbres Lumina + Gnome, deblocage de Gnome |

@@ -108,6 +108,15 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ---
 
+## MONDE -- C2b (25/12/2026, MAP-Mountain)
+
+### [25/12/2026] Boss a l'entree de la grotte et nacelle vers la prairie
+**Decision** (Nico) : un boss garde l'entree de la grotte de C2b ; R3 relie le parvis a la prairie de depart pour y revenir vite ; la Pretresse ne pourra pas sauver le heros cette fois (raison a trouver ; piste proposee par Claude, non validee : eboulement qui scelle la grotte, coherent avec l'Eveil d'Ombre = mort face au Boss2).
+**A revoir** : articulation avec les zones 5/6, le hub Gnomes et l'arene Boss2 de Zones_C2.md.
+
+### [25/12/2026] Ascenseurs -- BP_Shortcut_Lift (SYS-ShortcutLift)
+**Decision** : enfant de BP_Shortcut_Base (meme etat WorldState.OpenedShortcutIDs + AutoSave) ; seule l'activation est sauvegardee, pas la position de la plateforme (en bas au chargement si active). Un seul Blueprint pour vertical et diagonale (TravelOffset).
+
 ## INFRA -- economie de tokens (19/12/2026, INFRA-EconomieTokens)
 
 - **Contexte** : quota hebdomadaire Pro epuise trop vite ; ~30k tokens charges avant tout travail (CLAUDE.md 24 Ko lu deux fois, Journal et ART_Pipeline_Session entiers, ~60 descriptions de skills a chaque echange, connecteurs inutiles).
