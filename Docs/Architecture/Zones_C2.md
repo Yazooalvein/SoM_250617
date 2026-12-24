@@ -52,3 +52,6 @@ Principes (boucles, raccourcis, verticalite, mesures du heros, checklist de play
 - Fermeture du jeu : reprise au depart de zone tant qu'aucune fontaine n'est activee ; le trou reste ouvert, le raccourci eboulis ramene vite
 - A terme toute la zone est une caverne ; le couloir de sortie remonte vers la surface (pas une rampe pure) jusqu'a une sorte d'eboulement cote C2b
 - Mini-boss facultatif en haut de map : materiau de craft utile mais non indispensable (facon lezard de cristal de DS3) -> FAIT 24/12/2026 : Grand Lapyn (Croc venimeux, epee niveau 5)
+
+## Plan C2b (24/12/2026, remplace la zone 4 ci-dessus en cas d'ecart)
+- Zones_C2b_Plans.md : une seule fontaine au pied des monts, 3 raccourcis, Loup alpha facultatif, coffre d'equipement ; suite apres la grotte a decider

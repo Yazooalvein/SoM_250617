@@ -211,7 +211,8 @@ C4 — Alpha Test
 
 | Jalon | Contenu |
 |---|---|
-| MAP-Mountain | 2 zones + arene Boss2 (greybox puis habillage) |
+| MAP-Mountain | 2 zones + arene Boss2 (greybox puis habillage) ; plan du pied des monts : Architecture/Zones_C2b_Plans.md |
+| SYS-Equipment | A DESIGNER (24/12/2026) : equipement du heros ; premier usage = coffre des corniches (C2b) |
 | SYS-TalentTree | POC armes FAIT 23/12/2026 (points par niveau forge, arbre depuis la page Armes, VALIDE Nico) ; reste : design de la page, niveaux 4-9, magie (MAGIC-TreeModule) |
 | MAGIC-TreeModule + MAGIC-Gnome | Arbres Lumina + Gnome, deblocage de Gnome |
 | FORGE-Draft + ART-NPC Forgeron | POC forge 1 -> 2 FAIT 23/12/2026 (VALIDE Nico) ; reste : PNJ forgeron, ecran avec art, arbres de talents (SYS-TalentTree), fabrication de consommables |

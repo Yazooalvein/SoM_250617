@@ -205,3 +205,4 @@ A mettre a jour a chaque creation ou modification de document.
 
 - MAJ 24/12/2026 : MAP-Mantis VALIDE (L_C2a_VillageExit canonique, BP_CollapseFloor, verrous de boss sur fontaine / porte / pickup, sauvegarde des la nouvelle partie) ; Journal, Zones_C2, Roadmap, Decisions, Dettes, fiches Blueprints mis a jour
 - MAJ 24/12/2026 : ENEMY-MiniBoss VALIDE (BP_Enemy_GrandLapyn, DT_Prog_GrandLapyn, Mat_CrocVenimeux) ; Journal, Roadmap, Decisions, Dettes, design et fiches mis a jour
+- MAJ 24/12/2026 : MAP-Mountain DESIGN (pied des monts) : Architecture/Zones_C2b_Plans.md + Zones_C2b_Plan.svg ajoutes ; SYS-Equipment a designer (Roadmap)

@@ -2,6 +2,18 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 24/12/2026 -- SYS-Consumables : finitions -- VALIDE PIE (Nico)
+
+#### Changements
+- UI_QuickslotIcon : quantite (Text_Count), icone grisee a 0, rafraichie sur OnInventoryChanged / OnQuickslotChanged
+- Voile sur le raccourci pendant l'usage puis le delai entre deux objets : BP_QuickUseComponent.GetItemLockPercent
+- FinishItemUse appelle GameMode.AutoSave (objet consomme = sauvegarde immediate)
+- Accueil du menu : nom lisible de l'arme (DisplayName de DT_Weapons)
+- Deja presents avant ce jalon (notes perimees) : bouton Utiliser (22/12), purge par l'Herbe
+
+#### Etat final
+Consommables complets pour C2a ; Miel / Plante (C2b), animation d'usage (ANIM-Pass1-Hero) et 2e page de raccourcis restent.
+
 ### 23/12/2026 -- SYS-TalentTree : points de talent et arbre par arme (POC) -- VALIDE (Nico ; design de page a revoir)
 
 #### Regles

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" font-family="Segoe UI, sans-serif" font-size="15">
+<defs>
+<linearGradient id="sol" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#cfe0a8"/><stop offset="0.35" stop-color="#c9bd97"/><stop offset="0.75" stop-color="#b7b3ad"/><stop offset="1" stop-color="#e8ecf0"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="920" fill="url(#sol)"/>
+<text x="30" y="36" font-size="24" font-weight="bold">C2b - Pied des monts (draft) - bas = arrivée, haut = grotte</text>
+
+<!-- ravin -->
+<path d="M0,375 C250,345 420,400 620,370 S950,350 1200,385 L1200,450 C950,425 800,465 600,440 S250,430 0,455 Z" fill="#54606e"/>
+<text x="50" y="418" fill="#fff">RAVIN (torrent)</text>
+
+<!-- chemin principal -->
+<g fill="none" stroke="#6b4a2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150,825 C230,815 270,800 340,790"/>
+<path d="M340,790 C460,730 220,690 330,630 S520,590 390,545 S450,490 500,475"/>
+<path d="M500,475 C570,485 600,455 640,425 L760,410 L765,335 C700,305 600,345 505,335"/>
+<path d="M505,335 C420,340 390,300 300,305 S180,250 250,215 S340,165 440,190"/>
+<path d="M440,190 C530,240 600,150 690,200 S830,280 880,200 S860,95 770,95"/>
+</g>
+
+<!-- pont -->
+<path d="M500,465 L505,345" stroke="#8a5a20" stroke-width="16" stroke-dasharray="6 3"/>
+<text x="385" y="368" fill="#fff" font-weight="bold">PONT (R1)</text>
+
+<!-- raccourcis -->
+<g fill="none" stroke="#c0261c" stroke-width="5" stroke-dasharray="12 8">
+<path d="M505,325 C520,270 470,240 450,200"/>
+<path d="M455,575 L880,205"/>
+</g>
+<g fill="#c0261c" font-weight="bold">
+<text x="518" y="285">R2 monte-charge</text>
+<text x="650" y="520">R3 nacelle (après Alpha)</text>
+<text x="330" y="345">levier R1</text>
+</g>
+
+<!-- annexes -->
+<g fill="none" stroke="#6b4a2b" stroke-width="5" stroke-dasharray="3 7">
+<path d="M330,630 L215,600"/><path d="M250,215 L130,235"/><path d="M880,200 C950,200 960,260 1020,265"/>
+</g>
+
+<!-- points -->
+<g stroke="#222" stroke-width="2">
+<circle cx="150" cy="825" r="18" fill="#4fc3f7"/>
+<path d="M735,100 Q770,30 805,100 Z" fill="#222"/>
+<rect x="195" y="585" width="26" height="22" fill="#f2c14e"/><rect x="108" y="224" width="26" height="22" fill="#f2c14e"/>
+<circle cx="1045" cy="268" r="34" fill="#d98c8c"/>
+</g>
+<g font-weight="bold">
+<text x="175" y="860">F1 - sortie d'éboulis (0 m)</text>
+<text x="815" y="62">GROTTE -> village secret (+60 m)</text>
+</g>
+<g>
+<text x="220" y="760">1. Derniers prés (0 à +8 m)</text><text x="220" y="780">Lapyn, premier loup</text>
+<text x="450" y="650">2. Gorge sinueuse (+8 à +22 m)</text><text x="450" y="670">blobs, embuscade de loups</text>
+<text x="55" y="575">coffre : FOUET</text>
+<text x="790" y="398" fill="#fff">3. Fond du ravin + cascade</text><text x="790" y="490">descente à +10 m, puis échelle</text>
+<text x="40" y="300">4. Corniches (+22 à +40 m)</text><text x="40" y="320">loups en surplomb</text>
+<text x="40" y="205">coffre : équipement</text>
+<text x="600" y="240">5. Carrière (+40 à +60 m)</text><text x="600" y="260">taupes + loups</text>
+<text x="960" y="325">Alpha : manivelle + croc</text>
+
+</g>
+<g transform="translate(800,790)">
+<rect width="370" height="105" fill="#fff" opacity="0.85"/>
+<path d="M15,25 h45" stroke="#6b4a2b" stroke-width="8"/><text x="72" y="30">chemin principal</text>
+<path d="M15,55 h45" stroke="#c0261c" stroke-width="5" stroke-dasharray="12 8"/><text x="72" y="60">raccourci (ouvert côté sortie)</text>
+<circle cx="37" cy="84" r="10" fill="#4fc3f7"/><text x="72" y="89">fontaine</text>
+</g>
+</svg>
