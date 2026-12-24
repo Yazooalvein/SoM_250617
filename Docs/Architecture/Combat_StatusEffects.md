@@ -33,6 +33,8 @@ Chaque effet est represente par :
 - `Stacks` (int, si applicable) : nombre de stacks actifs (ex. Empoisonne max 3)
 - `SourceDeity` (FName) : deite source de l'effet
 
+La garde reduit les degats d'une attaque mais n'empeche pas son effet (24/12/2026, ex. croc du Grand Lapyn).
+
 Reduction par TenaciteEtat : `DureeEffective = Duration * (1 - TenaciteEtat)`
 
 ### TenaciteEtat heros -- RESOLU (29/05/2026)

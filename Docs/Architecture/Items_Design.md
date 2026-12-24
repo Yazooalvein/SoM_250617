@@ -33,6 +33,7 @@ Statut : DESIGN valide par Nico. Implementation : SYS-Items + UI-Inventory, SYS-
 ## Materiaux de forge C2 (placeholders)
 - Palier 1->2 (zones 1-2) : Poil de lapyn, Spore sechee, Dard de dardelle.
 - Palier 2->3 (zones 4-5) : Croc de loup, Griffe de taupe, Gelee de blob.
+- Palier 4->5 (acte 2) : Croc venimeux (Grand Lapyn, mini-boss facultatif C2a, 100 %, unique) ; recette a creer.
 - Une forge consomme le lot de son palier (C2 : 2 de chaque, drop 20% par mob ; Economy_Drops.md 10.5). Lot identique pour toutes les armes (voir Weapons_Progression.md).
 
 ## DT_Item (structure proposee)

@@ -104,6 +104,7 @@ Le contenu exact de chaque arbre est défini par arme dans un jalon dédié.
 - Niveaux 7 a 8 (SESSION-LoreDeites 19/12/2026) : **toutes les armes peuvent monter niveau 8** ; composants difficiles a trouver (drops rares, recompenses de quetes complexes, drops de boss de donjon / contenu haut niveau, sanctuaires...). Pas de limite de quantite par arme.
 - Niveau 9 = **transformation en Arme Mana** : composants **en nombre limite** et lies au lore (non definis) ; toutes les armes ne pourront donc pas l'atteindre. Debloque a l'acte final seulement.
 - C2 : 1->2 = drops des zones 1-2 (Lapyn, Sporgnon, Dardelle) + Boss1 vaincu ; 2->3 = drops des zones 4-5 (loups, taupes, blobs) + Boss2 vaincu. Noms et quantites : SESSION-Economie.
+- Croc venimeux (Grand Lapyn, 24/12/2026) : destine a l'epee niveau 5 (acte 2), garde en stock d'ici la.
 
 ### Passives niveau 2 (brouillon, a affiner au jalon de chaque arme)
 | Arme | Choix |

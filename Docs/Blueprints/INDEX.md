@@ -41,6 +41,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_Enemy_Lapyn (+ ABP_Lapyn, AM_Lapyn_*, DT_Prog_Lapyn, AN_EnemyContactHit) | [BP_Enemy_Lapyn.md](BP_Enemy_Lapyn.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_Enemy_Sporgnon (+ ABP_Sporgnon, AM_Sporgnon_*, DT_Prog_Sporgnon) | [BP_Enemy_Sporgnon.md](BP_Enemy_Sporgnon.md) | 22/12/2026 | ART-Mobs (cree) ; ENEMY-Types (patterns, spores) | A JOUR |
 | BP_Enemy_Dardelle (+ ABP_Dardelle, AM_Dardelle_*, DT_Prog_Dardelle) | [BP_Enemy_Dardelle.md](BP_Enemy_Dardelle.md) | 17/12/2026 | ART-Mobs (cree) ; ENEMY-Types (vol, patterns, dard tire) | A JOUR |
+| BP_Enemy_GrandLapyn (+ AM_GrandLapyn_*, DT_Prog_GrandLapyn) | [BP_Enemy_GrandLapyn.md](BP_Enemy_GrandLapyn.md) | 24/12/2026 | ENEMY-MiniBoss (cree) | A JOUR |
 | BP_FlyingComponent | [BP_FlyingComponent.md](BP_FlyingComponent.md) | 17/12/2026 | ENEMY-Types (cree) | A JOUR |
 | BP_SporeCloud + BP_EnemyProjectile_Homing | [Enemy_Attacks.md](Enemy_Attacks.md) | 17/12/2026 (+19/12/2026 tag Unblockable) | ENEMY-Types (crees) ; COMBAT-Block | A JOUR |
 | BP_EnemySpawnPoint | [BP_EnemySpawnPoint.md](BP_EnemySpawnPoint.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |

@@ -2,6 +2,22 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 23/12/2026 -- SYS-TalentTree : points de talent et arbre par arme (POC) -- VALIDE (Nico ; design de page a revoir)
+
+#### Regles
+- 1 point par niveau forge, par arme ; niveau 2 : Enchainement +1 ; niveau 3 : Attaque +5, Vitesse +5 % (1 point chacun, sans prerequis, rendu gratuitement)
+- Acces : menu > Armes > clic sur l'arme ; la forge ne fait que forger
+
+#### Implementation
+- DT_Talents (FSoM_Talent) ; BP_TalentComponent (BPI_Saveable, SaveGame.TalentChoices) ; UI_WeaponTree + UI_TalentNode ; UI_WeaponRow cliquable
+- Bonus : BP_Weapon_Base (attaque, crit), ComboManager (vitesse, 3e coup gate par le noeud) ; FComboStep + PlayRateMult ; DT_Combo_* + Light3 (LevelMin 2)
+- Bug resolu : NextSteps vides apres ajout d'un membre a FComboStep -> retablis et compares
+- Bug resolu : NextSteps vers un coup filtre = heros bloque -> Map_Contains dans HandleAttack
+- Recette Sword_01_3 PROVISOIRE (Boss1, 10 Essence) pour tester
+
+#### Etat final
+Arbre jouable en POC, epee / hache / epee 2M ; seule l'epee courte a ete jouee.
+
 ### 23/12/2026 -- FORGE-Draft : forge et niveau d'arme 1 -> 2 -- VALIDE (Nico, POC)
 
 #### Forge

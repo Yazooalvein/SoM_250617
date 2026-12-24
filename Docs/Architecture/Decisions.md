@@ -12,6 +12,9 @@ Format : chaque decision = date + contexte + decision + raison + consequences.
 ### [PERMANENT] Actions contextuelles (23/12/2026, demande de Nico)
 **Regle** : toute action contextuelle (ramasser, ouvrir, activer, parler...) passe par BPI_Interactable : GetInteractPrompt donne le verbe (vide = pas d'invite), Interact execute. Aucun widget d'invite ni ecoute de la touche propre a un acteur : BP_InteractionComponent choisit la cible et affiche l'invite.
 
+### [PERMANENT] Blocage et poison (24/12/2026, demande de Nico)
+**Regle** : la garde reduit les degats bruts d'une attaque empoisonnee mais n'empeche jamais l'empoisonnement.
+
 Ces regles s'appliquent a TOUT nouveau systeme. Les lire avant de concevoir quoi que ce soit.
 
 ### [PERMANENT] Persistance -- BPI_Saveable

@@ -120,3 +120,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 ## Gotchas (24/12/2026, SYS-Consumables)
 - MCP : les appels unreal59 partent en tache de fond -> grouper lectures et ecritures dans un execute_python (call_tool) ; get_symbol prend `name`
 - Test PIE de sauvegarde : GameMode.CurrentSaveGame n'est pas modifiable sur l'instance -> `gm.call_method('LoadGame')` (copier puis restaurer Saved/SaveGames)
+
+## Gotchas (24/12/2026, ENEMY-MiniBoss)
+- Ennemis : GravityScale 2.5 et BrakingDecelerationFalling herites -> un LaunchCharacter calcule avec 980 retombe trop court ; utiliser MovementComponent.GetGravityZ et mettre le freinage en l'air a 0
+- PIE lance sur la carte : un AutoSave (mort d'un boss) peut ecrire Slot_1.sav -> copier avant tout test, restaurer apres
+- Test d'attaque forcee : arreter le BT (brain_component.stop_logic), ne pas deposseder l'ennemi (le mouvement s'arrete)
+- execute_python : {script: {language: "Python", content}} ; la valeur renvoyee est la derniere expression

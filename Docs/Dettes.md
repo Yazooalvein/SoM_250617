@@ -2,11 +2,16 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### ENEMY-MiniBoss (24/12/2026)
+- **Reactions mobs / boss** (Nico : jalon dedie, bien plus tard) : le Grand Lapyn reste parfois fige et se laisse frapper si le heros ne bouge pas. Piste non verifiee : BTTask_RunEnemyPattern echoue hors de 60 deg de face et MoveTo ne fait pas pivoter a courte portee
+- **Saut du Boss1** : LaunchCharacter calcule avec 490 x temps de vol, qui ignore GravityScale 2.5 -> saut probablement trop court (non mesure) ; meme correctif que le Grand Lapyn (GetGravityZ + freinage en l'air)
+- **Grand Lapyn** : pas de son ni de VFX, saut = animation de bond ralentie sans signal au sol ; recette de l'epee niveau 5 a creer (acte 2)
+- **Forge** : la recette Sword_01_3 (10 Essence, aucun materiau) ressemble a un reste de test -> a verifier
+
 ### MAP-Mantis (24/12/2026)
 - **Attaques Mante** (demande de Nico) : AOE eboulement en phase 1, AOE cristaux de mana sortant de terre en phase 2, avec signal au sol -> ENEMY-
 - **Placeholders** : arene, porte et couloir en blocs ; squelette en formes simples ; toute la zone en caverne a terme, sortie qui remonte vers un eboulement cote C2b -> MAP- / ART-
 - **Cinematique d'effondrement** (fee, chute, decouverte du boss) -> BP_CollapseFloor.PlayCollapse
-- **Mini-boss facultatif** en haut de map (materiau de craft non indispensable)
 - **A verifier en jeu** : portee des coups de la Mante a l'echelle 1.4 ; message de la porte actionnee trop tot ; texte du tuto hache
 - **Scripts Art/Pipeline/auto/ue/mk_*.py** : attendent encore l'ancien nom L_C2a_VillageExit_Habille
 
