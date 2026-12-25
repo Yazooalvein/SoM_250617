@@ -39,3 +39,7 @@ Sortie de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute editi
 - **Cartes** : /Game/Maps/L_C2a_VillageExit (ouverte par le menu via GameInstance.GameplayMap) : depart sans fontaine -> Lapyn -> Sporgnon / Dardelle -> F2 (BP_CollapseFloor) -> arene souterraine Mante + Pretresse + F2_Arene -> porte (RequiredBossID) ; /Game/Maps/L_C1_Zone01 = ancienne carte C1 (blocs)
 - **Pipeline art** : conventions et import scripte dans ART_Pipeline.md ; suivi ART_Pipeline_Session.md ; materiau maitre /Game/Art/Materials/M_Master_PBR + MI_<Asset> ; pilote Lapyn dans /Game/Art/Mobs/Lapyn/
 - **UE5.9** : migre le 15/12/2026 (sauvegarde 5.7 : D:\Sauvegardes_SoM\SoM_250617_UE574_2026-12-15) ; asset sauve en 5.9 = illisible en 5.7
+
+## ENEMY-Mountain + carte C2 (25/12/2026)
+- Loup / Blob / Taupe : enfants du schema Sporgnon + BP_AttackMoveComponent (bond, charge) ; fiche Blueprints/BP_Enemy_Mountain.md
+- Carte fusionnee /Game/Maps/L_C2_Region : generee par Outils/fusion_c2.py (qui appelle greybox_c2b.py en MERGE)

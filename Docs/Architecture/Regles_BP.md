@@ -131,3 +131,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Python sur un acteur de niveau : chaque set_editor_property sur un composant relance la construction -> reprendre le composant (get_editor_property) avant l'ecriture suivante
 - Surcharger une fonction d'interface du parent : AddFunctionGraph(nom) puis BlueprintDsl Write
 - Test d'un MoveComponentTo en PIE par script : attendre la fin sur la variable d'etat, pas sur une duree (le temps de jeu retarde sur le temps reel)
+
+## Gotchas (25/12/2026, ENEMY-Mountain / L_C2_Region)
+- BP duplique : ecrire `self.HandleBossEvent` dans le DSL (le chemin complet de l'interface est ambigu) ; RemoveFunctionGraph apres avoir reecrit les appelants
+- DSL : arguments positionnels parfois mal lies (K2_AddActorWorldOffset, Montage_Play) -> mots-cles
+- Carte generee par script : recharger, RebuildNavigation, ATTENDRE et verifier un chemin avant d'enregistrer
+- Pan incline contre palier rond : ajouter un raccord plat, sinon deux trous ; verifier le sol sur toute la largeur

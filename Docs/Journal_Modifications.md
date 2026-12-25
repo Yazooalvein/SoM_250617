@@ -6,6 +6,29 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 25/12/2026 -- ENEMY-Mountain + fusion C2a / C2b (L_C2_Region) -- PIE AUTO OK ; validation en jeu a faire
+
+#### Mobs de la montagne -- PIE AUTO OK
+- BP_Enemy_Loup (morsure, bond, hurlement de meute), BP_Enemy_Blob (saut, crachat, dedoublement a 50 % PV ; clone sans essence ni butin), BP_Enemy_Taupe (double griffe, jet de terre, roulade, poise)
+- BP_AttackMoveComponent (bond et charge reutilisables), ABP / montages dans Art/Mobs, DT_Prog_Loup / Blob / Taupe, materiaux Mat_CrocLoup / GeleeBlob / GriffeTaupe + lignes DT_EnemyDrops
+- Spawners de test dans L_MobsTest ; butin non verifie en jeu
+
+#### Greybox C2b
+- Trous du chemin combles (raccords plats), props au sol en bosquets, falaises sans blocs suspendus, props V2 par petites touches, vrais mobs
+- Bug resolu : trous au bord des paliers (bout de pan carre contre disque) ; blocs suspendus (tranche sautee puis empilement repris)
+
+#### Carte fusionnee /Game/Maps/L_C2_Region (Outils/fusion_c2.py ; la relancer ecrase les retouches a la main)
+- Tunnel en lacets de la sortie de la Mante (-30 m) au pre de C2b (+6 m) ; plaine SM_Plaine_C2 ; montagne SM_Montagne_C2 generee autour du trace
+- Retour Nico (1er essai) : C2b en contrebas, montagne 2 km derriere -> corrige ; "pas mal"
+- Bug resolu : navmesh absent apres generation par script -> recharger la carte, RebuildNavigation, verifier les chemins avant d'enregistrer
+- Scripts : sols, passages, chemin de navigation sortie Mante -> pre OK ; montee non parcourue en jeu
+
+#### Dettes restantes
+- Materiaux montagne / falaises / prairie (session design), porte apres la Mante, sauvegarde / mort sur la nouvelle carte, Loup alpha (voir Dettes.md)
+
+#### Etat final
+C2a et C2b reunis sur une carte, mobs de C2b jouables ; a valider en jeu.
+
 ### 25/12/2026 -- MAP-Mountain : greybox de test C2b + SYS-ShortcutLift -- PIE AUTO OK ; premier draft VALIDE (Nico)
 
 #### Carte /Game/Maps/Test/L_C2b_Greybox (autonome, pas encore dans la carte C2 globale)
@@ -44,23 +67,3 @@ Premier draft de C2b jouable ; a affiner avant integration a la carte C2 globale
 
 #### Etat final
 Plan pret pour le greybox ; aucun asset modifie.
-
-### 24/12/2026 -- ENEMY-MiniBoss : Grand Lapyn (facultatif, haut de L_C2a_VillageExit) -- VALIDE (Nico, "ca me semble bien")
-
-#### Ennemi
-- BP_Enemy_GrandLapyn (enfant de BP_Enemy_Lapyn, x3) + BP_EnemyPatternComponent / BT_Enemy_Patterns ; DT_Prog_GrandLapyn niveau 5 (140 PV, Attaque 12, 150 Essence)
-- Croc (0-300) : degats au contact reduits par la garde, poison applique meme si bloque ; l'invincibilite de la roulade l'evite
-- Saut (250-1200) : bond sur le heros, onde a l'atterrissage, imblocable, a esquiver
-- Mort definitive sauvegardee (MiniBoss_GrandLapyn), "Croc venimeux" (Mat_CrocVenimeux, epee niveau 5) direct dans l'inventaire
-- Remplace Spawn_MiniBossFacultatif_PLACEHOLDER (qui faisait apparaitre un Sporgnon niveau 4)
-- Bug resolu : saut trop court -> GravityScale 2.5 et freinage en l'air herites ; montee calculee avec GetGravityZ, freinage mis a 0 sur cet ennemi
-
-#### Tests
-- PIE par script : morsure avec / sans garde, poison, saut 4 directions + esquive, mort + butin, remise a zero (appel direct), enchainement par l'IA
-
-#### Dettes restantes
-- Le mini-boss reste parfois fige -> jalon reactions mobs / boss
-- Saut du Boss1 probablement trop court (meme calcul, non mesure) -> ENEMY-
-
-#### Etat final
-C2a a son mini-boss facultatif ; pas de son ni d'effet visuel dedie.

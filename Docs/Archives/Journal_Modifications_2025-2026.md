@@ -2,6 +2,26 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 24/12/2026 -- ENEMY-MiniBoss : Grand Lapyn (facultatif, haut de L_C2a_VillageExit) -- VALIDE (Nico, "ca me semble bien")
+
+#### Ennemi
+- BP_Enemy_GrandLapyn (enfant de BP_Enemy_Lapyn, x3) + BP_EnemyPatternComponent / BT_Enemy_Patterns ; DT_Prog_GrandLapyn niveau 5 (140 PV, Attaque 12, 150 Essence)
+- Croc (0-300) : degats au contact reduits par la garde, poison applique meme si bloque ; l'invincibilite de la roulade l'evite
+- Saut (250-1200) : bond sur le heros, onde a l'atterrissage, imblocable, a esquiver
+- Mort definitive sauvegardee (MiniBoss_GrandLapyn), "Croc venimeux" (Mat_CrocVenimeux, epee niveau 5) direct dans l'inventaire
+- Remplace Spawn_MiniBossFacultatif_PLACEHOLDER (qui faisait apparaitre un Sporgnon niveau 4)
+- Bug resolu : saut trop court -> GravityScale 2.5 et freinage en l'air herites ; montee calculee avec GetGravityZ, freinage mis a 0 sur cet ennemi
+
+#### Tests
+- PIE par script : morsure avec / sans garde, poison, saut 4 directions + esquive, mort + butin, remise a zero (appel direct), enchainement par l'IA
+
+#### Dettes restantes
+- Le mini-boss reste parfois fige -> jalon reactions mobs / boss
+- Saut du Boss1 probablement trop court (meme calcul, non mesure) -> ENEMY-
+
+#### Etat final
+C2a a son mini-boss facultatif ; pas de son ni d'effet visuel dedie.
+
 ### 24/12/2026 -- MAP-Mantis : effondrement, arene de la Mante, sortie -- VALIDE (Nico, "bien pour le moment")
 
 #### Carte
