@@ -115,3 +115,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 ### MUS- / ACE-Step (evaluation 20/12/2026)
 - **Mixage irregulier** (basses, trous, notes inadaptees) : themes generes = maquettes ; montage / normalisation avant integration -> MUS-
 - **Leitmotif** (version sombre -> « paix retrouvee ») : tester le template m2m ACE-Step ou ecrire le motif a la main -> MUS-
+
+## Acte 1 (25/12/2026)
+- Le heros peut encore lancer les sorts de Lumina : a retirer / reserver a la Pretresse (acte 1)
+- Niveaux 11-25 : valeurs de depart, a equilibrer avec l'economie d'Essence (mobs, forge)
+- Gardien et Jewel sans BP ; portes non verrouillees (arene -> tunnel) ou scellees (sortie ouest, RequiredBossID Boss_Jewel)
+- LogRenderer "[VSM] Non-Nanite Marking Job Queue overflow" sur L_C2_Region (25/12) : perf seulement ; greybox sans Nanite + lumieres a ombres -> couper les ombres des lumieres greybox ou Nanite au moment de l'habillage

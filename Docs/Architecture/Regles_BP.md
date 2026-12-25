@@ -137,3 +137,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - DSL : arguments positionnels parfois mal lies (K2_AddActorWorldOffset, Montage_Play) -> mots-cles
 - Carte generee par script : recharger, RebuildNavigation, ATTENDRE et verifier un chemin avant d'enregistrer
 - Pan incline contre palier rond : ajouter un raccord plat, sinon deux trous ; verifier le sol sur toute la largeur
+- **Navigation apres load_level par script (25/12/2026)** : RebuildNavigation refuse avec "build is locked (flags: 0x20)" (AsyncLoadLock). Sequence qui marche, en appels MCP separes avec attente : load_level, puis AutomationLibrary.finish_loading_before_screenshot(), puis ~100 s, puis RebuildNavigation, verifier un chemin, enregistrer
+- **Filtre par dossier + boite englobante (25/12/2026)** : avant de detruire des acteurs, exclure le tag PlaineDecor (la montagne a une boite immense et passait le filtre)
+- RebuildNavigation par script : apres CHAQUE rebuild, lire Saved/Logs pour "navigation build is locked" ; refuse, l'ancien navmesh reste et fausse les tests de chemin (25/12/2026). Attendre ~200 s + finish_loading + ~150 s.
+- Plateforme mobile qui porte le heros (MoveComponentTo) : l'acteur DOIT tiquer (Event Tick), sinon le heros a une image de retard (25/12/2026).
+
+- BlueprintEditorLibrary.add_event_override n'est PAS idempotent : un 2e appel cree un 2e noeud et casse la compilation. compile_blueprint (Python) ne leve pas d'erreur : compiler avec BlueprintToolset.CompileBlueprint, qui les renvoie (25/12/2026).

@@ -66,3 +66,8 @@
 - Fonctions / evenements : UpdateBlockers, IsOnPlatform, IsHeroAtBottom, MoveLift(bToBottom) ; surcharges Interact, GetInteractPrompt ("Examiner" / ActionText / "Monter" / "Descendre" / "Appeler" / vide), ApplyOpenedInstant (plateforme en bas)
 - Gotchas : activation seulement depuis le haut ; delai de 1 s entre deux trajets (IA_Interact est Triggered a chaque tick) ; l'extent d'InteractRange est porte a 330 dans le UserConstructionScript (invite depuis le sol, a cote de la plateforme) ; les evenements vides crees avec l'enfant ont ete supprimes
 - Instances : L_C2b_Greybox, R2_MonteCharge (Shortcut_C2b_MonteCharge, 300 cm/s), R3_Nacelle (Shortcut_C2b_Telepherique, 2200 cm/s)
+
+## MAJ 25/12/2026 (BP_Shortcut_Lift)
+- **Event Tick obligatoire** (noeud sans effet) : acteur qui tique -> MoveComponentTo avance avant le CharacterMovement du heros pose sur la plateforme. Sans lui : une image de retard, le heros passe a travers (nacelle : ~14 m a bas framerate). Apres correctif : 2 cm sur les 4 ascenseurs, PIE aller + retour
+- GetInteractPrompt : "Monter" / "Descendre" suivent le signe de TravelOffset.z (ascenseur pose en haut OU en bas)
+- Greybox : rien de statique (sol, plafond, mur) dans l'emprise 4 x 4 m du puits sur toute la course

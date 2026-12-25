@@ -18,4 +18,4 @@
 
 ## Dependances
 - Appele par : BP_SoM_HeroCharacter.ReceiveDamage (ApplyDefense), UI_LevelUp, UI_Pg_Stats, GameMode (BPI_Saveable)
-- Donnees : DT_HeroLevel (FSoM_HeroLevelRow : niveaux 1-10, cout 50 x N^1.8)
+- Donnees : DT_HeroLevel (FSoM_HeroLevelRow : niveaux 1-25 ; cout 50 x N^1.8 jusqu'a 9, puis 2610 + 40 x (N-9) ; plafond >= 25 dans GetNextLevelCost, 25/12/2026)

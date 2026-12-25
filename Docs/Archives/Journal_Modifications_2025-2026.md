@@ -2,6 +2,21 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 24/12/2026 -- MAP-Mountain : plan du pied des monts (C2b) -- DESIGN (valide Nico)
+
+#### Carte (Architecture/Zones_C2b_Plans.md + Zones_C2b_Plan.svg)
+- Plus grande que C2a, +60 m : pres, gorge sinueuse, ravin + pont-levis, corniches, carriere, grotte
+- Une seule fontaine (F1, arrivee) ; F2 supprimee
+- R1 pont-levis ; R2 monte-charge tete du pont <-> debut de carriere ; R3 nacelle gorge <-> fin de carriere (manivelle)
+- Loup alpha facultatif : mort definitive, lache la manivelle et un croc pour la Hache
+- Niche des corniches : coffre d'equipement -> nouveau jalon SYS-Equipment (a designer)
+
+#### Dettes restantes (si applicable)
+- Destination de la grotte (Mines ou village) : a decider
+
+#### Etat final
+Plan pret pour le greybox ; aucun asset modifie.
+
 ### 24/12/2026 -- ENEMY-MiniBoss : Grand Lapyn (facultatif, haut de L_C2a_VillageExit) -- VALIDE (Nico, "ca me semble bien")
 
 #### Ennemi

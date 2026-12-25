@@ -212,6 +212,7 @@ C4 — Alpha Test
 | Jalon | Contenu |
 |---|---|
 | MAP-Mountain | EN COURS : greybox v2 + carte fusionnee L_C2_Region 25/12/2026 (a valider en jeu) ; reste : materiaux, habillage ; plan : Architecture/Zones_C2b_Plans.md |
+| MAP-VillageGnome | GREYBOX VALIDE 25/12/2026 (tunnel, village, Mines, salle du Jewel sur L_C2_Region ; reste : boss, PNJ, habillage) |
 | SYS-ShortcutLift | FAIT 25/12/2026 (BP_Shortcut_Lift : monte-charge et nacelle ; PIE auto OK, vitesse et camera validees par Nico) ; reste : barrieres de station (design dedie) |
 | SYS-Equipment | A DESIGNER (24/12/2026) : equipement du heros ; premier usage = coffre des corniches (C2b) |
 | SYS-TalentTree | POC armes FAIT 23/12/2026 (points par niveau forge, arbre depuis la page Armes, VALIDE Nico) ; reste : design de la page, niveaux 4-9, magie (MAGIC-TreeModule) |

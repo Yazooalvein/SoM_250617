@@ -110,6 +110,16 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ## MONDE -- C2b (25/12/2026, MAP-Mountain)
 
+### [25/12/2026] Magie acte 1, niveau 25, compagnons
+**Decision** (Nico) : pendant l'acte 1 seule la Pretresse lance de la magie (heros et Suivante : acte 2) -- a appliquer au sort Lumina du heros ; niveau max 25 avec cout d'Essence adouci apres 10 ; garcon loup = forgeron de fortune apres le Jewel ; PNJ accompagnateurs mis de cote.
+
+### [25/12/2026] Acte 1 : boss de la montagne, magie et niveau max
+**Decision** (Nico) : Gardien = Boss2 a l'entree du village des nains (eveil a la Corruption) ; Jewel = boss de fin des Mines (libere Colosse et Gnome) ; Suivante presente des le debut, separee au Boss1 et au Boss2 ; magies utilisables par le heros seulement apres la fin de l'acte 1 ; niveau max de l'acte 1 = 25. Plan : Continent_Sud_Plan.md.
+
+### [25/12/2026] Fin de C2 : Gardien, puis village des Gnomes, puis Mines
+**Decision** (Nico) : la grotte mene au village par un tunnel, les Mines sont une branche depuis le village ; greybox en blocs de tout C2 avant d'affiner. L_C2_Region testee en jeu : suffisante pour l'instant, a affiner plus tard.
+**Consequences** : forge / arc / Gnome apres le Boss2.
+
 ### [25/12/2026] Boss a l'entree de la grotte et nacelle vers la prairie
 **Decision** (Nico) : un boss garde l'entree de la grotte de C2b ; R3 relie le parvis a la prairie de depart pour y revenir vite ; la Pretresse ne pourra pas sauver le heros cette fois (raison a trouver ; piste proposee par Claude, non validee : eboulement qui scelle la grotte, coherent avec l'Eveil d'Ombre = mort face au Boss2).
 **A revoir** : articulation avec les zones 5/6, le hub Gnomes et l'arene Boss2 de Zones_C2.md.

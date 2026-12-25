@@ -55,3 +55,9 @@ Principes (boucles, raccourcis, verticalite, mesures du heros, checklist de play
 
 ## Plan C2b (24/12/2026, remplace la zone 4 ci-dessus en cas d'ecart)
 - Zones_C2b_Plans.md : une seule fontaine au pied des monts, 3 raccourcis, Loup alpha facultatif, coffre d'equipement ; suite apres la grotte a decider
+
+## Fin de C2 (25/12/2026, remplace l'ordre des zones 5 / hub / 6 ci-dessus)
+- Ordre : pied des monts -> Gardien (Boss2) a l'entree de la grotte -> tunnel -> village des Gnomes (F5) -> Mines (branche depuis le village, F4, coffre Javelot)
+- Consequence : forge, arc et deblocage de Gnome arrivent APRES le Gardien ; ils servent dans le village et les Mines
+- Greybox : Outils/greybox_village.py (carte de test L_C2c_Greybox, ajoute a L_C2_Region sans relancer fusion_c2.py)
+- **Precisions (25/12)** : Gardien (Boss2) a l'entree du village, eveil a la Corruption, Pretresse et Suivante bloquees par des rochers ; boss de fin des Mines = Jewel (Colosse et Gnome liberes), sortie ouest du village ouverte apres lui ; village et Mines entierement souterrains ; niveau max acte 1 = 25. Detail : Continent_Sud_Plan.md
