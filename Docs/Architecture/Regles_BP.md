@@ -148,3 +148,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Une carte deja chargee dans la session ne peut pas etre recreee sous le meme nom (meme apres delete_asset) : prendre un nom neuf ; new_blank_map(False) avant de recharger
 - Apres duplicate_asset : save_asset avant load_level ; apres destroy_actor, ne pas reutiliser l'ancienne liste d'acteurs
 - Extraire un bloc d'un autre script : verifier qu'il ne contient pas aussi des appels (mobs dupliques)
+
+## DSL / Python (ENEMY-Acte1, 26/12/2026)
+- Write sur un evenement d'interface existant cree un doublon -> Read puis Edit
+- Fonction de composant : passer les broches par nom (:`self`, ...) ; broche Expose on Spawn de SpawnActor : par nom
+- Fonction a broches d'execution (DoesDataTableRowExist) liee avant un while = evaluee une seule fois

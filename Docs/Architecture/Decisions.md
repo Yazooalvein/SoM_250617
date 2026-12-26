@@ -824,6 +824,12 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - La forge du garcon loup se fait a la fontaine, sans lieu dedie
 - Air legerement epais sur C3 et C4a ; Arbre Mana revele au belvedere de C4a, il domine toute la carte du jeu
 
+## 26/12/2026 -- Armes et ennemis de l'acte 1
+- Niveau d'arme : 3 maximum en acte 1, pas pour toutes les armes (4 actes a tenir)
+- Deblocages : Gardien = niveau 2 epee / hache ; Jewel = niveau 2 epee 2M / javelot ; Fauve = niveau 2 fouet / arc ; Artificier = niveau 3 epee / hache (materiaux volcan et desert)
+- Boss imposants (taille de la Mante) ; boss humain a peine plus grand qu'un humain
+- Tables d'ennemis generees par script, une par ennemi : ne pas les retoucher a la main
+
 ## 26/12/2026 -- Monde de l'acte 1
 - Cartes organiques (grandes zones irregulieres, compactes) au lieu des couloirs ; souterrains refaits dans un second temps
 - Un seul terrain continu calcule depuis les zones jouables, au lieu de morceaux decoupes et recolles ; un sous-niveau par region, sources intactes

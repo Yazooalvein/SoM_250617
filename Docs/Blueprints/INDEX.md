@@ -48,13 +48,14 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemySpawnPoint | [BP_EnemySpawnPoint.md](BP_EnemySpawnPoint.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; SYS-LoadGame (OnGameLoaded) ; MAP-C1Level (DeathMontage remonte) ; ENEMY-Types (SetAttackTurning deplace dans le composant) | A JOUR |
 | BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (Fauche 3.2, Eclats hauteur + tete chercheuse) | A JOUR |
+| BP_Boss_* (Acte 1) + BP_GroundAOE | [BP_Boss_Acte1.md](BP_Boss_Acte1.md) | 26/12/2026 | ENEMY-Acte1 (crees) | A JOUR |
 | BP_EnemyPatternComponent (ex-BP_BossPatternComponent ; + BTTask_RunEnemyPattern, BT_Boss1, BT_Enemy_Patterns, AN_EnemyEvent, BPI_EnemyEvents, S_EnemyPattern) | [BP_EnemyPatternComponent.md](BP_EnemyPatternComponent.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (boucle SelectPattern) ; ENEMY-Types (renomme, generalise aux mobs, SetAttackTurning) | A JOUR |
 | BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
 | BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 21/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) ; MAP-C1Level (OnBossDefeated) ; SYS-FixSaveFontaines (ActivatedFountainIDs) ; SYS-Shortcuts (OpenedShortcutIDs) ; SYS-EssenceDrop (PendingEssence*, SetEssenceDrop, ClearEssenceDrop) | A JOUR |
 | BP_Shortcut_Base + BP_Shortcut_Door + BP_Shortcut_Ladder + BP_Shortcut_Rockfall + BP_Shortcut_Lift | [BP_Shortcut.md](BP_Shortcut.md) | 25/12/2026 | SYS-ShortcutRockfall ; MAP-Mantis ; SYS-ShortcutLift | A JOUR |
 | BP_CollapseFloor | [BP_CollapseFloor.md](BP_CollapseFloor.md) | 24/12/2026 | MAP-Mantis (cree) | A JOUR |
 | BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
-| BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 15/12/2026 | ENEMY-Base (cree) | A JOUR |
+| BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 26/12/2026 | ENEMY-Base (cree) ; ENEMY-Acte1 | A JOUR |
 | BP_Enemy_Knight | [BP_Enemy_Knight.md](BP_Enemy_Knight.md) | 05/06/2026 (+15/12/2026 partiel) | QA-NettoyagePreBoss1 | A JOUR |
 | BP_AIController_Enemy_Base | [BP_AIController_Enemy_Base.md](BP_AIController_Enemy_Base.md) | 16/12/2026 | ENEMY-Boss1 (BT du pion) | A JOUR |
 | BP_Weapon_Base | [BP_Weapon_Base.md](BP_Weapon_Base.md) | 23/12/2026 | COMBAT-Hache1H ; SYS-WeaponXP (GrantWeaponXP a l'overlap) ; SYS-WeaponData ; FORGE-Draft ; SYS-TalentTree | A JOUR |

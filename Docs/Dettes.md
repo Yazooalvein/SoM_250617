@@ -2,6 +2,15 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### ENEMY-Acte1 (26/12/2026)
+- **A tester par Nico** : difficulte des tables (C2b et Mines etaient joues contre des stats de niveau 1), 3 boss, taille / portee des attaques, chemin de retour C3 -> Fauve
+- **Cuirasablon C4a** : un exemplaire a disparu pendant un test (chute d'un bord probable) ; charge du Fauve jamais tiree au test (meme code que celle du Gardien)
+- **Placeholders boss** : animation d'attaque unique recyclee (Fauve, Artificier), ni son ni VFX ; Gardien sans mise en scene de l'eveil (mort scriptee + Corruption)
+- **Forge** : deblocages par boss dans Architecture/Forge_Acte1_Proposition.md (niveau 3 max en acte 1) ; BossID Boss_Jewel a reprendre quand le Jewel sera construit ; croc de loup / griffe de taupe / gelee de blob sans recette ; boss : fragments seulement
+- **Jalon armes arc / fouet / javelot** : a prevoir bientot (Nico 26/12)
+- **NAR-Acte1** (Nico 26/12) : jalon de scenarisation de l'acte 1 a venir, dont la mort face au Gardien et le retour par la Corruption
+- **Anciens BP_Enemy_FauveObsidienne / BP_Enemy_Artificier** : gardes pour L_Test_CendreSable, a supprimer avec la carte
+
 ### ENEMY-MiniBoss (24/12/2026)
 - **Reactions mobs / boss** (Nico : jalon dedie, bien plus tard) : le Grand Lapyn reste parfois fige et se laisse frapper si le heros ne bouge pas. Piste non verifiee : BTTask_RunEnemyPattern echoue hors de 60 deg de face et MoveTo ne fait pas pivoter a courte portee
 - **Saut du Boss1** : LaunchCharacter calcule avec 490 x temps de vol, qui ignore GravityScale 2.5 -> saut probablement trop court (non mesure) ; meme correctif que le Grand Lapyn (GetGravityZ + freinage en l'air)

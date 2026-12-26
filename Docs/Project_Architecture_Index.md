@@ -109,6 +109,7 @@ A mettre a jour a chaque creation ou modification de document.
 | ART-Hero (modele provisoire) | ✅ VALIDE PIE (15/12/2026) | Manny invisible + HeroVisual, chaine Art/Source/Hero -- voir Decisions.md |
 | ART-Bestiaire | 🟡 IMPORTE UE (20/12/2026) | 5 mobs/boss + Pretresse, process `Art/Pipeline/auto/`, fiches `Architecture/Bestiaire_Fiches_Anim.md` -- voir ART_Pipeline_Session.md |
 | ART-Bestiaire cendre / sable | 🟡 PLACEHOLDERS (26/12/2026) | 11 ennemis de test dans `L_Test_CendreSable` -- voir ART_Pipeline_Session |
+| ENEMY-Acte1 | 🟡 PIE AUTO (26/12/2026) | Mobs, tables et boss de l'acte 1 -- voir Blueprints/BP_Boss_Acte1.md, Architecture/Forge_Acte1_Proposition.md |
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |
@@ -211,3 +212,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 25/12/2026 : MAP-VillageGnome greybox valide (L_C2_Region) ; Architecture/Continent_Sud_Plan.md + .svg + .png ajoutes ; niveau max 25
 - MAJ 25/12/2026 : ENEMY-Mountain + L_C2_Region (Outils/fusion_c2.py) ; fiche Blueprints/BP_Enemy_Mountain.md
 - MAJ 26/12/2026 : MAP-Acte1 monde continu (L_Monde_Acte1) ; Architecture/Acte1_Sortie_Plan.md, Acte1_Assemblage.md, Acte1_Monde_v2.svg, C2b_Redesign.md ajoutes
+- MAJ 26/12/2026 : ENEMY-Acte1 ; Architecture/Forge_Acte1_Proposition.md et Blueprints/BP_Boss_Acte1.md ajoutes

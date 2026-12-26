@@ -115,6 +115,8 @@ Le contenu exact de chaque arbre est défini par arme dans un jalon dédié.
 | Fouet | Allonge + / Enchainement a distance / Agrippage |
 | Javelot | Lancer / Perforation |
 
+> **26/12/2026 (Nico)** : remplace le deblocage "Boss1 puis Boss2" ci-dessus -- voir Forge_Acte1_Proposition.md (Gardien, Jewel, Fauve, Artificier ; niveau 3 max en acte 1).
+
 ## 6. Points ouverts
 
 | Sujet | Statut | Jalon cible |

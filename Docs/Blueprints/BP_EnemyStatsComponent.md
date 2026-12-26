@@ -37,6 +37,10 @@ BeginPlay et Tick : vides (placeholders par defaut).
 
 ---
 
+## Mise a jour 26/12/2026 -- ENEMY-Acte1
+- InitStats : GetDataTableRowNames une fois, puis Array_Contains a chaque tour (avant : repli sur le niveau 1)
+- Une table DT_Prog_<Ennemi> par ennemi, niveaux 1-25, generee par Outils/tables_mobs.py (ne pas retoucher a la main)
+
 ## Dependances
 
 - **Lit** : DT_Prog_EnemyBase (via ProgressionTable), S_EnemyStatsRow
