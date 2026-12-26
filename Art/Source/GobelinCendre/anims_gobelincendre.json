@@ -1,0 +1,322 @@
+{
+ "armature": "Armature_GobelinCendre",
+ "mesh": "SK_GobelinCendre",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "bras": {
+   "os_l": [
+    "arm_up_l",
+    "arm_lo_l"
+   ],
+   "os_r": [
+    "arm_up_r",
+    "arm_lo_r"
+   ],
+   "repartition": [
+    0.7,
+    0.3
+   ]
+  },
+  "jambes": {
+   "os_l": [
+    "leg_up_l",
+    "leg_lo_l"
+   ],
+   "os_r": [
+    "leg_up_r",
+    "leg_lo_r"
+   ],
+   "repartition": [
+    1.0,
+    -0.3
+   ]
+  }
+ },
+ "simples": {
+  "tete": "head",
+  "queue": "tail1"
+ },
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_GobelinCendre_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "bras.pli": 0.0,
+     "tete.pli": -2.152,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.025,
+     "bras.pli": 5.0,
+     "tete.pli": 2.09,
+     "queue.lacet": 10.0
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "bras.pli": 0.0,
+     "tete.pli": 2.152,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.975,
+     "bras.pli": -5.0,
+     "tete.pli": -2.09,
+     "queue.lacet": -10.0
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "bras.pli": -0.0,
+     "tete.pli": -2.152,
+     "queue.lacet": -0.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_GobelinCendre_Walk",
+   "frames": 32,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.024,
+     "roulis": 0.0,
+     "jambes.pli_l": 0.0,
+     "jambes.pli_r": 0.0,
+     "bras.pli_l": 0.0,
+     "bras.pli_r": 0.0,
+     "tete.pli": 0.0,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 4,
+     "haut": 0.048,
+     "tete.pli": 3.0
+    },
+    {
+     "f": 8,
+     "haut": 0.024,
+     "roulis": 3.0,
+     "jambes.pli_l": 28.0,
+     "jambes.pli_r": -28.0,
+     "bras.pli_l": -20.0,
+     "bras.pli_r": 20.0,
+     "tete.pli": 0.0,
+     "queue.lacet": 14.0
+    },
+    {
+     "f": 12,
+     "haut": 0.0,
+     "tete.pli": -3.0
+    },
+    {
+     "f": 16,
+     "haut": 0.024,
+     "roulis": 0.0,
+     "jambes.pli_l": 0.0,
+     "jambes.pli_r": -0.0,
+     "bras.pli_l": -0.0,
+     "bras.pli_r": 0.0,
+     "tete.pli": -0.0,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 20,
+     "haut": 0.048,
+     "tete.pli": 3.0
+    },
+    {
+     "f": 24,
+     "haut": 0.024,
+     "roulis": -3.0,
+     "jambes.pli_l": -28.0,
+     "jambes.pli_r": 28.0,
+     "bras.pli_l": 20.0,
+     "bras.pli_r": -20.0,
+     "tete.pli": 0.0,
+     "queue.lacet": -14.0
+    },
+    {
+     "f": 28,
+     "haut": 0.0,
+     "tete.pli": -3.0
+    },
+    {
+     "f": 32,
+     "haut": 0.024,
+     "roulis": -0.0,
+     "jambes.pli_l": -0.0,
+     "jambes.pli_r": 0.0,
+     "bras.pli_l": 0.0,
+     "bras.pli_r": -0.0,
+     "tete.pli": -0.0,
+     "queue.lacet": -0.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_GobelinCendre_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "lacet": 0,
+     "bras.pli_r": 0,
+     "bras.ecart_r": 0,
+     "bras.pli_l": 0,
+     "tete.pli": 0
+    },
+    {
+     "f": 14,
+     "haut": 0,
+     "avant": -0.144,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie",
+     "lacet": -22,
+     "bras.pli_r": 55,
+     "bras.ecart_r": -40,
+     "bras.pli_l": -20,
+     "tete.pli": -10
+    },
+    {
+     "f": 20,
+     "haut": 0.096,
+     "avant": 0.48,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree",
+     "lacet": 20,
+     "bras.pli_r": -85,
+     "bras.ecart_r": -8,
+     "bras.pli_l": 22,
+     "tete.pli": 12
+    },
+    {
+     "f": 30,
+     "avant": 0.40800000000000003,
+     "tangage": 8,
+     "ecrasement": 0.95,
+     "lacet": 16,
+     "bras.pli_r": -70
+    },
+    {
+     "f": 46,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "lacet": 0,
+     "bras.pli_r": 0,
+     "bras.ecart_r": 0,
+     "bras.pli_l": 0,
+     "tete.pli": 0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   }
+  },
+  {
+   "nom": "A_GobelinCendre_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "bras.ecart": 0
+    },
+    {
+     "f": 3,
+     "avant": -0.144,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie",
+     "bras.ecart": -28
+    },
+    {
+     "f": 20,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "bras.ecart": 0
+    }
+   ]
+  },
+  {
+   "nom": "A_GobelinCendre_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "bras.ecart": 0,
+     "jambes.pli": 0
+    },
+    {
+     "f": 8,
+     "haut": 0.168,
+     "avant": -0.216,
+     "tangage": -18,
+     "interp": "sortie"
+    },
+    {
+     "f": 24,
+     "haut": 0,
+     "avant": -0.48,
+     "tangage": -84,
+     "interp": "entree",
+     "bras.ecart": -45,
+     "jambes.pli": -22
+    },
+    {
+     "f": 30,
+     "haut": 0.048,
+     "tangage": -78
+    },
+    {
+     "f": 36,
+     "haut": 0,
+     "tangage": -86,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "avant": -0.48,
+     "tangage": -86,
+     "bras.ecart": -55,
+     "jambes.pli": -12
+    }
+   ]
+  }
+ ]
+}

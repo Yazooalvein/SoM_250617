@@ -1,0 +1,24 @@
+{
+ "name": "Arme_SabreArtificier",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 1.1,
+ "tris": 3000,
+ "kind": "object",
+ "concept_prompt": "Replace this blank white canvas with a new original design: one sword lying alone, an inanimate weapon: a chunky cartoon sabre with a broad curved steel blade, bronze crossguard with a round green gem, wrapped grip, vertical with the tip up. Polished stylized 3D-rendered game prop, bright saturated colors, smooth glossy toy-like surfaces. A single inanimate object, not alive: no face, no eyes, no mouth, no arms, no legs, no character. Centered, plain pure white background, no ground, no shadow, no text.",
+ "describe": "one sword lying alone, an inanimate weapon: a chunky cartoon sabre with a broad curved steel blade, bronze crossguard with a round green gem, wrapped grip, vertical with the tip up",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is the picture only a sword, with no creature or character?",
+   true
+  ],
+  [
+   "Is there no face, hand or arm?",
+   true
+  ]
+ ],
+ "legs_hint": null
+}

@@ -1,0 +1,201 @@
+{
+ "armature": "Armature_DroneBraise",
+ "mesh": "SK_DroneBraise",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {},
+ "simples": {
+  "haut_": "top"
+ },
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_DroneBraise_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.245,
+     "roulis": 0.0
+    },
+    {
+     "f": 15,
+     "haut": 0.301,
+     "roulis": 5.0
+    },
+    {
+     "f": 30,
+     "haut": 0.245,
+     "roulis": 0.0
+    },
+    {
+     "f": 45,
+     "haut": 0.189,
+     "roulis": -5.0
+    },
+    {
+     "f": 60,
+     "haut": 0.245,
+     "roulis": -0.0
+    }
+   ],
+   "boucle": true,
+   "sol": false
+  },
+  {
+   "nom": "A_DroneBraise_Walk",
+   "frames": 32,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.245,
+     "tangage": 14
+    },
+    {
+     "f": 8,
+     "haut": 0.287
+    },
+    {
+     "f": 16,
+     "haut": 0.245
+    },
+    {
+     "f": 24,
+     "haut": 0.203
+    },
+    {
+     "f": 32,
+     "haut": 0.245,
+     "tangage": 14
+    }
+   ],
+   "boucle": true,
+   "sol": false
+  },
+  {
+   "nom": "A_DroneBraise_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.24499999999999997,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 14,
+     "haut": 0.24499999999999997,
+     "avant": -0.08399999999999999,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie"
+    },
+    {
+     "f": 20,
+     "haut": 0.30099999999999993,
+     "avant": 0.27999999999999997,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree"
+    },
+    {
+     "f": 30,
+     "avant": 0.238,
+     "tangage": 8,
+     "ecrasement": 0.95,
+     "haut": 0.24499999999999997
+    },
+    {
+     "f": 46,
+     "haut": 0.24499999999999997,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   },
+   "sol": false
+  },
+  {
+   "nom": "A_DroneBraise_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.24499999999999997,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 3,
+     "avant": -0.08399999999999999,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie",
+     "haut": 0.24499999999999997
+    },
+    {
+     "f": 20,
+     "haut": 0.24499999999999997,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    }
+   ],
+   "sol": false
+  },
+  {
+   "nom": "A_DroneBraise_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.24499999999999997,
+     "roulis": 0,
+     "tangage": 0
+    },
+    {
+     "f": 10,
+     "haut": 0.38499999999999995,
+     "roulis": -25,
+     "interp": "sortie"
+    },
+    {
+     "f": 26,
+     "haut": 0,
+     "roulis": 150,
+     "tangage": 40,
+     "interp": "entree"
+    },
+    {
+     "f": 32,
+     "haut": 0.08399999999999999,
+     "roulis": 170
+    },
+    {
+     "f": 40,
+     "haut": 0,
+     "roulis": 180,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "roulis": 180,
+     "tangage": 40
+    }
+   ]
+  }
+ ]
+}

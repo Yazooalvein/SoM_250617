@@ -1,0 +1,28 @@
+{
+ "name": "Artificier",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 2.0,
+ "tris": 24000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: an adult human villain commander, a boss with realistic adult proportions about seven heads tall, visible human face with sharp eyes and a cold smirk, swept back silver hair, emerald-green officer armor with bronze trim and large shoulder plates, long flame-orange half cape, a belt of round dark blue bombs, tall boots, standing in an A-pose with arms away from the body, empty open hands. Colorful anime fantasy action RPG character in the spirit of the Japanese 1990s Mana-like games and their 3D remakes, adult proportions, NOT chibi, clean smooth cel-like surfaces, bright saturated colors, imposing and charismatic. 3D rendered game model. Whole body visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text.",
+ "describe": "an adult human villain commander, a boss with realistic adult proportions about seven heads tall, visible human face with sharp eyes and a cold smirk, swept back silver hair, emerald-green officer armor with bronze trim and large shoulder plates, long flame-orange half cape, a belt of round dark blue bombs, tall boots, standing in an A-pose with arms away from the body, empty open hands",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it an adult human with a visible face (no helmet covering it)?",
+   true
+  ],
+  [
+   "Are the proportions adult, not chibi?",
+   true
+  ],
+  [
+   "Are both hands free of weapons?",
+   true
+  ]
+ ],
+ "legs_hint": 2
+}

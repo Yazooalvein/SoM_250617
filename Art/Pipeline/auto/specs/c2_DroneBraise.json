@@ -1,0 +1,28 @@
+{
+ "name": "DroneBraise",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 0.7,
+ "tris": 5000,
+ "kind": "object",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a flying war drone, a mechanical gadget with no legs and no feet: a round steel-blue riveted sphere with one big round yellow glass lens, a short front cannon, two small side thrusters with orange flames, short brass spikes on top, hovering in the air. Polished stylized 3D-rendered game prop, bright saturated colors, smooth glossy toy-like surfaces. A single inanimate object, not alive: no face, no eyes, no mouth, no arms, no legs, no character. Centered, plain pure white background, no ground, no shadow, no text.",
+ "describe": "a flying war drone, a mechanical gadget with no legs and no feet: a round steel-blue riveted sphere with one big round yellow glass lens, a short front cannon, two small side thrusters with orange flames, short brass spikes on top, hovering in the air",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a small mechanical flying device?",
+   true
+  ],
+  [
+   "Does it have a lens eye?",
+   true
+  ],
+  [
+   "Is it completely without legs, feet or boots?",
+   true
+  ]
+ ],
+ "legs_hint": null
+}

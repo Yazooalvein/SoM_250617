@@ -1,0 +1,28 @@
+{
+ "name": "Cuirasablon",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 1.2,
+ "tris": 10000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a stocky burrowing beast with bright golden armor plates over a lime-green body, a pointed beak-like snout with three short horns, large fan-shaped ears, big digging claws, short tail, four short legs. Cute colorful chibi monster in the spirit of 1990s Japanese fantasy action RPGs and their 3D remakes: oversized head, short chunky limbs, bright saturated colors, smooth glossy toy-like surfaces, simple clean shapes, big expressive mischievous eyes, playful not scary. 3D rendered game model. Whole object visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text, no frame.",
+ "describe": "a stocky burrowing beast with bright golden armor plates over a lime-green body, a pointed beak-like snout with three short horns, large fan-shaped ears, big digging claws, short tail, four short legs",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Does it have golden armor plates?",
+   true
+  ],
+  [
+   "Does it have horns or a pointed snout?",
+   true
+  ],
+  [
+   "Is it standing on four legs?",
+   true
+  ]
+ ],
+ "legs_hint": 4
+}

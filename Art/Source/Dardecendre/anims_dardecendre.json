@@ -1,0 +1,346 @@
+{
+ "armature": "Armature_Dardecendre",
+ "mesh": "SK_Dardecendre",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "leg1": {
+   "os_l": [
+    "leg1_l"
+   ],
+   "os_r": [
+    "leg1_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  },
+  "leg2": {
+   "os_l": [
+    "leg2_l"
+   ],
+   "os_r": [
+    "leg2_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  },
+  "leg3": {
+   "os_l": [
+    "leg3_l"
+   ],
+   "os_r": [
+    "leg3_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  }
+ },
+ "simples": {
+  "queue1": "tail1",
+  "queue2": "tail2"
+ },
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_Dardecendre_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "queue1.pli": 0.0,
+     "queue2.pli": -4.165
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.025,
+     "queue1.pli": 3.3,
+     "queue2.pli": 2.675
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "queue1.pli": 0.0,
+     "queue2.pli": 4.165
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.975,
+     "queue1.pli": -3.3,
+     "queue2.pli": -2.675
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "queue1.pli": -0.0,
+     "queue2.pli": -4.165
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Dardecendre_Walk",
+   "frames": 24,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.017,
+     "roulis": 0.0,
+     "leg1.pli_l": 0.0,
+     "leg1.pli_r": 0.0,
+     "leg1.ecart_l": 3.85,
+     "leg1.ecart_r": -3.85,
+     "leg2.pli_l": 0.0,
+     "leg2.pli_r": 0.0,
+     "leg2.ecart_l": -3.85,
+     "leg2.ecart_r": 3.85,
+     "leg3.pli_l": 0.0,
+     "leg3.pli_r": 0.0,
+     "leg3.ecart_l": 3.85,
+     "leg3.ecart_r": -3.85
+    },
+    {
+     "f": 3,
+     "haut": 0.033
+    },
+    {
+     "f": 6,
+     "haut": 0.017,
+     "roulis": 2.0,
+     "leg1.pli_l": 9.35,
+     "leg1.pli_r": -9.35,
+     "leg1.ecart_l": 0.003,
+     "leg1.ecart_r": -0.003,
+     "leg2.pli_l": -9.35,
+     "leg2.pli_r": 9.35,
+     "leg2.ecart_l": -0.003,
+     "leg2.ecart_r": 0.003,
+     "leg3.pli_l": 9.35,
+     "leg3.pli_r": -9.35,
+     "leg3.ecart_l": 0.003,
+     "leg3.ecart_r": -0.003
+    },
+    {
+     "f": 9,
+     "haut": 0.0
+    },
+    {
+     "f": 12,
+     "haut": 0.016,
+     "roulis": 0.0,
+     "leg1.pli_l": 0.0,
+     "leg1.pli_r": -0.0,
+     "leg1.ecart_l": -3.85,
+     "leg1.ecart_r": 3.85,
+     "leg2.pli_l": -0.0,
+     "leg2.pli_r": 0.0,
+     "leg2.ecart_l": 3.85,
+     "leg2.ecart_r": -3.85,
+     "leg3.pli_l": 0.0,
+     "leg3.pli_r": -0.0,
+     "leg3.ecart_l": -3.85,
+     "leg3.ecart_r": 3.85
+    },
+    {
+     "f": 15,
+     "haut": 0.033
+    },
+    {
+     "f": 18,
+     "haut": 0.017,
+     "roulis": -2.0,
+     "leg1.pli_l": -9.35,
+     "leg1.pli_r": 9.35,
+     "leg1.ecart_l": -0.003,
+     "leg1.ecart_r": 0.003,
+     "leg2.pli_l": 9.35,
+     "leg2.pli_r": -9.35,
+     "leg2.ecart_l": 0.003,
+     "leg2.ecart_r": -0.003,
+     "leg3.pli_l": -9.35,
+     "leg3.pli_r": 9.35,
+     "leg3.ecart_l": -0.003,
+     "leg3.ecart_r": 0.003
+    },
+    {
+     "f": 21,
+     "haut": 0.0
+    },
+    {
+     "f": 24,
+     "haut": 0.016,
+     "roulis": -0.0,
+     "leg1.pli_l": -0.0,
+     "leg1.pli_r": 0.0,
+     "leg1.ecart_l": 3.85,
+     "leg1.ecart_r": -3.85,
+     "leg2.pli_l": 0.0,
+     "leg2.pli_r": -0.0,
+     "leg2.ecart_l": -3.85,
+     "leg2.ecart_r": 3.85,
+     "leg3.pli_l": -0.0,
+     "leg3.pli_r": 0.0,
+     "leg3.ecart_l": 3.85,
+     "leg3.ecart_r": -3.85
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Dardecendre_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "queue1.pli": 0.0,
+     "queue2.pli": 0.0,
+     "leg1.pli": 0.0,
+     "leg1.ecart": 0.0
+    },
+    {
+     "f": 14,
+     "haut": 0,
+     "avant": -0.132,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie",
+     "queue1.pli": -9.9,
+     "queue2.pli": -13.2,
+     "leg1.pli": 8.8,
+     "leg1.ecart": -11.0
+    },
+    {
+     "f": 20,
+     "haut": 0.08800000000000001,
+     "avant": 0.44000000000000006,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree",
+     "queue1.pli": 15.4,
+     "queue2.pli": 23.1,
+     "leg1.pli": -16.5,
+     "leg1.ecart": 3.3
+    },
+    {
+     "f": 30,
+     "avant": 0.37400000000000005,
+     "tangage": 8,
+     "ecrasement": 0.95
+    },
+    {
+     "f": 46,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "queue1.pli": 0.0,
+     "queue2.pli": 0.0,
+     "leg1.pli": 0.0,
+     "leg1.ecart": 0.0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   }
+  },
+  {
+   "nom": "A_Dardecendre_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 3,
+     "avant": -0.132,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie"
+    },
+    {
+     "f": 20,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Dardecendre_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "leg1.ecart": 0.0,
+     "leg2.ecart": 0.0,
+     "leg3.ecart": 0.0
+    },
+    {
+     "f": 8,
+     "haut": 0.132,
+     "avant": -0.22000000000000003,
+     "tangage": -14,
+     "ecrasement": 1.08,
+     "interp": "sortie"
+    },
+    {
+     "f": 22,
+     "haut": 0,
+     "avant": -0.33,
+     "roulis": 82,
+     "tangage": 0,
+     "ecrasement": 0.9,
+     "interp": "entree",
+     "leg1.ecart": -11.0,
+     "leg2.ecart": -11.0,
+     "leg3.ecart": -11.0
+    },
+    {
+     "f": 27,
+     "haut": 0.044000000000000004,
+     "roulis": 76
+    },
+    {
+     "f": 32,
+     "haut": 0,
+     "roulis": 84,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "avant": -0.33,
+     "roulis": 84,
+     "ecrasement": 0.92,
+     "leg1.ecart": 13.2,
+     "leg2.ecart": 13.2,
+     "leg3.ecart": 13.2
+    }
+   ]
+  }
+ ]
+}

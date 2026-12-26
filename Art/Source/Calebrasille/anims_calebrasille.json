@@ -1,0 +1,217 @@
+{
+ "armature": "Armature_Calebrasille",
+ "mesh": "SK_Calebrasille",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {},
+ "simples": {
+  "haut_": "top"
+ },
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_Calebrasille_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "haut_.lacet": 0.0
+    },
+    {
+     "f": 8,
+     "ecrasement": 1.06
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.0,
+     "haut_.lacet": 8.0
+    },
+    {
+     "f": 22,
+     "ecrasement": 0.94
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "haut_.lacet": 0.0
+    },
+    {
+     "f": 38,
+     "ecrasement": 1.06
+    },
+    {
+     "f": 45,
+     "ecrasement": 1.0,
+     "haut_.lacet": -8.0
+    },
+    {
+     "f": 52,
+     "ecrasement": 0.94
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "haut_.lacet": -0.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Calebrasille_Walk",
+   "frames": 32,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "ecrasement": 0.82
+    },
+    {
+     "f": 6,
+     "haut": 0.096,
+     "ecrasement": 1.14,
+     "interp": "sortie"
+    },
+    {
+     "f": 14,
+     "haut": 0.24,
+     "ecrasement": 1.04
+    },
+    {
+     "f": 22,
+     "haut": 0,
+     "ecrasement": 1.1,
+     "interp": "entree"
+    },
+    {
+     "f": 26,
+     "ecrasement": 0.78
+    },
+    {
+     "f": 32,
+     "haut": 0,
+     "ecrasement": 0.82
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Calebrasille_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "haut_.pli": 0
+    },
+    {
+     "f": 14,
+     "haut": 0,
+     "avant": -0.096,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie",
+     "haut_.pli": -20
+    },
+    {
+     "f": 20,
+     "haut": 0.064,
+     "avant": 0.32000000000000006,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree",
+     "haut_.pli": 30
+    },
+    {
+     "f": 30,
+     "avant": 0.272,
+     "tangage": 8,
+     "ecrasement": 0.95
+    },
+    {
+     "f": 46,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "haut_.pli": 0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   }
+  },
+  {
+   "nom": "A_Calebrasille_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 3,
+     "avant": -0.096,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie"
+    },
+    {
+     "f": 20,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Calebrasille_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 6,
+     "ecrasement": 0.8
+    },
+    {
+     "f": 18,
+     "haut": 0.12,
+     "ecrasement": 1.35,
+     "interp": "sortie"
+    },
+    {
+     "f": 24,
+     "haut": 0,
+     "ecrasement": 0.3,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "ecrasement": 0.25
+    }
+   ]
+  }
+ ]
+}

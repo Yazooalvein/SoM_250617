@@ -1,0 +1,28 @@
+{
+ "name": "GobelinCendre",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 1.2,
+ "tris": 9000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a chibi goblin with a huge head, magenta-pink skin, long pointed ears sticking out sideways, a small horned leather cap, a wide fanged grin, red tunic with a gold collar, brown gloves and boots, standing in an A-pose with arms away from the body, empty open hands. Cute colorful chibi monster in the spirit of 1990s Japanese fantasy action RPGs and their 3D remakes: oversized head, short chunky limbs, bright saturated colors, smooth glossy toy-like surfaces, simple clean shapes, big expressive mischievous eyes, playful not scary. 3D rendered game model. Whole object visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text, no frame.",
+ "describe": "a chibi goblin with a huge head, magenta-pink skin, long pointed ears sticking out sideways, a small horned leather cap, a wide fanged grin, red tunic with a gold collar, brown gloves and boots, standing in an A-pose with arms away from the body, empty open hands",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a goblin with long or pointed ears?",
+   true
+  ],
+  [
+   "Is it standing upright on two legs with two arms?",
+   true
+  ],
+  [
+   "Are both hands empty (no weapon)?",
+   true
+  ]
+ ],
+ "legs_hint": 2
+}

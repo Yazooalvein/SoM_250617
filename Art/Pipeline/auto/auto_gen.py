@@ -123,8 +123,13 @@ Return ONLY a JSON object: {{"legs_count": integer ({spec['count_question']}), "
 "answers": {{"c0": bool, "c1": bool, ...}}, "appeal": 0-10, "defects": [short strings], "fix": "one short English sentence to ADD to the drawing prompt to fix the main defect, empty if none"}}
 Questions:
 {_checks_block(spec)}"""
-    j = vlm_json(p, [os.path.join(HERE, spec["ref"]), cand])
-    good, miss = _eval_checks(spec, j)
+    if spec.get("t2i"):
+        p = p.replace("Image 1 is the REFERENCE design. Image 2 is a CANDIDATE redraw of it.", "Image 1 is a blank page, ignore it. Image 2 is a CANDIDATE drawing of: " + spec["describe"] + ".")
+        j = vlm_json(p, [os.path.join(HERE, spec["ref"]), cand])
+        good, miss = _eval_checks(spec, j)
+    else:
+        j = vlm_json(p, [os.path.join(HERE, spec["ref"]), cand])
+        good, miss = _eval_checks(spec, j)
     notcr = spec.get("kind", "creature") != "creature"
     if notcr and "leg" in str(j.get("fix", "")).lower(): j["fix"] = ""
     ok = good and (notcr or j.get("single_creature") is True) and j.get("appeal", 0) >= 6 and (spec.get("count_expected") is None or j.get("legs_count") == spec["count_expected"])
@@ -166,6 +171,8 @@ def judge_pair(spec, a, b):
         p = f"""Image 1 is the REFERENCE design of a game creature. Image 2 is candidate A, image 3 is candidate B (redraws of the reference).
 Which candidate is more faithful to the reference design (shape, proportions, colors, distinctive features) AND looks more appealing as a polished game creature?
 Return ONLY JSON: {{"winner": "A" or "B"}}"""
+        if spec.get("t2i"):
+            p = p.replace("Image 1 is the REFERENCE design of a game creature.", "Image 1 is a blank page, ignore it. The intended design is: " + spec["describe"] + ".").replace("redraws of the reference", "drawings of it").replace("faithful to the reference design", "faithful to the description")
         return vlm_json(p, [os.path.join(HERE, spec["ref"]), x, y]).get("winner")
     w1 = ask(a, b); w2 = ask(b, a)
     if w1 == "A" and w2 == "B": return a

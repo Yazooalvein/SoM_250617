@@ -1,0 +1,299 @@
+{
+ "armature": "Armature_Faucharde",
+ "mesh": "SK_Faucharde",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "leg1": {
+   "os_l": [
+    "leg1_l"
+   ],
+   "os_r": [
+    "leg1_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  },
+  "leg2": {
+   "os_l": [
+    "leg2_l"
+   ],
+   "os_r": [
+    "leg2_r"
+   ],
+   "repartition": [
+    1.0
+   ]
+  }
+ },
+ "simples": {},
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_Faucharde_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.025
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.975
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Faucharde_Walk",
+   "frames": 24,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.019,
+     "roulis": 0.0,
+     "leg1.pli_l": 0.0,
+     "leg1.pli_r": 0.0,
+     "leg1.ecart_l": 2.8,
+     "leg1.ecart_r": -2.8,
+     "leg2.pli_l": 0.0,
+     "leg2.pli_r": 0.0,
+     "leg2.ecart_l": -2.8,
+     "leg2.ecart_r": 2.8
+    },
+    {
+     "f": 3,
+     "haut": 0.039
+    },
+    {
+     "f": 6,
+     "haut": 0.02,
+     "roulis": 2.0,
+     "leg1.pli_l": 6.8,
+     "leg1.pli_r": -6.8,
+     "leg1.ecart_l": 0.002,
+     "leg1.ecart_r": -0.002,
+     "leg2.pli_l": -6.8,
+     "leg2.pli_r": 6.8,
+     "leg2.ecart_l": -0.002,
+     "leg2.ecart_r": 0.002
+    },
+    {
+     "f": 9,
+     "haut": 0.0
+    },
+    {
+     "f": 12,
+     "haut": 0.019,
+     "roulis": 0.0,
+     "leg1.pli_l": 0.0,
+     "leg1.pli_r": -0.0,
+     "leg1.ecart_l": -2.8,
+     "leg1.ecart_r": 2.8,
+     "leg2.pli_l": -0.0,
+     "leg2.pli_r": 0.0,
+     "leg2.ecart_l": 2.8,
+     "leg2.ecart_r": -2.8
+    },
+    {
+     "f": 15,
+     "haut": 0.039
+    },
+    {
+     "f": 18,
+     "haut": 0.02,
+     "roulis": -2.0,
+     "leg1.pli_l": -6.8,
+     "leg1.pli_r": 6.8,
+     "leg1.ecart_l": -0.002,
+     "leg1.ecart_r": 0.002,
+     "leg2.pli_l": 6.8,
+     "leg2.pli_r": -6.8,
+     "leg2.ecart_l": 0.002,
+     "leg2.ecart_r": -0.002
+    },
+    {
+     "f": 21,
+     "haut": 0.0
+    },
+    {
+     "f": 24,
+     "haut": 0.019,
+     "roulis": -0.0,
+     "leg1.pli_l": -0.0,
+     "leg1.pli_r": 0.0,
+     "leg1.ecart_l": 2.8,
+     "leg1.ecart_r": -2.8,
+     "leg2.pli_l": 0.0,
+     "leg2.pli_r": -0.0,
+     "leg2.ecart_l": -2.8,
+     "leg2.ecart_r": 2.8
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Faucharde_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "queue1.pli": 0.0,
+     "queue2.pli": 0.0,
+     "leg1.pli": 0.0,
+     "leg1.ecart": 0.0
+    },
+    {
+     "f": 14,
+     "haut": 0,
+     "avant": -0.156,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie",
+     "queue1.pli": -7.2,
+     "queue2.pli": -9.6,
+     "leg1.pli": 6.4,
+     "leg1.ecart": -8.0
+    },
+    {
+     "f": 20,
+     "haut": 0.10400000000000001,
+     "avant": 0.52,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree",
+     "queue1.pli": 11.2,
+     "queue2.pli": 16.8,
+     "leg1.pli": -12.0,
+     "leg1.ecart": 2.4
+    },
+    {
+     "f": 30,
+     "avant": 0.44200000000000006,
+     "tangage": 8,
+     "ecrasement": 0.95
+    },
+    {
+     "f": 46,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "queue1.pli": 0.0,
+     "queue2.pli": 0.0,
+     "leg1.pli": 0.0,
+     "leg1.ecart": 0.0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   }
+  },
+  {
+   "nom": "A_Faucharde_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 3,
+     "avant": -0.156,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie"
+    },
+    {
+     "f": 20,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Faucharde_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "leg1.ecart": 0.0,
+     "leg2.ecart": 0.0
+    },
+    {
+     "f": 8,
+     "haut": 0.156,
+     "avant": -0.26,
+     "tangage": -14,
+     "ecrasement": 1.08,
+     "interp": "sortie"
+    },
+    {
+     "f": 22,
+     "haut": 0,
+     "avant": -0.39,
+     "roulis": 82,
+     "tangage": 0,
+     "ecrasement": 0.9,
+     "interp": "entree",
+     "leg1.ecart": -8.0,
+     "leg2.ecart": -8.0
+    },
+    {
+     "f": 27,
+     "haut": 0.052000000000000005,
+     "roulis": 76
+    },
+    {
+     "f": 32,
+     "haut": 0,
+     "roulis": 84,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "avant": -0.39,
+     "roulis": 84,
+     "ecrasement": 0.92,
+     "leg1.ecart": 9.6,
+     "leg2.ecart": 9.6
+    }
+   ]
+  }
+ ]
+}

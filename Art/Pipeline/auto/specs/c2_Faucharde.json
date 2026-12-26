@@ -1,0 +1,28 @@
+{
+ "name": "Faucharde",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 1.3,
+ "tris": 14000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a round smooth glossy orange critter with NO fur, mostly one big face with a grumpy mouth and big yellow eyes, two large curved ivory horns, standing on six thick sturdy curved blade legs of deep blue-violet, three on each side, well separated from each other. Cute colorful chibi monster in the spirit of 1990s Japanese fantasy action RPGs and their 3D remakes: oversized head, short chunky limbs, bright saturated colors, smooth glossy toy-like surfaces, simple clean shapes, big expressive mischievous eyes, playful not scary. 3D rendered game model. Whole object visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text, no frame.",
+ "describe": "a round smooth glossy orange critter with NO fur, mostly one big face with a grumpy mouth and big yellow eyes, two large curved ivory horns, standing on six thick sturdy curved blade legs of deep blue-violet, three on each side, well separated from each other",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is the body smooth without fur?",
+   true
+  ],
+  [
+   "Does it have two horns?",
+   true
+  ],
+  [
+   "Does it stand on thick blade-like legs?",
+   true
+  ]
+ ],
+ "legs_hint": null
+}

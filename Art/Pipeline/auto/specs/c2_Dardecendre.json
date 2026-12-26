@@ -1,0 +1,28 @@
+{
+ "name": "Dardecendre",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 1.1,
+ "tris": 9000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a plump golden-yellow desert scorpion with a big round head-body, two oversized rounded pincers with violet tips, six short stubby legs, a thick beaded tail curled over its head ending in a violet stinger, two huge cheeky eyes. Cute colorful chibi monster in the spirit of 1990s Japanese fantasy action RPGs and their 3D remakes: oversized head, short chunky limbs, bright saturated colors, smooth glossy toy-like surfaces, simple clean shapes, big expressive mischievous eyes, playful not scary. 3D rendered game model. Whole object visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text, no frame.",
+ "describe": "a plump golden-yellow desert scorpion with a big round head-body, two oversized rounded pincers with violet tips, six short stubby legs, a thick beaded tail curled over its head ending in a violet stinger, two huge cheeky eyes",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a scorpion?",
+   true
+  ],
+  [
+   "Is the tail curled up over its back with a stinger?",
+   true
+  ],
+  [
+   "Does it have two big pincers?",
+   true
+  ]
+ ],
+ "legs_hint": null
+}

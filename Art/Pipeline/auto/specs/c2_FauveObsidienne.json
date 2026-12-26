@@ -1,0 +1,28 @@
+{
+ "name": "FauveObsidienne",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 2.4,
+ "tris": 24000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a huge chunky bright orange tiger boss with dark brown stripes, a fluffy white beard-mane and white belly, two rows of big ivory spikes along its back, two oversized sabre fangs, massive round paws, a thick striped tail, big fierce blue eyes, low heavy stance. Cute colorful chibi monster in the spirit of 1990s Japanese fantasy action RPGs and their 3D remakes: oversized head, short chunky limbs, bright saturated colors, smooth glossy toy-like surfaces, simple clean shapes, big expressive mischievous eyes, playful not scary. 3D rendered game model. Whole object visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text, no frame.",
+ "describe": "a huge chunky bright orange tiger boss with dark brown stripes, a fluffy white beard-mane and white belly, two rows of big ivory spikes along its back, two oversized sabre fangs, massive round paws, a thick striped tail, big fierce blue eyes, low heavy stance",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a tiger on four legs?",
+   true
+  ],
+  [
+   "Are there big spikes along its back?",
+   true
+  ],
+  [
+   "Is it mostly orange?",
+   true
+  ]
+ ],
+ "legs_hint": 4
+}

@@ -1,0 +1,28 @@
+{
+ "name": "Braisillon",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 0.9,
+ "tris": 8000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a very round chubby bright yellow baby fire dragon, egg-shaped body with a cream belly, one big round friendly eye on each side, tiny nubby arms, two stout feet, small orange flame-shaped crest and a short tail with an orange flame tip. Cute colorful chibi monster in the spirit of 1990s Japanese fantasy action RPGs and their 3D remakes: oversized head, short chunky limbs, bright saturated colors, smooth glossy toy-like surfaces, simple clean shapes, big expressive mischievous eyes, playful not scary. 3D rendered game model. Whole object visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text, no frame.",
+ "describe": "a very round chubby bright yellow baby fire dragon, egg-shaped body with a cream belly, one big round friendly eye on each side, tiny nubby arms, two stout feet, small orange flame-shaped crest and a short tail with an orange flame tip",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a small chubby dragon creature?",
+   true
+  ],
+  [
+   "Is it mostly yellow?",
+   true
+  ],
+  [
+   "Does it have a tail?",
+   true
+  ]
+ ],
+ "legs_hint": 2
+}

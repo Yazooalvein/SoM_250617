@@ -1,0 +1,313 @@
+{
+ "armature": "Armature_Cuirasablon",
+ "mesh": "SK_Cuirasablon",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "av": {
+   "os_l": [
+    "leg_fl_up",
+    "leg_fl_lo"
+   ],
+   "os_r": [
+    "leg_fr_up",
+    "leg_fr_lo"
+   ],
+   "repartition": [
+    1.0,
+    -0.4
+   ]
+  },
+  "ar": {
+   "os_l": [
+    "leg_bl_up",
+    "leg_bl_lo"
+   ],
+   "os_r": [
+    "leg_br_up",
+    "leg_br_lo"
+   ],
+   "repartition": [
+    1.0,
+    -0.5
+   ]
+  }
+ },
+ "simples": {
+  "tete": "head",
+  "queue1": "tail1",
+  "queue2": "tail2"
+ },
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_Cuirasablon_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "tete.lacet": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": -13.464
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.025,
+     "tete.lacet": 7.0,
+     "queue1.lacet": 12.0,
+     "queue2.lacet": 8.645
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "tete.lacet": 0.0,
+     "queue1.lacet": 0.0,
+     "queue2.lacet": 13.464
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.975,
+     "tete.lacet": -7.0,
+     "queue1.lacet": -12.0,
+     "queue2.lacet": -8.645
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "tete.lacet": -0.0,
+     "queue1.lacet": -0.0,
+     "queue2.lacet": -13.464
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Cuirasablon_Walk",
+   "frames": 32,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.024,
+     "roulis": 0.0,
+     "av.pli_l": 0.0,
+     "av.pli_r": 0.0,
+     "ar.pli_l": 0.0,
+     "ar.pli_r": 0.0,
+     "tete.pli": 0.0,
+     "queue1.lacet": 0.0
+    },
+    {
+     "f": 4,
+     "haut": 0.048,
+     "tete.pli": 4.0
+    },
+    {
+     "f": 8,
+     "haut": 0.024,
+     "roulis": 3.0,
+     "av.pli_l": 22.0,
+     "av.pli_r": -22.0,
+     "ar.pli_l": -22.0,
+     "ar.pli_r": 22.0,
+     "tete.pli": 0.0,
+     "queue1.lacet": 12.0
+    },
+    {
+     "f": 12,
+     "haut": 0.0,
+     "tete.pli": -4.0
+    },
+    {
+     "f": 16,
+     "haut": 0.024,
+     "roulis": 0.0,
+     "av.pli_l": 0.0,
+     "av.pli_r": -0.0,
+     "ar.pli_l": -0.0,
+     "ar.pli_r": 0.0,
+     "tete.pli": -0.0,
+     "queue1.lacet": 0.0
+    },
+    {
+     "f": 20,
+     "haut": 0.048,
+     "tete.pli": 4.0
+    },
+    {
+     "f": 24,
+     "haut": 0.024,
+     "roulis": -3.0,
+     "av.pli_l": -22.0,
+     "av.pli_r": 22.0,
+     "ar.pli_l": 22.0,
+     "ar.pli_r": -22.0,
+     "tete.pli": 0.0,
+     "queue1.lacet": -12.0
+    },
+    {
+     "f": 28,
+     "haut": 0.0,
+     "tete.pli": -4.0
+    },
+    {
+     "f": 32,
+     "haut": 0.024,
+     "roulis": -0.0,
+     "av.pli_l": -0.0,
+     "av.pli_r": 0.0,
+     "ar.pli_l": 0.0,
+     "ar.pli_r": -0.0,
+     "tete.pli": -0.0,
+     "queue1.lacet": -0.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Cuirasablon_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "av.pli": 0,
+     "ar.pli": 0,
+     "tete.pli": 0
+    },
+    {
+     "f": 14,
+     "haut": 0,
+     "avant": -0.144,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie",
+     "av.pli": 6,
+     "ar.pli": 14,
+     "tete.pli": -18
+    },
+    {
+     "f": 20,
+     "haut": 0.096,
+     "avant": 0.48,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree",
+     "av.pli": -38,
+     "ar.pli": 30,
+     "tete.pli": 16
+    },
+    {
+     "f": 30,
+     "avant": 0.40800000000000003,
+     "tangage": 8,
+     "ecrasement": 0.95
+    },
+    {
+     "f": 46,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "av.pli": 0,
+     "ar.pli": 0,
+     "tete.pli": 0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   }
+  },
+  {
+   "nom": "A_Cuirasablon_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 3,
+     "avant": -0.144,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie"
+    },
+    {
+     "f": 20,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Cuirasablon_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "av.pli": 0
+    },
+    {
+     "f": 8,
+     "haut": 0.144,
+     "avant": -0.24,
+     "tangage": -14,
+     "ecrasement": 1.08,
+     "interp": "sortie"
+    },
+    {
+     "f": 22,
+     "haut": 0,
+     "avant": -0.36,
+     "roulis": 82,
+     "tangage": 0,
+     "ecrasement": 0.9,
+     "interp": "entree",
+     "av.pli": -16,
+     "tete.pli": 10
+    },
+    {
+     "f": 27,
+     "haut": 0.048,
+     "roulis": 76
+    },
+    {
+     "f": 32,
+     "haut": 0,
+     "roulis": 84,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "avant": -0.36,
+     "roulis": 84,
+     "ecrasement": 0.92,
+     "av.pli": -16,
+     "tete.pli": 14
+    }
+   ]
+  }
+ ]
+}

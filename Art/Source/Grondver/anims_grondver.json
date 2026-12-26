@@ -1,0 +1,263 @@
+{
+ "armature": "Armature_Grondver",
+ "mesh": "SK_Grondver",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {},
+ "simples": {
+  "seg1": "seg1",
+  "seg2": "seg2",
+  "seg3": "seg3",
+  "head": "head"
+ },
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_Grondver_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "head.pli": 0.0,
+     "seg3.lacet": 0.0,
+     "seg2.lacet": 4.937
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.025,
+     "head.pli": 3.85,
+     "seg3.lacet": 4.4,
+     "seg2.lacet": 0.35
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "head.pli": 0.0,
+     "seg3.lacet": 0.0,
+     "seg2.lacet": -4.937
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.975,
+     "head.pli": -3.85,
+     "seg3.lacet": -4.4,
+     "seg2.lacet": -0.35
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "head.pli": -0.0,
+     "seg3.lacet": -0.0,
+     "seg2.lacet": 4.937
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Grondver_Walk",
+   "frames": 32,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "seg1.lacet": 0.0,
+     "seg2.lacet": -8.202,
+     "seg3.lacet": 0.0,
+     "head.lacet": -3.24
+    },
+    {
+     "f": 4,
+     "ecrasement": 1.06
+    },
+    {
+     "f": 8,
+     "ecrasement": 1.0,
+     "seg1.lacet": 6.6,
+     "seg2.lacet": 3.189,
+     "seg3.lacet": -5.5,
+     "head.lacet": -2.08
+    },
+    {
+     "f": 12,
+     "ecrasement": 0.94
+    },
+    {
+     "f": 16,
+     "ecrasement": 1.0,
+     "seg1.lacet": 0.0,
+     "seg2.lacet": 8.202,
+     "seg3.lacet": -0.0,
+     "head.lacet": 3.24
+    },
+    {
+     "f": 20,
+     "ecrasement": 1.06
+    },
+    {
+     "f": 24,
+     "ecrasement": 1.0,
+     "seg1.lacet": -6.6,
+     "seg2.lacet": -3.189,
+     "seg3.lacet": 5.5,
+     "head.lacet": 2.08
+    },
+    {
+     "f": 28,
+     "ecrasement": 0.94
+    },
+    {
+     "f": 32,
+     "ecrasement": 1.0,
+     "seg1.lacet": -0.0,
+     "seg2.lacet": -8.202,
+     "seg3.lacet": 0.0,
+     "head.lacet": -3.24
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Grondver_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "seg3.pli": 0.0,
+     "head.pli": 0.0
+    },
+    {
+     "f": 14,
+     "haut": 0,
+     "avant": -0.12,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie",
+     "seg3.pli": -13.2,
+     "head.pli": -11.0
+    },
+    {
+     "f": 20,
+     "haut": 0.08,
+     "avant": 0.4,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree",
+     "seg3.pli": 19.8,
+     "head.pli": 16.5
+    },
+    {
+     "f": 30,
+     "avant": 0.34,
+     "tangage": 8,
+     "ecrasement": 0.95
+    },
+    {
+     "f": 46,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "seg3.pli": 0.0,
+     "head.pli": 0.0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   }
+  },
+  {
+   "nom": "A_Grondver_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    },
+    {
+     "f": 3,
+     "avant": -0.12,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie"
+    },
+    {
+     "f": 20,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Grondver_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "seg3.pli": 0.0,
+     "head.pli": 0.0
+    },
+    {
+     "f": 8,
+     "haut": 0.12,
+     "avant": -0.2,
+     "tangage": -14,
+     "ecrasement": 1.08,
+     "interp": "sortie"
+    },
+    {
+     "f": 22,
+     "haut": 0,
+     "avant": -0.3,
+     "roulis": 82,
+     "tangage": 0,
+     "ecrasement": 0.9,
+     "interp": "entree",
+     "seg3.pli": 16.5,
+     "head.pli": 11.0
+    },
+    {
+     "f": 27,
+     "haut": 0.04,
+     "roulis": 76
+    },
+    {
+     "f": 32,
+     "haut": 0,
+     "roulis": 84,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "avant": -0.3,
+     "roulis": 84,
+     "ecrasement": 0.92,
+     "seg3.pli": 25.3,
+     "head.pli": 13.2
+    }
+   ]
+  }
+ ]
+}

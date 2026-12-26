@@ -1,0 +1,24 @@
+{
+ "name": "Prop_BombeArtificier",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 0.3,
+ "tris": 1500,
+ "kind": "object",
+ "concept_prompt": "Replace this blank white canvas with a new original design: one classic cartoon bomb, an inanimate object: a plain smooth glossy dark blue sphere with a brass cap and a short burning fuse. Polished stylized 3D-rendered game prop, bright saturated colors, smooth glossy toy-like surfaces. A single inanimate object, not alive: no face, no eyes, no mouth, no arms, no legs, no character. Centered, plain pure white background, no ground, no shadow, no text.",
+ "describe": "one classic cartoon bomb, an inanimate object: a plain smooth glossy dark blue sphere with a brass cap and a short burning fuse",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a plain round bomb?",
+   true
+  ],
+  [
+   "Is it completely without face, eyes, arms or legs?",
+   true
+  ]
+ ],
+ "legs_hint": null
+}

@@ -1,0 +1,28 @@
+{
+ "name": "Grondver",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 1.0,
+ "tris": 9000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a cheerful-looking burrowing larva monster with a segmented bright red-orange body with yellow swirl patterns, lime-green belly, front half raised, round head with small blue pincers and big eyes, short blue hook legs, spiked tail tip. Cute colorful chibi monster in the spirit of 1990s Japanese fantasy action RPGs and their 3D remakes: oversized head, short chunky limbs, bright saturated colors, smooth glossy toy-like surfaces, simple clean shapes, big expressive mischievous eyes, playful not scary. 3D rendered game model. Whole object visible, front three-quarter view, centered, plain pure white background, no ground, no shadow, no text, no frame.",
+ "describe": "a cheerful-looking burrowing larva monster with a segmented bright red-orange body with yellow swirl patterns, lime-green belly, front half raised, round head with small blue pincers and big eyes, short blue hook legs, spiked tail tip",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a segmented larva or worm creature?",
+   true
+  ],
+  [
+   "Is the front part raised?",
+   true
+  ],
+  [
+   "Is it mostly red or orange?",
+   true
+  ]
+ ],
+ "legs_hint": null
+}

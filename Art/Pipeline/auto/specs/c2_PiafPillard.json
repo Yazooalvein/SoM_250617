@@ -1,0 +1,28 @@
+{
+ "name": "PiafPillard",
+ "ref": "refs/blank.png",
+ "t2i": true,
+ "height_m": 1.0,
+ "tris": 9000,
+ "kind": "creature",
+ "concept_prompt": "Replace this blank white canvas with a new original design: a chubby white duck soldier, one single round head with one short rounded orange bill, two clear eyes, a small olive-green helmet sitting high on top of the head far above the eyes, a simple green vest, no backpack, orange webbed feet, two small white wings held out from the body. Cute colorful chibi 3D rendered game character, smooth glossy toy-like surfaces, front three-quarter view, whole body visible, plain pure white background, no shadow, no text.",
+ "describe": "a chubby white duck soldier with a big orange bill, an oversized round olive-green army helmet covering its eyebrows, a small green vest and backpack, orange webbed feet, small wings held away from the body, empty",
+ "count_question": "How many legs or feet does it stand on?",
+ "count_expected": null,
+ "contacts_expected": null,
+ "checks": [
+  [
+   "Is it a duck?",
+   true
+  ],
+  [
+   "Is it wearing a green helmet?",
+   true
+  ],
+  [
+   "Is it standing on two legs?",
+   true
+  ]
+ ],
+ "legs_hint": 2
+}

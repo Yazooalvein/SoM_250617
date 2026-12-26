@@ -1,0 +1,322 @@
+{
+ "armature": "Armature_Braisillon",
+ "mesh": "SK_Braisillon",
+ "fps": 30,
+ "sol": true,
+ "corps": "body",
+ "masse": "body_squash",
+ "chaines": {
+  "bras": {
+   "os_l": [
+    "arm_up_l",
+    "arm_lo_l"
+   ],
+   "os_r": [
+    "arm_up_r",
+    "arm_lo_r"
+   ],
+   "repartition": [
+    0.7,
+    0.3
+   ]
+  },
+  "jambes": {
+   "os_l": [
+    "leg_up_l",
+    "leg_lo_l"
+   ],
+   "os_r": [
+    "leg_up_r",
+    "leg_lo_r"
+   ],
+   "repartition": [
+    1.0,
+    -0.3
+   ]
+  }
+ },
+ "simples": {
+  "tete": "head",
+  "queue": "tail1"
+ },
+ "suivis_simples": {},
+ "clips": [
+  {
+   "nom": "A_Braisillon_Idle",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "ecrasement": 1.0,
+     "bras.pli": 0.0,
+     "tete.pli": -0.861,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 15,
+     "ecrasement": 1.025,
+     "bras.pli": 2.0,
+     "tete.pli": 0.836,
+     "queue.lacet": 4.0
+    },
+    {
+     "f": 30,
+     "ecrasement": 1.0,
+     "bras.pli": 0.0,
+     "tete.pli": 0.861,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 45,
+     "ecrasement": 0.975,
+     "bras.pli": -2.0,
+     "tete.pli": -0.836,
+     "queue.lacet": -4.0
+    },
+    {
+     "f": 60,
+     "ecrasement": 1.0,
+     "bras.pli": -0.0,
+     "tete.pli": -0.861,
+     "queue.lacet": -0.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Braisillon_Walk",
+   "frames": 32,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0.018,
+     "roulis": 0.0,
+     "jambes.pli_l": 0.0,
+     "jambes.pli_r": 0.0,
+     "bras.pli_l": 0.0,
+     "bras.pli_r": 0.0,
+     "tete.pli": 0.0,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 4,
+     "haut": 0.036,
+     "tete.pli": 1.2
+    },
+    {
+     "f": 8,
+     "haut": 0.018,
+     "roulis": 3.0,
+     "jambes.pli_l": 11.2,
+     "jambes.pli_r": -11.2,
+     "bras.pli_l": -8.0,
+     "bras.pli_r": 8.0,
+     "tete.pli": 0.0,
+     "queue.lacet": 5.6
+    },
+    {
+     "f": 12,
+     "haut": 0.0,
+     "tete.pli": -1.2
+    },
+    {
+     "f": 16,
+     "haut": 0.018,
+     "roulis": 0.0,
+     "jambes.pli_l": 0.0,
+     "jambes.pli_r": -0.0,
+     "bras.pli_l": -0.0,
+     "bras.pli_r": 0.0,
+     "tete.pli": -0.0,
+     "queue.lacet": 0.0
+    },
+    {
+     "f": 20,
+     "haut": 0.036,
+     "tete.pli": 1.2
+    },
+    {
+     "f": 24,
+     "haut": 0.018,
+     "roulis": -3.0,
+     "jambes.pli_l": -11.2,
+     "jambes.pli_r": 11.2,
+     "bras.pli_l": 8.0,
+     "bras.pli_r": -8.0,
+     "tete.pli": 0.0,
+     "queue.lacet": -5.6
+    },
+    {
+     "f": 28,
+     "haut": 0.0,
+     "tete.pli": -1.2
+    },
+    {
+     "f": 32,
+     "haut": 0.018,
+     "roulis": -0.0,
+     "jambes.pli_l": -0.0,
+     "jambes.pli_r": 0.0,
+     "bras.pli_l": 0.0,
+     "bras.pli_r": -0.0,
+     "tete.pli": -0.0,
+     "queue.lacet": -0.0
+    }
+   ],
+   "boucle": true
+  },
+  {
+   "nom": "A_Braisillon_Attack",
+   "frames": 46,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "lacet": 0,
+     "bras.pli_r": 0.0,
+     "bras.ecart_r": 0.0,
+     "bras.pli_l": 0.0,
+     "tete.pli": 0.0
+    },
+    {
+     "f": 14,
+     "haut": 0,
+     "avant": -0.108,
+     "tangage": -10,
+     "ecrasement": 0.9,
+     "interp": "sortie",
+     "lacet": -22,
+     "bras.pli_r": 22.0,
+     "bras.ecart_r": -16.0,
+     "bras.pli_l": -8.0,
+     "tete.pli": -4.0
+    },
+    {
+     "f": 20,
+     "haut": 0.07200000000000001,
+     "avant": 0.36000000000000004,
+     "tangage": 14,
+     "ecrasement": 1.07,
+     "interp": "entree",
+     "lacet": 20,
+     "bras.pli_r": -34.0,
+     "bras.ecart_r": -3.2,
+     "bras.pli_l": 8.8,
+     "tete.pli": 4.8
+    },
+    {
+     "f": 30,
+     "avant": 0.30600000000000005,
+     "tangage": 8,
+     "ecrasement": 0.95,
+     "lacet": 16,
+     "bras.pli_r": -28.0
+    },
+    {
+     "f": 46,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "lacet": 0,
+     "bras.pli_r": 0.0,
+     "bras.ecart_r": 0.0,
+     "bras.pli_l": 0.0,
+     "tete.pli": 0.0
+    }
+   ],
+   "evenements": {
+    "impact": 20
+   }
+  },
+  {
+   "nom": "A_Braisillon_Hit",
+   "frames": 20,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "bras.ecart": 0.0
+    },
+    {
+     "f": 3,
+     "avant": -0.108,
+     "tangage": -9,
+     "roulis": 6,
+     "ecrasement": 0.93,
+     "interp": "sortie",
+     "bras.ecart": -11.2
+    },
+    {
+     "f": 20,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "bras.ecart": 0.0
+    }
+   ]
+  },
+  {
+   "nom": "A_Braisillon_Death",
+   "frames": 60,
+   "cles": [
+    {
+     "f": 0,
+     "haut": 0,
+     "avant": 0,
+     "tangage": 0,
+     "roulis": 0,
+     "ecrasement": 1.0,
+     "bras.ecart": 0.0,
+     "jambes.pli": 0.0
+    },
+    {
+     "f": 8,
+     "haut": 0.12600000000000003,
+     "avant": -0.162,
+     "tangage": -18,
+     "interp": "sortie"
+    },
+    {
+     "f": 24,
+     "haut": 0,
+     "avant": -0.36000000000000004,
+     "tangage": -84,
+     "interp": "entree",
+     "bras.ecart": -18.0,
+     "jambes.pli": -8.8
+    },
+    {
+     "f": 30,
+     "haut": 0.036000000000000004,
+     "tangage": -78
+    },
+    {
+     "f": 36,
+     "haut": 0,
+     "tangage": -86,
+     "interp": "entree"
+    },
+    {
+     "f": 60,
+     "haut": 0,
+     "avant": -0.36000000000000004,
+     "tangage": -86,
+     "bras.ecart": -22.0,
+     "jambes.pli": -4.8
+    }
+   ]
+  }
+ ]
+}
