@@ -116,6 +116,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Mixage irregulier** (basses, trous, notes inadaptees) : themes generes = maquettes ; montage / normalisation avant integration -> MUS-
 - **Leitmotif** (version sombre -> « paix retrouvee ») : tester le template m2m ACE-Step ou ecrire le motif a la main -> MUS-
 
+## Bestiaire cendre / sable (26/12/2026)
+- **Placeholders** : non verifies en jeu (degats, reaction aux coups, mort, butin) ; bombes et AOE de l'Artificier et du drone, explosion de la Calebrasille, sons, emissif, equilibrage non faits ; cape de l'Artificier qui peut tirer ; bombe importee non utilisee -> ENEMY- / ART-
+
 ## Acte 1 (25/12/2026)
 - Le heros peut encore lancer les sorts de Lumina : a retirer / reserver a la Pretresse (acte 1)
 - Niveaux 11-25 : valeurs de depart, a equilibrer avec l'economie d'Essence (mobs, forge)

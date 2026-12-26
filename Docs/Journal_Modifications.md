@@ -6,6 +6,21 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 26/12/2026 (soir) -- ART bestiaire cendre / sable -- PIE AUTO OK ; placeholders acceptes (Nico)
+
+#### Creatures
+- 11 ennemis (BP_Enemy_*) : Braisillon, Calebrasille, Cuirasablon, Dardecendre, Faucharde, FauveObsidienne (boss), GobelinCendre, Grondver, PiafPillard, Artificier (boss), DroneBraise ; sabre et bombe
+- Style Seiken vif et chibi ; Artificier en adulte humain ; assets dans Content/Art/Mobs ; carte de test Content/Maps/Test/L_Test_CendreSable
+- Bug resolu : Faucharde en miettes (fourrure + pattes fines detruites par la decimation) -> corps lisse, 4 pattes epaisses, rig spider4
+- Bug resolu : Piaf a trois becs (TRELLIS) -> casque releve, bec court, sans sac
+- Bug resolu : objets avec visage / membres (style creature applique au sabre, a la bombe, au drone) -> consigne objet dediee
+
+#### Dettes restantes
+- Placeholders, non verifies en jeu : degats, reaction aux coups, mort, butin (voir Dettes.md)
+
+#### Etat final
+Les 11 apparaissent, approchent et attaquent au test automatique.
+
 ### 26/12/2026 -- MAP-Acte1 : versions organiques + monde continu -- VERIF SCRIPT ; test en jeu a faire
 
 #### Cartes
@@ -79,27 +94,3 @@ Tout C2 existe en blocs sur L_C2_Region, parcours et ascenseurs valides par Nico
 
 #### Etat final
 Tout C2 existe en blocs sur L_C2_Region ; a parcourir en jeu.
-
-### 25/12/2026 -- ENEMY-Mountain + fusion C2a / C2b (L_C2_Region) -- PIE AUTO OK ; validation en jeu a faire
-
-#### Mobs de la montagne -- PIE AUTO OK
-- BP_Enemy_Loup (morsure, bond, hurlement de meute), BP_Enemy_Blob (saut, crachat, dedoublement a 50 % PV ; clone sans essence ni butin), BP_Enemy_Taupe (double griffe, jet de terre, roulade, poise)
-- BP_AttackMoveComponent (bond et charge reutilisables), ABP / montages dans Art/Mobs, DT_Prog_Loup / Blob / Taupe, materiaux Mat_CrocLoup / GeleeBlob / GriffeTaupe + lignes DT_EnemyDrops
-- Spawners de test dans L_MobsTest ; butin non verifie en jeu
-
-#### Greybox C2b
-- Trous du chemin combles (raccords plats), props au sol en bosquets, falaises sans blocs suspendus, props V2 par petites touches, vrais mobs
-- Bug resolu : trous au bord des paliers (bout de pan carre contre disque) ; blocs suspendus (tranche sautee puis empilement repris)
-
-#### Carte fusionnee /Game/Maps/L_C2_Region (Outils/fusion_c2.py ; la relancer ecrase les retouches a la main)
-- Tunnel en lacets de la sortie de la Mante (-30 m) au pre de C2b (+6 m) ; plaine SM_Plaine_C2 ; montagne SM_Montagne_C2 generee autour du trace
-- Retour Nico (1er essai) : C2b en contrebas, montagne 2 km derriere -> corrige ; "pas mal"
-- Bug resolu : navmesh absent apres generation par script -> recharger la carte, RebuildNavigation, verifier les chemins avant d'enregistrer
-- Scripts : sols, passages, chemin de navigation sortie Mante -> pre OK ; montee non parcourue en jeu
-
-#### Dettes restantes
-- Materiaux montagne / falaises / prairie (session design), porte apres la Mante, sauvegarde / mort sur la nouvelle carte, Loup alpha (voir Dettes.md)
-
-#### Etat final
-C2a et C2b reunis sur une carte, mobs de C2b jouables ; a valider en jeu.
-

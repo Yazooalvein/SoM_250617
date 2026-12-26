@@ -108,6 +108,7 @@ A mettre a jour a chaque creation ou modification de document.
 | INFRA-RetraitUnrealClaude | ✅ COMPLET (15/12/2026) | Claude Code modifie les BP, Nico valide -- voir Decisions.md |
 | ART-Hero (modele provisoire) | ✅ VALIDE PIE (15/12/2026) | Manny invisible + HeroVisual, chaine Art/Source/Hero -- voir Decisions.md |
 | ART-Bestiaire | 🟡 IMPORTE UE (20/12/2026) | 5 mobs/boss + Pretresse, process `Art/Pipeline/auto/`, fiches `Architecture/Bestiaire_Fiches_Anim.md` -- voir ART_Pipeline_Session.md |
+| ART-Bestiaire cendre / sable | 🟡 PLACEHOLDERS (26/12/2026) | 11 ennemis de test dans `L_Test_CendreSable` -- voir ART_Pipeline_Session |
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |

@@ -45,6 +45,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 ## Etat
 
 - **Dernier jalon** : ENEMY-MiniBoss (24/12, valide : Grand Lapyn en haut de map, Croc venimeux) ; MAP-Mantis (carte = L_C2a_VillageExit), SYS-Consumables, SYS-TalentTree, FORGE-Draft, UI-InteractPrompt, ART-V2. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
+- **Bestiaire cendre / sable (26/12)** : 11 ennemis placeholders dans `L_Test_CendreSable` (non verifies : degats, mort, butin)
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 (V1 intact, V2 cataclysme) ; armes N2 = niveau 2 forge
 - **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains pas refaits ; niveau max 25 (non teste). SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
@@ -54,4 +55,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit (21/12) mis de cote : props repris un par un en ART-PropsPass (fin C3), reste dans Dettes.md ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : Loup alpha (manivelle) ; raison de l'absence de la Pretresse au boss de la grotte ; C2a a terme zone en caverne + cinematique d'effondrement ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 26/12/2026 (MAP-Acte1)*
+*Derniere mise a jour : 26/12/2026 (bestiaire cendre / sable)*

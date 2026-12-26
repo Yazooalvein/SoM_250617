@@ -54,3 +54,21 @@ Lignes archivees depuis le 19/12/2026 (economie de tokens). Contenu inchange.
 | 14/12/2026 | Veille outils | Blender Skills et grill-me retenus ; Zetta 3D et Caveman à tester ; MiniMax H3 écarté |
 | 14/12/2026 | Ollama | Version 0.40.22 ; modèles sur C: (`C:\Users\nmarc\.ollama\models`) |
 | 14/12/2026 | Nettoyage du PC | C: passe de 21 à 187 Go libres |
+| 08/12/2026 | Assets IA = placeholders de prototype ; Hunyuan3D hors pipeline (licence hors UE) |
+| 08/12/2026 | TRELLIS.2 int8 en premier essai, TRELLIS v1 en repli si T06 échoue |
+| 08/12/2026 | Pilote : Lapyn. Fichiers .blend hors repo pendant le pilote ; Git LFS tranché après |
+| 14/12/2026 | `.glb` générés hors git pendant le pilote (`*.glb` dans `.gitignore`), comme les .blend ; Git LFS tranché après Lapyn |
+| 14/12/2026 | Workflows et scripts ComfyUI versionnés dans `Art/Pipeline/ComfyUI/` ; modèles et sorties restent dans `C:\AI\ComfyUI\` |
+| 14/12/2026 | Pixal3D écarté (accès bloqué dans l'UE par Tencent, même motif que Hunyuan3D) ; workflow TRELLIS.2 seul, modèle int8 uniquement, DINOv3 `vit_l` pris dans le dépôt TRELLIS.2. À rouvrir seulement si T09 déçoit |
+| 14/12/2026 | ComfyUI en version portable (build NVIDIA), dans `C:\AI\ComfyUI\` : pilotable par script, environnement Python figé, pas de mise à jour automatique |
+| 14/12/2026 | Pilote NVIDIA gardé en 616.56 ; 621.47 écarté pour le moment (écritures SSD non voulues signalées) |
+| 14/12/2026 | Dossiers UE : `/Game/Art/<Catégorie>/<NomAsset>/`, pas de `/Game/SoM/` ; essais dans `/Game/Art/Test/`, .uasset de test hors repo |
+| 14/12/2026 | `Art/Source/Test/` = dossier commun des essais du pipeline (exception à `Art/Source/<NomAsset>/`) |
+| 14/12/2026 | `UCX_` seulement pour les props dont la forme compte ; sinon collision générée par Unreal |
+| 14/12/2026 | Nico travaille désormais avec Claude Code seul ; le chat claude.ai sert aux revues, à l'architecture et à la veille |
+| 14/12/2026 | Modèles IA locaux sur C: ; E: reste réservé aux jeux |
+| 14/12/2026 | Blender piloté par Blender Skills sans fenêtre ; preset `unreal` + `mesh_smooth_type=FACE` forcé |
+| 15/12/2026 | Lapyn mesure 1,05 m de haut, oreilles comprises (×1,75 du premier essai) : le héros (1,80 m) doit pouvoir le frapper sans viser le sol |
+| 15/12/2026 | Nettoyage d'un mesh TRELLIS.2 : réparer la topologie sur le high soudé, décimer une copie, redéplier ses UV (sur une copie lissée), puis rebaker high → low (BC, N, ORM). Décimer le mesh texturé directement casse l'atlas UV (28 % de recouvrement mesuré) |
+| 16/12/2026 | Cartes 2D : Qwen-Image-Edit 2511 (repeinture complète ou partielle) et NoobAI-XL img2img écartés (géographie inventée ou rendu plat) ; rendu de la mappemonde fait par ChatGPT depuis un plan vectoriel. Qwen-Image-Edit garde pour effacer du texte |
+| 20/12/2026 | MUS-Eval — ACE-Step 1.5 (evaluation basique, pas un jalon MUS-) | Checkpoint `ace_step_1.5_turbo_aio.safetensors` (9,34 Gio) telecharge dans `C:\AI\ComfyUI\ComfyUI\models\checkpoints\` ; ComfyUI lance a la main, **UE ferme**, workflow sans UI par `Art/Pipeline/ComfyUI/ace_step_gen.py` (API, ~10 s pour 60 s d'audio, pas de depassement des 12 Go). Prompts en anglais (style, instruments, tempo, tonalite). Essais : theme plaine C2a clair (Re majeur 104-108 BPM, ajout de percussions au 2e tour), variantes sombres monde ravage (Re mineur 96 BPM, 3 graines, toutes retenues comme themes a usages differents), theme de menu sombre original (La mineur 76 BPM, graines 41-43, la 41 preferee). Verdict de Nico : style et melodie bons, **mixage irregulier** (basses tantot en avant tantot absentes, trous, notes parfois inadaptees) -> usage = maquettes / pistes de travail, pas de master. Un derive de la melodie d'un theme existant a ete refuse : themes originaux seulement. Idee de leitmotif (version sombre -> version « paix retrouvee ») non testee : piste = template ComfyUI `audio_ace_step_1_m2m_editing` ou leitmotif ecrit a la main. Sorties dans `C:\AI\ComfyUI\ComfyUI\output\audio\` (hors repo). Commite |
