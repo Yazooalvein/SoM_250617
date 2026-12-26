@@ -9,9 +9,9 @@ Repere : depart du village du heros = (0, 0) ; nord = +X Unreal, ouest = -Y. Ord
 | C2a Village du heros -> Mante | 0 | 200 x 250 m | existant | 1-6 | 1 + arene | fait |
 | C2b Pied des monts | +0,3 km | 320 x 280 m | ~1 km | 6-10 | 2 | fait |
 | C2c Interieur de la montagne | +0,7 km | 270 x 330 m | ~600 m | 10-14 | village, mines | greybox a reprendre |
-| C3 Flanc ouest du volcan | +0,9 km, ouest 0,4 | 600 x 550 m | ~900 m | 14-17 | 2 | a faire |
+| C3 Flanc ouest du volcan | +0,9 km, ouest 0,4 | 600 x 550 m | ~900 m | 14-17 | 1 | a faire |
 | C4a Canyon des sables | +1,4 km, ouest 0,5 | 500 x 450 m | ~700 m | 17-19 | 1 | a faire |
-| C4b Desert | +1,9 km, ouest 0,9 | 700 x 450 m | ~900 m | 19-23 | 1 | a faire |
+| C4b Desert | +1,9 km, ouest 0,9 | 550 x 400 m | ~700 m | 19-23 | 1 | a faire |
 | C5 Village du sable et port | +2,3 km, ouest 1,3 | 500 x 350 m | ~400 m | 23-25 (temple) | 1 | a faire |
 
 Une carte Unreal par region (C2 = region actuelle, C3, C4, C5) ; le voyage entre fontaines reste limite a la region.
@@ -21,6 +21,9 @@ Une carte Unreal par region (C2 = region actuelle, C3, C4, C5) ; le voyage entre
 - **Mer** : toujours a gauche (ouest) a partir de C3 ; c'est elle qui ferme les cartes (falaises puis plages).
 - **Monts de Gnome** : enneiges, derriere le joueur depuis C3 et au fond depuis le desert.
 - **Empire** : silhouette de forteresse au nord-est, visible depuis C4b ; jamais traverse en acte 1.
+- **Arbre Mana** : en piteux etat, au nord, domine toute la carte du jeu (tous les continents) ; revele au belvedere de C4a (25/12).
+- **Air legerement epais** sur C3 et C4a : la vue lointaine est cachee jusqu'au belvedere.
+- **Une seule fontaine par carte** en acte 1 pour les cartes a venir ; forge du garcon loup a la fontaine. Detail : Acte1_Sortie_Plan.md.
 - Chaque carte utilise ces quatre silhouettes comme maillages d'horizon : le joueur voit d'ou il vient et ou il va.
 
 ## C2c -- Interieur de la montagne (a reprendre)
@@ -32,7 +35,7 @@ Une carte Unreal par region (C2 = region actuelle, C3, C4, C5) ; le voyage entre
 - **Sortie ouest du village**, verrouillee tant que le Jewel est vivant (`RequiredBossID` de BP_Shortcut_Door existe deja) -> C3.
 
 ## C3 -- Flanc ouest du volcan ("terres de cendre")
-- Paysage : sortie de tunnel en balcon sur la mer (grande vue), puis roche noire, cendre, arbres calcines, fumerolles, coulees de lave figee puis vive. Ciel orange charge, cendres qui tombent.
+- Paysage : sortie de tunnel en balcon sur la mer (lointain noye de cendres), puis roche noire, cendre, arbres calcines, fumerolles, coulees de lave figee puis vive. Ciel orange charge, cendres qui tombent.
 - Parcours : sortie (F) -> pente de cendre -> foret brulee -> **coulee a contourner par le littoral** (boucle + raccourci) -> porte du domaine du volcan, fermee (on voit l'interieur, acte 2) -> corniche nord -> C4a.
 - La lave est le mur de droite, la falaise maritime le mur de gauche.
 - Ennemis : blobs de lave (variante), chauves-souris (art deja importe), un lezard de braise (nouveau). Facultatif : grotte de materiaux.

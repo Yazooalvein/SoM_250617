@@ -818,3 +818,14 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Verrou de boss = variable optionnelle RequiredBossID sur l'acteur existant (fontaine, raccourci, pickup), pas de nouvelle variante
 - La partie a une sauvegarde des sa creation (LastFountainID None = reprise au PlayerStart) ; persistance facon Dark Souls
 - Radial debloque des la nouvelle partie
+
+## 25/12/2026 -- Cartes de l'acte 1 apres le Jewel
+- Une seule fontaine par carte (C3, C4, C5), cote punitif facon DS ; pas de fontaine d'arene apres le capitaine
+- La forge du garcon loup se fait a la fontaine, sans lieu dedie
+- Air legerement epais sur C3 et C4a ; Arbre Mana revele au belvedere de C4a, il domine toute la carte du jeu
+
+## 26/12/2026 -- Monde de l'acte 1
+- Cartes organiques (grandes zones irregulieres, compactes) au lieu des couloirs ; souterrains refaits dans un second temps
+- Un seul terrain continu calcule depuis les zones jouables, au lieu de morceaux decoupes et recolles ; un sous-niveau par region, sources intactes
+- Volcan soude aux Monts au bord des cendres ; ascenseur dans la roche puis alcove ; desert et port reduits (on longe la cote)
+- Editeur de retouche des cartes : apres toutes les cartes de l'acte 1

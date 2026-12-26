@@ -6,6 +6,27 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 26/12/2026 -- MAP-Acte1 : versions organiques + monde continu -- VERIF SCRIPT ; test en jeu a faire
+
+#### Cartes
+- Acte 1 complet en blocs habilles puis refait en versions organiques : C2a, C2b, C3, C4a, desert reduit (C4bR), port reduit (C5) sous Content/Maps/Test
+- Monde unique `/Game/Maps/L_Monde_Acte1` + `Monde_Acte1/SL_*` (Outils/continent.py) : un seul terrain, cote decoupee, volcan soude aux Monts, ascenseur interieur puis alcove sur les cendres
+- Retours Nico : C3 organique approuve ; bordures, volcan, sortie de montagne, tailles desert / port -> traites dans le monde continu (non revus en jeu)
+
+#### Bugs resolus
+- 22 points d'apparition de C3 dupliques dans C4a / C4b / C5 : le script extrayait aussi les appels de mobs ; fix : extraire la fonction seule, acteurs retires
+- Tranchees en travers du continent : relief de fond avec une marche de 8 m ; fix : fond lisse, transition continue a l'ouest
+
+#### Dettes restantes
+- Souterrains (tunnel, village, Mines) a refaire en organique -> MAP-VillageGnome
+- Biomes en bandes, textures repetitives, lumiere unique -> jalon design ; streaming par region + sauvegarde -> SYS
+- Test en jeu : ascenseur de l'alcove, navigation ennemie, fluidite
+
+#### Etat final
+Monde de l'acte 1 assemble, passages a pied verifies par script ; session de test plus tard.
+
+----
+
 ### 25/12/2026 -- MAP-VillageGnome : greybox tunnel / village / Mines + niveau 25 -- VALIDE PIE (lieux et ascenseurs)
 
 #### Greybox L_C2_Region (Outils/greybox_village.py) -- VALIDE PIE
@@ -81,28 +102,4 @@ Tout C2 existe en blocs sur L_C2_Region ; a parcourir en jeu.
 
 #### Etat final
 C2a et C2b reunis sur une carte, mobs de C2b jouables ; a valider en jeu.
-
-### 25/12/2026 -- MAP-Mountain : greybox de test C2b + SYS-ShortcutLift -- PIE AUTO OK ; premier draft VALIDE (Nico)
-
-#### Carte /Game/Maps/Test/L_C2b_Greybox (autonome, pas encore dans la carte C2 globale)
-- Generee par Outils/greybox_c2b.py (relancer = carte refaite de zero, retouches a la main perdues)
-- ~1030 m de chemin : approche a plat en prairie (~290 m), gorge, ravin, pont-levis, corniches, carriere, parvis, arene de boss de 36 m a l'entree de la grotte
-- F1 au debut de la prairie ; 31 ennemis (Lapyn / Dardelle au depart, ensuite Lapyn et Sporgnon provisoires avec le modele fige du loup / blob / taupe) ; Boss2 = modele fige
-- R1 pont-levis ; R2 monte-charge vertical rive haute <-> balcon de la carriere ; R3 nacelle parvis <-> clairiere de la prairie
-- Falaises provisoires : Outils/mesh_falaise.py -> /Game/Art/Greybox (SM_Greybox_Falaise_A/B, M_Greybox_Falaise)
-
-#### SYS-ShortcutLift (BP_Shortcut_Lift, enfant de BP_Shortcut_Base)
-- Active depuis le haut, puis plateforme utilisable des deux stations (partir / appeler) ; bloqueurs invisibles quand la plateforme est absente
-- R2 ~6 s ; R3 a 22 m/s (~9 s)
-- Retours Nico : camera OK globalement, vitesse R3 bonne
-
-#### Tests
-- PIE par script : chemins (sol, marches, obstacles), apparition des ennemis, activation + trajets + appel des ascenseurs
-- Non rejoue apres le passage de R3 a 22 m/s ; mort pendant un trajet et "Reprendre" non testes
-
-#### Dettes restantes
-- Barrieres de station visibles, props a affiner, mobs C2b jouables (voir Dettes.md)
-
-#### Etat final
-Premier draft de C2b jouable ; a affiner avant integration a la carte C2 globale.
 

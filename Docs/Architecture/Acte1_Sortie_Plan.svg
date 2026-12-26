@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2160" viewBox="0 0 1900 2160" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1900" height="2160" fill="#f4f0e6"/>
+<text x="30" y="46" font-size="34" fill="#1c1c1c" font-weight="bold" text-anchor="start">Acte 1 -- du village nain au port du village du sable (PROPOSITION, 25/12/2026)</text>
+<text x="20" y="110" font-size="28" fill="#1c1c1c" font-weight="bold" text-anchor="start">C3 -- Flanc ouest du volcan</text>
+<text x="20" y="136" font-size="17" fill="#444" font-weight="normal" text-anchor="start">600 x 550 m, chemin ~900 m, niveaux 14-17, 1 fontaine, air charge de cendres</text>
+<clipPath id="c20_80"><rect x="120.90909090909093" y="150" width="698.1818181818181" height="640.0"/></clipPath>
+<rect x="120.90909090909093" y="150" width="698.1818181818181" height="640.0" fill="#8d8279"/>
+<polygon points="121,790 214,790 191,615 226,487 185,348 220,150 121,150" fill="#3f7fb5" opacity="1.0" clip-path="url(#c20_80)"/>
+<polygon points="819,790 720,790 691,581 743,406 709,150 819,150" fill="#6b3226" opacity="1.0" clip-path="url(#c20_80)"/>
+<polygon points="819,400 586,423 470,453 330,441 295,467 330,493 482,487 598,458 819,447" fill="#ff7a1f" opacity="1.0" clip-path="url(#c20_80)"/>
+<polyline points="621,738 528,656 423,569 319,540 249,464 272,359 400,330 540,290 470,197 458,150" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="621,738 528,656 423,569 319,540 249,464 272,359 400,330 540,290 470,197 458,150" fill="none" stroke="#3b2712" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="528,656 645,569" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="528,656 645,569" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="540,290 662,313" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="540,290 662,313" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="400,330 418,464 423,569" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<polyline points="400,330 418,464 423,569" fill="none" stroke="#1f8a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<text x="511" y="511" font-size="17" fill="#10602a" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">R1 pont de basalte</text>
+<polyline points="470,197 400,330" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<polyline points="470,197 400,330" fill="none" stroke="#1f8a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<text x="365" y="249" font-size="17" fill="#10602a" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">R2 echelle</text>
+<circle cx="621" cy="738" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="621" y="744" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="528" cy="656" r="17" fill="#56d0ee" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="528" y="662" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="423" cy="569" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="423" y="575" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="249" cy="464" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="249" y="470" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="400" cy="330" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="400" y="336" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="645" cy="569" r="17" fill="#f3a623" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="645" y="575" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">6</text>
+<circle cx="662" cy="313" r="17" fill="#8a8a8a" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="662" y="319" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">7</text>
+<circle cx="470" cy="197" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="470" y="203" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">8</text>
+<text x="163" y="557" font-size="20" fill="#ffffff" font-weight="bold" text-anchor="middle" stroke="#3f7fb5" stroke-width="4" paint-order="stroke">MER</text>
+<text x="775" y="266" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle" stroke="#6b3226" stroke-width="4" paint-order="stroke">VOLCAN</text>
+<text x="621" y="437" font-size="16" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">coulee de lave</text>
+<text x="639" y="761" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">du village nain</text>
+<text x="458" y="167" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">vers C4a</text>
+<rect x="120.90909090909093" y="150" width="698.1818181818181" height="640.0" fill="none" stroke="#1c1c1c" stroke-width="2"/>
+<rect x="679" y="774" width="116" height="5" fill="#1c1c1c"/>
+<text x="738" y="768" font-size="14" fill="#1c1c1c" font-weight="normal" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">100 m</text>
+<text x="28" y="824" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">1  Sortie du tunnel en balcon (reprise) : la mer, le lointain noye de cendres</text>
+<text x="28" y="849" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">2  Pente de cendre (F, seule fontaine) : chauves-souris, blobs de lave</text>
+<text x="28" y="874" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">3  Foret brulee : lezard de braise (nouveau), la lave barre le nord</text>
+<text x="28" y="899" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">4  Detour par le littoral : plage noire, corniche etroite</text>
+<text x="28" y="924" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">5  Refuge abandonne : R1 le relie a la foret</text>
+<text x="28" y="949" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">6  Facultatif : grotte aux materiaux (forge)</text>
+<text x="28" y="974" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">7  Porte du domaine du volcan, fermee : on voit l&#x27;interieur (acte 2)</text>
+<text x="28" y="999" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">8  Corniche nord : R2 redescend au refuge, sortie vers le canyon</text>
+<text x="960" y="110" font-size="28" fill="#1c1c1c" font-weight="bold" text-anchor="start">C4a -- Canyon des sables</text>
+<text x="960" y="136" font-size="17" fill="#444" font-weight="normal" text-anchor="start">500 x 450 m, chemin ~700 m, niveaux 17-19, 1 fontaine, air epais</text>
+<clipPath id="c960_80"><rect x="1054.4444444444443" y="150" width="711.1111111111111" height="640.0"/></clipPath>
+<rect x="1054.4444444444443" y="150" width="711.1111111111111" height="640.0" fill="#c98f4e"/>
+<polygon points="1054,790 1182,790 1154,591 1211,434 1140,306 1168,150 1054,150" fill="#8a5a30" opacity="1.0" clip-path="url(#c960_80)"/>
+<polygon points="1766,790 1652,790 1694,605 1737,420 1680,150 1766,150" fill="#8a5a30" opacity="1.0" clip-path="url(#c960_80)"/>
+<polygon points="1382,577 1481,555 1510,449 1431,399 1360,470" fill="#8a5a30" opacity="1.0" clip-path="url(#c960_80)"/>
+<polyline points="1552,754 1510,698 1424,619 1296,548 1268,449 1325,363 1431,328 1396,214 1382,150" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1552,754 1510,698 1424,619 1296,548 1268,449 1325,363 1431,328 1396,214 1382,150" fill="none" stroke="#3b2712" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1424,619 1559,555 1588,449 1431,328" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1424,619 1559,555 1588,449 1431,328" fill="none" stroke="#3b2712" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1588,449 1645,321" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="1588,449 1645,321" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="1431,328 1436,484 1424,619" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<polyline points="1431,328 1436,484 1424,619" fill="none" stroke="#1f8a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<text x="1498" y="370" font-size="17" fill="#10602a" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">R1 treuil</text>
+<circle cx="1510" cy="698" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1510" y="704" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="1424" cy="619" r="17" fill="#56d0ee" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1424" y="625" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="1588" cy="449" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1588" y="455" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="1268" cy="449" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1268" y="455" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="1431" cy="328" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1431" y="334" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="1645" cy="321" r="17" fill="#f3a623" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1645" y="327" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">6</text>
+<circle cx="1396" cy="214" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1396" y="220" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">7</text>
+<text x="1552" y="779" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">de C3</text>
+<text x="1382" y="168" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">vers C4b</text>
+<text x="1584" y="214" font-size="16" fill="#10602a" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">vue : Arbre Mana (nord)</text>
+<rect x="1054.4444444444443" y="150" width="711.1111111111111" height="640.0" fill="none" stroke="#1c1c1c" stroke-width="2"/>
+<rect x="1595" y="770" width="142" height="5" fill="#1c1c1c"/>
+<text x="1666" y="764" font-size="14" fill="#1c1c1c" font-weight="normal" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">100 m</text>
+<text x="968" y="824" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">1  Descente : la roche noire devient ocre</text>
+<text x="968" y="849" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">2  Abri sous roche (F) : depart de la boucle</text>
+<text x="968" y="874" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">3  Voie haute : arches naturelles, vue ; loups maigres, archers possibles</text>
+<text x="968" y="899" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">4  Voie basse : gorge etroite, scorpions (nouveau), ossements</text>
+<text x="968" y="924" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">5  Oasis seche : les deux voies se rejoignent ; R1 ramene a l&#x27;abri</text>
+<text x="968" y="949" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">6  Facultatif : nid du scorpion geant (materiau rare)</text>
+<text x="968" y="974" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">7  Belvedere : l&#x27;air s&#x27;eclaircit -- ARBRE MANA au nord, desert, poste, capitale</text>
+<text x="20" y="1160" font-size="28" fill="#1c1c1c" font-weight="bold" text-anchor="start">C4b -- Desert et poste imperial</text>
+<text x="20" y="1186" font-size="17" fill="#444" font-weight="normal" text-anchor="start">550 x 400 m, chemin ~700 m, niveaux 19-23, 1 fontaine</text>
+<clipPath id="c20_1130"><rect x="19.999999999999943" y="1200" width="900.0000000000001" height="578.5714285714287"/></clipPath>
+<rect x="19.999999999999943" y="1200" width="900.0000000000001" height="578.5714285714287" fill="#e8cd86"/>
+<polygon points="20,1779 97,1779 136,1547 59,1393 84,1200 20,1200" fill="#3f7fb5" opacity="1.0" clip-path="url(#c20_1130)"/>
+<polygon points="213,1676 354,1624 496,1689 380,1682" fill="#d5b062" opacity="1.0" clip-path="url(#c20_1130)"/>
+<polygon points="560,1534 740,1483 894,1547 740,1528" fill="#d5b062" opacity="1.0" clip-path="url(#c20_1130)"/>
+<polygon points="444,1329 599,1264 766,1303 599,1303" fill="#d5b062" opacity="1.0" clip-path="url(#c20_1130)"/>
+<polygon points="213,1438 374,1438 374,1284 213,1284" fill="#8c8294" opacity="0.85" clip-path="url(#c20_1130)"/>
+<polyline points="804,1746 714,1650 586,1592 470,1489 357,1399 258,1335 161,1277 97,1245" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="804,1746 714,1650 586,1592 470,1489 357,1399 258,1335 161,1277 97,1245" fill="none" stroke="#3b2712" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="470,1489 624,1380 766,1393" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="470,1489 624,1380 766,1393" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="586,1592 406,1624 329,1534 470,1489" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="586,1592 406,1624 329,1534 470,1489" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="316,1341 406,1367 470,1489" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<polyline points="316,1341 406,1367 470,1489" fill="none" stroke="#1f8a3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+<text x="464" y="1335" font-size="17" fill="#10602a" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">R1 porte arriere</text>
+<circle cx="714" cy="1650" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="714" y="1656" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="586" cy="1592" r="17" fill="#56d0ee" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="586" y="1598" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="470" cy="1489" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="470" y="1495" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="329" cy="1534" r="17" fill="#f3a623" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="329" y="1540" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="766" cy="1393" r="17" fill="#f3a623" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="766" y="1399" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="357" cy="1399" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="357" y="1405" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">6</text>
+<circle cx="271" cy="1341" r="17" fill="#d5332b" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="271" y="1347" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">7</text>
+<circle cx="136" cy="1262" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="136" y="1268" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">8</text>
+<text x="59" y="1489" font-size="16" fill="#ffffff" font-weight="bold" text-anchor="middle" stroke="#3f7fb5" stroke-width="4" paint-order="stroke">MER</text>
+<text x="293" y="1268" font-size="16" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">poste imperial</text>
+<text x="843" y="1457" font-size="16" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">capitale &gt;</text>
+<text x="689" y="1750" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">de C4a</text>
+<text x="161" y="1217" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">vers C5</text>
+<rect x="19.999999999999943" y="1200" width="900.0000000000001" height="578.5714285714287" fill="none" stroke="#1c1c1c" stroke-width="2"/>
+<rect x="766" y="1761" width="164" height="5" fill="#1c1c1c"/>
+<text x="830" y="1755" font-size="14" fill="#1c1c1c" font-weight="normal" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">100 m</text>
+<text x="28" y="1874" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">1  Entree des dunes : mats et ruines hautes servent de reperes</text>
+<text x="28" y="1899" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">2  Caravane abandonnee (F) : coffre, premiers soldats imperiaux</text>
+<text x="28" y="1924" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">3  Oasis : on voit la palissade, porte principale fermee</text>
+<text x="28" y="1949" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">4  Facultatif : puits asseche, contourne par l&#x27;ouest</text>
+<text x="28" y="1974" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">5  Facultatif : ruines a demi ensevelies (lore de la Grande Guerre)</text>
+<text x="28" y="1999" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">6  Poste avance : soldats, on entre par la breche ; R1 vers l&#x27;oasis</text>
+<text x="28" y="2024" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">7  BOSS 4 : le capitaine imperial (sceau d&#x27;embarquement)</text>
+<text x="28" y="2049" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">8  Route de la cote : respiration, la mer revient</text>
+<text x="960" y="1160" font-size="28" fill="#1c1c1c" font-weight="bold" text-anchor="start">C5 -- Village du sable et port</text>
+<text x="960" y="1186" font-size="17" fill="#444" font-weight="normal" text-anchor="start">500 x 350 m, chemin ~400 m, niveaux 23-25, 1 fontaine</text>
+<clipPath id="c960_1130"><rect x="960.0" y="1200" width="900.0" height="630.0"/></clipPath>
+<rect x="960.0" y="1200" width="900.0" height="630.0" fill="#e3bf7e"/>
+<polygon points="960,1830 1131,1830 1167,1614 1104,1470 1176,1200 960,1200" fill="#35a8b5" opacity="1.0" clip-path="url(#c960_1130)"/>
+<polygon points="1230,1704 1644,1704 1644,1290 1230,1290" fill="#c9925a" opacity="0.55" clip-path="url(#c960_1130)"/>
+<polyline points="1149,1533 1041,1533" fill="none" stroke="#6b4522" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1149,1587 1059,1587" fill="none" stroke="#6b4522" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1806,1731 1680,1650 1644,1560 1464,1515 1284,1524 1149,1533 1050,1533" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1806,1731 1680,1650 1644,1560 1464,1515 1284,1524 1149,1533 1050,1533" fill="none" stroke="#3b2712" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1464,1515 1410,1641" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="1464,1515 1410,1641" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="1464,1515 1500,1371" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="1464,1515 1500,1371" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="1680,1650 1734,1434 1554,1254" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<polyline points="1680,1650 1734,1434 1554,1254" fill="none" stroke="#3b2712" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10"/>
+<circle cx="1770" cy="1708" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1770" y="1714" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="1653" cy="1578" r="17" fill="#8a8a8a" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1653" y="1584" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="1464" cy="1515" r="17" fill="#56d0ee" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1464" y="1521" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="1410" cy="1641" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1410" y="1647" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="1500" cy="1371" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1500" y="1377" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="1554" cy="1254" r="17" fill="#f3a623" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1554" y="1260" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">6</text>
+<circle cx="1158" cy="1531" r="17" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2.5"/>
+<text x="1158" y="1537" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="middle">7</text>
+<text x="1046" y="1362" font-size="20" fill="#ffffff" font-weight="bold" text-anchor="middle" stroke="#35a8b5" stroke-width="4" paint-order="stroke">MER</text>
+<text x="1077" y="1492" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">bateau</text>
+<text x="1779" y="1762" font-size="15" fill="#1c1c1c" font-weight="bold" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">de C4b</text>
+<rect x="960.0" y="1200" width="900.0" height="630.0" fill="none" stroke="#1c1c1c" stroke-width="2"/>
+<rect x="1644" y="1805" width="180" height="5" fill="#1c1c1c"/>
+<text x="1734" y="1799" font-size="14" fill="#1c1c1c" font-weight="normal" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">100 m</text>
+<text x="968" y="1874" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">1  Arrivee au coucher du soleil : vue sur le port</text>
+<text x="968" y="1899" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">2  Porte du village, tenue par l&#x27;Empire</text>
+<text x="968" y="1924" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">3  Place (F) : coeur du village, habitants sous occupation</text>
+<text x="968" y="1949" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">4  Marchand (consommables, materiaux)</text>
+<text x="968" y="1974" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">5  Maison de repos : scene du groupe avant le depart</text>
+<text x="968" y="1999" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">6  Facultatif : entrepot imperial (combat, coffre)</text>
+<text x="968" y="2024" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">7  Quais : embarquement avec le sceau du capitaine -&gt; fin de la zone</text>
+<circle cx="40" cy="2129" r="11" fill="#56d0ee" stroke="#1c1c1c" stroke-width="2"/>
+<text x="60" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">fontaine</text>
+<circle cx="190" cy="2129" r="11" fill="#d5332b" stroke="#1c1c1c" stroke-width="2"/>
+<text x="210" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">boss</text>
+<circle cx="340" cy="2129" r="11" fill="#f3a623" stroke="#1c1c1c" stroke-width="2"/>
+<text x="360" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">facultatif</text>
+<circle cx="490" cy="2129" r="11" fill="#8a8a8a" stroke="#1c1c1c" stroke-width="2"/>
+<text x="510" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">porte</text>
+<circle cx="640" cy="2129" r="11" fill="#fffdf2" stroke="#1c1c1c" stroke-width="2"/>
+<text x="660" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">aire</text>
+<line x1="830" y1="2129" x2="890" y2="2129" stroke="#3b2712" stroke-width="5" stroke-dasharray=""/>
+<text x="902" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">chemin principal</text>
+<line x1="1090" y1="2129" x2="1150" y2="2129" stroke="#3b2712" stroke-width="5" stroke-dasharray="4 8"/>
+<text x="1162" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">detour facultatif</text>
+<line x1="1350" y1="2129" x2="1410" y2="2129" stroke="#1f8a3b" stroke-width="5" stroke-dasharray="12 7"/>
+<text x="1422" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="start">raccourci (R)</text>
+<text x="1870" y="2135" font-size="17" fill="#1c1c1c" font-weight="normal" text-anchor="end">Nord en haut</text>
+<text x="30" y="2099" font-size="18" fill="#1c1c1c" font-weight="bold" text-anchor="start">Forge : par le garcon loup, a chaque fontaine. Une seule fontaine par carte.</text>
+</svg>

@@ -143,3 +143,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Plateforme mobile qui porte le heros (MoveComponentTo) : l'acteur DOIT tiquer (Event Tick), sinon le heros a une image de retard (25/12/2026).
 
 - BlueprintEditorLibrary.add_event_override n'est PAS idempotent : un 2e appel cree un 2e noeud et casse la compilation. compile_blueprint (Python) ne leve pas d'erreur : compiler avec BlueprintToolset.CompileBlueprint, qui les renvoie (25/12/2026).
+
+## Gotchas (26/12/2026, generation de cartes en Python)
+- Une carte deja chargee dans la session ne peut pas etre recreee sous le meme nom (meme apres delete_asset) : prendre un nom neuf ; new_blank_map(False) avant de recharger
+- Apres duplicate_asset : save_asset avant load_level ; apres destroy_actor, ne pas reutiliser l'ancienne liste d'acteurs
+- Extraire un bloc d'un autre script : verifier qu'il ne contient pas aussi des appels (mobs dupliques)

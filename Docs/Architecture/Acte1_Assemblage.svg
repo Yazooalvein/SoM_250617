@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1900" font-family="Segoe UI, Arial">
+<rect width="1500" height="1900" fill="#f4f0e6"/>
+<polygon fill="#3f7fb5" opacity="0.8" points="784,1840 765,1437 697,1313 635,941 474,631 220,414 220,135 40,135 40,1840"/>
+<rect x="914" y="1611" width="155" height="149" fill="#9cbf6a" stroke="#222" stroke-width="2" stroke-dasharray="" opacity="0.9"/>
+<rect x="933" y="1418" width="211" height="186" fill="#a9a296" stroke="#222" stroke-width="2" stroke-dasharray="" opacity="0.9"/>
+<rect x="1015" y="1282" width="174" height="143" fill="#77706a" stroke="#222" stroke-width="2" stroke-dasharray="8 6" opacity="0.9"/>
+<text x="992" y="1685" font-size="18" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">C2a village / Mante</text>
+<text x="1038" y="1511" font-size="18" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">C2b pied des monts</text>
+<text x="1101" y="1350" font-size="18" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">C2c village nain</text>
+<text x="1101" y="1372" font-size="15" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">(souterrain)</text>
+<rect x="643" y="1056" width="372" height="341" fill="#8d8279" stroke="#222" stroke-width="2" stroke-dasharray="" opacity="0.9"/>
+<text x="829" y="1226" font-size="30" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">C3</text>
+<rect x="605" y="762" width="310" height="279" fill="#c98f4e" stroke="#222" stroke-width="2" stroke-dasharray="" opacity="0.9"/>
+<text x="760" y="902" font-size="30" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">C4a</text>
+<rect x="451" y="428" width="341" height="248" fill="#e8cd86" stroke="#222" stroke-width="2" stroke-dasharray="" opacity="0.9"/>
+<text x="622" y="552" font-size="30" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">C4b</text>
+<rect x="158" y="231" width="310" height="217" fill="#e3a96f" stroke="#222" stroke-width="2" stroke-dasharray="" opacity="0.9"/>
+<text x="313" y="340" font-size="30" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">C5</text>
+<line x1="1021" y1="1369" x2="909" y2="1369" stroke="#d5332b" stroke-width="10" stroke-linecap="round"/>
+<text x="1026" y="1400" font-size="18" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">L1 tunnel en pente 180 m : 70 -> 30 m</text>
+<line x1="822" y1="1057" x2="822" y2="1026" stroke="#d5332b" stroke-width="10" stroke-linecap="round"/>
+<text x="933" y="1041" font-size="18" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">L2 gorge 50 m : 30 -> 34 m</text>
+<line x1="748" y1="764" x2="748" y2="662" stroke="#d5332b" stroke-width="10" stroke-linecap="round"/>
+<text x="809" y="718" font-size="18" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">L3 descente du belvedere 200 m : 40 -> 0 m</text>
+<line x1="480" y1="444" x2="449" y2="414" stroke="#d5332b" stroke-width="10" stroke-linecap="round"/>
+<text x="499" y="442" font-size="18" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">L4 route cotiere 80 m : 0 m</text>
+<circle cx="1175" cy="879" r="143" fill="#6b3226" opacity="0.85"/>
+<text x="1175" y="879" font-size="18" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">VOLCAN (decor)</text>
+<text x="784" y="160" font-size="20" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">Arbre Mana : loin au nord (decor unique)</text>
+<text x="288" y="1127" font-size="22" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">MER (un seul plan, z = -1,5 m)</text>
+<text x="30" y="46" font-size="30" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">Acte 1 -- assemblage en un seul monde (PROPOSITION, 25/12/2026)</text>
+<text x="30" y="78" font-size="18" font-weight="normal" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">rouge : liaisons a creer (servent aussi de sas de chargement)</text>
+<rect x="1094" y="1747" width="310" height="6" fill="#222"/>
+<text x="1249" y="1737" font-size="16" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">500 m</text>
+</svg>

@@ -121,3 +121,5 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - Niveaux 11-25 : valeurs de depart, a equilibrer avec l'economie d'Essence (mobs, forge)
 - Gardien et Jewel sans BP ; portes non verrouillees (arene -> tunnel) ou scellees (sortie ouest, RequiredBossID Boss_Jewel)
 - LogRenderer "[VSM] Non-Nanite Marking Job Queue overflow" sur L_C2_Region (25/12) : perf seulement ; greybox sans Nanite + lumieres a ombres -> couper les ombres des lumieres greybox ou Nanite au moment de l'habillage
+
+- **L_Monde_Acte1 (MAP-Acte1, 26/12/2026)** : pas teste en jeu ; tout le monde charge en meme temps (streaming par region + sauvegarde = SYS a designer) ; biomes en bandes, tuilage visible, lumiere unique (design) ; rochers parfois mal assis ; cartes Test greybox / habille devenues inutiles (a supprimer)

@@ -46,12 +46,12 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 - **Dernier jalon** : ENEMY-MiniBoss (24/12, valide : Grand Lapyn en haut de map, Croc venimeux) ; MAP-Mantis (carte = L_C2a_VillageExit), SYS-Consumables, SYS-TalentTree, FORGE-Draft, UI-InteractPrompt, ART-V2. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 (V1 intact, V2 cataclysme) ; armes N2 = niveau 2 forge
-- **Jalon en cours** : MAP-VillageGnome -- greybox tunnel / village / Mines / salle du Jewel valide en jeu (25/12, Outils/greybox_village.py) ; niveau max 25 (non teste). Plan acte 1 : Docs/Architecture/Continent_Sud_Plan.md. Relancer fusion_c2.py ecrase les retouches. SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
+- **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains pas refaits ; niveau max 25 (non teste). SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
-  1. Verifier un passage de niveau 11+ ; decider si L_C2_Region remplace L_C2a_VillageExit ; suite des cartes (relief du continent puis C3)
-  2. Session design : materiaux coherents montagne / falaises / prairie
-  3. Animations du heros : source ou outil pilotable par Claude (Kimodo / HY-Motion, Mixamo) -> ANIM-Pass1-Hero ; COMBAT-ArmesTuning toujours apres
+  1. Session test du monde (alcove / ascenseur, volcan, tailles desert / port, navigation, fluidite, passage de niveau 11+)
+  2. Souterrains en organique (plan + questions avant generation)
+  3. Session design : biomes, textures, lumiere ; puis animations du heros (ANIM-Pass1-Hero), COMBAT-ArmesTuning
 - **Art a suivre** : ART-Nuit (21/12) mis de cote : props repris un par un en ART-PropsPass (fin C3), reste dans Dettes.md ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : Loup alpha (manivelle) ; raison de l'absence de la Pretresse au boss de la grotte ; C2a a terme zone en caverne + cinematique d'effondrement ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 25/12/2026 (MAP-VillageGnome)*
+*Derniere mise a jour : 26/12/2026 (MAP-Acte1)*

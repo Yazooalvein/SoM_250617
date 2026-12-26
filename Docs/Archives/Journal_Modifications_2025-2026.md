@@ -2,6 +2,30 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 25/12/2026 -- MAP-Mountain : greybox de test C2b + SYS-ShortcutLift -- PIE AUTO OK ; premier draft VALIDE (Nico)
+
+#### Carte /Game/Maps/Test/L_C2b_Greybox (autonome, pas encore dans la carte C2 globale)
+- Generee par Outils/greybox_c2b.py (relancer = carte refaite de zero, retouches a la main perdues)
+- ~1030 m de chemin : approche a plat en prairie (~290 m), gorge, ravin, pont-levis, corniches, carriere, parvis, arene de boss de 36 m a l'entree de la grotte
+- F1 au debut de la prairie ; 31 ennemis (Lapyn / Dardelle au depart, ensuite Lapyn et Sporgnon provisoires avec le modele fige du loup / blob / taupe) ; Boss2 = modele fige
+- R1 pont-levis ; R2 monte-charge vertical rive haute <-> balcon de la carriere ; R3 nacelle parvis <-> clairiere de la prairie
+- Falaises provisoires : Outils/mesh_falaise.py -> /Game/Art/Greybox (SM_Greybox_Falaise_A/B, M_Greybox_Falaise)
+
+#### SYS-ShortcutLift (BP_Shortcut_Lift, enfant de BP_Shortcut_Base)
+- Active depuis le haut, puis plateforme utilisable des deux stations (partir / appeler) ; bloqueurs invisibles quand la plateforme est absente
+- R2 ~6 s ; R3 a 22 m/s (~9 s)
+- Retours Nico : camera OK globalement, vitesse R3 bonne
+
+#### Tests
+- PIE par script : chemins (sol, marches, obstacles), apparition des ennemis, activation + trajets + appel des ascenseurs
+- Non rejoue apres le passage de R3 a 22 m/s ; mort pendant un trajet et "Reprendre" non testes
+
+#### Dettes restantes
+- Barrieres de station visibles, props a affiner, mobs C2b jouables (voir Dettes.md)
+
+#### Etat final
+Premier draft de C2b jouable ; a affiner avant integration a la carte C2 globale.
+
 ### 24/12/2026 -- MAP-Mountain : plan du pied des monts (C2b) -- DESIGN (valide Nico)
 
 #### Carte (Architecture/Zones_C2b_Plans.md + Zones_C2b_Plan.svg)
