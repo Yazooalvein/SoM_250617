@@ -47,7 +47,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Dernier jalon** : ENEMY-MiniBoss (24/12, valide : Grand Lapyn en haut de map, Croc venimeux) ; MAP-Mantis (carte = L_C2a_VillageExit), SYS-Consumables, SYS-TalentTree, FORGE-Draft, UI-InteractPrompt, ART-V2. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
 - **ENEMY-Acte1 (26/12)** : mobs en C3-C4b, tables 1-25 par ennemi (Outils/tables_mobs.py), boss Gardien / Fauve / Artificier ; PIE auto OK, PAS teste en jeu par Nico (commite a sa demande)
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 (V1 intact, V2 cataclysme) ; armes N2 = niveau 2 forge
-- **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains organiques integres le 27/12 (pas testes par Nico) ; C4a a reduire au belvedere ; niveau max 25 (non teste). SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
+- **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains organiques integres le 27/12 (pas testes par Nico) ; C4a reduit au belvedere le 27/12 (valide Nico) ; en cours : salle de la Mante + chemin vers C2b en organique ; niveau max 25 (non teste). SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
   1. Test Nico : monde (alcove, volcan, tailles, navigation) + difficulte et boss ENEMY-Acte1, (commite)
   2. Jalon armes arc / fouet / javelot ; pentes de la sortie de montagne a reprendre

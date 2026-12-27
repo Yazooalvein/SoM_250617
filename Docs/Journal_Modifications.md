@@ -17,11 +17,17 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Montagne refermee, seule la bouche de l'alcove reste (Outils/sortie_montagne.py : ne pas relancer sur une dalle deja taillee)
 - Bug resolu : editeur plante (NumUVs > 0) -> GeometryScript : poser un canal UV avant copy_mesh_to_static_mesh
 
+#### C4a reduit au belvedere -- VERIF SCRIPT ; "ca me semble bien" (Nico)
+- C4a = halte (fontaine F_C4a, visible) + belvedere (Boss_Fauve) ; 12 ennemis et raccourci C4a_R1 retires ; sous-niveau SL_C4a_Belvedere
+- C4b, C5 et vallees decales de 314 m au sud ; dalles de relief n >= 1024 refaites ; Outils/reduction_c4a.py (usage unique), continent.py mis a jour
+- Bug resolu : dalles devenues jouables sans collision (ancien reglage de dalle lointaine garde)
+- Gotcha : save_map n'ecrase pas une carte existante ; apres git checkout d'une carte, l'editeur peut garder l'ancienne en memoire
+
 #### Dettes restantes
 - Voir Dettes.md, section Acte 1
 
 #### Etat final
-Decision Nico : C4a reduit au belvedere (boss Fauve), C4b et C5 rapproches ; reprise lancee juste apres ce commit.
+Parcours C3 -> belvedere -> C4b -> C5 navigable (script) ; commite. Suite : salle de la Mante + chemin vers C2b en organique.
 
 ### 26/12/2026 (nuit) -- ENEMY-Acte1 : mobs, tables, boss -- PIE AUTO OK ; a tester par Nico
 
