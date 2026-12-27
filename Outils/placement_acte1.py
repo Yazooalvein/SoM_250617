@@ -16,13 +16,13 @@ LOU, KNI = 'Loup', 'Knight'
 # sous-niveau : {groupe: (niveau, [mob par rang])}
 PLAN = {
     'SL_C3': {
-        318: (14, [BRA, BRA, DAR]), 196: (15, [GOB, GOB, BRA]), 238: (15, [GOB, DAR]),
-        94: (15, [CAL, CAL, BRA]), 98: (15, [GRO, CAL]), 228: (16, [DAR, GOB]),
-        340: (16, [GRO, GRO]), 348: (17, [GOB, GOB, CAL]), 268: (17, [GRO, DAR]),
+        318: (12, [BRA, BRA, DAR]), 196: (13, [GOB, GOB, BRA]), 238: (13, [GOB, DAR]),
+        94: (13, [CAL, CAL, BRA]), 98: (13, [GRO, CAL]), 228: (13, [DAR, GOB]),
+        340: (13, [GRO, GRO]), 348: (14, [GOB, GOB, CAL]), 268: (14, [GRO, DAR]),
     },
     'SL_C4b': {
-        154: (20, [KNI, KNI]), 90: (20, [PIA, PIA, CUI]), 246: (21, [FAU, CUI, CUI]),
-        40: (21, [FAU, PIA]), 187: (22, [KNI, KNI, DRO]),
+        154: (17, [KNI, KNI]), 90: (17, [PIA, PIA, CUI]), 246: (18, [FAU, CUI, CUI]),
+        40: (18, [FAU, PIA]), 187: (19, [KNI, KNI, DRO]),
     },
 }
 

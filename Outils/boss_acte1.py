@@ -23,7 +23,7 @@ STATS = '/Game/Characters/Enemies/Components/BP_EnemyStatsComponent'
 # attaque : (nom, portee min, portee max, cooldown, poids, phase min, montage)
 BOSS = {
     'Fauve': dict(
-        art='FauveObsidienne', nom='Fauve ray\u00e9', id='Boss_Fauve', niveau=19, table='FauveObsidienne',
+        art='FauveObsidienne', nom='Fauve ray\u00e9', id='Boss_Fauve', niveau=17, table='FauveObsidienne',
         echelle=1.4, rayon=150, demi=170, vitesse=420, balayage=450, onde=420,
         montages={'Griffes': ('Attack', [(0.67, 'SweepHit')]),
                   'Bond': ('Attack', [(0.35, 'LeapTakeoff'), (1.15, 'LeapImpact')]),
@@ -33,7 +33,7 @@ BOSS = {
                   ('Charge', 500, 1300, 7, 1.5, 1, 'Charge'), ('Rugissement', 0, 1600, 10, 2, 2, 'Rugissement')],
         zones=[(0, 0, 320, 1.1, False), (380, 260, 260, 1.4, False), (-330, -320, 260, 1.7, False)]),
     'Artificier': dict(
-        art='Artificier', nom='Artificier imp\u00e9rial', id='Boss_Artificier', niveau=23, table='Artificier',
+        art='Artificier', nom='Artificier imp\u00e9rial', id='Boss_Artificier', niveau=20, table='Artificier',
         echelle=1.1, rayon=55, demi=110, vitesse=360, balayage=300, onde=300,
         montages={'Sabre': ('Attack', [(0.67, 'SweepHit')]),
                   'Bombes': ('Attack', [(0.55, 'Zones')]),
@@ -153,7 +153,7 @@ CHARGE_DSL = """
 
 DRONE_DSL = """
 (fn `AppelerDrone`
-  (bind _d (`|SpawnActorFromClass` "%s.BP_Enemy_DroneBraise_C" (`KismetMathLibrary.MakeTransform` (+ (`self.K2_GetActorLocation`) (`KismetMathLibrary.MakeVector` 0.0 0.0 250.0)) (`KismetMathLibrary.MakeRotator` 0.0 0.0 0.0) (`KismetMathLibrary.MakeVector` 1.0 1.0 1.0)) "AdjustIfPossibleButAlwaysSpawn" "MultiplyWithRoot" self :`EnemyLevel` 22))
+  (bind _d (`|SpawnActorFromClass` "%s.BP_Enemy_DroneBraise_C" (`KismetMathLibrary.MakeTransform` (+ (`self.K2_GetActorLocation`) (`KismetMathLibrary.MakeVector` 0.0 0.0 250.0)) (`KismetMathLibrary.MakeRotator` 0.0 0.0 0.0) (`KismetMathLibrary.MakeVector` 1.0 1.0 1.0)) "AdjustIfPossibleButAlwaysSpawn" "MultiplyWithRoot" self :`EnemyLevel` 19))
   (`Actor.SetLifeSpan` :`self` _d :`InLifespan` 30.0))
 """ % DRONE
 

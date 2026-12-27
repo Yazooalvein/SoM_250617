@@ -79,6 +79,11 @@ BUTIN = {
 }
 
 
+def bonus_essence(nom, n):
+    """x1.7 a partir du Gardien (niveau 9 et plus), pour approcher le niveau 25 (27/12/2026)."""
+    return 1.7 if n >= 9 and nom not in ('GrandLapyn', 'Boss1') else 1.0
+
+
 def ligne(nom, n):
     if nom in MOBS:
         pv, att, dfs, ten, ess = MOBS[nom]
@@ -92,7 +97,7 @@ def ligne(nom, n):
         defense = max(0, round(std_def(n) + dfs))
         v = (round(std_pv(n) * pv), round((5 + 1.4 * (n - 1)) * att), defense, defense + 3, ten, round(essence))
     return {'Name': str(n), 'HealthMax': v[0], 'Attaque': v[1], 'Defense': v[2], 'Resistance': v[3],
-            'Vitesse': 1, 'VitesseAttaque': 1, 'TenaciteEtat': v[4], 'EssenceDrop': v[5]}
+            'Vitesse': 1, 'VitesseAttaque': 1, 'TenaciteEtat': v[4], 'EssenceDrop': round(v[5] * bonus_essence(nom, n))}
 
 
 eal = unreal.EditorAssetLibrary
