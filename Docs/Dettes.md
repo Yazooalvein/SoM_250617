@@ -4,7 +4,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 
 ### COMBAT-HitFeel (27/12/2026)
 - **Reaction lourde** tiree du pack epee et bouclier (a verifier hache / epee 2 mains) ; pas de reaction selon la direction du coup
-- **A faire** : gestes de soin / objet (1c), coups speciaux des armes actuelles (1d)
+- **A faire** : coups speciaux des armes actuelles (1d)
+- **Gestes 1c** : main un peu haute au-dessus du visage (A_Hero_Boire) ; CastTime de DT_Spells ignore (0,5 s pour tous)
 - **VFX 1b** : simples billes lumineuses, sans son ; pas d'anneau sur les attaques autres que saut / zones / balayage ; saut Mante et Grand Lapyn non testes en PIE
 
 ### ENEMY-Acte1 (26/12/2026)
@@ -123,7 +124,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Raccourcis (UI-QuickslotAssign)** : Retour manette (B) dans le panneau de choix ferme tout le menu (devrait revenir aux slots) ; libelles bruts (Up / Left / Right) et habillage -> UI-HUDPolish ; page Raccourcis a 3 slots codes en dur (ajouter des UI_QuickslotRow pour la 2e page) ; cube BP_Debug_UnlockDeity (BeginPlay) a retirer ; pages Objets / Magie : bande des raccourcis non faite (la page Raccourcis la remplace)
 - **Items : valeurs provisoires** (soin Bonbon 30 / Noix 70, prix, taux de DT_EnemyDrops, noms, icones placeholder) -> SESSION-Economie / Lore / ART
 - **Refill fontaine** seulement sur "Se reposer" (pas a l'activation) ; refill, bouton Inventaire de la fontaine et plafond 5/5 non testes en PIE
-- **Consommables** : Miel / Plante = lignes DT_Item a ajouter (C2b) ; animation d'usage -> ANIM-Pass1-Hero ; blocage du deplacement pendant un sort (CastSpell n'utilise ni bIsCasting ni CastTime) -> refactor magie ; 2e page de raccourcis (Fl. Bas) -> jalon dedie ; aucun retour visuel si l'objet est utilise hors raccourci (radial / menu) avant la fin de l'usage
+- **Consommables** : Miel / Plante = lignes DT_Item a ajouter (C2b) ; 2e page de raccourcis (Fl. Bas) -> jalon dedie ; aucun retour visuel si l'objet est utilise hors raccourci (radial / menu) avant la fin de l'usage
 - **Bestiaire (ART-Bestiaire, 20/12/2026)** : BP / ABP d'ennemis et AnimNotify restants (cle `evenements` des `anims_*.json`) -> ENEMY-Boss2 ; mort de la Chauvesouris (l'acteur doit tomber, gravite via BP_FlyingComponent) et de la Taupe (passe sous z = 0, dissolution) ; fiches d'animation a valider par Nico ; Kid Goblin, baton et animations de la Pretresse ; mort du Blob / etirement p99,9 du Blob Death (2,36) tolere
 | Particules des etats (NS_Status_Poison...) + pulsation de la teinte, pastilles Burn / Haste ennemies | SYS-StatusEffects | Ouvert (20/12/2026) |
 

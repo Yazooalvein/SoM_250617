@@ -70,3 +70,9 @@
 - Quickslots (variable), GetQuickslotSpell et SetQuickslotSpell SUPPRIMES : les raccourcis vivent dans BP_QuickUseComponent (source unique)
 - SaveData / LoadData n'ecrivent / ne lisent plus SaveGame.Quickslots (champ garde en lecture seule par QuickUseComponent.LoadData pour convertir les anciennes saves)
 - Reste : CastSpell(SpellID) = point d'entree unique des sorts, appele par QuickUseComponent.UseSlot
+
+## 27/12/2026 -- COMBAT-HitFeel 1c
+- Variable PendingSpellID ; bIsCasting desormais utilisee
+- CastSpell : refus si roulade / dash / sonne / objet en cours / mort / en l'air ; puis CanCast, PlayCastFx, timers ReleaseSpell (0.5) et EndCast (1.0)
+- ReleaseSpell : ancien corps de CastSpell (mana et cooldown a ce moment) ; CancelCast : timers, montage, rien de consomme
+- CancelCast appele par le heros : esquive, attaques, garde, coup fort (bInterrupt)

@@ -28,7 +28,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BPFL_CombatFX | [BPFL_CombatFX.md](BPFL_CombatFX.md) | 27/12/2026 | COMBAT-HitFeel | A JOUR |
 | BP_ProgressionComponent | [BP_ProgressionComponent.md](BP_ProgressionComponent.md) | 27/12/2026 | SYS-LevelUp (cree) ; plafond 25 ; texte des gains jusqu'a 25 | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
-| BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 19/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; UI-RadialRefacto2 (Quickslots supprimes) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) | A JOUR |
+| BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 27/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; UI-RadialRefacto2 (Quickslots supprimes) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) ; COMBAT-HitFeel | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 19/12/2026 | Audit global ; SYS-LoadGame (LoadData remplace) ; SYS-FixSaveFontaines (Sword_01 au BeginPlay) ; SYS-Items (objets, stock, AddItem) | A JOUR |
 | BP_ItemDrop (+ UI_ItemRow, UI_Pg_Items) | [BP_ItemDrop.md](BP_ItemDrop.md) | 23/12/2026 | UI-QuickslotAssign ; UI-InteractPrompt | A JOUR |
 | BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 05/06/2026 | Audit global | A JOUR |

@@ -161,3 +161,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 
 - Niagara via MCP : AddUserVariables prend `variablesToAdd` ; un input masque par un switch est refuse (DirectionalBurst : Sprite Size Min / Max en Vector2f) ; lien a un parametre = HLSL `User.X` ; anneau = ShapeLocation "Ring / Disc" + Disc Coverage
 - PIE : un NiagaraComponent termine reste visible par ObjectIterator (faux positifs) ; un test qui tue un boss autosauve : sauvegarder / restaurer Slot_1.sav entre deux essais
+
+- DSL Read renomme les variables liees (`_hero` -> `_asbp_so_m_hero_character`) : reecrire la fonction entiere plutot que d'ajouter des lignes avec l'ancien nom
+- Sorts en PIE : Lumina verrouillee dans certaines sauvegardes -> appeler UnlockDeity('Lumina') avant de tester

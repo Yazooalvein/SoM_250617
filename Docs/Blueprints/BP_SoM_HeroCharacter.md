@@ -141,3 +141,6 @@
 ## 27/12/2026 -- COMBAT-HitFeel
 - Composant HitFeedback ; ReceiveDamage -> PlayHit (bloque et non bloque, coup non mortel) ; si bInterrupt : StopBlock, CancelCombo, DisableWeaponCollision
 - HitFeedback.bStaggered bloque IA_Attack_Light / Heavy, IA_Dodge, IA_Block, IA_Jump, IA_Move
+
+## 27/12/2026 -- COMBAT-HitFeel 1c
+- Composant ItemProp (sphere, sous HeroVisual, cache) ; IA_Jump refuse si QuickUse.IsBusy ; IA_Block / Dodge / Attack annulent objet et sort

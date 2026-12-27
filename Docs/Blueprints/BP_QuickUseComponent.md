@@ -51,3 +51,8 @@
 
 ## 27/12/2026 -- COMBAT-HitFeel
 - UseSlot refuse tout (arme, sort, objet) tant que HitFeedback.bStaggered
+
+## 27/12/2026 -- COMBAT-HitFeel 1c
+- ItemUseDuration 0.9 ; UseItem appelle StartUseFx(Effect) et refuse pendant un sort ; FinishItemUse / CancelItemUse appellent EndUseFx
+- StartUseFx : AM_Item_Use (rate 1.75, depart 0.9 s), ItemProp sur hand_r colore selon l'effet, arme cachee ; EndUseFx remet tout
+- IsBusy = bUsingItem ou MagicComponent.bIsCasting ; UseSlot(Weapon) annule objet et sort
