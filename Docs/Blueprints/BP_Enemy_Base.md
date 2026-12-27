@@ -127,3 +127,6 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 - Variable DropID (Name, defaut Default ; Lapyn / Sporgnon / Dardelle sur les enfants) ; fonction RollDrops (DT_EnemyDrops : EnemyID == DropID, tirage Chance, SpawnActor BP_ItemDrop + ItemID / Qty) appelee en fin de KillMeNow ; ancien stub ItemDropChance 0.5 supprime
 
 - (20/12/2026, SYS-StatusEffects) composant `StatusEffects` ; TenaciteEtat des DT_Prog_* passee en pourcentage (25 / 20 / 90).
+
+## 27/12/2026 -- COMBAT-HitFeel
+- Composant HitFeedback ; ReceiveDamage (ennemi vivant) -> PlayHit(Instigator si Causer est une arme, sinon null) : a-coup et vibration ; recul et HitMontage inchanges

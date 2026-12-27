@@ -2,6 +2,10 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### COMBAT-HitFeel (27/12/2026)
+- **Reaction lourde** tiree du pack epee et bouclier (a verifier hache / epee 2 mains) ; pas de reaction selon la direction du coup
+- **Nouveaux** : effets de coups (1b), gestes de soin / objet (1c), coups speciaux des armes actuelles (1d)
+
 ### ENEMY-Acte1 (26/12/2026)
 - **A tester par Nico** : difficulte des tables (C2b et Mines etaient joues contre des stats de niveau 1), 3 boss, taille / portee des attaques, chemin de retour C3 -> Fauve
 - **Cuirasablon C4a** : un exemplaire a disparu pendant un test (chute d'un bord probable) ; charge du Fauve jamais tiree au test (meme code que celle du Gardien)

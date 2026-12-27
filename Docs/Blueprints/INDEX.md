@@ -24,6 +24,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 22/12/2026 | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 23/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) ; QA-DettesC1 (CanAttack supprime) ; FORGE-Draft ; SYS-TalentTree | A JOUR |
 | BP_BlockComponent | [BP_BlockComponent.md](BP_BlockComponent.md) | 22/12/2026 | COMBAT-Block ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
+| BP_HitFeedbackComponent | [BP_HitFeedbackComponent.md](BP_HitFeedbackComponent.md) | 27/12/2026 | COMBAT-HitFeel | A JOUR |
 | BP_ProgressionComponent | [BP_ProgressionComponent.md](BP_ProgressionComponent.md) | 27/12/2026 | SYS-LevelUp (cree) ; plafond 25 ; texte des gains jusqu'a 25 | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 19/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; UI-RadialRefacto2 (Quickslots supprimes) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) | A JOUR |
@@ -37,7 +38,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_SaveGame_SoM | [BP_SaveGame_SoM.md](BP_SaveGame_SoM.md) | 22/12/2026 | UI-RadialRefacto2 (QuickUseSlots) ; UI-FountainMenu ; ENEMY-Boss1 (DefeatedBossIDs) ; UI-RadialRefacto (UnlockedFeatures) ; SYS-FixSaveMagie ; SYS-Items (CarriedItems, StoredItems) ; SYS-EssenceDrop (DroppedEssenceMap) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_Fountain_Actor | [BP_Fountain_Actor.md](BP_Fountain_Actor.md) | 24/12/2026 | UI-FountainMenu ; MAP-C1Level (RequiredBossID) ; ART-Fontaines (22/12/2026) ; UI-InteractPrompt ; ART-V2 ; MAP-Mantis | A JOUR |
 | BP_FountainComponent | [BP_FountainComponent.md](BP_FountainComponent.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (ActivateFountain, FountainID par instance) ; SYS-FixSaveFontaines (RefreshFromWorldState, BPI_Saveable retire) ; ART-Fontaines | A JOUR |
-| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 22/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau ; MAP-C1Level (montages, DoContactHit, debug retire) ; HUD-LockOutline (GetLockMeshes) ; SYS-Items (DropID, RollDrops) | A JOUR |
+| BP_Enemy_Base | [BP_Enemy_Base.md](BP_Enemy_Base.md) | 27/12/2026 | ENEMY-Base ; HUD-LockOnTarget ; ENEMY-Boss1 ; Fix materiau ; MAP-C1Level (montages, DoContactHit, debug retire) ; HUD-LockOutline (GetLockMeshes) ; SYS-Items (DropID, RollDrops) ; COMBAT-HitFeel | A JOUR |
 | BP_Enemy_Lapyn (+ ABP_Lapyn, AM_Lapyn_*, DT_Prog_Lapyn, AN_EnemyContactHit) | [BP_Enemy_Lapyn.md](BP_Enemy_Lapyn.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_Enemy_Sporgnon (+ ABP_Sporgnon, AM_Sporgnon_*, DT_Prog_Sporgnon) | [BP_Enemy_Sporgnon.md](BP_Enemy_Sporgnon.md) | 22/12/2026 | ART-Mobs (cree) ; ENEMY-Types (patterns, spores) | A JOUR |
 | BP_Enemy_Dardelle (+ ABP_Dardelle, AM_Dardelle_*, DT_Prog_Dardelle) | [BP_Enemy_Dardelle.md](BP_Enemy_Dardelle.md) | 17/12/2026 | ART-Mobs (cree) ; ENEMY-Types (vol, patterns, dard tire) | A JOUR |
@@ -72,7 +73,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_WeaponProgressComponent | [BP_WeaponProgressComponent.md](BP_WeaponProgressComponent.md) | 23/12/2026 | SYS-WeaponXP (cree ; FlushSave) ; FORGE-Draft | A JOUR |
 | BP_Forge_Actor / UI_Forge / UI_ForgeRow | [UI_Forge.md](UI_Forge.md) | 23/12/2026 | FORGE-Draft (cree) | A JOUR |
 | BP_TalentComponent / UI_WeaponTree / UI_TalentNode | [BP_TalentComponent.md](BP_TalentComponent.md) | 23/12/2026 | SYS-TalentTree (cree) | A JOUR |
-| BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 24/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) ; SYS-Consumables finitions | A JOUR |
+| BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 27/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) ; SYS-Consumables finitions ; COMBAT-HitFeel | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | UI_GameMenu (+ Tab, pages) | [UI_GameMenu.md](UI_GameMenu.md) | 24/12/2026 | UI-QuickslotAssign ; SYS-WeaponXP (bouton de rechargement) ; nom d'arme | A JOUR |
 | UI_Pg_Shortcuts (+ QuickslotRow, SpellRow, QuickslotPicker) | [UI_Shortcuts.md](UI_Shortcuts.md) | 19/12/2026 | UI-QuickslotAssign (cree) | A JOUR |

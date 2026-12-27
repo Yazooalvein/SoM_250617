@@ -79,7 +79,7 @@ A mettre a jour a chaque creation ou modification de document.
 |---|---|---|
 | J-LockOn, J-Camera, J-LockMove, J-TestBed, J-ComboFix | ✅ Complets | -- |
 | COMBAT-CollisionFix | ✅ VALIDE PIE | -- |
-| COMBAT-HitFeel | Partiel | knockback+shake OK, hitstop reporte C2 |
+| COMBAT-HitFeel | Partiel | 1a valide 27/12 (reculs, a-coup, vibration) ; effets, soin, coups speciaux a faire |
 | COMBAT-HitFlashEnemies | Abandonne (21/05/2026) | -- |
 | COMBAT-CleanupDettes | ✅ Complet (27/05/2026) | -- |
 | COMBAT-MovementFeel | ✅ VALIDE PIE | 19/12/2026 |

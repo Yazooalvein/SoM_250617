@@ -153,3 +153,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Write sur un evenement d'interface existant cree un doublon -> Read puis Edit
 - Fonction de composant : passer les broches par nom (:`self`, ...) ; broche Expose on Spawn de SpawnActor : par nom
 - Fonction a broches d'execution (DoesDataTableRowExist) liee avant un while = evaluee une seule fois
+
+## Gotchas (27/12/2026, COMBAT-HitFeel)
+- BP_Weapon_Base envoie un **Controller** en Instigator de ReceiveDamage : passer par son Pawn avant tout usage comme acteur. Un test qui passe le heros directement ne le voit pas : tester avec une vraie attaque (InputToolset, durationSeconds 0.1 ; 0 ne lance pas l'attaque)
+- AND Blueprint sans court-circuit : `and (IsValid x) (x.Fonction)` leve Accessed None -> deux Branch imbriques
+- Noeud latent (PlayDynamicForceFeedback, Delay) interdit dans une fonction -> custom event

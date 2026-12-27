@@ -137,3 +137,7 @@
 
 ## MAJ 24/12/2026 (MAP-Mantis)
 - ReceiveDamage (BPI_TakeDamage) : les deux tests de mort sont GetStatValue(HealthCurrent) <= 0 apres SetStatValue (remplace PV - FinalDamage, qui soustrayait deux fois)
+
+## 27/12/2026 -- COMBAT-HitFeel
+- Composant HitFeedback ; ReceiveDamage -> PlayHit (bloque et non bloque, coup non mortel) ; si bInterrupt : StopBlock, CancelCombo, DisableWeaponCollision
+- HitFeedback.bStaggered bloque IA_Attack_Light / Heavy, IA_Dodge, IA_Block, IA_Jump, IA_Move

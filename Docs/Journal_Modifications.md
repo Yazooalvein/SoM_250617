@@ -6,6 +6,20 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 27/12/2026 -- COMBAT-HitFeel-Full 1a : reculs, a-coup, vibration -- VALIDE PIE (Nico)
+
+#### BP_HitFeedbackComponent (heros + BP_Enemy_Base)
+- A-coup 0,06 s / 0,10 s (lourd) sur l'attaquant et la cible, chacun gele par son propre composant ; vibration manette
+- Heros : coup leger (reaction, recul 300, attaque conservee) ; lourd >= 20 % PV max (recul 700, attaque / objet / sorts interrompus 0,7 s) ; 1 s de protection ensuite ; coup bloque (impact sur la garde, recul 400)
+- Montages AM_Hit_Light / AM_Hit_Heavy / AM_Hit_Block
+- Bug resolu : erreurs Accessed None quand le heros tape -> cause : BP_Weapon_Base envoie le Controller comme Instigator -> fix : Controller converti en Pawn dans PlayHit
+
+#### Dettes restantes
+- Reaction lourde issue du pack epee et bouclier : a verifier avec la hache / l'epee 2 mains ; pas de reaction selon la direction du coup
+
+#### Etat final
+Commite ; suite : 1b effets de coups, 1c gestes de soin / objet, 1d coups speciaux ; puis lot 2 (Corruption) et lot 3 (recit, scenes muettes).
+
 ### 27/12/2026 -- Niveaux 25 et equilibrage de l'Essence acte 1 -- PIE AUTO OK ; a tester par Nico
 
 #### Montee de niveau
@@ -33,26 +47,3 @@ Commite et pousse a la demande de Nico ; rythme et difficulte a juger en jeu.
 
 #### Dettes restantes
 - Falaises et terrasses autour de la bouche : textures etirees, plateaux anguleux (avec les pentes de la sortie de montagne)
-
-### 27/12/2026 -- MAP-Acte1 : souterrains organiques dans le monde -- VERIF SCRIPT ; test en jeu a faire
-
-#### Souterrains (tunnel, village gnome, Mines, Jewel) -- PIE AUTO PARTIEL
-- Plan redessine (Architecture/Souterrains_v2_Plan.svg), grotte generee par Geometry Script (plugin active) ; Outils/organique_souterrain.py + _decor.py (CIBLE 'test' ou 'monde')
-- Remplace le greybox de SL_C2_Souterrain ; raccords arene du Gardien et ascenseur des cendres ; relief releve (Outils/releve_souterrain.py)
-- Porte de sortie ouest non scellee (Jewel sans BP)
-
-#### Sortie de la montagne -- accepte par Nico "pour le moment"
-- Montagne refermee, seule la bouche de l'alcove reste (Outils/sortie_montagne.py : ne pas relancer sur une dalle deja taillee)
-- Bug resolu : editeur plante (NumUVs > 0) -> GeometryScript : poser un canal UV avant copy_mesh_to_static_mesh
-
-#### C4a reduit au belvedere -- VERIF SCRIPT ; "ca me semble bien" (Nico)
-- C4a = halte (fontaine F_C4a, visible) + belvedere (Boss_Fauve) ; 12 ennemis et raccourci C4a_R1 retires ; sous-niveau SL_C4a_Belvedere
-- C4b, C5 et vallees decales de 314 m au sud ; dalles de relief n >= 1024 refaites ; Outils/reduction_c4a.py (usage unique), continent.py mis a jour
-- Bug resolu : dalles devenues jouables sans collision (ancien reglage de dalle lointaine garde)
-- Gotcha : save_map n'ecrase pas une carte existante ; apres git checkout d'une carte, l'editeur peut garder l'ancienne en memoire
-
-#### Dettes restantes
-- Voir Dettes.md, section Acte 1
-
-#### Etat final
-Parcours C3 -> belvedere -> C4b -> C5 navigable (script) ; commite. Suite : salle de la Mante + chemin vers C2b en organique.

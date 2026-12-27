@@ -838,3 +838,6 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 - Un seul terrain continu calcule depuis les zones jouables, au lieu de morceaux decoupes et recolles ; un sous-niveau par region, sources intactes
 - Volcan soude aux Monts au bord des cendres ; ascenseur dans la roche puis alcove ; desert et port reduits (on longe la cote)
 - Editeur de retouche des cartes : apres toutes les cartes de l'acte 1
+
+### [27/12/2026] COMBAT -- Ressenti des coups et protection contre l'enchainement
+**Decision** (Nico) : un coup lourd (>= 20 % PV max) interrompt le heros, avec ~1 s de protection ensuite ; un coup leger n'interrompt pas. Reactions, a-coup, vibration et futurs effets passent par BP_HitFeedbackComponent.PlayHit, jamais attaque par attaque. Dash d'ombre et enveloppe de Corruption : lot 2. Scenes de l'acte 1 muettes pour le moment.

@@ -48,3 +48,6 @@
 
 ## Dettes actives
 - 2e page (Fl. Bas) ; blocage du deplacement en magie -> refactor magie ; animation d'usage -> ANIM-Pass1-Hero
+
+## 27/12/2026 -- COMBAT-HitFeel
+- UseSlot refuse tout (arme, sort, objet) tant que HitFeedback.bStaggered
