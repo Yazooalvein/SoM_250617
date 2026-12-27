@@ -29,6 +29,7 @@
 | HandleBossEvent | VenomBite -> DoVenomBite ; LeapTakeoff -> DoLeapTakeoff |
 | DoVenomBite | DoContactHit puis Poison (puissance 1 + 0,1 x (niveau - 1)) si le heros est a portee, devant et non invincible |
 | DoLeapTakeoff / OnLanded / DoLeapImpact | Bond balistique (GetGravityZ), atterrit 150 avant le heros ; degats Attaque x 1.2 avec tag Unblockable pose le temps du coup |
+| Effets (27/12) | DoLeapImpact : onde au sol (BPFL_CombatFX.SpawnShockwave, LeapRadius) |
 | KillMeNow | MarkBossDefeated, AddItem, bandeau UI_TutorialMessage, AutoSave, parent |
 
 ## Dependances

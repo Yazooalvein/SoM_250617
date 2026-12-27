@@ -14,6 +14,7 @@
 
 ## BP_GroundAOE (/Game/Characters/Enemies/Patterns/Attacks/)
 - Damage / Radius / WarnTime / bBombe poses par le lanceur apres SpawnActor (BeginPlay attend 0.05 s)
+- COMBAT-HitFeel (27/12) : onde SpawnShockwave a l'explosion ; boss : onde dans DoLeapImpact, arc SpawnSweepArc dans DoSweepHit
 - Disque M_ZoneSol ; la bombe tombe pendant l'annonce ; degats si le heros est a moins de Radius (et 250 en Z)
 
 ## Gotchas

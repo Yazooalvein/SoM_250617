@@ -158,3 +158,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - BP_Weapon_Base envoie un **Controller** en Instigator de ReceiveDamage : passer par son Pawn avant tout usage comme acteur. Un test qui passe le heros directement ne le voit pas : tester avec une vraie attaque (InputToolset, durationSeconds 0.1 ; 0 ne lance pas l'attaque)
 - AND Blueprint sans court-circuit : `and (IsValid x) (x.Fonction)` leve Accessed None -> deux Branch imbriques
 - Noeud latent (PlayDynamicForceFeedback, Delay) interdit dans une fonction -> custom event
+
+- Niagara via MCP : AddUserVariables prend `variablesToAdd` ; un input masque par un switch est refuse (DirectionalBurst : Sprite Size Min / Max en Vector2f) ; lien a un parametre = HLSL `User.X` ; anneau = ShapeLocation "Ring / Disc" + Disc Coverage
+- PIE : un NiagaraComponent termine reste visible par ObjectIterator (faux positifs) ; un test qui tue un boss autosauve : sauvegarder / restaurer Slot_1.sav entre deux essais

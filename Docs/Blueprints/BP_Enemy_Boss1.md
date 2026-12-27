@@ -31,6 +31,7 @@ Patterns (CDO) :
 | ShardDamageMul 0.8 | Eclats : 3 BP_Boss1_Shard (-20, 0, +20 degres) |
 | HandleBossEvent (BPI_EnemyEvents) | SweepHit / LeapTakeoff / LeapImpact / SpawnShards |
 | DamageHero(mult) / DoSweepHit / DoLeapTakeoff / DoLeapImpact | Degats = Attaque x mult via BPI_TakeDamage.ReceiveDamage |
+| Effets (27/12) | DoLeapImpact : onde au sol ; DoSweepHit : arc 120 degres (BPFL_CombatFX) |
 | SpawnShard(Yaw) | Eclat devant le boss (+150), a la hauteur du centre du heros (17/12), vise le heros + Yaw ; Damage = Attaque x ShardDamageMul |
 
 **BP_Boss1_Shard** (/Game/Characters/Enemies/Boss/Boss1/) : sphere r35 (Hitbox) + cone placeholder (ShardMesh), ProjectileMovement (Movement) 900, gravite 0, RotationFollowsVelocity, duree 4 s, touche le heros une fois puis se detruit ; Damage pose par le boss. Tete chercheuse (17/12) : BeginPlay -> HomingTargetComponent = racine du heros, HomingAccelerationMagnitude = HomingAcceleration (3000), bIsHomingProjectile true, Delay HomingDuration (0.5 s) -> false (ligne droite, esquivable).

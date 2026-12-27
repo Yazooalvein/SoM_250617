@@ -235,7 +235,7 @@ C4 — Alpha Test
 |---|---|
 | ANIM-Pass1-Hero | Nouvelles animations du heros (locomotion, armes, degainer/rengainer) -- source a choisir |
 | COMBAT-ArmesTuning | APRES ANIM-Pass1-Hero : hache (boite de frappe, HandGrip_R), fenetres coup parfait, collisions lourds/2H, critique |
-| COMBAT-HitFeel-Full | 1a VALIDE (27/12) : reculs, a-coup, vibration (BP_HitFeedbackComponent) ; restent 1b effets de coups, 1c soin / objet, 1d coups speciaux |
+| COMBAT-HitFeel-Full | 1a et 1b VALIDES (27/12) : reculs, a-coup, vibration, effets de coups, ondes de boss, disparition ; restent 1c soin / objet, 1d coups speciaux |
 | FX-Pass1 | Niagara : impacts, nuage de spores, dard, sorts, orbe d'Essence, fontaine |
 | COMBAT-SFX + MUS-C2 | Sons de combat ; themes village / montagne / 2 boss (Suno) |
 | ART-EnvKit | Kit d'environnement pour habiller les zones (Fab/Megascans + PCG) |

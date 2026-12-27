@@ -130,3 +130,4 @@ CurrentHealth et MaxHealth : SUPPRIMES (15/12/2026).
 
 ## 27/12/2026 -- COMBAT-HitFeel
 - Composant HitFeedback ; ReceiveDamage (ennemi vivant) -> PlayHit(Instigator si Causer est une arme, sinon null) : a-coup et vibration ; recul et HitMontage inchanges
+- KillMeNow : BPFL_CombatFX.SpawnDeathPoof avant SetLifeSpan 0.1 (tous les enfants passent par la)
