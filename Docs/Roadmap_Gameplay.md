@@ -202,7 +202,7 @@ C4 — Alpha Test
 | MAP-Mantis | FAIT 24/12/2026 (valide) : L_C2a_VillageExit = carte habillee ; effondrement a F2, arene de la Mante, fontaine ravivee, sortie verrouillee + hache ; reste : mini-boss, caverne, cinematique, attaques Mante |
 | ENEMY-MiniBoss | FAIT 24/12/2026 (valide) : Grand Lapyn facultatif en haut de L_C2a_VillageExit (croc empoisonne, saut de zone, Croc venimeux) |
 | UI-InteractPriority | FAIT 23/12/2026 (absorbe par UI-InteractPrompt) |
-| SYS-LevelUp | FAIT 22/12/2026 (valide) : niveaux 1-10, gains automatiques + 2 points (PV, Endurance, Mana, Attaque, Defense) |
+| SYS-LevelUp | FAIT 22/12/2026 (valide) : niveaux 1-10 (porte a 25 le 25/12), gains automatiques + 2 points (PV, Endurance, Mana, Attaque, Defense) |
 | SYS-EssenceMana-Full | Mob porteur d'Essence, destruction a la 2e mort, calibrage |
 | SYS-ZoneLevel | FAIT 22/12/2026 (valide) : niveaux de zone sur L_C2a_VillageExit_Habille, EssenceDrop par niveau, garde selon l'ecart de niveau ; reste : equilibrage |
 | ART-Fontaines | FAIT 22/12/2026 : fontaines corrompue / sacree + transition d'activation |

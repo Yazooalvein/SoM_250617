@@ -215,6 +215,8 @@ Principe : cote evolution aussi, le jeu doit etre difficile (style Souls). L'Ess
 
 Niveaux vises : fin acte 1 = 9-10 (8 en sautant des mobs) ; acte 2 = 20 ; acte 3 = 40 ; fin de jeu sans grind = 55-60. **Fin de l'acte 1 = Eveil complet d'Ombre a l'ilot (C3)** ; Boss2 n'est qu'une etape (hero ~7-8).
 
+**Revision 27/12/2026 (niveau max 25, Nico)** -- remplace la cible 9-10 et les chiffres du 10.3 : en tuant tout une fois sans forge, hero 20 devant l'Artificier et 22 apres ; un 2e passage de C4b paie la forge ou donne 24 ; 25 = farm. Essence des mobs et boss x1.7 a partir du niveau 9 (Outils/tables_mobs.py).
+
 ### 10.2 Drops
 - Essence d'un mob = **Base(niveau) x multiplicateur de type** ; Base(niveau) = cout du niveau hero attendu dans la zone / 12 (un niveau = 10-15 kills standard). Faible x0.55, standard x1, elite x2.2. Table de reference niveau -> Essence : a creer avec les DT_Prog_* (valeurs C1 15/20/27 = POC, a remplacer).
 - Boss = 1 a 2 niveaux hero : Boss1 ~600 (niveau 5), Boss2 ~1 900.

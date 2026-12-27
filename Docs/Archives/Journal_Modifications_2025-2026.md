@@ -2,6 +2,32 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 26/12/2026 (nuit) -- ENEMY-Acte1 : mobs, tables, boss -- PIE AUTO OK ; a tester par Nico
+
+#### Placement -- PIE AUTO OK
+- C3 / C4a / C4b : bouche-trous remplaces par les mobs cendre / sable (niveaux 14-17, 18-19, 20-22) ; Outils/placement_acte1.py
+- 110 points d'apparition controles : tous ont leur ennemi au sol
+
+#### Tables et butin -- PIE AUTO OK
+- Bug resolu : InitStats donnait les stats du niveau 1 a tout ennemi au-dessus de sa table (test d'existence de ligne fait une seule fois) -> noms de lignes lus puis testes a chaque tour
+- 22 tables DT_Prog_* niveaux 1-25, une par ennemi (Outils/tables_mobs.py) ; lignes deja jouees conservees
+- DropID propre a chaque nouveau mob (consommables + fragment, pas de materiau de forge)
+
+#### Boss -- PIE AUTO OK
+- BP_Boss_Fauve (niv. 19, C4a, verrouille la fontaine F_C4a), BP_Boss_Artificier (niv. 23, C4b), BP_Boss_Gardien (niv. 9, C2b) : copies de la Mante, declencheur d'arene
+- BP_GroundAOE : zone au sol annoncee (bombe facultative), reutilisable
+- Fontaine qui reapparait a la mort du Fauve verifiee ; sauvegarde restauree apres les tests
+
+#### Forge -- DONNEES POSEES, non jouees
+- Deblocages par boss (Nico) : Gardien = niveau 2 epee / hache ; Jewel = niveau 2 epee 2M / javelot ; Fauve = niveau 2 fouet / arc ; Artificier = niveau 3 epee / hache
+- 6 materiaux C3 / C4 ajoutes (drop 20 %), recettes a designer ; Outils/forge_acte1.py
+
+#### Dettes restantes
+- Voir Dettes.md, section ENEMY-Acte1
+
+#### Etat final
+Tout commite et pousse a la demande de Nico ; test en jeu a faire.
+
 ### 26/12/2026 (soir) -- ART bestiaire cendre / sable -- PIE AUTO OK ; placeholders acceptes (Nico)
 
 #### Creatures

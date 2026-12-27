@@ -9,10 +9,10 @@ Repere : depart du village du heros = (0, 0) ; nord = +X Unreal, ouest = -Y. Ord
 | C2a Village du heros -> Mante | 0 | 200 x 250 m | existant | 1-6 | 1 + arene | fait |
 | C2b Pied des monts | +0,3 km | 320 x 280 m | ~1 km | 6-10 | 2 | fait |
 | C2c Interieur de la montagne | +0,7 km | 270 x 330 m | ~600 m | 10-14 | village, mines | greybox a reprendre |
-| C3 Flanc ouest du volcan | +0,9 km, ouest 0,4 | 600 x 550 m | ~900 m | 14-17 | 1 | a faire |
-| C4a Canyon des sables | +1,4 km, ouest 0,5 | 500 x 450 m | ~700 m | 17-19 | 1 | a faire |
-| C4b Desert | +1,9 km, ouest 0,9 | 550 x 400 m | ~700 m | 19-23 | 1 | a faire |
-| C5 Village du sable et port | +2,3 km, ouest 1,3 | 500 x 350 m | ~400 m | 23-25 (temple) | 1 | a faire |
+| C3 Flanc ouest du volcan | +0,9 km, ouest 0,4 | 600 x 550 m | ~900 m | 12-14 | 1 | a faire |
+| C4a Canyon des sables | +1,4 km, ouest 0,5 | 500 x 450 m | ~700 m | 17 (Fauve) | 1 | a faire |
+| C4b Desert | +1,9 km, ouest 0,9 | 550 x 400 m | ~700 m | 17-20 | 1 | a faire |
+| C5 Village du sable et port | +2,3 km, ouest 1,3 | 500 x 350 m | ~400 m | a recaler (temple) | 1 | a faire |
 
 Une carte Unreal par region (C2 = region actuelle, C3, C4, C5) ; le voyage entre fontaines reste limite a la region.
 

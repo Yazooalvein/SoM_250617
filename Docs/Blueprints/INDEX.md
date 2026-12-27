@@ -24,7 +24,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 22/12/2026 | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 23/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) ; QA-DettesC1 (CanAttack supprime) ; FORGE-Draft ; SYS-TalentTree | A JOUR |
 | BP_BlockComponent | [BP_BlockComponent.md](BP_BlockComponent.md) | 22/12/2026 | COMBAT-Block ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
-| BP_ProgressionComponent | [BP_ProgressionComponent.md](BP_ProgressionComponent.md) | 25/12/2026 | SYS-LevelUp (cree) ; plafond 25 | A JOUR |
+| BP_ProgressionComponent | [BP_ProgressionComponent.md](BP_ProgressionComponent.md) | 27/12/2026 | SYS-LevelUp (cree) ; plafond 25 ; texte des gains jusqu'a 25 | A JOUR |
 | BP_CombatLockOnComponent | [BP_CombatLockOnComponent.md](BP_CombatLockOnComponent.md) | 15/12/2026 | ENEMY-Base | A JOUR |
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 19/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; UI-RadialRefacto2 (Quickslots supprimes) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 19/12/2026 | Audit global ; SYS-LoadGame (LoadData remplace) ; SYS-FixSaveFontaines (Sword_01 au BeginPlay) ; SYS-Items (objets, stock, AddItem) | A JOUR |
@@ -48,7 +48,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemySpawnPoint | [BP_EnemySpawnPoint.md](BP_EnemySpawnPoint.md) | 16/12/2026 | MAP-C1Level (cree) | A JOUR |
 | BP_Enemy_Boss_Base | [BP_Enemy_Boss_Base.md](BP_Enemy_Boss_Base.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; SYS-LoadGame (OnGameLoaded) ; MAP-C1Level (DeathMontage remonte) ; ENEMY-Types (SetAttackTurning deplace dans le composant) | A JOUR |
 | BP_Enemy_Boss1 (+ BP_Boss1_Shard) | [BP_Enemy_Boss1.md](BP_Enemy_Boss1.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (Fauche 3.2, Eclats hauteur + tete chercheuse) | A JOUR |
-| BP_Boss_* (Acte 1) + BP_GroundAOE | [BP_Boss_Acte1.md](BP_Boss_Acte1.md) | 26/12/2026 | ENEMY-Acte1 (crees) | A JOUR |
+| BP_Boss_* (Acte 1) + BP_GroundAOE | [BP_Boss_Acte1.md](BP_Boss_Acte1.md) | 27/12/2026 | ENEMY-Acte1 (crees) ; niveaux Fauve / Artificier | A JOUR |
 | BP_EnemyPatternComponent (ex-BP_BossPatternComponent ; + BTTask_RunEnemyPattern, BT_Boss1, BT_Enemy_Patterns, AN_EnemyEvent, BPI_EnemyEvents, S_EnemyPattern) | [BP_EnemyPatternComponent.md](BP_EnemyPatternComponent.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (boucle SelectPattern) ; ENEMY-Types (renomme, generalise aux mobs, SetAttackTurning) | A JOUR |
 | BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
 | BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 21/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) ; MAP-C1Level (OnBossDefeated) ; SYS-FixSaveFontaines (ActivatedFountainIDs) ; SYS-Shortcuts (OpenedShortcutIDs) ; SYS-EssenceDrop (PendingEssence*, SetEssenceDrop, ClearEssenceDrop) | A JOUR |

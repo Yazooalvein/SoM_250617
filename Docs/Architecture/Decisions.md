@@ -110,6 +110,9 @@ Au load : reconstruction depuis DT_Deities via UnlockDeity() pour chaque deite n
 
 ## MONDE -- C2b (25/12/2026, MAP-Mountain)
 
+### [27/12/2026] Niveaux de l'acte 1 : arriver au 20 sans farm
+**Decision** (Nico) : un joueur qui ne farm pas affronte l'Artificier (20) au niveau 20 ; un peu de farm paie la forge ou donne 22+. Leviers : Essence x1.7 des le niveau 9, C3 / C4b / Fauve / Artificier abaisses.
+
 ### [25/12/2026] Magie acte 1, niveau 25, compagnons
 **Decision** (Nico) : pendant l'acte 1 seule la Pretresse lance de la magie (heros et Suivante : acte 2) -- a appliquer au sort Lumina du heros ; niveau max 25 avec cout d'Essence adouci apres 10 ; garcon loup = forgeron de fortune apres le Jewel ; PNJ accompagnateurs mis de cote.
 

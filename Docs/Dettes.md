@@ -28,6 +28,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - Fait : quantite sur chaque case, texte central agrandi. A discuter : acces direct aux objets (sans passer par les armes), radial verrouille sur une carte de test sans son deblocage -> UI-
 
 ### SYS-LevelUp / SYS-FountainTravel / ZoneLevel (22/12/2026)
+- **Niveaux acte 1 (27/12)** : rythme non teste en jeu ; C5 (prevu 23-25) a recaler sous le hero attendu (~22) au moment de le peupler -> MAP- / playtest
 - **Calibrage** : couts purge et Fragments (Economy_Drops 10) non appliques ; Boss1 donne 500 (doc : ~600) -> SYS-Items / playtest
 - **UI_LevelUp / Voyager** : habillage et navigation manette non faits -> UI-GameMenu
 - **Magie / Resistance / Vitesse** : a proposer au level up quand elles auront un effet

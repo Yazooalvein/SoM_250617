@@ -215,3 +215,4 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 26/12/2026 : ENEMY-Acte1 ; Architecture/Forge_Acte1_Proposition.md et Blueprints/BP_Boss_Acte1.md ajoutes
 - MAJ 27/12/2026 : souterrains organiques dans L_Monde_Acte1 ; Architecture/Souterrains_v2_Plan.svg ajoute
 - MAJ 27/12/2026 : salle de la Mante et sortie vers C2b organiques (Outils/organique_mante, sortie_mante, habillage_sortie_mante, reposer_props)
+- MAJ 27/12/2026 : niveau max 25 verifie, Essence et niveaux ennemis de l'acte 1 reequilibres

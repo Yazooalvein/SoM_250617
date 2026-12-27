@@ -6,6 +6,21 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 27/12/2026 -- Niveaux 25 et equilibrage de l'Essence acte 1 -- PIE AUTO OK ; a tester par Nico
+
+#### Montee de niveau
+- Bug resolu : plus de texte des gains a partir du niveau 10 -> cause : GetNextLevelGains limite a `HeroLevel < 10` -> fix : `< 25`
+- PIE auto : niveaux 1 a 25 (53 686 Essence), refus au 25, 48 points repartis, stats identiques apres SaveData / LoadData ; sauvegarde restauree
+
+#### Essence et niveaux ennemis -- NON TESTE en jeu
+- Constat : un passage complet sans forge ne menait qu'au niveau 17, face a un Artificier 23
+- Essence x1.7 a partir du niveau 9 (Gardien et apres) ; GrandLapyn et Mante inchanges (Outils/tables_mobs.py, 20 tables)
+- C3 : 14-17 -> 12-14 ; C4b : 20-22 -> 17-19 ; drones de l'Artificier 22 -> 19 ; Fauve 19 -> 17 ; Artificier 23 -> 20 (scripts de placement et de boss a jour)
+- Calcul (tout tuer une fois) : niveau 20 devant l'Artificier, 22 apres ; un 2e passage de C4b = 22 devant, 24 apres
+
+#### Etat final
+Commite et pousse a la demande de Nico ; rythme et difficulte a juger en jeu.
+
 ### 27/12/2026 -- MAP-Acte1 : salle de la Mante et sortie vers C2b en organique -- VALIDE (Nico, "ca me semble bien pour maintenant")
 
 #### Carte
@@ -41,30 +56,3 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 #### Etat final
 Parcours C3 -> belvedere -> C4b -> C5 navigable (script) ; commite. Suite : salle de la Mante + chemin vers C2b en organique.
-
-### 26/12/2026 (nuit) -- ENEMY-Acte1 : mobs, tables, boss -- PIE AUTO OK ; a tester par Nico
-
-#### Placement -- PIE AUTO OK
-- C3 / C4a / C4b : bouche-trous remplaces par les mobs cendre / sable (niveaux 14-17, 18-19, 20-22) ; Outils/placement_acte1.py
-- 110 points d'apparition controles : tous ont leur ennemi au sol
-
-#### Tables et butin -- PIE AUTO OK
-- Bug resolu : InitStats donnait les stats du niveau 1 a tout ennemi au-dessus de sa table (test d'existence de ligne fait une seule fois) -> noms de lignes lus puis testes a chaque tour
-- 22 tables DT_Prog_* niveaux 1-25, une par ennemi (Outils/tables_mobs.py) ; lignes deja jouees conservees
-- DropID propre a chaque nouveau mob (consommables + fragment, pas de materiau de forge)
-
-#### Boss -- PIE AUTO OK
-- BP_Boss_Fauve (niv. 19, C4a, verrouille la fontaine F_C4a), BP_Boss_Artificier (niv. 23, C4b), BP_Boss_Gardien (niv. 9, C2b) : copies de la Mante, declencheur d'arene
-- BP_GroundAOE : zone au sol annoncee (bombe facultative), reutilisable
-- Fontaine qui reapparait a la mort du Fauve verifiee ; sauvegarde restauree apres les tests
-
-#### Forge -- DONNEES POSEES, non jouees
-- Deblocages par boss (Nico) : Gardien = niveau 2 epee / hache ; Jewel = niveau 2 epee 2M / javelot ; Fauve = niveau 2 fouet / arc ; Artificier = niveau 3 epee / hache
-- 6 materiaux C3 / C4 ajoutes (drop 20 %), recettes a designer ; Outils/forge_acte1.py
-
-#### Dettes restantes
-- Voir Dettes.md, section ENEMY-Acte1
-
-#### Etat final
-Tout commite et pousse a la demande de Nico ; test en jeu a faire.
-

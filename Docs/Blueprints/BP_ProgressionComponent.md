@@ -1,7 +1,7 @@
 # BP_ProgressionComponent -- Snapshot
 
 **Path UE5 :** /Game/Systems/Progression/BP_ProgressionComponent (composant du heros ; BPI_Saveable)
-**Dernier snapshot :** 22/12/2026 -- SYS-LevelUp
+**Dernier snapshot :** 27/12/2026 -- niveaux 25 (texte des gains)
 
 **Role** : niveau du heros et points de personnalisation. Points d'entree uniques : LevelUp et SpendPoints.
 
@@ -10,6 +10,7 @@
 
 ## Fonctions
 - GetNextLevelCost -> (Cost, bMaxed) ; CanLevelUp ; GetNextLevelGains -> texte des gains automatiques
+- Plafond 25 ecrit en dur a deux endroits (GetNextLevelCost, GetNextLevelGains) : les changer ensemble
 - LevelUp : depense l'Essence, +1 niveau, +2 UnspentPoints, RefreshStats
 - SpendPoints(AddHealth..AddDefense) : somme > 0 et <= UnspentPoints ; +5 PV / Endurance / Mana, +1 Attaque / Defense par point
 - RefreshStats : stats derivees (DT_StatList + DT_HeroLevel + points), via SetStatValue ; jamais sauvegardees

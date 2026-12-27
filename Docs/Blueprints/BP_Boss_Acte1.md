@@ -1,12 +1,12 @@
 # BP_Boss_Fauve / BP_Boss_Artificier / BP_Boss_Gardien + BP_GroundAOE -- Snapshot
 
-**Jalon** : ENEMY-Acte1 (26/12/2026). Generes par Outils/boss_acte1.py, boss_zone_sol.py, placement_boss.py.
+**Jalon** : ENEMY-Acte1 (26/12/2026). Generes par Outils/boss_acte1.py, boss_zone_sol.py, placement_boss.py. Niveaux revus le 27/12/2026.
 
 ## Boss (/Game/Characters/Enemies/Boss/, parent BP_Enemy_Boss_Base, copies de BP_Enemy_Boss1)
 | Boss | Niv. | BossID | Carte | Attaques (phase 2 en plus) |
 |---|---|---|---|---|
-| Fauve (x1.4) | 19 | Boss_Fauve | SL_C4a, fontaine F_C4a | Griffes, Bond, Charge (+ Rugissement) |
-| Artificier (x1.1) | 23 | Boss_Artificier | SL_C4b | Sabre, Bombes, Assaut (+ Drone, 30 s) |
+| Fauve (x1.4) | 17 | Boss_Fauve | SL_C4a, fontaine F_C4a | Griffes, Bond, Charge (+ Rugissement) |
+| Artificier (x1.1) | 20 | Boss_Artificier | SL_C4b | Sabre, Bombes, Assaut (+ Drone niv. 19, 30 s) |
 | Gardien (x2.5) | 9 | Boss_Gardien | SL_C2b | Entaille, Frappe, Charge (+ Tourbillon, Cristaux) |
 
 - Fonctions ajoutees : PoserZone, Charger, AppelerDrone (Artificier). Evenements : SweepHit, LeapTakeoff, LeapImpact, Charge, Zones, Drone
