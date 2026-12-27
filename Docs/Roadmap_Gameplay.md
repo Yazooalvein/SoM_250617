@@ -214,7 +214,7 @@ C4 — Alpha Test
 |---|---|
 | MAP-Mountain | EN COURS : greybox v2 + carte fusionnee L_C2_Region 25/12/2026 (a valider en jeu) ; reste : materiaux, habillage ; plan : Architecture/Zones_C2b_Plans.md |
 | MAP-VillageGnome | GREYBOX VALIDE 25/12/2026 (tunnel, village, Mines, salle du Jewel sur L_C2_Region ; reste : boss, PNJ, habillage) |
-| MAP-Acte1 | EN COURS : versions organiques + monde continu L_Monde_Acte1 26/12/2026 (a tester en jeu) ; reste : souterrains, design, streaming ; plan : Architecture/Acte1_Monde_v2.svg |
+| MAP-Acte1 | EN COURS : versions organiques + monde continu L_Monde_Acte1 26/12/2026 (a tester en jeu) ; souterrains organiques 27/12 (a tester) ; reste : C4a reduit au belvedere, design, streaming ; plan : Architecture/Acte1_Monde_v2.svg |
 | ENEMY-Acte1 | PIE auto OK 26/12/2026, a tester : mobs en C3-C4b, tables 1-25, boss Gardien / Fauve / Artificier, deblocages de forge |
 | Armes arc / fouet / javelot | A FAIRE BIENTOT (Nico 26/12) |
 | NAR-Acte1 | A venir : scenarisation de l'acte 1 (dont la mort face au Gardien) |

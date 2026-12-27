@@ -2,6 +2,27 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 26/12/2026 -- MAP-Acte1 : versions organiques + monde continu -- VERIF SCRIPT ; test en jeu a faire
+
+#### Cartes
+- Acte 1 complet en blocs habilles puis refait en versions organiques : C2a, C2b, C3, C4a, desert reduit (C4bR), port reduit (C5) sous Content/Maps/Test
+- Monde unique `/Game/Maps/L_Monde_Acte1` + `Monde_Acte1/SL_*` (Outils/continent.py) : un seul terrain, cote decoupee, volcan soude aux Monts, ascenseur interieur puis alcove sur les cendres
+- Retours Nico : C3 organique approuve ; bordures, volcan, sortie de montagne, tailles desert / port -> traites dans le monde continu (non revus en jeu)
+
+#### Bugs resolus
+- 22 points d'apparition de C3 dupliques dans C4a / C4b / C5 : le script extrayait aussi les appels de mobs ; fix : extraire la fonction seule, acteurs retires
+- Tranchees en travers du continent : relief de fond avec une marche de 8 m ; fix : fond lisse, transition continue a l'ouest
+
+#### Dettes restantes
+- Souterrains (tunnel, village, Mines) a refaire en organique -> MAP-VillageGnome
+- Biomes en bandes, textures repetitives, lumiere unique -> jalon design ; streaming par region + sauvegarde -> SYS
+- Test en jeu : ascenseur de l'alcove, navigation ennemie, fluidite
+
+#### Etat final
+Monde de l'acte 1 assemble, passages a pied verifies par script ; session de test plus tard.
+
+----
+
 ### 25/12/2026 -- MAP-VillageGnome : greybox tunnel / village / Mines + niveau 25 -- VALIDE PIE (lieux et ascenseurs)
 
 #### Greybox L_C2_Region (Outils/greybox_village.py) -- VALIDE PIE

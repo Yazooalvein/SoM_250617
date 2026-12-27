@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="1460" font-family="Segoe UI">
+<rect width="1550" height="1460" fill="#201c1a"/>
+<polyline points="872,592 928,584" fill="none" stroke="#6a3f78" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="944,664 1024,704 1112,672 1152,584 1112,488 1024,456 952,496 920,576" fill="#6a3f78"/>
+<polyline points="440,608 400,664" fill="none" stroke="#5b6b8c" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="344,496 376,568" fill="none" stroke="#5b6b8c" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="376,568 440,608" fill="none" stroke="#5b6b8c" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="440,608 520,600" fill="none" stroke="#5b6b8c" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="520,600 608,608" fill="none" stroke="#5b6b8c" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="608,608 664,664" fill="none" stroke="#5b6b8c" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="664,664 720,712" fill="none" stroke="#5b6b8c" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="720,712 736,736" fill="none" stroke="#5b6b8c" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="664,664 736,624" fill="none" stroke="#5b6b8c" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="736,624 800,600" fill="none" stroke="#5b6b8c" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="800,600 872,592" fill="none" stroke="#5b6b8c" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="328,712 392,744 440,704 424,640 352,640" fill="#5b6b8c"/>
+<polyline points="696,344 624,336" fill="none" stroke="#7f7f8f" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="440,376 368,416" fill="none" stroke="#7f7f8f" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="368,416 344,496" fill="none" stroke="#7f7f8f" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="520,456 512,544" fill="none" stroke="#7f7f8f" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="512,544 544,632" fill="none" stroke="#7f7f8f" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="440,440 512,480 600,448 656,376 608,304 520,280 456,336 420,392" fill="#7f7f8f"/>
+<polyline points="744,880 752,816" fill="none" stroke="#a9856a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="752,816 736,776" fill="none" stroke="#a9856a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="760,704 816,632" fill="none" stroke="#a9856a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="816,632 840,536" fill="none" stroke="#a9856a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="840,536 800,456" fill="none" stroke="#a9856a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="800,456 728,424" fill="none" stroke="#a9856a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="728,424 696,344" fill="none" stroke="#a9856a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="760,704 704,624" fill="none" stroke="#a9856a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="704,624 720,528" fill="none" stroke="#a9856a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="720,528 800,456" fill="none" stroke="#a9856a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="544,632 616,696" fill="none" stroke="#a9856a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="616,696 672,728" fill="none" stroke="#a9856a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="672,792 744,816 792,768 776,696 704,680 660,728" fill="#a9856a"/>
+<polyline points="448,1340 472,1280" fill="none" stroke="#c9a26b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="472,1280 432,1216" fill="none" stroke="#c9a26b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="432,1216 384,1168" fill="none" stroke="#c9a26b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="384,1168 392,1096" fill="none" stroke="#c9a26b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="232,960 168,960" fill="none" stroke="#c9a26b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="600,904 680,920" fill="none" stroke="#c9a26b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="680,920 744,880" fill="none" stroke="#c9a26b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="224,988 244,1060 324,1108 424,1120 504,1080 592,1040 624,952 600,856 528,824 472,760 368,776 296,828 240,864 216,928" fill="#c9a26b"/>
+<polyline points="240,888 312,912 376,880 448,912 520,888 608,928" fill="none" stroke="#14324a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="328,928 328,880" fill="none" stroke="#e0c48a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="480,924 480,876" fill="none" stroke="#e0c48a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="986" font-size="16" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Village des Gnomes (F)</text>
+<text x="668" y="746" font-size="16" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Salle d'entree</text>
+<text x="458" y="382" font-size="16" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Galerie effondree</text>
+<text x="275" y="688" font-size="16" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Salle des cristaux (javelot)</text>
+<text x="974" y="625" font-size="16" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Antre du Jewel</text>
+<circle cx="448" cy="1368" r="7" fill="#c0392b" stroke="#fff" stroke-width="2"/>
+<text x="458" y="1362" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Arene du Gardien</text>
+<circle cx="392" cy="968" r="7" fill="#2e86c1" stroke="#fff" stroke-width="2"/>
+<text x="402" y="962" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">F5</text>
+<circle cx="304" cy="1024" r="7" fill="#555555" stroke="#fff" stroke-width="2"/>
+<text x="314" y="1018" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Forge</text>
+<circle cx="440" cy="808" r="7" fill="#27ae60" stroke="#fff" stroke-width="2"/>
+<text x="450" y="802" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Autel de Gnome</text>
+<circle cx="160" cy="960" r="7" fill="#111111" stroke="#fff" stroke-width="2"/>
+<text x="70" y="946" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Ascenseur des cendres</text>
+<circle cx="216" cy="960" r="7" fill="#c0392b" stroke="#fff" stroke-width="2"/>
+<text x="196" y="984" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Porte du Jewel (sortie)</text>
+<circle cx="736" cy="736" r="7" fill="#111111" stroke="#fff" stroke-width="2"/>
+<text x="746" y="730" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">R2 monte-charge 58-34</text>
+<circle cx="528" cy="600" r="7" fill="#111111" stroke="#fff" stroke-width="2"/>
+<text x="540" y="604" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">R1 porte (ouvre depuis B)</text>
+<circle cx="872" cy="592" r="7" fill="#111111" stroke="#fff" stroke-width="2"/>
+<text x="882" y="586" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Ascenseur Jewel 34-12</text>
+<circle cx="976" cy="528" r="7" fill="#2e86c1" stroke="#fff" stroke-width="2"/>
+<text x="986" y="522" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">F Jewel</text>
+<circle cx="1056" cy="576" r="7" fill="#c0392b" stroke="#fff" stroke-width="2"/>
+<text x="1066" y="570" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Jewel</text>
+<text x="480" y="1232" font-size="17" fill="#ffe6a8" stroke="#000" stroke-width="3" paint-order="stroke">Tunnel</text>
+<text x="848" y="496" font-size="17" fill="#ffe6a8" stroke="#000" stroke-width="3" paint-order="stroke">Etage A</text>
+<text x="232" y="496" font-size="17" fill="#ffe6a8" stroke="#000" stroke-width="3" paint-order="stroke">Etage B</text>
+<text x="768" y="640" font-size="17" fill="#ffe6a8" stroke="#000" stroke-width="3" paint-order="stroke">Etage C</text>
+<text x="504" y="672" font-size="17" fill="#ffe6a8" stroke="#000" stroke-width="3" paint-order="stroke">R1</text>
+<text x="1240" y="40" font-size="22" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Souterrains v2 -- plan</text>
+<text x="1240" y="66" font-size="14" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Nord en haut, ouest a gauche</text>
+<rect x="1240" y="86" width="22" height="18" fill="#c9a26b"/>
+<text x="1272" y="100" font-size="14" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Tunnel / village (70 m)</text>
+<rect x="1240" y="116" width="22" height="18" fill="#a9856a"/>
+<text x="1272" y="130" font-size="14" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Mines A (58 m)</text>
+<rect x="1240" y="146" width="22" height="18" fill="#7f7f8f"/>
+<text x="1272" y="160" font-size="14" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Mines B (46 m)</text>
+<rect x="1240" y="176" width="22" height="18" fill="#5b6b8c"/>
+<text x="1272" y="190" font-size="14" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Mines C (34 m)</text>
+<rect x="1240" y="206" width="22" height="18" fill="#6a3f78"/>
+<text x="1272" y="220" font-size="14" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Antre du Jewel (12 m)</text>
+<text x="1240" y="270" font-size="14" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">Echelle</text>
+<polyline points="1244,280 1344,280" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1240" y="305" font-size="13" fill="#ffffff" stroke="#000" stroke-width="3" paint-order="stroke">25 m</text>
+</svg>
