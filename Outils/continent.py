@@ -39,19 +39,19 @@ assert not EAL.does_asset_exist(MONDE), "supprimer l'ancien monde avant de relan
 if not EAL.does_directory_exist(DIR):
     EAL.make_directory(DIR)
 
-OFF = {'C2a': (0, 0, 0), 'C2b': (0, 0, 0), 'C3': (-336, 560, 0), 'C4a': (-262, 1028, -10),
-       'C4b': (-300, 1548, 0), 'C5': (-475, 1840, 0)}
+OFF = {'C2a': (0, 0, 0), 'C2b': (0, 0, 0), 'C3': (-336, 560, 0), 'C4a': (-262, 714, -10),
+       'C4b': (-300, 1234, 0), 'C5': (-475, 1526, 0)}
 SOURCES = {'C2a': T + 'L_C2a_Organique_v3', 'C2b': T + 'L_C2b_Organique_v2', 'C2_Souterrain': SUD,
-           'C3': T + 'L_C3_Organique', 'C4a': T + 'L_C4a_Organique', 'C4b': T + 'L_C4bR_Organique',
+           'C3': T + 'L_C3_Organique', 'C4a': T + 'L_C4aB_Organique', 'C4b': T + 'L_C4bR_Organique',
            'C5': T + 'L_C5_Organique'}
 # passages entre regions : nom, largeur, points (e, n, z)
 PASSES = [('L2_Passe', 16, [(-74, 1001, 30), (-74, 1040, 30)]),
-          ('L3_Vallee', 18, [(-74, 1509, 28), (-104, 1534, 19), (-140, 1559, 10)]),
-          ('L4_Port', 14, [(-278, 1823, 2), (-292, 1840, 1.5), (-307, 1853, 1)])]
+          ('L3_Vallee', 18, [(-74, 1195, 28), (-104, 1220, 19), (-140, 1245, 10)]),
+          ('L4_Port', 14, [(-278, 1509, 2), (-292, 1526, 1.5), (-307, 1539, 1)])]
 ALCOVE = (58.0, 90.0, 602.0, 618.0)          # pied de l'ascenseur du village : e0, e1, n0, n1
 COTE = [(40, -190), (-70, -150), (-120, -60), (-220, 60), (-215, 190), (-290, 330), (-305, 500), (-345, 610),
-        (-345, 760), (-380, 880), (-360, 1010), (-420, 1140), (-440, 1290), (-480, 1400), (-470, 1520), (-425, 1620),
-        (-420, 1750), (-478, 1845), (-478, 1925), (-510, 2010), (-440, 2090), (-180, 2130), (60, 2180), (250, 2140), (420, 2060), (480, 1910), (610, 1780), (660, 1570), (590, 1390),
+        (-345, 760), (-380, 880), (-360, 1010), (-420, 1140), (-470, 1206), (-425, 1306),
+        (-420, 1436), (-478, 1531), (-478, 1611), (-510, 1696), (-440, 1776), (-180, 1816), (60, 1866), (250, 1826), (420, 1746), (480, 1596), (620, 1400),
         (690, 1170), (640, 990), (700, 770), (560, 650),
         (520, 300), (380, 60), (230, -90), (130, -120)]
 VOLCAN = (430.0, 930.0, 430.0, 300.0)        # e, n, rayon, hauteur
@@ -133,7 +133,7 @@ class Organique:
         if nom == 'C3':
             exec(extrait(C3S, '# ---------------------------------------------------------------- trace', 'def axe('), ns)
         else:
-            ns['CARTE'] = {'C4b': 'C4bR'}.get(nom, nom)
+            ns['CARTE'] = {'C4a': 'C4aB', 'C4b': 'C4bR'}.get(nom, nom)
             ns['extrait'] = lambda a, b: extrait(C3S, a, b)
             exec(extrait(C4S, '# ---------------------------------------------------------------- traces',
                          '# ---------------------------------------------------------------- carte'), ns)
@@ -250,8 +250,8 @@ def biomes(e, n):
     """poids (cendre, ocre, sable) ; le reste est herbe."""
     nn = n + (bruit(e / 55.0, n / 55.0) - 0.5) * 70 + (bruit(e / 17.0, n / 17.0) - 0.5) * 24
     cendre = fenetre(nn, 540, 1040, 110)
-    ocre = fenetre(nn, 1040, 1530, 100)
-    sable = smooth((nn - 1530) / 100.0 + 0.5)
+    ocre = fenetre(nn, 1040, 1216, 100)
+    sable = smooth((nn - 1216) / 100.0 + 0.5)
     # cendres a l'ouest des Monts et sur le volcan ; les Monts gardent leur herbe et leur roche
     cendre *= 1 - smooth((e - 110) / 120.0) * (1 - smooth((n - 700) / 150.0))
     rv = math.hypot(e - VOLCAN[0], n - VOLCAN[1])
@@ -275,10 +275,6 @@ def lointain(e, n):
         v -= 24 * smooth((34 - r) / 18.0)       # cratere
     v += (bruit(e / 19.0, n / 19.0) - 0.5) * 7 * smooth(v / 40.0)
     h = max(h, v)
-    # piton central du canyon
-    k = max(0.0, 1.0 - math.hypot(e + 87, n - 1250) / 78.0)
-    if k:
-        h = max(h, 85 * k ** 0.8 * (0.8 + 0.4 * bruit(e / 11.0, n / 11.0)) + 10 * (1 - k))
     return h
 
 

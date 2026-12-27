@@ -20,10 +20,6 @@ PLAN = {
         94: (15, [CAL, CAL, BRA]), 98: (15, [GRO, CAL]), 228: (16, [DAR, GOB]),
         340: (16, [GRO, GRO]), 348: (17, [GOB, GOB, CAL]), 268: (17, [GRO, DAR]),
     },
-    'SL_C4a': {
-        68: (18, [LOU, LOU, PIA]), 286: (18, [CUI, CUI, PIA]),
-        190: (19, [LOU, FAU, CUI]), 334: (19, [FAU, FAU, CUI]),
-    },
     'SL_C4b': {
         154: (20, [KNI, KNI]), 90: (20, [PIA, PIA, CUI]), 246: (21, [FAU, CUI, CUI]),
         40: (21, [FAU, PIA]), 187: (22, [KNI, KNI, DRO]),

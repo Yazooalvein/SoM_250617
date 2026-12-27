@@ -1,6 +1,6 @@
 """ENEMY-Acte1 -- pose les boss dans L_Monde_Acte1 avec leur declencheur d'arene. Relancable.
 
-Fauve : a la fontaine de C4a (fontaine cachee tant qu'il vit). Artificier : poste imperial de C4b,
+Fauve : sur le belvedere de C4a (fontaine de la halte visible, avant l'arene). Artificier : poste imperial de C4b,
 a la place du Knight "capitaine". Gardien : arene de C2b, a la place de Futur_Boss2.
 Usage : L_Monde_Acte1 ouverte, execute_python avec exec(fichier).
 """
@@ -13,7 +13,7 @@ eal = unreal.EditorAssetLibrary
 
 # cle : (sous-niveau, x, y, z approximatif, yaw, echelle du declencheur, acteurs remplaces)
 PLAN = {
-    'Fauve': ('SL_C4a', 116500.0, -10000.0, 2200.0, -45.0, 3.0, []),
+    'Fauve': ('SL_C4a_Belvedere', 114200.0, -7200.0, 2800.0, -90.0, 3.0, []),
     'Artificier': ('SL_C4b', None, None, None, 0.0, 3.0, ['Spawn_Knight_141_0']),
     'Gardien': ('SL_C2b', 50700.0, 15160.0, 6600.0, 180.0, 3.5, ['Futur_Boss2']),
 }
@@ -64,8 +64,5 @@ for cle, (niveau, x, y, z, yaw, ech, vieux) in PLAN.items():
                 'dans': boss.get_path_name().split(':')[0].split('.')[-1]}
     paquets.append(boss.get_outermost())
 
-f = acteurs()[('SL_C4a', 'F_C4a')]
-f.modify()
-f.set_editor_property('RequiredBossID', 'Boss_Fauve')
 res['enregistre'] = unreal.EditorLoadingAndSavingUtils.save_packages(paquets, False)
 RESULT = res

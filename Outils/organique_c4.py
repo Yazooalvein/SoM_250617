@@ -72,6 +72,18 @@ CARTES['C4a'] = dict(
     vue=((190, -110, 330), (-46, 0)), vue_sol=((188, 410), 90),
 )
 
+# C4a reduit (27/12/2026) : une halte avec la fontaine, puis le belvedere (arene du Fauve)
+CARTES['C4aB'] = dict(
+    CARTES['C4a'],
+    zones={'6 Halte': (38, [(170, 350), (208, 346), (218, 370), (200, 388), (172, 380), (164, 364)]),
+           '7 Belvedere': CARTES['C4a']['zones']['7 Belvedere']},
+    passages={'Entree': (16, [(188, 326, 40), (190, 362, 38)]),
+              'P67': (14, [(190, 374, 38), (188, 412, 38)]),
+              'Sortie': (12, [(188, 430, 38), (188, 486, 38)])},
+    piton=None, porte=None, mobs=[], fontaine=(184, 366), depart=(188, 334, 90),
+    garde=[(188, 334), (184, 366), (188, 424)], vue=((190, 250, 200), (-35, 0)), vue_sol=((188, 370), 90),
+)
+
 CARTES['C4b'] = dict(
     zones={
         '1 Dunes': (10, [(190, 8), (230, 4), (262, 24), (250, 52), (268, 74), (232, 90), (196, 78), (170, 50),
@@ -185,7 +197,7 @@ def champ(x, y):
         h += (bruit(x / 6.0, y / 6.0) - 0.5) * 3.0 * doux((d - 2) / 8.0)
         base, var = P['plateau']
         pays = base + (bruit(x / 70.0, y / 70.0) - 0.5) * var
-        if CARTE == 'C4a':
+        if CARTE in ('C4a', 'C4aB'):
             pays += (6.0 - pays) * doux((y - 448) / 30.0)          # le plateau s'ouvre au nord du belvedere
         else:
             pays += abs(bruit(x / 34.0, y / 19.0) - 0.5) * 13.0      # dunes
@@ -292,19 +304,20 @@ def anneau_zone(zone, rayons, haut, seed):
 
 
 ECH = P.get('ech', 1.0)
-if CARTE == 'C4a':
+if CARTE in ('C4a', 'C4aB'):
     for k, zone in enumerate(ZONES):
         if zone != '1 Descente':
             anneau_zone(zone, 4, (1.5, 3.5), 20 + k)
     # arches de la voie haute
     mi = terrain_mi('Peau_C4a_Arche', 'RocheOcre', 'RocheOcre', (0.85, 0.7, 0.65))
-    for ax_, ay_, yaw_ in ((74, 196, 20.0), (78, 250, -25.0)):
+    for ax_, ay_, yaw_ in ((74, 196, 20.0), (78, 250, -25.0)) if CARTE == 'C4a' else ():
         z_ = jouable(ax_, ay_)[1]
         ux, uy = math.cos(math.radians(yaw_)), math.sin(math.radians(yaw_))
         for s in (-1, 1):
             bloc(ax_ + ux * 9 * s, ay_ - uy * 9 * s, z_ + 5, 3.5, 3.5, 11, mi, yaw=yaw_, collide=True)
         bloc(ax_, ay_, z_ + 11.5, 22, 3.0, 2.5, mi, yaw=yaw_)
-    disperse(['ArbreMortA', 'ArbreMortB'], 12, -40, -3, 3, 5, True, 3, '5 Oasis seche', 0.07)
+    if '5 Oasis seche' in ZONES:
+        disperse(['ArbreMortA', 'ArbreMortB'], 12, -40, -3, 3, 5, True, 3, '5 Oasis seche', 0.07)
     disperse(['RocheGrosse'], 420, 0.8, 8, 2.5, 8, False, 5, boite=(0, 400, 0, 480))
     disperse(['RocheMoyenne', 'AmasPierres'], 320, 0.3, 4, 0.8, 2.2, False, 6, boite=(0, 400, 0, 480))
     disperse(['RocheGrosse'], 90, 14, 70, 5, 14, False, 8, boite=(-60, 440, -40, 500))
