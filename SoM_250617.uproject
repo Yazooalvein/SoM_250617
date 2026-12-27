@@ -42,6 +42,10 @@
 		{
 			"Name": "PCGMeshPartitionInterop",
 			"Enabled": true
+		},
+		{
+			"Name": "GeometryScripting",
+			"Enabled": true
 		}
 	]
 }
