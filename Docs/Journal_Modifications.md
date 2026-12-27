@@ -6,6 +6,19 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 27/12/2026 -- MAP-Acte1 : salle de la Mante et sortie vers C2b en organique -- VALIDE (Nico, "ca me semble bien pour maintenant")
+
+#### Carte
+- Outils/organique_mante.py : nouveau sous-niveau SL_C2a_Mante (caverne de quartz 45 x 45 m, boyau de ~150 m de z -30 a +6) ; blocs de l'ancienne arene retires de SL_C2a, gameplay inchange
+- Outils/sortie_mante.py (retour Nico : "c'est un tas") : massif en terrasses (22 m) remplace par une butte arrondie, bouche entre deux avancees rocheuses (SM_Cont_5_3 et 6_3), vide du terrain comble
+- Outils/habillage_sortie_mante.py : blocs encastres autour de l'arche, arbres / buissons sur la butte, murs invisibles au pied
+- Outils/reposer_props.py : decors en l'air reposes sur toute la carte (~170) et ~40 retires (plus de sol)
+- Verifie : porte -> fontaine F1_C2b navigable (153 m), sol partout, aucun jour a la bouche ; non verifie : PIE, combat, aspect en jeu
+- Sauvegarde avant : D:/Sauvegardes_SoM/Monde_Acte1_avant_mante_2026-12-27
+
+#### Dettes restantes
+- Falaises et terrasses autour de la bouche : textures etirees, plateaux anguleux (avec les pentes de la sortie de montagne)
+
 ### 27/12/2026 -- MAP-Acte1 : souterrains organiques dans le monde -- VERIF SCRIPT ; test en jeu a faire
 
 #### Souterrains (tunnel, village gnome, Mines, Jewel) -- PIE AUTO PARTIEL
@@ -54,19 +67,4 @@ Parcours C3 -> belvedere -> C4b -> C5 navigable (script) ; commite. Suite : sall
 
 #### Etat final
 Tout commite et pousse a la demande de Nico ; test en jeu a faire.
-
-### 26/12/2026 (soir) -- ART bestiaire cendre / sable -- PIE AUTO OK ; placeholders acceptes (Nico)
-
-#### Creatures
-- 11 ennemis (BP_Enemy_*) : Braisillon, Calebrasille, Cuirasablon, Dardecendre, Faucharde, FauveObsidienne (boss), GobelinCendre, Grondver, PiafPillard, Artificier (boss), DroneBraise ; sabre et bombe
-- Style Seiken vif et chibi ; Artificier en adulte humain ; assets dans Content/Art/Mobs ; carte de test Content/Maps/Test/L_Test_CendreSable
-- Bug resolu : Faucharde en miettes (fourrure + pattes fines detruites par la decimation) -> corps lisse, 4 pattes epaisses, rig spider4
-- Bug resolu : Piaf a trois becs (TRELLIS) -> casque releve, bec court, sans sac
-- Bug resolu : objets avec visage / membres (style creature applique au sabre, a la bombe, au drone) -> consigne objet dediee
-
-#### Dettes restantes
-- Placeholders, non verifies en jeu : degats, reaction aux coups, mort, butin (voir Dettes.md)
-
-#### Etat final
-Les 11 apparaissent, approchent et attaquent au test automatique.
 

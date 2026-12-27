@@ -2,6 +2,21 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 26/12/2026 (soir) -- ART bestiaire cendre / sable -- PIE AUTO OK ; placeholders acceptes (Nico)
+
+#### Creatures
+- 11 ennemis (BP_Enemy_*) : Braisillon, Calebrasille, Cuirasablon, Dardecendre, Faucharde, FauveObsidienne (boss), GobelinCendre, Grondver, PiafPillard, Artificier (boss), DroneBraise ; sabre et bombe
+- Style Seiken vif et chibi ; Artificier en adulte humain ; assets dans Content/Art/Mobs ; carte de test Content/Maps/Test/L_Test_CendreSable
+- Bug resolu : Faucharde en miettes (fourrure + pattes fines detruites par la decimation) -> corps lisse, 4 pattes epaisses, rig spider4
+- Bug resolu : Piaf a trois becs (TRELLIS) -> casque releve, bec court, sans sac
+- Bug resolu : objets avec visage / membres (style creature applique au sabre, a la bombe, au drone) -> consigne objet dediee
+
+#### Dettes restantes
+- Placeholders, non verifies en jeu : degats, reaction aux coups, mort, butin (voir Dettes.md)
+
+#### Etat final
+Les 11 apparaissent, approchent et attaquent au test automatique.
+
 ### 26/12/2026 -- MAP-Acte1 : versions organiques + monde continu -- VERIF SCRIPT ; test en jeu a faire
 
 #### Cartes
