@@ -3,8 +3,6 @@
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
 ### Recit lot 3 (28/12/2026)
-- **Menus de forge empiles** : un appui sur Interagir ouvre plusieurs UI_Forge (BP_Forge_Actor) -> n'ouvrir que s'il n'est pas affiche
-- **Menu Continuer / Nouvelle partie** : GameInstance.GameplayMap = L_C2a_VillageExit, pas L_Monde_Acte1
 - **Forgeron** : place seulement dans SL_C2_Souterrain (pas dans Outils/greybox_village.py) ; enclume en bloc
 - **A faire** : cutscene de purification de la Mante (camera, jeu en pause) ; forge accessible a la fontaine suivante par le Garcon Loup ; chute de la premiere fontaine / arrivee de la fee
 - **Fee** : apparait aussi sur la fontaine de la Mante en attendant la cutscene ; ni son ni dialogue

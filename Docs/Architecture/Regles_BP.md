@@ -176,3 +176,6 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - DSL : type de parametre "Boolean" (pas "bool") ; position d'un acteur = K2_GetActorLocation
 - MCP : AddVariable prend typeName, AddObjectVariable prend variableName + objectClass
 - BP_SaveGame_SoM : variables non modifiables depuis Python (non Instance Editable) ; les rendre editables, ecrire le slot, puis reload_packages sans enregistrer
+
+- IA_Interact se repete tant que la touche est tenue : toute ouverture de menu depuis Interact doit verifier que le widget n'est pas deja affiche
+- Python : get_all_widgets_of_class avec top_level_only=False compte aussi les widgets fermes non detruits

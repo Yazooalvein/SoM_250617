@@ -71,3 +71,5 @@ Branch(bIsActivated)
 
 ## MAJ 28/12/2026 (recit lot 3)
 - 1re activation : au lieu de PlayActivation direct, SpawnActor BP_Fee (90 cm a droite du heros) puis Purifier(fontaine) ; ActivateFountain inchange, appele tout de suite
+
+- UI_FountainMenu : cree seulement s'il n'est pas deja affiche (Interact se repete tant que la touche est tenue)

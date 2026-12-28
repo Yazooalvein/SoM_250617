@@ -16,4 +16,4 @@
 - Enfant de BP_Forge_Actor (Interact herite) ; invite "Parler au forgeron" ; composants Nain (SK_Nain), Corps (capsule) ; brasero masque ; rayon 160
 - Tick : UI_Forge present -> A_Nain_Attente, tourne vers le heros ; sinon A_Nain_Forge ; NS_Hit_Block a la fin de chaque boucle
 - Variables : bEnDiscussion, PosAnim
-- Dette : un appui sur Interagir ouvre plusieurs UI_Forge
+- Interact (BP_Forge_Actor) : n'ouvre UI_Forge que s'il n'est pas deja affiche

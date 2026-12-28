@@ -18,9 +18,11 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 #### Forgeron a la forge du village
 - BP_NPC_Forgeron (enfant de BP_Forge_Actor) : forge en boucle avec etincelles ; menu ouvert -> attente, tourne vers le heros ; pose dans SL_C2_Souterrain, enclume descendue de 1 m
 
+#### Corrections de menus
+- Bug resolu : menus de forge et de repos empiles (jusqu'a 22) -> cause : Interact repete tant que la touche est enfoncee -> fix : n'ouvrir que si le widget n'est pas affiche (BP_Forge_Actor, BP_FountainComponent)
+- Menu principal : GameInstance.GameplayMap = L_Monde_Acte1 (Continuer teste ; Nouvelle partie non testee)
+
 #### Dettes restantes
-- Un appui sur Interagir ouvre plusieurs UI_Forge empiles (BP_Forge_Actor)
-- Menu "Continuer" : GameInstance.GameplayMap ouvre encore L_C2a_VillageExit
 - Cutscene Mante (camera, jeu en pause) et forge a la fontaine suivante par le Garcon Loup : a faire
 
 #### Etat final
