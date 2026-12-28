@@ -35,6 +35,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Lecture Blueprint : BlueprintDslToolset.Read (assetPath, scope = graphe/fonction) ; AnimGraph : AnimBlueprintDslToolset, essai sur copie d'abord
 - Git : si conflit LFS -> git checkout origin/main -- Docs/ + commit + push --force-with-lease
 
+- Fonction a sorties : chaque branche doit avoir son `return` ; sinon, appelee depuis l'EventGraph, l'appelant garde la valeur de l'appel precedent (degats rejoues, 28/12)
+
 ## Gotchas DSL / MCP (19/12/2026, SYS-FixSaveFontaines)
 - Une nouvelle `fn` doit d'abord exister : BlueprintToolset.AddFunctionGraph, puis Edit DSL avec params/returns/corps (les parametres se declarent dans le DSL)
 - Les Edit/Write DSL font un upsert : une entree absente du texte n'est PAS supprimee ; ecrire `(event X :!delete)`

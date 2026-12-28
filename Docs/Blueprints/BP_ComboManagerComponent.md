@@ -92,3 +92,7 @@
 
 - PlayAttackMontage : vitesse = base x PlayRateMult du coup x (1 + bonus AttackSpeed)
 - HandleAttack : coup suivant exige dans ComboStepMap ; LevelMin >= 2 exige le noeud Combo
+
+## Ajouts 28/12/2026 -- COMBAT-HitFeel 1d
+
+- Appelle BP_AttackFxComponent.OnAttack au lancement d'un coup et Cancel a l'annulation

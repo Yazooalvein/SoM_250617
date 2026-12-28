@@ -4,7 +4,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 
 ### COMBAT-HitFeel (27/12/2026)
 - **Reaction lourde** tiree du pack epee et bouclier (a verifier hache / epee 2 mains) ; pas de reaction selon la direction du coup
-- **A faire** : coups speciaux des armes actuelles (1d)
+- **Animations de combat en pause (28/12)** : resultat juge trop rapide ; ameliorer le pipeline (piste : partir d'animations existantes) avant de reprendre ; epee / 2 mains non refaites
+- **1d non valide en jeu** : crochet contre un mur / le vide et contre les boss non teste ; coup rapide a l'epee ne touche ni a 80 ni a 140 (touche a 110) ; boite de collision de l'arme visible en jeu
 - **Gestes 1c** : main un peu haute au-dessus du visage (A_Hero_Boire) ; CastTime de DT_Spells ignore (0,5 s pour tous)
 - **VFX 1b** : simples billes lumineuses, sans son ; pas d'anneau sur les attaques autres que saut / zones / balayage ; saut Mante et Grand Lapyn non testes en PIE
 

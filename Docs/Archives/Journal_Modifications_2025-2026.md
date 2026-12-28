@@ -2,6 +2,20 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 27/12/2026 -- COMBAT-HitFeel-Full 1a : reculs, a-coup, vibration -- VALIDE PIE (Nico)
+
+#### BP_HitFeedbackComponent (heros + BP_Enemy_Base)
+- A-coup 0,06 s / 0,10 s (lourd) sur l'attaquant et la cible, chacun gele par son propre composant ; vibration manette
+- Heros : coup leger (reaction, recul 300, attaque conservee) ; lourd >= 20 % PV max (recul 700, attaque / objet / sorts interrompus 0,7 s) ; 1 s de protection ensuite ; coup bloque (impact sur la garde, recul 400)
+- Montages AM_Hit_Light / AM_Hit_Heavy / AM_Hit_Block
+- Bug resolu : erreurs Accessed None quand le heros tape -> cause : BP_Weapon_Base envoie le Controller comme Instigator -> fix : Controller converti en Pawn dans PlayHit
+
+#### Dettes restantes
+- Reaction lourde issue du pack epee et bouclier : a verifier avec la hache / l'epee 2 mains ; pas de reaction selon la direction du coup
+
+#### Etat final
+Commite ; suite : 1b effets de coups, 1c gestes de soin / objet, 1d coups speciaux ; puis lot 2 (Corruption) et lot 3 (recit, scenes muettes).
+
 ### 27/12/2026 -- Niveaux 25 et equilibrage de l'Essence acte 1 -- PIE AUTO OK ; a tester par Nico
 
 #### Montee de niveau

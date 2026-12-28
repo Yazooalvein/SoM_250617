@@ -79,7 +79,7 @@ A mettre a jour a chaque creation ou modification de document.
 |---|---|---|
 | J-LockOn, J-Camera, J-LockMove, J-TestBed, J-ComboFix | ✅ Complets | -- |
 | COMBAT-CollisionFix | ✅ VALIDE PIE | -- |
-| COMBAT-HitFeel | Partiel | 1a, 1b, 1c valides 27/12 ; coups speciaux (1d) a faire |
+| COMBAT-HitFeel | Partiel | 1a, 1b, 1c valides 27/12 ; 1d (coups forts, crochet) commite non valide, animations en pause |
 | COMBAT-HitFlashEnemies | Abandonne (21/05/2026) | -- |
 | COMBAT-CleanupDettes | ✅ Complet (27/05/2026) | -- |
 | COMBAT-MovementFeel | ✅ VALIDE PIE | 19/12/2026 |

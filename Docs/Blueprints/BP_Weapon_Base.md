@@ -76,3 +76,9 @@
 ## Ajouts 23/12/2026 -- SYS-TalentTree
 
 - TryDealDamage : + bonus Attack, CritChance, CritDamage de BP_TalentComponent
+
+## Ajouts 28/12/2026 -- COMBAT-HitFeel 1d
+
+- Variables TrailColor, TrailFx : NS_Weapon_Trail pendant la fenetre de frappe (plus large en coup fort)
+- HitTarget(Target) : touche directe (zones de BP_AttackFxComponent), meme anti multi-touche ; l'overlap et HitTarget appellent AttackFx.NotifyHit
+- TryDealDamage renvoie 0 sur chaque refus (inactif, porteur, deja touche) : sans ce retour l'EventGraph rejouait les degats precedents
