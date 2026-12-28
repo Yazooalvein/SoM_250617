@@ -31,7 +31,7 @@ echo "== $N t01"; python $R --empty "$S/t01_01_import_rendus.py" -- "$S/$N.glb" 
 echo "== $N prep"; bash "$AUTO/prep.sh" $N $H $T $MINV
 [ -f $B/SK_${N}_T03_uv.blend ] || { echo "ECHEC prep $N"; exit 2; }
 echo "== $N bake"
-python $R --blend $B/SK_${N}_T03_uv.blend --tool bake_maps -- --low SK_$N --high SK_${N}_high --maps normal ao roughness basecolor metallic --res $RES --samples 32 --margin-px 12 --extrusion 0.02 --out $B/textures --name $N --pack-orm --device GPU --save $B/SK_${N}_T04_baked.blend 2>&1 | tail -3 | cut -c1-400
+python $R --blend $B/SK_${N}_T03_uv.blend --tool bake_maps -- --low SK_$N --high SK_${N}_high --maps normal ao roughness basecolor metallic --res $RES --samples 32 --margin-px 12 --extrusion ${EXTR:-0.02} --out $B/textures --name $N --pack-orm --device GPU --save $B/SK_${N}_T04_baked.blend 2>&1 | tail -3 | cut -c1-400
 [ -f $B/SK_${N}_T04_baked.blend ] || { echo "ECHEC bake $N"; exit 3; }
 echo "== $N materiau"; python $R --blend $B/SK_${N}_T04_baked.blend "$S/t05_materiau.py" -- $B/SK_${N}_T05_final.blend $B/textures 2>&1 | grep '^@@JSON@@\|{' | cut -c1-300
 echo "== $N export"; python $R --blend $B/SK_${N}_T05_final.blend "$S/t12_static.py" -- $B/SK_${N}_T12_export.blend 2>&1 | grep '^@@JSON@@' | cut -c1-300
