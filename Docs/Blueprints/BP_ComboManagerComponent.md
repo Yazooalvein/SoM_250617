@@ -96,3 +96,6 @@
 ## Ajouts 28/12/2026 -- COMBAT-HitFeel 1d
 
 - Appelle BP_AttackFxComponent.OnAttack au lancement d'un coup et Cancel a l'annulation
+
+## 28/12/2026 -- endurance
+- StaminaCostLight 10 / StaminaCostHeavy 20 ; HandleAttack : l'etape suivante ne part que si StaminaCurrent > 0 (ConsumeStamina), sinon ResetCombo ; un appui mis en file ne paie qu'au moment ou le coup part

@@ -28,3 +28,6 @@
 
 - Modele, animation de soin et VFX (couleur, etoiles) placeholder
 - Pas de deplacement / suivi du heros -> NAR-Compagnons
+
+## 28/12/2026 -- recit lot 3
+- Visuel : PretresseVisual (SK_Pretresse_Cm, ABP_Pretresse_Retarget, sans collision), enfant de CharacterMesh0 qui reste invisible mais anime (AlwaysTickPoseAndRefreshBones) ; assets dans /Game/Systems/Story/Chute

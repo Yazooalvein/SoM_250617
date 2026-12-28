@@ -2,6 +2,20 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 28/12/2026 -- COMBAT-HitFeel-Full 1d : coups forts, crochet, hachette -- PARTIEL (PIE auto, non valide)
+
+#### Coups forts et effets
+- BP_AttackFxComponent (heros) : percee (epee), tourbillon + onde (2 mains), accroche (hachette) ; zones de frappe en plus de la boite de l'arme ; trainees NS_Weapon_Trail
+- BP_HookTargetComponent (BP_Enemy_Base) : le crochet ramene le mob derriere le heros (Pull), l'interrompt (Stagger) ou echoue (Resist, boss)
+- Hachette : 3 coups rapides + crochet (A_Hache_*), poses cles Blender retouchees par Nico (Art/Pipeline/combat/)
+- Bug resolu : le crochet infligeait 3 fois les degats -> cause : TryDealDamage ne renvoyait rien sur un refus, l'EventGraph gardait l'ancienne valeur -> fix : return 0
+
+#### Dettes restantes
+- Animations de combat mises de cote (28/12, "trop rapide") : pipeline a ameliorer avant de reprendre ; epee / 2 mains non refaites
+
+#### Etat final
+Commite a la demande de Nico sans validation en jeu des coups.
+
 ### 27/12/2026 -- COMBAT-HitFeel-Full 1c : gestes de soin / objet et d'incantation -- VALIDE (Nico, "ca me va")
 
 #### Objets et sorts

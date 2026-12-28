@@ -202,13 +202,9 @@ Ultimes : a definir quand disponibles.
 ## 9. Stamina (Endurance)
 
 - Jauge visible HUD (a ajouter a UI_HUD_Main via OnStatChanged)
-- Couts :
-  - Attaque legere : -10
-  - Attaque lourde : -20
-  - Esquive / roll : -25
-  - Sprint : drain continu -5/seconde
-- Recuperation : automatique apres 1s d'inaction, vitesse liee a la stat Vitesse
-- En dessous de 0 : actions bloquees, pas de punition supplementaire pour l'acte 1
+- Couts (28/12/2026) : attaque legere 10, lourde 20 (BP_ComboManagerComponent), esquive 10, saut 5 (DT_StatList), sprint 8/s ; garde proportionnelle au coup
+- Base : 50 d'endurance, recuperation 10/s apres 1 s sans depense
+- Regle Dark Souls : attaque, esquive et saut partent tant qu'il reste de l'endurance ; la jauge tombe au pire a 0
 
 ---
 

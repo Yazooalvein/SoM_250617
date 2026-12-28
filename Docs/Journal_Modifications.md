@@ -6,6 +6,28 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 28/12/2026 -- Recit lot 3 : cinematiques de la fontaine, endurance des attaques -- VALIDE (chute "ca marche bien", endurance "nickel")
+
+#### Chute de la premiere fontaine (cine_chute.py, LS_ChuteF2)
+- ~13 s, passable (Espace / bouton bas) ; heros + Pretresse ; BP_CollapseFloor joue la sequence au 1er effondrement, fondu simple ensuite
+- F2_Effondrement deplace a l'aplomb de la fontaine du bas ; Pretresse = modele du projet (SK_Pretresse_Cm + retarget), y compris en combat
+- Bug resolu : Pretresse invisible une fois retargetee -> cause : os racine a l'echelle 100 -> fix : reexport en cm (pretresse_echelle.py)
+
+#### Purification apres la Mante (cine_purif.py, LS_PurifMante, BP_CinePurification)
+- Lancee seule a la mort de la Mante : fee, tour de la fontaine, activation + autosave ; lumiere permanente qui tombe du trou
+- Bug resolu : F2_Arene se purifiait au lancement -> cause : instance enregistree avec bTransition = true -> fix : remise a zero
+- Pas teste : apres un vrai combat (Mante tuee par script), passage de la scene
+
+#### Endurance des attaques
+- Coup leger 10, lourd 20, chaque coup d'un enchainement paie ; attaque / esquive / saut partent tant qu'il reste de l'endurance (regle Dark Souls)
+
+#### Dettes restantes
+- Zone d'interaction des fontaines visible en jeu (dome rouge) : laissee a la demande de Nico
+- Scenes muettes et sans son ; placements faits dans le monde continu seulement
+
+#### Etat final
+Commite et pousse a la demande de Nico.
+
 ### 28/12/2026 -- Recit lot 3 : fee et forgeron nain -- PARTIEL (PIE auto, "on est bon" Nico)
 
 #### Modeles (Art/Pipeline/auto/lot3_*.py, ue/import_lot3.py)
@@ -47,17 +69,3 @@ Commite et pousse a la demande de Nico.
 
 #### Etat final
 Lot 2 et nacelle verifies en PIE automatique ; reste le test en jeu de l'eveil et de la mort a la chute.
-
-### 28/12/2026 -- COMBAT-HitFeel-Full 1d : coups forts, crochet, hachette -- PARTIEL (PIE auto, non valide)
-
-#### Coups forts et effets
-- BP_AttackFxComponent (heros) : percee (epee), tourbillon + onde (2 mains), accroche (hachette) ; zones de frappe en plus de la boite de l'arme ; trainees NS_Weapon_Trail
-- BP_HookTargetComponent (BP_Enemy_Base) : le crochet ramene le mob derriere le heros (Pull), l'interrompt (Stagger) ou echoue (Resist, boss)
-- Hachette : 3 coups rapides + crochet (A_Hache_*), poses cles Blender retouchees par Nico (Art/Pipeline/combat/)
-- Bug resolu : le crochet infligeait 3 fois les degats -> cause : TryDealDamage ne renvoyait rien sur un refus, l'EventGraph gardait l'ancienne valeur -> fix : return 0
-
-#### Dettes restantes
-- Animations de combat mises de cote (28/12, "trop rapide") : pipeline a ameliorer avant de reprendre ; epee / 2 mains non refaites
-
-#### Etat final
-Commite a la demande de Nico sans validation en jeu des coups.

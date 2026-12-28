@@ -148,3 +148,6 @@
 ## 28/12/2026 -- Corruption
 - Die : CorruptionComponent.TryAwaken d'abord (mort annulee face au Gardien)
 - IA_Dodge : TryShadowDash (sprint ou saut) avant la roulade ; dash aerien conditionne a la feature ShadowDash
+
+## 28/12/2026 -- endurance
+- IA_Dodge et IA_Jump : seuil StaminaCurrent >= 0,001 (au lieu du cout complet) ; le cout preleve est inchange

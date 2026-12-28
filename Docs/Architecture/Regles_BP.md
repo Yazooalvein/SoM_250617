@@ -179,3 +179,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 
 - IA_Interact se repete tant que la touche est tenue : toute ouverture de menu depuis Interact doit verifier que le widget n'est pas deja affiche
 - Python : get_all_widgets_of_class avec top_level_only=False compte aussi les widgets fermes non detruits
+- Retargeting : un os racine a l'echelle 100 reduit les anims au 1/100 -> reexporter le mesh en cm
+- GetAllActorsOfClass avec un chemin de classe faux : compile quand meme, classe nulle
+- Supprimer puis recreer un asset reference par un noeud vide la reference : vider l'asset au lieu de le supprimer (cine_*.py)
+- Acteur de niveau : reference interdite vers un acteur d'un autre sous-niveau (la carte ne s'enregistre plus)
+- Lumieres : "unitless" 625 = 1 candela ; avec l'exposition du projet, compter en milliers de candelas
+- DSL : comparer un enum par sa valeur numerique, verifier l'ordre en PIE (EAttackInputType : leger = 1)

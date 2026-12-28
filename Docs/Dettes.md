@@ -4,8 +4,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 
 ### Recit lot 3 (28/12/2026)
 - **Forgeron** : place seulement dans SL_C2_Souterrain (pas dans Outils/greybox_village.py) ; enclume en bloc
-- **A faire** : cutscene de purification de la Mante (camera, jeu en pause) ; forge accessible a la fontaine suivante par le Garcon Loup ; chute de la premiere fontaine / arrivee de la fee
-- **Fee** : apparait aussi sur la fontaine de la Mante en attendant la cutscene ; ni son ni dialogue
+- **A faire** : forge accessible a la fontaine suivante par le Garcon Loup
+- **Cinematiques** : ni son ni dialogue ; chute faite avec des anims de mort / atterrissage (a remplacer) ; F2_Effondrement, F2_Arene et lumieres places dans L_Monde_Acte1 seulement (pas dans L_C2a_VillageExit_Habille) ; soin de la Pretresse non reteste avec son modele
+- **Fontaines** : SphereInteraction de BP_Fountain_Actor visible en jeu (arcs rouges) -> cocher Hidden in Game (laisse a la demande de Nico)
 
 ### COMBAT-HitFeel (27/12/2026)
 - **Reaction lourde** tiree du pack epee et bouclier (a verifier hache / epee 2 mains) ; pas de reaction selon la direction du coup
