@@ -6,6 +6,24 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 28/12/2026 -- Coup parfait : recharge d'endurance et surbrillance de l'arme -- VALIDE ("c'est bon comme ca"), lot 3 CLOS
+
+#### Recharge (BP_ComboManagerComponent, BP_SoM_HeroCharacter, UI_HUD_Main)
+- 30 % du cout du coup (RecoveryRatio) reste en remanence jaune sur la barre ; coup parfait ou esquive dans la fenetre = rendu, sinon perdu a la fermeture
+- Le parfait sauve a jauge vide (rendu avant le test > 0) ; seuil de 1 point pour eviter l'enchainement sans fin
+- Flash de la jauge et son au gain
+
+#### Signal sur l'arme (M_Eclat_Parfait)
+- Toute l'arme en surbrillance + son a l'ouverture de la fenetre (0,16 s sur le 1er coup d'epee) ; pas d'eclat si appui trop tot
+- Ecartes : eclat discret, lumiere montant le long de la lame (ne se voyait pas)
+
+#### Dettes restantes
+- Surbrillance un peu mate, comprise tard les premieres fois -> session design
+- Bonus de coup parfait au choix par arme (vitesse, attaque, soin...) ; forge du Garcon Loup sortie du lot 3
+
+#### Etat final
+Recit lot 3 clos a la demande de Nico. Commite et pousse.
+
 ### 28/12/2026 -- Recit lot 3 : cinematiques de la fontaine, endurance des attaques -- VALIDE (chute "ca marche bien", endurance "nickel")
 
 #### Chute de la premiere fontaine (cine_chute.py, LS_ChuteF2)
@@ -49,23 +67,3 @@ Commite et pousse a la demande de Nico.
 
 #### Etat final
 Commite et pousse a la demande de Nico.
-
-### 28/12/2026 -- COMBAT-HitFeel lot 2 : Corruption (eveil, dash d'ombre) + nacelle R3 -- PARTIEL (PIE auto, commite a la demande de Nico)
-
-#### Eveil par la Corruption
-- Gardien a 50 % : onde puis coup inevitable ; le heros tombe, se releve (ShadowDash debloque, sauvegarde), voile violet (M_CorruptionOverlay)
-- Au relevement : dash d'ombre automatique au ralenti a travers le Gardien (10 % de sa vie max)
-
-#### Dash d'ombre
-- Sprint ou saut + esquive : traverse les ennemis, degats = Attaque (une fois par ennemi et par dash), invincible 0.22 s, +2 Corruption ; a l'arret = roulade
-
-#### Nacelle R3 et ascenseurs -- "ok pas mal" (Nico), derniere version non rejouee par lui
-- Bug resolu : barrieres de station embarquees sur la plateforme -> cause : TopBlock / BottomBlock enfants de Rail_W -> fix : rattachees a la racine
-- Bug resolu : station basse sous le terrain -> deplacee contre la fontaine F1 (recompense du deblocage), decollage LiftOff 3 m
-- Heros libre pendant le trajet (pas de rambarde) ; murs tagues PassageNacelle ignores a bord ; tomber loin des stations = mort
-
-#### Dettes restantes
-- Station R3 deplacee dans SL_C2b seulement (pas dans la carte source)
-
-#### Etat final
-Lot 2 et nacelle verifies en PIE automatique ; reste le test en jeu de l'eveil et de la mort a la chute.

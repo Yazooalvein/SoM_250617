@@ -4,7 +4,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 
 ### Recit lot 3 (28/12/2026)
 - **Forgeron** : place seulement dans SL_C2_Souterrain (pas dans Outils/greybox_village.py) ; enclume en bloc
-- **A faire** : forge accessible a la fontaine suivante par le Garcon Loup
+- **Reporte (hors lot 3)** : forge accessible a la fontaine suivante par le Garcon Loup
+- **Coup parfait** : surbrillance trop mate (affiner au design) ; bonus au choix par arme (vitesse, attaque, soin...), RecoveryRatio jusqu'a 0,5 ; fenetre tres courte, hache non testee ; anneau UI_PerfectHitCue peut-etre en doublon ; MajLueur garde un parametre Progres inutilise
 - **Cinematiques** : ni son ni dialogue ; chute faite avec des anims de mort / atterrissage (a remplacer) ; F2_Effondrement, F2_Arene et lumieres places dans L_Monde_Acte1 seulement (pas dans L_C2a_VillageExit_Habille) ; soin de la Pretresse non reteste avec son modele
 - **Fontaines** : SphereInteraction de BP_Fountain_Actor visible en jeu (arcs rouges) -> cocher Hidden in Game (laisse a la demande de Nico)
 

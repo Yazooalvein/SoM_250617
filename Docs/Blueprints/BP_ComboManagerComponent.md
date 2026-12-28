@@ -99,3 +99,10 @@
 
 ## 28/12/2026 -- endurance
 - StaminaCostLight 10 / StaminaCostHeavy 20 ; HandleAttack : l'etape suivante ne part que si StaminaCurrent > 0 (ConsumeStamina), sinon ResetCombo ; un appui mis en file ne paie qu'au moment ou le coup part
+
+## 28/12/2026 -- coup parfait : recharge et surbrillance
+- Variables : RecoveryRatio 0,3, RecoverableStamina, LastRecoverTime (lu par le HUD), InstantParfait (Map montage -> instant), LueurDebut, LueurMontage, LueurMID
+- RecoverPerfect (rend si >= 1) ; TryDodgeRecovery (fenetre ouverte, pas d'appui anterieur) ; DemarrerLueur / MajLueur (timer 0,015) / ArreterLueur ; FlashPerfect = son seul
+- PlayAttackMontage appelle DemarrerLueur ; ResetCombo et ClosePerfectWindow (seulement si fenetre ouverte) effacent la remanence
+- Surbrillance = M_Eclat_Parfait en overlay (parametre Plein) sur les StaticMesh de l'arme
+- Gotcha : InstantParfait est releve des notifies ANS_PerfectWindow ; a regenerer si un montage change

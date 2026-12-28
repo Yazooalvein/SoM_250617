@@ -22,7 +22,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_SoM_GameInstance (+ E_SoM_LaunchIntent, BP_SoM_GameMode_Menu) | [BP_SoM_GameInstance.md](BP_SoM_GameInstance.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | UI_MainMenu + UI_ConfirmDialog | [UI_MainMenu.md](UI_MainMenu.md) | 16/12/2026 | SYS-LoadGame (crees) | A JOUR |
 | BP_AttributeSet_Base | [BP_AttributeSet_Base.md](BP_AttributeSet_Base.md) | 22/12/2026 | QA-NettoyagePreBoss1 ; ENEMY-Boss1 (SetStatBounds) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
-| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 28/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) ; QA-DettesC1 (CanAttack supprime) ; FORGE-Draft ; SYS-TalentTree ; COMBAT-HitFeel 1d | A JOUR |
+| BP_ComboManagerComponent | [BP_ComboManagerComponent.md](BP_ComboManagerComponent.md) | 28/12/2026 | COMBAT-InputBuffer ; COMBAT-PerfectHit ; SYS-LoadGame (LoadData -> HC.EquipWeapon) ; QA-DettesC1 (CanAttack supprime) ; FORGE-Draft ; SYS-TalentTree ; COMBAT-HitFeel 1d ; coup parfait 28/12 | A JOUR |
 | BP_BlockComponent | [BP_BlockComponent.md](BP_BlockComponent.md) | 22/12/2026 | COMBAT-Block ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |
 | BP_HitFeedbackComponent | [BP_HitFeedbackComponent.md](BP_HitFeedbackComponent.md) | 27/12/2026 | COMBAT-HitFeel | A JOUR |
 | BPFL_CombatFX | [BPFL_CombatFX.md](BPFL_CombatFX.md) | 27/12/2026 | COMBAT-HitFeel | A JOUR |
@@ -68,7 +68,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_Spell_Attack | [BP_Spell_Attack.md](BP_Spell_Attack.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Buff | [BP_Spell_Buff.md](BP_Spell_Buff.md) | 05/06/2026 | Audit global | A JOUR |
 | BP_Spell_Debuff | [BP_Spell_Debuff.md](BP_Spell_Debuff.md) | 05/06/2026 | Audit global | A JOUR |
-| UI_HUD_Main | [UI_HUD_Main.md](UI_HUD_Main.md) | 05/06/2026 (+15/12/2026 partiel) | HUD-LockOnTarget / HUD-Quickslots | A JOUR |
+| UI_HUD_Main | [UI_HUD_Main.md](UI_HUD_Main.md) | 28/12/2026 (ajouts) | HUD-LockOnTarget / HUD-Quickslots ; remanence d'endurance | A JOUR |
 | UI_TargetFrame | [UI_TargetFrame.md](UI_TargetFrame.md) | 15/12/2026 | HUD-LockOnTarget (cree) | A JOUR |
 | UI_PerfectHitCue | [UI_PerfectHitCue.md](UI_PerfectHitCue.md) | 15/12/2026 | COMBAT-PerfectHit (cree) | A JOUR |
 | UI_QuickslotIcon | [UI_QuickslotIcon.md](UI_QuickslotIcon.md) | 24/12/2026 | HUD-Quickslots (cree) ; UI-RadialRefacto (lit MagicComponent) ; UI-RadialRefacto2 (lit QuickUseComponent) ; SYS-Consumables (icones d'objets) ; SYS-Consumables finitions | A JOUR |

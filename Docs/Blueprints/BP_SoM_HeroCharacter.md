@@ -151,3 +151,6 @@
 
 ## 28/12/2026 -- endurance
 - IA_Dodge et IA_Jump : seuil StaminaCurrent >= 0,001 (au lieu du cout complet) ; le cout preleve est inchange
+
+## 28/12/2026 -- coup parfait
+- PerfectDodgeRecovery (ComboManagerComponent.TryDodgeRecovery), appele au Started d'IA_Dodge avant le test d'endurance

@@ -205,6 +205,7 @@ Ultimes : a definir quand disponibles.
 - Couts (28/12/2026) : attaque legere 10, lourde 20 (BP_ComboManagerComponent), esquive 10, saut 5 (DT_StatList), sprint 8/s ; garde proportionnelle au coup
 - Base : 50 d'endurance, recuperation 10/s apres 1 s sans depense
 - Regle Dark Souls : attaque, esquive et saut partent tant qu'il reste de l'endurance ; la jauge tombe au pire a 0
+- Coup parfait : rend 30 % du cout du coup precedent (RecoveryRatio), aussi par une esquive dans la fenetre ; minimum 1 point
 
 ---
 

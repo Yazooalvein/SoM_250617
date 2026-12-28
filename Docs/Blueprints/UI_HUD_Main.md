@@ -58,3 +58,7 @@
 ## Ajouts 22/12/2026 -- SYS-WeaponXP (HUD)
 - Row_Essence (Img_EssenceDot + TextBlock_Essence) sous StatusIcons ; SizeBox_Weapon (ex SizeBox_Essence) > Overlay_Weapon > Image_XPRing (M_UI_XPRing10) + Image_WeaponIcon (M_UI_RoundIcon), les deux en variables
 - RefreshWeaponWidget : MID dynamiques (Progress, Icon) ; bind dans Construct sur WeaponProgressComponent.OnWeaponXPChanged et ComboManager.OnWeaponChanged (handlers HUD_OnWeaponXP / HUD_OnWeaponChanged)
+
+## 28/12/2026 -- remanence d'endurance
+- ProgressBar StaminaGhost derriere StaminaBar (fond de StaminaBar rendu transparent)
+- Tick : part recuperable, clignotement jaune / blanc pendant la fenetre, flash de StaminaBar au gain (LastRecoverTime)
