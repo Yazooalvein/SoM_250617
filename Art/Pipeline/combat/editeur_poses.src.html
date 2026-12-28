@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Retouche des coups</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;background:#1d2026;color:#eee;display:flex;flex-direction:column;height:100vh}
+header,footer{padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{background:#333a45;color:#eee;border:1px solid #556;border-radius:5px;padding:6px 10px;cursor:pointer;font:inherit}
+button.on{background:#d98a20;color:#111;border-color:#d98a20}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:0 4px;min-height:0}
+.v{position:relative;background:#f4f2ee;border-radius:6px;min-height:0}
+.z{outline:2px solid #d98a20}.v span{position:absolute;left:8px;top:5px;color:#555;pointer-events:none}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+label{display:flex;align-items:center;gap:5px}
+input[type=range]{width:150px}
+#aide{color:#aab;width:100%}
+</style></head><body>
+<header>
+ <select id="coup"></select>
+ <span id="poses"></span>
+ <button id="jouer">▶ Jouer</button>
+ <select id="vit"><option value="1">vitesse normale</option><option value="0.4" selected>ralenti</option><option value="0.15">très lent</option></select>
+ <button id="annuler">↶ Annuler</button>
+ <button id="reinit">Remettre ce coup à zéro</button>
+ <button id="enreg">💾 Enregistrer mes retouches</button>
+</header>
+<main>
+ <div class="v"><span>Profil (devant →)</span><canvas id="profil"></canvas></div>
+ <div class="v"><span>De dos (droite →)</span><canvas id="face"></canvas></div>
+ <div class="v z"><span><b>Main droite + hache</b><br>glisser : orienter l'arme<br>molette : tourner sur le manche<br>Maj + glisser : changer de point de vue</span><canvas id="zd"></canvas></div>
+ <div class="v"><span>Dessus (devant ↑)</span><canvas id="dessus"></canvas></div>
+ <div class="v"><span>Aperçu : glisser pour tourner</span><canvas id="libre"></canvas></div>
+ <div class="v z"><span><b>Main gauche</b><br>glisser : torsion (↔) et pli (↕)<br>molette : côté<br>Maj + glisser : changer de point de vue</span><canvas id="zg"></canvas></div>
+</main>
+<footer>
+ <label>Buste tourné <input type="range" id="yaw" min="-90" max="120"><b></b></label>
+ <label>Torsion <input type="range" id="twist" min="-60" max="60"><b></b></label>
+ <label>Penché <input type="range" id="lean" min="-30" max="45"><b></b></label>
+ <label>Instant de la pose <input type="range" id="t" min="0" max="2.5" step="0.01"><b></b></label>
+ <label>Arrivée <select id="e"><option value="io">douce</option><option value="in">accélère (frappe)</option><option value="out">freine</option><option value="lin">régulière</option></select></label>
+ <button id="ajout">+ pose ici</button><button id="suppr">− supprimer la pose</button>
+ <span style="width:100%;display:flex;gap:8px;flex-wrap:wrap">
+ <label><b style="color:#9b59ff">Arme</b> : gauche/droite <input type="range" id="azim" min="-180" max="180"><b></b></label>
+ <label>bas/haut <input type="range" id="elev" min="-90" max="90"><b></b></label>
+ <label><b style="color:#ff9d1e">Main droite</b> : tranchant <input type="range" id="rroll" min="-180" max="180"><b></b></label>
+ <label><b style="color:#3b82f6">Main gauche</b> : torsion <input type="range" id="ltor" min="-180" max="180"><b></b></label>
+ <label>pli <input type="range" id="lflex" min="-80" max="80"><b></b></label>
+ <label>côté <input type="range" id="lside" min="-45" max="45"><b></b></label>
+ </span>
+ <div id="aide">Tirez les points : <b style="color:#ff9d1e">main droite</b>, <b style="color:#9b59ff">tête de hache</b> (oriente l'arme), <b style="color:#3b82f6">main gauche</b>, <b style="color:#2eb872">pieds</b>, <b style="color:#888">bassin</b>. Chaque vue règle les deux directions qu'elle montre. Flèches ← → : pose précédente / suivante. Ctrl+Z : annuler.</div>
+</footer>
+<script>
+const DEPART = __DATA__;
+const NOMS = {hache_l1:"Hachette : coup 1", hache_l2:"Hachette : coup 2", hache_crochet2:"Hachette : crochet", hache_l3:"Hachette : coup 3"};
+const CLE = "som_retouches_hache";
+const copie = o => JSON.parse(JSON.stringify(o));
+let data = copie(DEPART);
+try { Object.assign(data, JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) {}
+const MAINS = ["rroll","ltor","lflex","lside"];
+for (const d of [DEPART, data]) for (const n in d) for (const k of d[n]) for (const m of MAINS) if (k[m] === undefined) k[m] = 0;
+let coup = Object.keys(data)[0], sel = 0, temps = 0, joue = false, hist = [];
+let angle = 0.7, hauteur = 0.25;
+const $ = id => document.getElementById(id);
+
+// --- meme calcul de pose que author.py ; vecteurs [r (droite), f (devant), u (haut)] en cm
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const len=a=>Math.hypot(...a), norm=a=>len(a)>1e-6?mul(a,1/len(a)):[0,0,1];
+const rad=d=>d*Math.PI/180;
+function tourne(v,yaw,lean){ const l=rad(lean), y=rad(yaw);
+  const f=v[1]*Math.cos(l)+v[2]*Math.sin(l), u=-v[1]*Math.sin(l)+v[2]*Math.cos(l);
+  return [v[0]*Math.cos(y)+f*Math.sin(y), -v[0]*Math.sin(y)+f*Math.cos(y), u]; }
+function detourne(v,yaw,lean){ const l=rad(lean), y=rad(yaw);
+  const r=v[0]*Math.cos(y)-v[1]*Math.sin(y), f=v[0]*Math.sin(y)+v[1]*Math.cos(y);
+  return [r, f*Math.cos(l)-v[2]*Math.sin(l), f*Math.sin(l)+v[2]*Math.cos(l)]; }
+function ik(s,cible,l1,l2,pole){
+  const d=sub(cible,s), dist=Math.max(Math.abs(l1-l2)+1, Math.min(len(d),(l1+l2)*0.995)), n=norm(d);
+  const x=(l1*l1-l2*l2+dist*dist)/(2*dist), h=Math.sqrt(Math.max(l1*l1-x*x,0));
+  const cote=norm(sub(pole,mul(n,dot(pole,n))));
+  return [add(add(s,mul(n,x)),mul(cote,h)), add(s,mul(n,dist))]; }
+function squelette(p){
+  // positions au repos du squelette (cm), colonne pliee os par os comme dans author.py
+  const bas=add([0,0,100],p.hips), cy=p.yaw+p.twist;
+  const bassin=v=>tourne(v,p.yaw,0), col=k=>v=>tourne(v,p.yaw+p.twist*k,p.lean*k);
+  const buste=col(1);
+  const s1=add(bas,bassin([0,0,5])), s2=add(s1,col(1/3)([0,0,7.13])), poitrine=add(s2,col(2/3)([0,-0.82,7.55]));
+  const cou=add(poitrine,buste([0.19,-0.55,26.31]));
+  const tete=add(cou,tourne([0,3,18],cy*0.25,0));
+  const epaule=(clav,ep)=>add(add(poitrine,buste(sub(clav,[0.01,-0.9,119.68]))),buste(sub(ep,clav)));
+  const ed=epaule([1.39,4.31,142.86],[16.43,-1.23,142.86]), eg=epaule([-1.39,4.31,142.9],[-16.53,-1.29,142.92]);
+  const [cd,md]=ik(ed,p.rh,28.74,27.13,buste([1,-0.4,-0.8]));
+  const [cg,mg]=ik(eg,add(eg,buste(p.lh)),28.74,27.09,buste([-0.7,-0.5,-1]));
+  const hd=add(bas,bassin([10.05,2.62,-8.3])), hg=add(bas,bassin([-10.05,2.62,-8.3]));
+  const [gd,pd]=ik(hd,add(p.rf,[0,0,6.23]),43.4,42.2,[0.15,1,0]);
+  const [gg,pg]=ik(hg,add(p.lf,[0,0,6.23]),43.4,42.2,[-0.15,1,0]);
+  const lame=add(md,mul(norm(p.blade),48));
+  return {bas,poitrine,cou,tete,ed,eg,cd,md,cg,mg,hd,hg,gd,pd,gg,pg,lame,
+    od:add(pd,bassin([2,14,-4])), og:add(pg,bassin([-2,14,-4]))};
+}
+const OS=[["bas","poitrine","#333"],["poitrine","cou","#333"],["cou","tete","#333"],["ed","eg","#333"],["hd","hg","#333"],
+ ["ed","cd","#d63b3b"],["cd","md","#d63b3b"],["eg","cg","#2a62c9"],["cg","mg","#2a62c9"],
+ ["hd","gd","#d63b3b"],["gd","pd","#d63b3b"],["pd","od","#d63b3b"],["hg","gg","#2a62c9"],["gg","pg","#2a62c9"],["pg","og","#2a62c9"],
+ ["md","lame","#7a5230"]];
+const lisse=(t,k)=>k==="in"?t*t:k==="out"?1-(1-t)*(1-t):k==="lin"?t:t*t*(3-2*t);
+function pose(t){
+  const k=data[coup];
+  if(t<=k[0].t) return k[0];
+  for(let i=1;i<k.length;i++){ const a=k[i-1], b=k[i];
+    if(t<=b.t){ const w=lisse((t-a.t)/(b.t-a.t||1), b.e||"io"), o={};
+      for(const n in a) if(n!=="t"&&n!=="e") o[n]=Array.isArray(a[n])?a[n].map((x,j)=>x+(b[n][j]-x)*w):a[n]+(b[n]-a[n])*w;
+      return o; } }
+  return k[k.length-1];
+}
+// --- orientation des mains (quaternions [w,x,y,z]), comme dans author.py
+const qm=(a,b)=>[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3], a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],
+  a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1], a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];
+const inv=q=>[q[0],-q[1],-q[2],-q[3]];
+const qv=(q,v)=>qm(qm(q,[0,...v]),inv(q)).slice(1);
+const qa=(axe,deg)=>{ const n=norm(axe), a=rad(deg)/2; return [Math.cos(a), ...mul(n,Math.sin(a))]; };
+const croix=(a,b)=>[a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+function arc(a,b){ a=norm(a); b=norm(b); const c=dot(a,b);
+  if(c<-0.99999){ const o=norm(croix(a,Math.abs(a[0])<0.9?[1,0,0]:[0,0,1])); return [0,...o]; }
+  const q=[1+c, ...croix(a,b)], l=Math.hypot(...q); return q.map(x=>x/l); }
+const DROITE=[1,0,0], DEVANT=[0,1,0], HAUT=[0,0,1];
+function bras(s,p){ // rotations des deux avant-bras depuis la pose en T
+  const buste=qm(qa(HAUT,-(p.yaw+p.twist)), qa(DROITE,-p.lean));
+  const vise=(base,repos,dir)=>qm(arc(qv(base,repos),dir),base);
+  const d=vise(vise(buste,DROITE,sub(s.cd,s.ed)), DROITE, sub(s.md,s.cd));
+  const gauche=mul(DROITE,-1), g=vise(vise(buste,gauche,sub(s.cg,s.eg)), gauche, sub(s.mg,s.cg));
+  return [d,g];
+}
+function mains(t,p){
+  // le poignet droit garde la memoire de l'image precedente : on rejoue depuis le debut
+  let poignet=[1,0,0,0];
+  const pas=Math.round(t*30);
+  for(let i=0;i<=pas;i++){ const k=pose(i/30), [fq]=bras(squelette(k),k), base=qm(fq,poignet);
+    const q=qm(arc(qv(base,DEVANT),norm(k.blade)),base); poignet=qm(inv(fq),q); }
+  const [fd,fg]=bras(squelette(p),p), base=qm(fd,poignet), q=qm(arc(qv(base,DEVANT),norm(p.blade)),base);
+  const gauche=mul(DROITE,-1);
+  return { d: qm(q,qa(DEVANT,p.rroll)),
+           g: qm(qm(qm(fg,qa(gauche,p.ltor)),qa(DEVANT,p.lflex)),qa(HAUT,p.lside)) };
+}
+function dessineMain(x,nom,f,poignet,q,doigts,paume,pouce){
+  const a=add(poignet,mul(qv(q,doigts),13)), b=add(poignet,mul(qv(q,DEVANT),9));
+  x.fillStyle=paume; x.globalAlpha=0.7; x.beginPath(); x.moveTo(...ecran(nom,f,poignet)); x.lineTo(...ecran(nom,f,a)); x.lineTo(...ecran(nom,f,b)); x.fill(); x.globalAlpha=1;
+  x.strokeStyle=pouce; x.lineWidth=2; x.beginPath(); x.moveTo(...ecran(nom,f,poignet)); x.lineTo(...ecran(nom,f,b)); x.stroke();
+}
+// --- vues
+const VUES={
+  profil:{h:p=>p[1], v:p=>p[2], inv:(a,b,p)=>[p[0],a,b], sol:true},
+  face:{h:p=>p[0], v:p=>p[2], inv:(a,b,p)=>[a,p[1],b], sol:true},
+  dessus:{h:p=>p[0], v:p=>p[1], inv:(a,b,p)=>[a,b,p[2]]},
+  libre:{h:p=>p[0]*Math.cos(angle)+p[1]*Math.sin(angle),
+         v:p=>p[2]+(p[1]*Math.cos(angle)-p[0]*Math.sin(angle))*hauteur, sol:true}
+};
+const POIGNEES=[["md","rh","#ff9d1e"],["lame","blade","#9b59ff"],["mg","lh","#3b82f6"],["pd","rf","#2eb872"],["pg","lf","#2eb872"],["bas","hips","#888"]];
+function cadre(c,nom){
+  const r=c.getBoundingClientRect(); c.width=r.width*devicePixelRatio; c.height=r.height*devicePixelRatio;
+  const x=c.getContext("2d"); x.scale(devicePixelRatio,devicePixelRatio);
+  const top=nom==="dessus", s=Math.min(r.width/(top?360:300), r.height/(top?300:250));
+  const ox=r.width/2, oy=top?r.height*0.55:r.height-18;
+  return {x,s,ox,oy,w:r.width,h:r.height};
+}
+function ecran(nom,f,p){ return [f.ox+VUES[nom].h(p)*f.s, f.oy-VUES[nom].v(p)*f.s]; }
+function dessine(){
+  const p = joue ? pose(temps) : data[coup][sel];
+  const s = squelette(p), m = mains(joue ? temps : p.t, p);
+  for(const nom in VUES){
+    const c=$(nom), f=cadre(c,nom), x=f.x;
+    x.strokeStyle="#ccc"; x.lineWidth=1;
+    if(VUES[nom].sol){ x.beginPath(); x.moveTo(0,f.oy); x.lineTo(f.w,f.oy); x.stroke(); }
+    else { x.beginPath(); x.moveTo(f.ox,0); x.lineTo(f.ox,f.h); x.moveTo(0,f.oy); x.lineTo(f.w,f.oy); x.stroke(); }
+    if(coup==="hache_crochet2" && (nom==="dessus"||nom==="libre")){
+      const t=joue?temps:p.t, k=Math.min(Math.max((t-0.52)/0.28,0),1), q=Math.min(Math.max((t-0.51)/0.55,0),1)**2;
+      const [mx,my]=ecran(nom,f,[118*k,160-315*q,30]);
+      x.fillStyle="#5b4a6e55"; x.beginPath(); x.arc(mx,my,38*f.s,0,7); x.fill();
+    }
+    if(!joue && sel>0){ const a=squelette(data[coup][sel-1]); x.globalAlpha=0.18; os(x,nom,f,a); x.globalAlpha=1; }
+    os(x,nom,f,s);
+    dessineMain(x,nom,f,s.md,m.d,DROITE,"#ff9d1e","#8a4b00");
+    dessineMain(x,nom,f,s.mg,m.g,mul(DROITE,-1),"#3b82f6","#0b2f75");
+    // tranchant : petit coin plein du cote des doigts, sur la tete de hache
+    const bout=add(s.lame,mul(qv(m.d,DROITE),17)), dos=add(s.md,mul(norm(p.blade),38));
+    x.fillStyle="#c0392b"; x.beginPath(); x.moveTo(...ecran(nom,f,s.lame)); x.lineTo(...ecran(nom,f,bout)); x.lineTo(...ecran(nom,f,dos)); x.fill();
+    const [hx,hy]=ecran(nom,f,s.tete); x.fillStyle="#333"; x.beginPath(); x.arc(hx,hy,9*f.s,0,7); x.fill();
+    if(!joue && nom!=="libre") for(const [pt,,coul] of POIGNEES){
+      const [px,py]=ecran(nom,f,s[pt]); x.fillStyle=coul; x.strokeStyle="#fff"; x.lineWidth=2;
+      x.beginPath(); x.arc(px,py,7,0,7); x.fill(); x.stroke(); }
+  }
+  gros("zd"); gros("zg");
+}
+function os(x,nom,f,s){
+  for(const [a,b,coul] of OS){ x.strokeStyle=coul; x.lineWidth=a==="md"?3:5; x.lineCap="round";
+    x.beginPath(); x.moveTo(...ecran(nom,f,s[a])); x.lineTo(...ecran(nom,f,s[b])); x.stroke(); }
+  const [lx,ly]=ecran(nom,f,s.lame); x.fillStyle="#666"; x.fillRect(lx-7,ly-7,14,14);
+}
+function maj(){
+  $("poses").innerHTML="";
+  data[coup].forEach((k,i)=>{ const b=document.createElement("button"); b.textContent=(i+1)+" · "+k.t.toFixed(2)+" s";
+    if(i===sel&&!joue) b.className="on"; b.onclick=()=>{joue=false; sel=i; maj();}; $("poses").append(b); });
+  const k=data[coup][sel];
+  for(const id of ["yaw","twist","lean","t",...MAINS]){ $(id).value=k[id]; $(id).nextElementSibling.textContent=(+k[id]).toFixed(id==="t"?2:0); }
+  $("e").value=k.e||"io"; $("jouer").textContent=joue?"■ Arrêter":"▶ Jouer";
+  angles();
+  dessine();
+}
+// direction de l'arme exprimee en deux angles
+function angles(){ const b=norm(data[coup][sel].blade);
+  const a=Math.atan2(b[0],b[1])*180/Math.PI, e=Math.asin(Math.max(-1,Math.min(1,b[2])))*180/Math.PI;
+  for(const [id,v] of [["azim",a],["elev",e]]){ $(id).value=Math.round(v); $(id).nextElementSibling.textContent=Math.round(v); } }
+for(const id of ["azim","elev"]){
+  $(id).onpointerdown=()=>memo();
+  $(id).oninput=()=>{ const a=rad(+$("azim").value), e=rad(+$("elev").value);
+    data[coup][sel].blade=[Math.sin(a)*Math.cos(e), Math.cos(a)*Math.cos(e), Math.sin(e)].map(x=>Math.round(x*100)/100);
+    $(id).nextElementSibling.textContent=$(id).value; sauve(); dessine(); };
+}
+// --- gros plans des mains
+const zoom={zd:{a:0.9,e:0.35}, zg:{a:-0.6,e:0.35}};
+const repere=z=>{ const c=Math.cos(z.a), s_=Math.sin(z.a), ce=Math.cos(z.e), se=Math.sin(z.e);
+  return {X:[c,s_,0], Y:[-s_*se,c*se,ce], D:[-s_*ce,c*ce,-se]}; };
+function boite(faces,c,q,axes,coul){ // axes : trois demi-cotes dans le repere de la main au repos
+  const P=(i,j,k)=>add(c,qv(q,add(add(mul(axes[0],i),mul(axes[1],j)),mul(axes[2],k))));
+  for(const f of [[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]],[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
+                  [[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]],[[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]],
+                  [[-1,-1,-1],[-1,1,-1],[-1,1,1],[-1,-1,1]],[[1,-1,-1],[1,1,-1],[1,1,1],[1,-1,1]]])
+    faces.push({pts:f.map(v=>P(...v)), coul});
+}
+function main3d(faces,poignet,q,sens){ // sens : +1 main droite, -1 main gauche
+  const d=[sens,0,0], P=v=>add(poignet,qv(q,v)), peau=sens>0?"#ffb45c":"#6fa3ff";
+  boite(faces,P(mul(d,4)),q,[[4,0,0],[0,4.2,0],[0,0,1.6]],peau);            // paume
+  boite(faces,P(add(mul(d,9),[0,0,-2.5])),q,[[1.5,0,0],[0,4.2,0],[0,0,2.8]],peau); // phalanges
+  boite(faces,P(add(mul(d,6.5),[0,0,-5.2])),q,[[2.6,0,0],[0,4,0],[0,0,1.2]],peau); // bouts des doigts
+  boite(faces,P(add(mul(d,3.5),[0,5.8,-2])),q,[[1.5,0,0],[0,2.6,0],[0,0,1.4]],sens>0?"#c9761a":"#2a5cc0"); // pouce
+}
+function gros(id){
+  const c=$(id), r=c.getBoundingClientRect(); c.width=r.width*devicePixelRatio; c.height=r.height*devicePixelRatio;
+  const x=c.getContext("2d"); x.scale(devicePixelRatio,devicePixelRatio);
+  const p=joue?pose(temps):data[coup][sel], s=squelette(p), m=mains(joue?temps:p.t,p);
+  const droite=id==="zd", poignet=droite?s.md:s.mg, q=droite?m.d:m.g, coude=droite?s.cd:s.cg;
+  const {X,Y,D}=repere(zoom[id]), ech=Math.min(r.width,r.height)/(droite?95:48);
+  const proj=v=>{ const w=sub(v,poignet); return [r.width/2+dot(w,X)*ech, r.height*(droite?0.62:0.6)-dot(w,Y)*ech]; };
+  const faces=[];
+  main3d(faces,poignet,q,droite?1:-1);
+  faces.push({trait:[add(poignet,mul(norm(sub(coude,poignet)),22)),poignet], coul:droite?"#d63b3b55":"#2a62c955", ep:3, devant:-1000});
+  if(droite){
+    const axe=norm(p.blade), bord=norm(qv(q,DROITE)), prise=add(poignet,qv(q,[6,0,-2.5]));
+    const pt=(a,b)=>add(add(prise,mul(axe,a)),mul(bord,b));
+    faces.push({trait:[pt(-9,0),pt(40,0)], coul:"#7a5230", ep:2.6});
+    faces.push({pts:[pt(31,0),pt(27,11),pt(31,14),pt(38,14.5),pt(44,12),pt(41,0)], coul:"#8d949c"});   // fer
+    faces.push({trait:[pt(27,11),pt(31,14),pt(38,14.5),pt(44,12)], coul:"#c0392b", ep:1.2, devant:1}); // tranchant
+    faces.push({pts:[pt(33,0),pt(33,-6),pt(39,-6),pt(39,0)], coul:"#6b7178"});                          // talon
+  }
+  const fond=f=>(f.pts||f.trait).reduce((t,v)=>t+dot(sub(v,poignet),D),0)/(f.pts||f.trait).length-(f.devant||0);
+  faces.sort((a,b)=>fond(b)-fond(a));
+  for(const f of faces){
+    x.beginPath(); (f.pts||f.trait).forEach((v,i)=>i?x.lineTo(...proj(v)):x.moveTo(...proj(v)));
+    if(f.pts){ x.closePath(); x.fillStyle=f.coul; x.fill(); x.strokeStyle="#0006"; x.lineWidth=1; x.stroke(); }
+    else { x.strokeStyle=f.coul; x.lineWidth=f.ep*ech; x.lineCap="round"; x.lineJoin="round"; x.stroke(); }
+  }
+  // boussole : ou est l'avant du heros
+  const o=[34,r.height-34]; x.lineWidth=2;
+  for(const [v,n,co] of [[DEVANT,"devant","#222"],[DROITE,"droite","#d63b3b"],[HAUT,"haut","#2eb872"]]){
+    const q_=[o[0]+dot(v,X)*24, o[1]-dot(v,Y)*24]; x.strokeStyle=co; x.fillStyle=co; x.beginPath(); x.moveTo(...o); x.lineTo(...q_); x.stroke(); x.fillText(n,q_[0]+2,q_[1]); }
+}
+const regle=(k,n,v,min,max)=>{ k[n]=Math.round(Math.max(min,Math.min(max,v))); };
+for(const id of ["zd","zg"]){
+  const c=$(id); let p0=null;
+  c.onpointerdown=ev=>{ c.setPointerCapture(ev.pointerId); p0={x:ev.clientX,y:ev.clientY,vue:ev.shiftKey||joue}; if(!p0.vue) memo(); };
+  c.onpointerup=()=>{ if(p0&&!p0.vue) maj(); p0=null; };
+  c.onpointermove=ev=>{ if(!p0) return; const dx=ev.clientX-p0.x, dy=ev.clientY-p0.y; p0.x=ev.clientX; p0.y=ev.clientY;
+    const z=zoom[id], k=data[coup][sel];
+    if(p0.vue){ z.a-=dx/90; z.e=Math.max(-1.4,Math.min(1.4,z.e+dy/90)); }
+    else if(id==="zd"){ const {X,Y}=repere(z); k.blade=norm(add(norm(k.blade),mul(sub(mul(X,dx),mul(Y,dy)),0.012))).map(v=>Math.round(v*100)/100); }
+    else { regle(k,"ltor",k.ltor+dx,-180,180); regle(k,"lflex",k.lflex+dy/2,-80,80); }
+    sauve(); dessine(); if(!joue){ angles(); curseurs(); } };
+  c.onwheel=ev=>{ ev.preventDefault(); if(joue) return; memo(); const k=data[coup][sel], d=ev.deltaY>0?1:-1;
+    if(id==="zd") regle(k,"rroll",k.rroll+d*6,-180,180); else regle(k,"lside",k.lside+d*4,-45,45);
+    sauve(); maj(); };
+}
+function curseurs(){ for(const n of MAINS){ $(n).value=data[coup][sel][n]; $(n).nextElementSibling.textContent=data[coup][sel][n]; } }
+const sauve=()=>{ try{ localStorage.setItem(CLE, JSON.stringify(data)); }catch(e){} };
+const memo=()=>{ hist.push([coup,copie(data[coup])]); if(hist.length>100) hist.shift(); };
+function annule(){ const h=hist.pop(); if(!h) return; [coup]=h; data[coup]=h[1]; sel=Math.min(sel,data[coup].length-1); $("coup").value=coup; sauve(); maj(); }
+let prise=null;
+for(const nom in VUES){
+  const c=$(nom);
+  c.onpointerdown=ev=>{
+    c.setPointerCapture(ev.pointerId);
+    if(nom==="libre"){ prise={nom,x:ev.clientX,y:ev.clientY}; return; }
+    if(joue) return;
+    const f=cadre(c,nom), s=squelette(data[coup][sel]); let best=null, d=16;
+    for(const [pt,champ] of POIGNEES){ const [px,py]=ecran(nom,f,s[pt]); const e=Math.hypot(px-ev.offsetX,py-ev.offsetY); if(e<d){ d=e; best=[pt,champ]; } }
+    dessine(); if(best){ memo(); prise={nom,pt:best[0],champ:best[1]}; }
+  };
+  c.onpointermove=ev=>{
+    if(!prise||prise.nom!==nom) return;
+    if(nom==="libre"){ angle+=(ev.clientX-prise.x)/120; hauteur=Math.max(0,Math.min(0.9,hauteur+(ev.clientY-prise.y)/300)); prise.x=ev.clientX; prise.y=ev.clientY; dessine(); return; }
+    const r=c.getBoundingClientRect(), top=nom==="dessus", sc=Math.min(r.width/(top?360:300), r.height/(top?300:250));
+    const a=(ev.offsetX-r.width/2)/sc, b=((top?r.height*0.55:r.height-18)-ev.offsetY)/sc;
+    const k=data[coup][sel], s=squelette(k), n=VUES[nom].inv(a,b,s[prise.pt]), rnd=v=>v.map(x=>Math.round(x*10)/10);
+    if(prise.champ==="rh") k.rh=rnd(n);
+    else if(prise.champ==="blade") k.blade=norm(sub(n,s.md)).map(x=>Math.round(x*100)/100);
+    else if(prise.champ==="lh") k.lh=rnd(detourne(sub(n,s.eg),k.yaw+k.twist,k.lean));
+    else if(prise.champ==="hips") k.hips=rnd(sub(n,[0,0,100]));
+    else { const v=sub(n,[0,0,6]); v[2]=Math.max(0,v[2]); k[prise.champ]=rnd(v); }
+    sauve(); dessine();
+  };
+  c.onpointerup=()=>{ prise=null; };
+}
+for(const id of ["yaw","twist","lean","t",...MAINS]){
+  $(id).onpointerdown=memo;
+  $(id).oninput=()=>{ const k=data[coup], i=sel; let v=+$(id).value;
+    if(id==="t"){ if(i===0) v=0; else v=Math.max(k[i-1].t+0.03, Math.min(v, i+1<k.length?k[i+1].t-0.03:2.5)); v=Math.round(v*100)/100; }
+    k[i][id]=v; sauve(); $(id).nextElementSibling.textContent=v.toFixed(id==="t"?2:0); dessine(); };
+  $(id).onchange=maj;
+}
+$("e").onchange=()=>{ memo(); data[coup][sel].e=$("e").value; sauve(); maj(); };
+$("ajout").onclick=()=>{ const k=data[coup], a=k[sel], b=k[sel+1]; if(!b) return; memo();
+  const t=Math.round((a.t+b.t)*50)/100, n=Object.assign(copie(pose(t)),{t, e:b.e||"io"}); k.splice(sel+1,0,n); sel++; sauve(); maj(); };
+$("suppr").onclick=()=>{ const k=data[coup]; if(sel===0||sel===k.length-1) return; memo(); k.splice(sel,1); sel--; sauve(); maj(); };
+$("annuler").onclick=annule;
+$("reinit").onclick=()=>{ memo(); data[coup]=copie(DEPART[coup]); sel=0; sauve(); maj(); };
+$("coup").innerHTML=Object.keys(data).map(n=>`<option value="${n}">${NOMS[n]||n}</option>`).join("");
+$("coup").onchange=()=>{ coup=$("coup").value; sel=0; temps=0; maj(); };
+$("jouer").onclick=()=>{ joue=!joue; temps=0; maj(); if(joue) requestAnimationFrame(boucle); };
+let avant=0;
+function boucle(h){ if(!joue){ avant=0; return; }
+  if(avant) temps+=(h-avant)/1000*+$("vit").value; avant=h;
+  if(temps>data[coup][data[coup].length-1].t+0.3) temps=0;
+  dessine(); requestAnimationFrame(boucle); }
+$("enreg").onclick=()=>{ const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+  a.download="retouches_hache.json"; a.click(); };
+onkeydown=ev=>{
+  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="z"){ ev.preventDefault(); annule(); }
+  else if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){ ev.preventDefault(); joue=false;
+    sel=Math.max(0,Math.min(data[coup].length-1, sel+(ev.key==="ArrowRight"?1:-1))); maj(); }
+};
+onresize=dessine;
+maj();
+</script></body></html>
