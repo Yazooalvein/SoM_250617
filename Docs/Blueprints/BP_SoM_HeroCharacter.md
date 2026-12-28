@@ -144,3 +144,7 @@
 
 ## 27/12/2026 -- COMBAT-HitFeel 1c
 - Composant ItemProp (sphere, sous HeroVisual, cache) ; IA_Jump refuse si QuickUse.IsBusy ; IA_Block / Dodge / Attack annulent objet et sort
+
+## 28/12/2026 -- Corruption
+- Die : CorruptionComponent.TryAwaken d'abord (mort annulee face au Gardien)
+- IA_Dodge : TryShadowDash (sprint ou saut) avant la roulade ; dash aerien conditionne a la feature ShadowDash

@@ -71,3 +71,10 @@
 - **Event Tick obligatoire** (noeud sans effet) : acteur qui tique -> MoveComponentTo avance avant le CharacterMovement du heros pose sur la plateforme. Sans lui : une image de retard, le heros passe a travers (nacelle : ~14 m a bas framerate). Apres correctif : 2 cm sur les 4 ascenseurs, PIE aller + retour
 - GetInteractPrompt : "Monter" / "Descendre" suivent le signe de TravelOffset.z (ascenseur pose en haut OU en bas)
 - Greybox : rien de statique (sol, plafond, mur) dans l'emprise 4 x 4 m du puits sur toute la course
+
+## BP_Shortcut_Lift (MAJ 28/12/2026)
+- Variables ajoutees : LiftOff (float, instance ; decollage vertical depuis la station basse, R3 = 300), bRiding, bFallen
+- MoveLift : deux MoveComponentTo (point au-dessus de la station basse, puis destination) ; heros a bord libre (rails sans collision), acteurs tagues PassageNacelle ignores par sa capsule pendant le trajet
+- Tick : hors plateforme en trajet et a plus de 6 m des deux stations -> FallDeath (1 s) : PV 0 + HC.Die
+- TopBlock / BottomBlock rattaches a DefaultSceneRoot au construction script (sinon ils suivaient la plateforme)
+- Pas de rambarde sur aucun ascenseur

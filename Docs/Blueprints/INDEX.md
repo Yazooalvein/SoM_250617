@@ -33,7 +33,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 27/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; UI-RadialRefacto2 (Quickslots supprimes) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) ; COMBAT-HitFeel | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 19/12/2026 | Audit global ; SYS-LoadGame (LoadData remplace) ; SYS-FixSaveFontaines (Sword_01 au BeginPlay) ; SYS-Items (objets, stock, AddItem) | A JOUR |
 | BP_ItemDrop (+ UI_ItemRow, UI_Pg_Items) | [BP_ItemDrop.md](BP_ItemDrop.md) | 23/12/2026 | UI-QuickslotAssign ; UI-InteractPrompt | A JOUR |
-| BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 05/06/2026 | Audit global | A JOUR |
+| BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 28/12/2026 | Audit global ; lot 2 Corruption (eveil, dash d'ombre) | A JOUR |
 | BP_EssenceDrop | [BP_EssenceDrop.md](BP_EssenceDrop.md) | 21/12/2026 | ENEMY-DropSystem ; SYS-EssenceDrop (reflet du WorldState, ClearEssenceDrop + AutoSave a la recuperation) | A JOUR |
 | BP_EssenceOrb | [BP_EssenceOrb.md](BP_EssenceOrb.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
 | BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 24/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (UnlockFeature) ; SYS-LoadGame (OnGameLoaded) ; UI-InteractPrompt ; MAP-Mantis | A JOUR |
@@ -56,7 +56,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_EnemyPatternComponent (ex-BP_BossPatternComponent ; + BTTask_RunEnemyPattern, BT_Boss1, BT_Enemy_Patterns, AN_EnemyEvent, BPI_EnemyEvents, S_EnemyPattern) | [BP_EnemyPatternComponent.md](BP_EnemyPatternComponent.md) | 17/12/2026 | ENEMY-Boss1 (cree) ; QA-DettesC1 (boucle SelectPattern) ; ENEMY-Types (renomme, generalise aux mobs, SetAttackTurning) | A JOUR |
 | BP_BossArenaTrigger + UI_BossBar | [BP_BossArenaTrigger.md](BP_BossArenaTrigger.md) | 16/12/2026 | ENEMY-Boss1 (crees) | A JOUR |
 | BP_WorldStateComponent | [BP_WorldStateComponent.md](BP_WorldStateComponent.md) | 21/12/2026 | ENEMY-Boss1 (cree) ; UI-RadialRefacto (UnlockFeature) ; MAP-C1Level (OnBossDefeated) ; SYS-FixSaveFontaines (ActivatedFountainIDs) ; SYS-Shortcuts (OpenedShortcutIDs) ; SYS-EssenceDrop (PendingEssence*, SetEssenceDrop, ClearEssenceDrop) | A JOUR |
-| BP_Shortcut_Base + BP_Shortcut_Door + BP_Shortcut_Ladder + BP_Shortcut_Rockfall + BP_Shortcut_Lift | [BP_Shortcut.md](BP_Shortcut.md) | 25/12/2026 | SYS-ShortcutRockfall ; MAP-Mantis ; SYS-ShortcutLift | A JOUR |
+| BP_Shortcut_Base + BP_Shortcut_Door + BP_Shortcut_Ladder + BP_Shortcut_Rockfall + BP_Shortcut_Lift | [BP_Shortcut.md](BP_Shortcut.md) | 28/12/2026 | SYS-ShortcutRockfall ; MAP-Mantis ; SYS-ShortcutLift ; nacelle R3 (LiftOff, chute) | A JOUR |
 | BP_CollapseFloor | [BP_CollapseFloor.md](BP_CollapseFloor.md) | 24/12/2026 | MAP-Mantis (cree) | A JOUR |
 | BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 16/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 26/12/2026 | ENEMY-Base (cree) ; ENEMY-Acte1 | A JOUR |

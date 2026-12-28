@@ -166,3 +166,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 
 - DSL Read renomme les variables liees (`_hero` -> `_asbp_so_m_hero_character`) : reecrire la fonction entiere plutot que d'ajouter des lignes avec l'ancien nom
 - Sorts en PIE : Lumina verrouillee dans certaines sauvegardes -> appeler UnlockDeity('Lumina') avant de tester
+
+## Gotchas (28/12/2026, Corruption + nacelle)
+- Un composant enfant d'un composant qui bouge bouge avec : verifier la hierarchie (SubobjectDataSubsystem) avant de placer un volume fixe au construction script
+- Heros transporte a grande vitesse : tout collisionneur sur la trajectoire l'arrache (murs invisibles compris) -> IgnoreActorWhenMoving le temps du trajet ; balayer la trajectoire par box trace
+- DSL : SetMovementMode, SetOverlayMaterial = broches nommees ; type vecteur de parametre = "Vector Structure" ; Read ne prend pas un evenement comme scope (lire EventGraph)

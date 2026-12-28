@@ -2,6 +2,17 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 27/12/2026 -- COMBAT-HitFeel-Full 1b : effets de coups, ondes de choc, disparition -- VALIDE (Nico, "ca me semble bien")
+
+#### VFX (/Game/VFX/Hit/) et BP_HitFeedbackComponent
+- 5 effets de coup (chair, carapace, pierre, heros, garde) joues par PlayHit ; matiere reglee par ennemi (Surface) ; x1.7 si lourd / critique / parfait
+- Onde au sol (saut des boss, BP_GroundAOE) et arc 120 degres (balayage) via BPFL_CombatFX
+- Pouf de disparition des mobs / boss a leur taille (BP_Enemy_Base.KillMeNow)
+- PIE auto : coups, garde, saut / zones / balayage du Gardien, mort Lapyn et Gardien ; saut de la Mante et du Grand Lapyn non testes
+
+#### Etat final
+Commite ; suite : 1c gestes de soin / objet.
+
 ### 27/12/2026 -- COMBAT-HitFeel-Full 1a : reculs, a-coup, vibration -- VALIDE PIE (Nico)
 
 #### BP_HitFeedbackComponent (heros + BP_Enemy_Base)

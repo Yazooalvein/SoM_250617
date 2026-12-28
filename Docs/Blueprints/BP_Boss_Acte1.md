@@ -21,3 +21,6 @@
 - DSL : Write sur un evenement d'interface existant cree un doublon -> Read puis Edit
 - DSL : sur une fonction de composant, passer les broches par nom (:`self`, :`bNewVisibility`)
 - SpawnActor d'un BP_Enemy_* : la broche EnemyLevel (Expose on Spawn) se passe par nom
+
+## Gardien : eveil du heros (28/12/2026)
+- OnPhaseChanged (50 %) : si heros non eveille -> onde, timer CoupInevitable (1 s) : onde sur le heros, PV 0, Die -> intercepte par CorruptionComponent.TryAwaken

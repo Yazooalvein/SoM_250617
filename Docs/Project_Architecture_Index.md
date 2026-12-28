@@ -110,6 +110,7 @@ A mettre a jour a chaque creation ou modification de document.
 | ART-Bestiaire | 🟡 IMPORTE UE (20/12/2026) | 5 mobs/boss + Pretresse, process `Art/Pipeline/auto/`, fiches `Architecture/Bestiaire_Fiches_Anim.md` -- voir ART_Pipeline_Session.md |
 | ART-Bestiaire cendre / sable | 🟡 PLACEHOLDERS (26/12/2026) | 11 ennemis de test dans `L_Test_CendreSable` -- voir ART_Pipeline_Session |
 | ENEMY-Acte1 | 🟡 PIE AUTO (26/12/2026) | Mobs, tables et boss de l'acte 1 -- voir Blueprints/BP_Boss_Acte1.md, Architecture/Forge_Acte1_Proposition.md |
+| COMBAT-HitFeel lot 2 (Corruption) | 🟡 PIE AUTO (28/12/2026) | eveil au Gardien, dash d'ombre offensif -- voir Blueprints/BP_CorruptionComponent.md |
 | SYS-StatSystem | ✅ VALIDE PIE (04/06/2026) | TMap stats, Option B GetStatValue |
 | ENEMY-DropSystem | ✅ VALIDE PIE (06/06/2026) | BP_EssenceOrb vol auto + BP_ItemDrop stub |
 | UI-FountainMenu | ✅ VALIDE PIE (07/06/2026) | BPI_Interactable, mini-menu, SetInputModeUIOnly |

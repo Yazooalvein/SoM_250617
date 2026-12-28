@@ -6,6 +6,26 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 28/12/2026 -- COMBAT-HitFeel lot 2 : Corruption (eveil, dash d'ombre) + nacelle R3 -- PARTIEL (PIE auto, commite a la demande de Nico)
+
+#### Eveil par la Corruption
+- Gardien a 50 % : onde puis coup inevitable ; le heros tombe, se releve (ShadowDash debloque, sauvegarde), voile violet (M_CorruptionOverlay)
+- Au relevement : dash d'ombre automatique au ralenti a travers le Gardien (10 % de sa vie max)
+
+#### Dash d'ombre
+- Sprint ou saut + esquive : traverse les ennemis, degats = Attaque (une fois par ennemi et par dash), invincible 0.22 s, +2 Corruption ; a l'arret = roulade
+
+#### Nacelle R3 et ascenseurs -- "ok pas mal" (Nico), derniere version non rejouee par lui
+- Bug resolu : barrieres de station embarquees sur la plateforme -> cause : TopBlock / BottomBlock enfants de Rail_W -> fix : rattachees a la racine
+- Bug resolu : station basse sous le terrain -> deplacee contre la fontaine F1 (recompense du deblocage), decollage LiftOff 3 m
+- Heros libre pendant le trajet (pas de rambarde) ; murs tagues PassageNacelle ignores a bord ; tomber loin des stations = mort
+
+#### Dettes restantes
+- Station R3 deplacee dans SL_C2b seulement (pas dans la carte source)
+
+#### Etat final
+Lot 2 et nacelle verifies en PIE automatique ; reste le test en jeu de l'eveil et de la mort a la chute.
+
 ### 28/12/2026 -- COMBAT-HitFeel-Full 1d : coups forts, crochet, hachette -- PARTIEL (PIE auto, non valide)
 
 #### Coups forts et effets
@@ -31,13 +51,3 @@ Commite a la demande de Nico sans validation en jeu des coups.
 #### Etat final
 Commite ; suite : 1d coups speciaux des armes actuelles.
 
-### 27/12/2026 -- COMBAT-HitFeel-Full 1b : effets de coups, ondes de choc, disparition -- VALIDE (Nico, "ca me semble bien")
-
-#### VFX (/Game/VFX/Hit/) et BP_HitFeedbackComponent
-- 5 effets de coup (chair, carapace, pierre, heros, garde) joues par PlayHit ; matiere reglee par ennemi (Surface) ; x1.7 si lourd / critique / parfait
-- Onde au sol (saut des boss, BP_GroundAOE) et arc 120 degres (balayage) via BPFL_CombatFX
-- Pouf de disparition des mobs / boss a leur taille (BP_Enemy_Base.KillMeNow)
-- PIE auto : coups, garde, saut / zones / balayage du Gardien, mort Lapyn et Gardien ; saut de la Mante et du Grand Lapyn non testes
-
-#### Etat final
-Commite ; suite : 1c gestes de soin / objet.

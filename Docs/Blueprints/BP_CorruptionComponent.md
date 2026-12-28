@@ -2,8 +2,7 @@
 
 **Path UE5 :** `/Game/Systems/Corruption/BP_CorruptionComponent`
 **Parent :** ActorComponent
-**Noeuds totaux :** 53
-**Dernier snapshot :** 05/06/2026 -- Audit global
+**Dernier snapshot :** 28/12/2026 -- lot 2 Corruption
 
 ---
 
@@ -33,3 +32,12 @@
 - Corruption faiblesse 75 = deite la plus utilisee DEPUIS LA DERNIERE PURGE (pas depuis debut partie)
 - Phase 1 plafond 50 (bCorruptionUnlocked=false) / Phase 2 plafond 100 (bCorruptionUnlocked=true)
 - +5 Corruption par sort = POC C1 -- calibrage SESSION-Economie
+
+## Eveil et dash d'ombre (28/12/2026)
+- Variables : Burst, Visual, DashTime, DashDuration (float), DashDir (Vector), DashHit (acteurs), bShadowDashing, bAirDashUsed, bAwakening, bAwakenDash (bool), Overlay (MID)
+- Tick -> UpdateEffects : avance du dash (1650 cm/s), DashDamage, voile (1 pendant dash / eveil, 0.45 si eveille et Corruption >= 25)
+- IsAwakened (feature ShadowDash), GardienActif, TryAwaken -> AwakenRise -> AwakenStand -> AwakenStrike -> AwakenEnd
+- TryShadowDash(Direction, bSprint) -> BeginDash ; EndShadowDash ; DashDamage (Attaque, ou 10 % vie max au reveil, une fois par ennemi)
+- Pendant le dash : invincible, gravite 0, capsule ignore ECC_Pawn
+- Appele par HC (event Die, IA_Dodge) ; appelle WorldState, GameMode.AutoSave, ComboManager.CancelCombo, BPFL_CombatFX, BPI_TakeDamage
+- Sauvegarde ou le Gardien est deja vaincu : eveil impossible
