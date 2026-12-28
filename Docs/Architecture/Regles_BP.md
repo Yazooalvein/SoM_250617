@@ -171,3 +171,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Un composant enfant d'un composant qui bouge bouge avec : verifier la hierarchie (SubobjectDataSubsystem) avant de placer un volume fixe au construction script
 - Heros transporte a grande vitesse : tout collisionneur sur la trajectoire l'arrache (murs invisibles compris) -> IgnoreActorWhenMoving le temps du trajet ; balayer la trajectoire par box trace
 - DSL : SetMovementMode, SetOverlayMaterial = broches nommees ; type vecteur de parametre = "Vector Structure" ; Read ne prend pas un evenement comme scope (lire EventGraph)
+
+## 28/12/2026
+- DSL : type de parametre "Boolean" (pas "bool") ; position d'un acteur = K2_GetActorLocation
+- MCP : AddVariable prend typeName, AddObjectVariable prend variableName + objectClass
+- BP_SaveGame_SoM : variables non modifiables depuis Python (non Instance Editable) ; les rendre editables, ecrire le slot, puis reload_packages sans enregistrer

@@ -6,6 +6,26 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 28/12/2026 -- Recit lot 3 : fee et forgeron nain -- PARTIEL (PIE auto, "on est bon" Nico)
+
+#### Modeles (Art/Pipeline/auto/lot3_*.py, ue/import_lot3.py)
+- Fee (0,40 m, A_Fee_Vol / Purifie) et forgeron nain (1,00 m, A_Nain_Attente / Forge), riges et importes
+- Bug resolu : bras soudes aux vetements -> cause : pose bras le long du corps -> fix : concept en pose T ; textures TRELLIS d'origine gardees (le rebake tachait)
+
+#### Purification d'une fontaine
+- 1re activation : BP_Fee apparait a cote du heros, joue la purification, PlayActivation a 2,2 s ; fontaine verrouillee pendant la scene (animation validee par Nico)
+
+#### Forgeron a la forge du village
+- BP_NPC_Forgeron (enfant de BP_Forge_Actor) : forge en boucle avec etincelles ; menu ouvert -> attente, tourne vers le heros ; pose dans SL_C2_Souterrain, enclume descendue de 1 m
+
+#### Dettes restantes
+- Un appui sur Interagir ouvre plusieurs UI_Forge empiles (BP_Forge_Actor)
+- Menu "Continuer" : GameInstance.GameplayMap ouvre encore L_C2a_VillageExit
+- Cutscene Mante (camera, jeu en pause) et forge a la fontaine suivante par le Garcon Loup : a faire
+
+#### Etat final
+Commite et pousse a la demande de Nico.
+
 ### 28/12/2026 -- COMBAT-HitFeel lot 2 : Corruption (eveil, dash d'ombre) + nacelle R3 -- PARTIEL (PIE auto, commite a la demande de Nico)
 
 #### Eveil par la Corruption
@@ -39,15 +59,3 @@ Lot 2 et nacelle verifies en PIE automatique ; reste le test en jeu de l'eveil e
 
 #### Etat final
 Commite a la demande de Nico sans validation en jeu des coups.
-
-### 27/12/2026 -- COMBAT-HitFeel-Full 1c : gestes de soin / objet et d'incantation -- VALIDE (Nico, "ca me va")
-
-#### Objets et sorts
-- Objet : AM_Item_Use (Kimodo, A_Hero_Boire), arme cachee, boule coloree en main (ItemProp), effet a 0,9 s ; coup recu = annule, objet conserve
-- Sorts : AM_Cast (spellcast_UE) 1 s, depart a 0,5 s, immobile, lueur main gauche (NS_Cast_Glow) ; esquive / attaque / garde / coup fort annulent sans cout de mana
-- Saut bloque pendant les deux gestes (QuickUse.IsBusy couvre bIsCasting)
-- PIE auto : soin et ses annulations, objet pris / coupe, saut, garde, attaque ; marche / sprint et 3 autres sorts non testes
-
-#### Etat final
-Commite ; suite : 1d coups speciaux des armes actuelles.
-

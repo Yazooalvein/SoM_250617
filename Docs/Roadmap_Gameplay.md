@@ -111,6 +111,7 @@ C4 — Alpha Test
 | COMBAT-SwordMoveset | ✅ VALIDE PIE | 31/05/2026 | -- |
 | SYS-CorruptionSystem | ✅ VALIDE PIE | 31/05/2026 | Calibrage +5/sort = POC, affinage SESSION-Economie |
 | COMBAT-HitFeel lot 2 (Corruption) | PIE AUTO (28/12/2026), a tester par Nico | Eveil au Gardien + dash d'ombre |
+| Recit lot 3 (fee, forgeron) | PARTIEL (28/12/2026) | Purification de fontaine + forgeron du village ; reste cutscene Mante, scenes muettes |
 | SYS-EssenceMana | ✅ VALIDE PIE | 02/06/2026 | POC : drop au sol uniquement, respawn PlayerStart, drop indefini |
 | SYS-SaveGame | ✅ VALIDE PIE | 03/06/2026 | BPI_Saveable, BP_FountainComponent, flux save/load/respawn |
 | INFRA-BlueprintSnapshotLayer | ✅ COMPLET | 04/06/2026 | -- |

@@ -11,3 +11,9 @@
 **Dettes :** UI a refaire (art), manette non testee.
 
 **SYS-TalentTree (23/12)** : aucun talent ici, la forge ne fait que forger.
+
+## MAJ 28/12/2026 -- BP_NPC_Forgeron (/Game/Systems/Story)
+- Enfant de BP_Forge_Actor (Interact herite) ; invite "Parler au forgeron" ; composants Nain (SK_Nain), Corps (capsule) ; brasero masque ; rayon 160
+- Tick : UI_Forge present -> A_Nain_Attente, tourne vers le heros ; sinon A_Nain_Forge ; NS_Hit_Block a la fin de chaque boucle
+- Variables : bEnDiscussion, PosAnim
+- Dette : un appui sur Interagir ouvre plusieurs UI_Forge

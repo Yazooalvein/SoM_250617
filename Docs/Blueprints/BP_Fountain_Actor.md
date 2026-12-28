@@ -100,3 +100,6 @@
 ## MAJ 24/12/2026 (MAP-Mantis)
 - bShowWhileLocked (bool, instance) : avec RequiredBossID, la fontaine reste visible et solide (corrompue) tant que le boss vit ; bLocked (bool) : Interact sans effet et invite vide
 - Instance F2_Arene (L_C2a_VillageExit) : RequiredBossID = Boss1_Mante, FountainID = Fountain_C2a_F2, bShowWhileLocked = true
+
+## MAJ 28/12/2026 (recit lot 3)
+- Verrouiller(Verrou) : regle bLocked (utilise par BP_Fee pendant la purification)

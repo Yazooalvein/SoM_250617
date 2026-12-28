@@ -48,7 +48,8 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **ENEMY-Acte1 (26/12)** : mobs en C3-C4b, tables 1-25 par ennemi (Outils/tables_mobs.py), boss Gardien / Fauve / Artificier ; PIE auto OK, PAS teste en jeu par Nico (commite a sa demande)
 - **Niveaux / Essence (27/12)** : montee 1-25 OK en PIE auto ; Essence x1.7 des le niveau 9, C3 12-14, C4b 17-19, Fauve 17, Artificier 20 ; rythme PAS teste en jeu
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 ; armes N2 = niveau 2 forge
-- **COMBAT-HitFeel (28/12)** : 1a-1c valides ; 1d commite NON valide, animations de combat en pause ; lot 2 Corruption (eveil au Gardien, dash d'ombre offensif) + nacelle R3 contre la fontaine : PIE auto, a tester ; ensuite recit (scenes muettes)
+- **COMBAT-HitFeel (28/12)** : 1a-1c valides ; 1d commite NON valide, animations de combat en pause ; lot 2 Corruption + nacelle R3 : PIE auto, a tester
+- **Recit lot 3 (28/12)** : fee (purification de fontaine, validee) et forgeron nain a la forge du village (commite) ; reste cutscene Mante, forge a la fontaine suivante (Garcon Loup), scenes muettes
 - **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains organiques integres le 27/12 (pas testes par Nico) ; C4a reduit au belvedere le 27/12 (valide Nico) ; salle de la Mante + sortie vers C2b en organique (27/12, valide Nico pour le moment) ; SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
   1. Test Nico en PIE : eveil / dash d'ombre, nacelle R3, Mante + sortie C2b, souterrains, C4a ; difficulte, boss ENEMY-Acte1, niveaux
@@ -57,4 +58,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit (21/12) mis de cote : props repris un par un en ART-PropsPass (fin C3), reste dans Dettes.md ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : Loup alpha (manivelle) ; raison de l'absence de la Pretresse au boss de la grotte ; C2a a terme zone en caverne + cinematique d'effondrement ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 28/12/2026 (lot 2 Corruption, nacelle R3)*
+*Derniere mise a jour : 28/12/2026 (recit lot 3 : fee, forgeron)*

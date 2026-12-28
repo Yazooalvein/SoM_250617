@@ -68,3 +68,6 @@ Branch(bIsActivated)
 ## Mise a jour 22/12/2026 -- ART-Fontaines
 - OnPlayerInteract, 1re activation : bIsActivated, puis BP_Fountain_Actor.**PlayActivation** (au lieu de LightUp), puis GameMode.ActivateFountain
 - **LightUp** (rechargement, RefreshFromWorldState) : appelle BP_Fountain_Actor.**ShowSacred** (ne regle plus la lumiere lui-meme)
+
+## MAJ 28/12/2026 (recit lot 3)
+- 1re activation : au lieu de PlayActivation direct, SpawnActor BP_Fee (90 cm a droite du heros) puis Purifier(fontaine) ; ActivateFountain inchange, appele tout de suite
