@@ -82,3 +82,6 @@
 - Variables TrailColor, TrailFx : NS_Weapon_Trail pendant la fenetre de frappe (plus large en coup fort)
 - HitTarget(Target) : touche directe (zones de BP_AttackFxComponent), meme anti multi-touche ; l'overlap et HitTarget appellent AttackFx.NotifyHit
 - TryDealDamage renvoie 0 sur chaque refus (inactif, porteur, deja touche) : sans ce retour l'EventGraph rejouait les degats precedents
+
+## Ajouts 29/12/2026 -- petits mobs
+- FrappeBasse (ReceiveTick si bCanDealDamage) : lame projetee au sol (segment axe Z de la boite + epaisseur max X/Y + rayon du mob), hauteur ignoree vers le bas -> HitTarget

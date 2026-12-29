@@ -2,6 +2,12 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### Chutes, cages, performances (29/12/2026)
+- **Chutes** : mort par chute, vide hors terrain et seuils 5 / 12 m non testes en jeu ; ni son ni animation d atterrissage lourd -> playtest / ANIM
+- **Cages d ascenseur** : murs invisibles (bCageFermee) ; barreaux visibles a designer ; raccourci en cours de trajet = decocher ou n ouvrir qu un cote ; 4 cages sur 5 non testees
+- **Performances** (RTX 3080 Ti, 1080p, depart : ~8 ms, Epic et High) : non mesures = combats de boss, a-coups en deplacement, build package, machine milieu de gamme
+- **A faire si besoin** : menu d options graphiques (High par defaut) ; ~9700 cubes de greybox a regrouper ; streaming par region pour l acte 2
+
 ### Recit lot 3 (28/12/2026)
 - **Forgeron** : place seulement dans SL_C2_Souterrain (pas dans Outils/greybox_village.py) ; enclume en bloc
 - **Reporte (hors lot 3)** : forge accessible a la fontaine suivante par le Garcon Loup

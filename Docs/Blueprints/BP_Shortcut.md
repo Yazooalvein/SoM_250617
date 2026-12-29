@@ -73,8 +73,12 @@
 - Greybox : rien de statique (sol, plafond, mur) dans l'emprise 4 x 4 m du puits sur toute la course
 
 ## BP_Shortcut_Lift (MAJ 28/12/2026)
-- Variables ajoutees : LiftOff (float, instance ; decollage vertical depuis la station basse, R3 = 300), bRiding, bFallen
-- MoveLift : deux MoveComponentTo (point au-dessus de la station basse, puis destination) ; heros a bord libre (rails sans collision), acteurs tagues PassageNacelle ignores par sa capsule pendant le trajet
-- Tick : hors plateforme en trajet et a plus de 6 m des deux stations -> FallDeath (1 s) : PV 0 + HC.Die
+- Variables ajoutees : LiftOff (float, instance ; decollage vertical depuis la station basse, R3 = 300), bRiding, bFallen (plus lue)
+- MoveLift : deux MoveComponentTo (point au-dessus de la station basse, puis destination) ; heros a bord (collision des rails selon bCageFermee, voir 29/12), acteurs tagues PassageNacelle ignores par sa capsule pendant le trajet
+- Tick : vide mais obligatoire (voir 25/12) ; la mort liee a la distance des stations (FallDeath) est supprimee depuis le 29/12
 - TopBlock / BottomBlock rattaches a DefaultSceneRoot au construction script (sinon ils suivaient la plateforme)
-- Pas de rambarde sur aucun ascenseur
+- Pas de rambarde visible sur aucun ascenseur
+
+## BP_Shortcut_Lift (MAJ 29/12/2026)
+- bCageFermee (bool, instance, defaut vrai) : heros a bord -> Rail_N/S/E/W en collision pendant le trajet (cage invisible). A decocher sur un ascenseur qui aura un raccourci en route
+- Les chutes sont gerees par BP_FallDamageComponent (heros)

@@ -218,6 +218,7 @@ C4 — Alpha Test
 | MAP-VillageGnome | GREYBOX VALIDE 25/12/2026 (tunnel, village, Mines, salle du Jewel sur L_C2_Region ; reste : boss, PNJ, habillage) |
 | MAP-Acte1 | EN COURS : versions organiques + monde continu L_Monde_Acte1 26/12/2026 (a tester en jeu) ; souterrains organiques 27/12 (a tester) ; salle de la Mante + sortie vers C2b en organique 27/12 (valide Nico) ; C4a reduit au belvedere 27/12 ; reste : design, streaming ; plan : Architecture/Acte1_Monde_v2.svg |
 | ENEMY-Acte1 | PIE auto OK 26/12/2026, a tester : mobs en C3-C4b, tables 1-25, boss Gardien / Fauve / Artificier, deblocages de forge |
+| QA-Acte1-Reglages | 29/12/2026 : halo, PV, zones du Gardien, petits mobs valides ; degats de chute + cages d ascenseur a tester |
 | Armes arc / fouet / javelot | A FAIRE BIENTOT (Nico 26/12) |
 | NAR-Acte1 | A venir : scenarisation de l'acte 1 (dont la mort face au Gardien) |
 | SYS-ShortcutLift | FAIT 25/12/2026 (BP_Shortcut_Lift : monte-charge et nacelle ; PIE auto OK, vitesse et camera validees par Nico) ; reste : barrieres de station (design dedie) |

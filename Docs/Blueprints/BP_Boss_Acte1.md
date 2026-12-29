@@ -24,3 +24,7 @@
 
 ## Gardien : eveil du heros (28/12/2026)
 - OnPhaseChanged (50 %) : si heros non eveille -> onde, timer CoupInevitable (1 s) : onde sur le heros, PV 0, Die -> intercepte par CorruptionComponent.TryAwaken
+
+## Ajouts 29/12/2026 -- Gardien
+- PoserAlerte(Annonce) : disque LeapImpactRadius au pied du boss, Damage 0 (BP_GroundAOE : Damage 0 = visuel seul)
+- Notifs AlerteFrappe / AlerteTourbillon a 0,02 s (AM_B_Boss2_Frappe / Tourbillon)

@@ -126,3 +126,6 @@
 
 ## Mise a jour 23/12/2026 -- ANIM-Pass1-Tech
 - OnHeroDied : StopAnimMontage sur le heros juste apres le Delay 1.5 (ecran noir), avant la restauration des stats
+
+## 29/12/2026 -- halo
+- Refresh / ClearLockHighlight : AddOrUpdateBlendable(MI_PP_LockHalo, 1 / 0) sur la camera du heros

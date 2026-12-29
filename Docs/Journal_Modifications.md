@@ -6,6 +6,33 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 29/12/2026 -- Performances de l'acte 1, PV bloques, Gardien, petits mobs -- VALIDE sauf petits mobs (PIE auto)
+
+#### Performances (cible : milieu de gamme, 60 i/s en 1080p)
+- Jeu seul, point de depart, RTX 3080 Ti : image 8 ms, GPU 7,1 ms en Epique / 5,5 ms en Eleve ; monde = 16 248 acteurs dont 9 730 cubes, tout charge
+- Halo de lock : passe active seulement pendant le verrouillage (poids 0 sur FollowCamera, AddOrUpdateBlendable dans Refresh / ClearLockHighlight) -- VALIDE
+- Reste : preregl. graphique par defaut (menu d'options), tri des cubes, streaming (acte 2), build packagee, vraie machine milieu de gamme
+
+#### PV bloques a 1 / 135 -- VALIDE
+- Cause (lue dans le code, non reproduite) : chargement a la fontaine de la Mante -> heros dans le declencheur avant le retrait du boss vaincu -> borne [1 ; PV max] jamais levee
+- Fix (BP_Enemy_Boss_Base) : StartEncounter refuse un boss vaincu ; HandleGameLoaded appelle EndEncounter avant DestroyActor
+
+#### Gardien : zones annoncees -- VALIDE
+- Frappe / Tourbillon : disque au sol (BP_GroundAOE a 0 degat = visuel seul) via notifs AlerteFrappe / AlerteTourbillon et PoserAlerte
+
+#### Petits mobs intouchables -- PIE auto, a valider
+- BP_Weapon_Base.FrappeBasse : pendant la fenetre de frappe, lame projetee au sol, seule la hauteur est ignoree (cercle large ecarte : on ne pouvait presque plus rater)
+
+#### Degats de chute et cages d ascenseur -- PIE auto, a valider
+- Cause du bug : BP_Shortcut_Lift tuait tout heros eloigne de la nacelle en trajet, sans regarder la hauteur ; regle supprimee (FallDeath retiree)
+- Nouveau BP_FallDamageComponent sur le heros : rien sous 5 m, degats lineaires en PV max jusqu a 12 m, mort au-dela (et apres 22 m sans atterrir : vide)
+- Teleportation (> 10 m en une image) : remet la chute a zero
+- Ascenseurs : bCageFermee (par instance, vrai partout) = 4 rails en collision pendant le trajet ; a decocher pour un futur raccourci
+- PIE auto : 3 m = 0 degat, 8 m = 235 -> 134 PV, cage R2 bloque ; mort, vide et cages des autres ascenseurs non testes
+
+#### Etat final
+Commite et pousse a la demande de Nico ; degats de chute et cages pas encore testes en jeu.
+
 ### 28/12/2026 -- Coup parfait : recharge d'endurance et surbrillance de l'arme -- VALIDE ("c'est bon comme ca"), lot 3 CLOS
 
 #### Recharge (BP_ComboManagerComponent, BP_SoM_HeroCharacter, UI_HUD_Main)
@@ -42,28 +69,6 @@ Recit lot 3 clos a la demande de Nico. Commite et pousse.
 #### Dettes restantes
 - Zone d'interaction des fontaines visible en jeu (dome rouge) : laissee a la demande de Nico
 - Scenes muettes et sans son ; placements faits dans le monde continu seulement
-
-#### Etat final
-Commite et pousse a la demande de Nico.
-
-### 28/12/2026 -- Recit lot 3 : fee et forgeron nain -- PARTIEL (PIE auto, "on est bon" Nico)
-
-#### Modeles (Art/Pipeline/auto/lot3_*.py, ue/import_lot3.py)
-- Fee (0,40 m, A_Fee_Vol / Purifie) et forgeron nain (1,00 m, A_Nain_Attente / Forge), riges et importes
-- Bug resolu : bras soudes aux vetements -> cause : pose bras le long du corps -> fix : concept en pose T ; textures TRELLIS d'origine gardees (le rebake tachait)
-
-#### Purification d'une fontaine
-- 1re activation : BP_Fee apparait a cote du heros, joue la purification, PlayActivation a 2,2 s ; fontaine verrouillee pendant la scene (animation validee par Nico)
-
-#### Forgeron a la forge du village
-- BP_NPC_Forgeron (enfant de BP_Forge_Actor) : forge en boucle avec etincelles ; menu ouvert -> attente, tourne vers le heros ; pose dans SL_C2_Souterrain, enclume descendue de 1 m
-
-#### Corrections de menus
-- Bug resolu : menus de forge et de repos empiles (jusqu'a 22) -> cause : Interact repete tant que la touche est enfoncee -> fix : n'ouvrir que si le widget n'est pas affiche (BP_Forge_Actor, BP_FountainComponent)
-- Menu principal : GameInstance.GameplayMap = L_Monde_Acte1 (Continuer teste ; Nouvelle partie non testee)
-
-#### Dettes restantes
-- Cutscene Mante (camera, jeu en pause) et forge a la fontaine suivante par le Garcon Loup : a faire
 
 #### Etat final
 Commite et pousse a la demande de Nico.

@@ -65,3 +65,7 @@
 
 - DeathMontage remonte dans BP_Enemy_Base (Boss1 garde AM_Boss1_Death) ; KillMeNow = bIsDead, StopPattern, EndEncounter, MarkBossDefeated, puis parent (qui joue le montage de mort)
 - MarkBossDefeated declenche WorldState.OnBossDefeated -> Fountain_C1_Boss1 apparait
+
+## Ajouts 29/12/2026
+- StartEncounter : refuse un boss vaincu (chargement dans l arene : borne de PV jamais levee)
+- HandleGameLoaded : EndEncounter avant DestroyActor

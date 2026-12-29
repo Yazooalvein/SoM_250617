@@ -154,3 +154,7 @@
 
 ## 28/12/2026 -- coup parfait
 - PerfectDodgeRecovery (ComboManagerComponent.TryDodgeRecovery), appele au Started d'IA_Dodge avant le test d'endurance
+
+## 29/12/2026
+- FollowCamera : MI_PP_LockHalo a poids 0 par defaut (pilote par le PlayerController)
+- Composant FallDamage (BP_FallDamageComponent) : degats de chute -- voir sa fiche
