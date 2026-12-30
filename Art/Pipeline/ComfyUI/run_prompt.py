@@ -47,7 +47,10 @@ def gpu_occupants():
     except Exception:
         pass
     try:
-        ps = subprocess.check_output(["ollama", "ps"], stderr=subprocess.DEVNULL).decode(errors="ignore").splitlines()[1:]
+        # "ollama ps" demarre Ollama s'il est ferme, et le processus lance garde le tube ouvert : blocage sans fin (29/12)
+        if '"ollama.exe"' not in tl:
+            return found
+        ps = subprocess.check_output(["ollama", "ps"], stderr=subprocess.DEVNULL, timeout=20).decode(errors="ignore").splitlines()[1:]
         for line in ps:
             if line.strip():
                 found.append("Ollama : " + line.split()[0] + " (ollama stop " + line.split()[0] + ")")

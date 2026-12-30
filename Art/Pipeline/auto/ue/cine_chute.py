@@ -53,15 +53,20 @@ def transform(b, cles, echelle=(1, 1, 1)):
 
 
 def anims(b, plages):
-    """plages : [(debut, fin, anim, inverse)]"""
+    """plages : [(debut, fin, anim, inverse[, image de depart dans l'anim, vitesse])]"""
     t = b.add_track(unreal.MovieSceneSkeletalAnimationTrack)
-    for deb, fin, anim, inverse in plages:
+    tick = seq.get_tick_resolution()
+    for deb, fin, anim, inverse, *reste in plages:
         s = t.add_section()
         s.set_range(deb, fin)
         p = s.get_editor_property('params')
         p.set_editor_property('animation', eal.load_asset(D + '/' + anim))
         p.set_editor_property('reverse', inverse)
+        if reste:
+            p.set_editor_property('start_frame_offset', unreal.FrameNumber(int(reste[0] * tick.numerator / tick.denominator / FPS)))
+            p.set_editor_property('play_rate', unreal.MovieSceneTimeWarpExtensions.conv_play_rate_to_time_warp_variant(reste[1]))
         s.set_editor_property('params', p)
+        s.set_range(deb, fin)      # apres la vitesse : le moteur recalcule la longueur quand on la change
 
 
 def mesh_statique(comp_source):
@@ -126,22 +131,39 @@ def jeu(nom, mesh, depart, bas, face_haut, face_bas, retard):
     x, y = depart
     bx, by = bas
     r1, r2 = (0, 0, face_haut - 90), (0, 0, face_bas - 90)
+    ca, sa = math.cos(math.radians(face_bas - 90)), math.sin(math.radians(face_bas - 90))
+
+    def pos(px, py, z):          # position d'acteur = (bx, by) + decalage exprime dans le repere du mesh
+        return (bx + px * ca - py * sa, by + px * sa + py * ca, z)
+
+    # les clips deplacent le bassin : l'acteur compense a chaque raccord pour que le corps ne saute pas
+    imp = (18, -139)                                   # allonge a la fin de l'impact = (bx, by)
+    choc = (imp[0] - 11, imp[1] + 45)                  # bassin au debut de l'extrait d'impact
+    rel = (2, 6)                                       # debut du releve : allonge au meme endroit
+    fin_rel = (rel[0] - 11, rel[1] - 70)               # debout, a la fin du releve
+    t_choc = 276 + retard
+    t_rel = t_choc + 40
+    t_debout = 358 + retard
     transform(b, [
         (0, (x, y, HAUT), r1, LIN), (105, (x, y, HAUT), r1, AUTO),
         (135, (x - 70, y, HAUT), r1, AUTO), (172 + retard, (x - 70, y, HAUT), r1, AUTO),
         (185 + retard, (x, y + (H[1] - y) * 0.45, HAUT + 10), r1, AUTO),
         (224, (x + (H[0] - x) * 0.6, y + (H[1] - y) * 0.7, 0), (15, 0, face_haut - 90), CST),
-        (225, (bx, by, -900), r2, CST),
-        (240 + retard, (bx, by, -1500), r2, LIN),
-        (276 + retard, (bx, by, BAS), r2, LIN), (FIN, (bx, by, BAS), r2, LIN)])
+        (225, pos(choc[0], choc[1], -2150), r2, LIN),      # sous le plafond : la chute se voit
+        (250 + retard, pos(choc[0], choc[1], -2520), r2, LIN),
+        (t_choc - 1, pos(choc[0], choc[1], BAS), r2, CST),
+        (t_choc, pos(imp[0], imp[1], BAS), r2, CST),
+        (t_rel, pos(rel[0], rel[1], BAS), r2, CST),
+        (t_debout, pos(fin_rel[0], fin_rel[1], BAS), r2, CST),
+        (FIN, pos(fin_rel[0], fin_rel[1], BAS), r2, CST)])
     anims(b, [
         (0, 105, 'A_%s_Idle' % nom, False),
         (105, 135, 'A_%s_Land' % nom, False),
         (135, 172 + retard, 'A_%s_Idle' % nom, False),
-        (172 + retard, 276 + retard, 'A_%s_Fall_Loop' % nom, False),
-        (276 + retard, 312 + retard, 'A_%s_Death_Front_01' % nom, False),
-        (312 + retard, 360, 'A_%s_Death_Front_01' % nom, True),
-        (360, FIN, 'A_%s_Idle' % nom, False)])
+        (172 + retard, t_choc, 'A_%s_Cine_Chute' % nom, False),
+        (t_choc, t_rel, 'A_%s_Cine_Impact' % nom, False, 32, 1.0),
+        (t_rel, t_debout, 'A_%s_Cine_ReleveVentre' % nom, False, 48, 2.9),
+        (t_debout, FIN, 'A_%s_Idle' % nom, False)])
     return b
 
 
@@ -198,9 +220,9 @@ x, y = H
 plan('Cam1_Large', 0, 90, 28.0, [(0, (x - 900, y - 520, 720), (x - 60, y, 500)), (90, (x - 780, y - 460, 660), (x - 60, y, 500))])
 plan('Cam2_Fissure', 90, 165, 35.0, [(90, (x + 420, y - 420, 600), (x - 90, y, 490)), (165, (x + 380, y - 390, 580), (x - 90, y, 470))], 4.0)
 plan('Cam3_Plongee', 165, 225, 24.0, [(165, (x - 260, y - 120, 1150), (x, y, 400)), (225, (x - 120, y - 60, 1050), (x, y, 300))], 3.0)
-plan('Cam4_Impact', 225, 285, 18.0, [(225, (6230, 2480, -2900), (x - 80, y + 350, -2330)), (258, (6230, 2480, -2900), (x - 100, y + 380, -2860)), (285, (6260, 2470, -2900), (x - 150, y + 480, -2920))])
-plan('Cam5_Releve', 285, 360, 35.0, [(285, (6230, 2330, -2870), (6700, 2100, -2950)), (360, (6200, 2350, -2840), (6700, 2100, -2890))])
-plan('Cam6_Mante', 360, FIN, 40.0, [(360, (7750, 2250, -2880), (8870, 2070, -2760)), (FIN, (7950, 2230, -2860), (8870, 2070, -2720))])
+plan('Cam4_Impact', 225, 285, 18.0, [(225, (6230, 2480, -2900), (6720, 2130, -2150)), (252, (6230, 2480, -2900), (6720, 2130, -2560)), (278, (6235, 2478, -2900), (6720, 2130, -2930)), (285, (6260, 2470, -2900), (6720, 2130, -2950))])
+plan('Cam5_Releve', 285, 374, 35.0, [(285, (6230, 2330, -2870), (6700, 2100, -2950)), (374, (6200, 2350, -2840), (6700, 2100, -2890))])
+plan('Cam6_Mante', 374, FIN, 40.0, [(374, (7750, 2250, -2880), (8870, 2070, -2760)), (FIN, (7950, 2230, -2860), (8870, 2070, -2720))])
 
 
 
