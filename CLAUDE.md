@@ -44,7 +44,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **Dernier jalon** : QA-Acte1-Reglages (29/12 : halo de verrouillage, PV apres boss, zones du Gardien, lame contre petits mobs = valides ; degats de chute + cages d'ascenseur = PIE auto, PAS testes par Nico, commites a sa demande). Avant : ENEMY-MiniBoss, MAP-Mantis. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
+- **Dernier jalon** : ANIM-Cinematiques (30/12, valide Nico) : heros "tenue", scenes du Gardien / chute / purification, nouveau dash. Avant : QA-Acte1-Reglages (29/12 ; chutes + cages PAS testees par Nico). Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
 - **ENEMY-Acte1 (26/12)** : mobs en C3-C4b, tables 1-25 par ennemi (Outils/tables_mobs.py), boss Gardien / Fauve / Artificier ; PIE auto OK, PAS teste en jeu par Nico (commite a sa demande)
 - **Niveaux / Essence (27/12)** : montee 1-25 OK en PIE auto ; Essence x1.7 des le niveau 9, C3 12-14, C4b 17-19, Fauve 17, Artificier 20 ; rythme PAS teste en jeu
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 ; armes N2 = niveau 2 forge
@@ -52,10 +52,10 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Recit lot 3 (28/12)** : fee, forgeron, cinematiques chute de la fontaine (validee) et purification apres la Mante, endurance (10 / 20, regle DS), coup parfait = recharge + arme en surbrillance. LOT 3 CLOS (forge Garcon Loup en dette)
 - **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains organiques integres le 27/12 (pas testes par Nico) ; C4a reduit au belvedere le 27/12 (valide Nico) ; salle de la Mante + sortie vers C2b en organique (27/12, valide Nico pour le moment) ; SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
-  1. Test Nico en PIE : chutes (seuils 5 / 12 m), cages des ascenseurs, purification apres la Mante, eveil / dash d'ombre, nacelle R3, souterrains, C4a, boss ENEMY-Acte1, niveaux
+  1. Test Nico en PIE : chutes (seuils 5 / 12 m), cages des ascenseurs, purification apres la Mante, eveil / dash d'ombre, nacelle R3, souterrains, C4a, boss ENEMY-Acte1, niveaux, dash aerien a la manette
   2. Jalon armes arc / fouet / javelot ; matiere de falaise (aspect briques) et pentes de la sortie de montagne
   3. Session design : biomes, textures, lumiere ; puis animations du heros (ANIM-Pass1-Hero), COMBAT-ArmesTuning
 - **Art a suivre** : ART-Nuit (21/12) mis de cote : props repris un par un en ART-PropsPass (fin C3), reste dans Dettes.md ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation du bestiaire, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : Loup alpha (manivelle) ; raison de l'absence de la Pretresse au boss de la grotte ; C2a a terme zone en caverne ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 29/12/2026 (reglages acte 1, degats de chute, cages)*
+*Derniere mise a jour : 30/12/2026 (cinematiques, dash, heros tenue)*

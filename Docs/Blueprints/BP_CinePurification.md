@@ -15,3 +15,6 @@ BossID (Name, instance : Boss1_Mante), Fontaine (Actor, instance : F2_Arene), bC
 ## Gotchas
 - Doit etre dans le meme sous-niveau que la fontaine (SL_C2a)
 - Sequence et lumiere du trou generees par Art/Pipeline/auto/ue/cine_purif.py (relancer ecrase les retouches)
+
+## 30/12/2026
+- QuandBossVaincu prend le seul parametre BossID (OnBossDefeated n'en envoie qu'un) : avec un second, le BP ne compile plus et la scene disparait sans message en jeu

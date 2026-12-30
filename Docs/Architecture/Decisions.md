@@ -841,3 +841,11 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ### [27/12/2026] COMBAT -- Ressenti des coups et protection contre l'enchainement
 **Decision** (Nico) : un coup lourd (>= 20 % PV max) interrompt le heros, avec ~1 s de protection ensuite ; un coup leger n'interrompt pas. Reactions, a-coup, vibration et futurs effets passent par BP_HitFeedbackComponent.PlayHit, jamais attaque par attaque. Dash d'ombre et enveloppe de Corruption : lot 2. Scenes de l'acte 1 muettes pour le moment.
+
+## 29/12/2026 -- ART : fiche de personnage comme standard PJ / PNJ
+- **Decision** (Nico) : tout nouveau PJ / PNJ passe par la fiche (image de depart, vue 45 deg en T-pose, tour en argile du corps, buste en argile) avant la 3D. Detail : ART_Pipeline.md
+- Adaptations : images generees en local (Qwen 2511 + LoRA multiple-angles) ; modele par TRELLIS.2 controle contre la fiche, pas sculpte par des agents ; pas de planche wireframe
+- Statut : a valider sur un personnage pilote
+
+## 30/12/2026 -- ANIM : un seul dash, et le dash d'ombre s'apprend en le voyant
+- **Decision** (Nico) : la cinematique du Gardien montre le meme dash qu'en jeu, apres un saut bien visible (ralenti), en guise de tutoriel muet

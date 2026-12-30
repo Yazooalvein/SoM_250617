@@ -33,7 +33,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_MagicComponent | [BP_MagicComponent.md](BP_MagicComponent.md) | 27/12/2026 | Audit global ; UI-RadialRefacto (Quickslots) ; UI-RadialRefacto2 (Quickslots supprimes) ; SYS-FixSaveMagie ; SYS-LoadGame (LoadData remplace) ; COMBAT-HitFeel | A JOUR |
 | BP_InventoryComponent | [BP_InventoryComponent.md](BP_InventoryComponent.md) | 19/12/2026 | Audit global ; SYS-LoadGame (LoadData remplace) ; SYS-FixSaveFontaines (Sword_01 au BeginPlay) ; SYS-Items (objets, stock, AddItem) | A JOUR |
 | BP_ItemDrop (+ UI_ItemRow, UI_Pg_Items) | [BP_ItemDrop.md](BP_ItemDrop.md) | 23/12/2026 | UI-QuickslotAssign ; UI-InteractPrompt | A JOUR |
-| BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 28/12/2026 | Audit global ; lot 2 Corruption (eveil, dash d'ombre) | A JOUR |
+| BP_CorruptionComponent | [BP_CorruptionComponent.md](BP_CorruptionComponent.md) | 30/12/2026 | Audit global ; lot 2 Corruption (eveil, dash d'ombre) | A JOUR |
 | BP_EssenceDrop | [BP_EssenceDrop.md](BP_EssenceDrop.md) | 21/12/2026 | ENEMY-DropSystem ; SYS-EssenceDrop (reflet du WorldState, ClearEssenceDrop + AutoSave a la recuperation) | A JOUR |
 | BP_EssenceOrb | [BP_EssenceOrb.md](BP_EssenceOrb.md) | 06/06/2026 | ENEMY-DropSystem | A JOUR |
 | BP_WeaponPickup | [BP_WeaponPickup.md](BP_WeaponPickup.md) | 24/12/2026 | COMBAT-Hache1H ; UI-RadialRefacto (UnlockFeature) ; SYS-LoadGame (OnGameLoaded) ; UI-InteractPrompt ; MAP-Mantis | A JOUR |
@@ -77,7 +77,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_WeaponProgressComponent | [BP_WeaponProgressComponent.md](BP_WeaponProgressComponent.md) | 23/12/2026 | SYS-WeaponXP (cree ; FlushSave) ; FORGE-Draft | A JOUR |
 | BP_Forge_Actor / UI_Forge / UI_ForgeRow | [UI_Forge.md](UI_Forge.md) | 28/12/2026 | FORGE-Draft (cree) ; recit lot 3 | A JOUR |
 | BP_Fee | [BP_Fee.md](BP_Fee.md) | 28/12/2026 | recit lot 3 (cree) | A JOUR |
-| BP_CinePurification | [BP_CinePurification.md](BP_CinePurification.md) | 28/12/2026 | recit lot 3 (cree) | A JOUR |
+| BP_CinePurification | [BP_CinePurification.md](BP_CinePurification.md) | 30/12/2026 | recit lot 3 (cree) | A JOUR |
 | BP_TalentComponent / UI_WeaponTree / UI_TalentNode | [BP_TalentComponent.md](BP_TalentComponent.md) | 23/12/2026 | SYS-TalentTree (cree) | A JOUR |
 | BP_QuickUseComponent | [BP_QuickUseComponent.md](BP_QuickUseComponent.md) | 27/12/2026 | UI-QuickslotAssign ; SYS-Consumables (UseItem reel, IsBusy) ; SYS-Consumables finitions ; COMBAT-HitFeel | A JOUR |
 | UI_FountainMenu | [UI_FountainMenu.md](UI_FountainMenu.md) | 22/12/2026 | UI-FountainMenu ; MAP-C1Level (FountainID passe a la creation) ; SYS-LevelUp / FountainTravel / ZoneLevel | A JOUR |

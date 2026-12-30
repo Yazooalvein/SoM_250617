@@ -41,3 +41,8 @@
 - Pendant le dash : invincible, gravite 0, capsule ignore ECC_Pawn
 - Appele par HC (event Die, IA_Dodge) ; appelle WorldState, GameMode.AutoSave, ComboManager.CancelCombo, BPFL_CombatFX, BPI_TakeDamage
 - Sauvegarde ou le Gardien est deja vaincu : eveil impossible
+
+## 30/12/2026 -- cinematique de l'eveil
+- CineDebut / CineFin / CinePlan (camera placee par rapport a l'axe heros -> boss), UI masquee, patterns et IA du boss arretes
+- AwakenRise (AM_Cine_ReleveDos) -> AwakenStand -> AwakenStrike (saut) -> AwakenHold (temps quasi fige) -> AwakenLeap (BeginDash) -> AwakenEnd
+- BeginDash joue AM_Cine_Dash au rythme 0.8 / duree. Pas de saut de cinematique possible.

@@ -159,3 +159,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **C4a reduit (27/12)** : pas teste ; C4b se joue avec des niveaux plus bas qu'avant (ajuster apres test) ; trois ombres rondes sans cause trouvee sur le belvedere ; une sauvegarde reposee a une fontaine de C4 / C5 pointe vers l'ancien emplacement
 - **Souterrains + sortie montagne (27/12)** : pas testes en jeu par Nico ; pentes a retravailler, falaises voisines a textures etirees ; salle du Jewel uniforme ; porte de sortie ouest a resceller quand le Jewel aura son BP
 - **Mante + sortie C2b (27/12)** : valide a l'oeil, combat et parcours pas joues en PIE ; murs invisibles au pied de la butte qui suivent encore en partie l'ancienne falaise ; paroi a aspect "briques" (matiere de falaise a faire) ; rochers de la bouche repetitifs -> session design
+
+## Heros et cinematiques (30/12/2026)
+- Tenue : bande brune au bas du dos quand le heros se penche (chemise trop courte) -> prochaine version du heros
+- Pretresse en gris sombre dans la chute de la fontaine (cause non verifiee)
+- Outils/organique_mante.py : ancien volume d'exposition et pas de lumieres en sortie de boyau ; le relancer ecraserait la correction

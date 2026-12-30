@@ -121,3 +121,41 @@ Enchaîné par Claude Code dans un seul script `execute_python` via le MCP UE5.9
 - Sols : `/Game/Art/Ground/M_Ground_Tile` (UV alignees monde, `TileSize` en cm, `Tint`) ; nouvelles textures : `auto/night/ground_gen.py` (Qwen vue de dessus + raccord des bords) puis `auto/ue/mk_ground.py`.
 - Canal d'animation `gonfle` (echelle uniforme d'os) dans `anim_build.py` ; fleches / projectiles = asset separe (jamais cuit dans le mesh du mob).
 
+
+## Standard de creation d'un personnage PJ / PNJ (29/12/2026, a valider sur un pilote)
+
+Modele : `Art/Source/_Standard/fiche_personnage_exemple.jpg`. Remplace, pour les PJ et PNJ, les etapes 1 a 6 du "Flux de production d'un asset" (le rig, l'export et l'import ne changent pas). Bestiaire et props non concernes.
+
+Dossier : `Art/Source/<Nom>/fiche/`. **[Nico]** valide a chaque porte avant de passer a la suite.
+
+| # | Etape | Sortie | Outil | Porte |
+|---|---|---|---|---|
+| 1 | Image de depart (qui est le personnage) | `01_depart.png` | fournie par Nico | -- |
+| 2 | Vue 3/4 (45 deg), corps entier, T-pose, fond neutre | `02_vue45.png` | Qwen-Image-Edit 2511 | **[Nico]** : design et proportions |
+| 3 | Corps en argile grise, 8 azimuts, a partir de la seule `02_vue45` | `03_corps_argile_<az>.png` + planche | Qwen 2511 + LoRA multiple-angles | **[Nico]** : memes volumes sur toutes les vues |
+| 4 | Buste en argile (tete recadree), meme tour | `04_tete_argile_<az>.png` + planche | idem | **[Nico]** : visage et cheveux |
+| 5 | Modele, nettoyage, retopologie, texture | .blend, puis FBX | TRELLIS.2 (corps et tete separes) + scripts Blender | controle par comparaison, puis **[Nico]** |
+| 6 | Rig, poses de test, animations | comme "Flux de production", etape 7 | chaine existante | **[Nico]** sur video |
+
+Regles :
+- Chaque tour repart d'une seule image de reference, jamais d'une vue deja generee (evite la derive).
+- Controle de l'etape 5 : rendre le modele en gris aux memes azimuts, planche cote a cote avec la fiche, corriger jusqu'a concordance (3 passes maximum, puis decision de Nico).
+- Planche "wireframe" de l'exemple : non retenue. Une image de maillage dessinee n'est pas une topologie exploitable ; les boucles aux articulations se controlent sur le maillage reel (poses de test).
+- Formes du visage (blend shapes) : hors standard tant qu'aucun dialogue anime n'est prevu.
+
+Outils et constats (29/12/2026, pilotes Pretresse et Hero, sorties dans `Art/Source/<Nom>/fiche/`) :
+- Etapes 2 et argile de reference : `SoM_QwenEdit2511_GGUF_api.json` (consigne en `9.prompt`). Tour a 8 azimuts : `bash Art/Pipeline/ComfyUI/fiche_tour.sh <reference.png> <prefixe>` (environ 50 s par vue).
+- Le LoRA multiple-angles mouchete le fond : le detourer (birefnet) avant la 3D.
+- Le dos est invente a partir de la vue 3/4 (Hero : sangles croisees du dos perdues). Si un concept de dos existe, il fait foi a l'etape 5.
+- Controler les proportions (bras) a l'etape 2 ; couronne et accessoires fins = objets 3D a part.
+- Buste (etape 4) : recadrer serre sur la tete ; consigne "recolorer en argile, style anime conserve" en nommant les accessoires (bandeau, cicatrice), sinon visage realiste et details perdus. Tour avec `fiche_tour.sh ... "close-up"`.
+- Essai 3D (29/12/2026, tete du Hero) : Pixal3D 4 vues (`SoM_Pixal3D_multivue_api.json`, entrees `ComfyUI/input/px_front|left|back|right.png`, 6 min, pic 11,2 Go) nettement plus fidele a la fiche que TRELLIS.2 1 vue (dos, profils, meches). Vues du tour a choisir a l'oeil : face 000, gauche 090, dos 180, droite 225 (les azimuts du LoRA sont approximatifs). Couleur / texture non testee (vues argile). Planche : `Art/Source/Hero/fiche/essai3d_tete_planche.png`.
+- Chaine complete testee (29/12, Hero) : corps et tete generes avec `SoM_Pixal3D_couleur_api.json` (forme depuis les vues argile, peinture depuis les memes vues recolorees), maillage 1024 / project_back 0.9 / lissage 3, puis `Blender/fiche_greffe.py` (ressoudure, greffe au cou, 40k tris, atlas 2048). Lancer les generations une par une et applications fermees (tache arretee une fois par manque de RAM). Pas encore rigge ni importe dans UE.
+
+## Animations Kimodo -> heros (30/12/2026)
+
+- Chaine : `kimodo_convert --bvh_standard_tpose` (npz -> BVH) -> `Blender/cine_bvh_fbx.py` -> `auto/ue/cine_anims.py` (import sur SK_KimodoSoma, retarget Manny puis heros) ; poses a la main : `Blender/cine_poses.py` ; dash aerien : `auto/ue/cine_dash_aerien.py`.
+- Sans la T-pose standard (export Kimodo par defaut), les axes d'os different de SK_KimodoSoma : le mouvement a l'air juste sur la source mais le buste est retourne apres retargeting.
+- Sur les poses couchees, Kimodo fait tourner Spine2 jusqu'a 180 deg (Chest compense) : taille essoree. `cine_bvh_fbx.py` repartit la rotation entre bassin et poitrine.
+- Controle : rotation entre vertebres voisines (ecart a la reference) sur toutes les images, pas seulement a l'image.
+- `cine_anims.py` reecrit les pistes des sequences existantes : montages et LS_ChuteF2 gardent leurs references.
