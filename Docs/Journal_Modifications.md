@@ -21,14 +21,23 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Bug resolu : mort en l'air apres 22 m, Essence posee flottante dans le vide -> BP_FallDamageComponent memorise le dernier sol (hors plateforme), GameMode.GetEssenceDropSpot l'utilise
 
 #### Passages du Jewel et grande chute -- juge "pas mal" par Nico
-- BP_JewelPassage (enfant de BP_Shortcut_Base) : mur crevé en A, passerelle arrachée en B, avancée qui cède en C ; une seule fois, persisté (désactivé sur la carte de test)
+- BP_JewelPassage (enfant de BP_Shortcut_Base) : mur crevé en A, passerelle arrachée en B, avancée qui cède en C ; une seule fois, persisté
 - L'éboulis est remplacé par une chute de 22 m dans l'antre, sur un tas de sable ; BP_FallDamageComponent ignore la hauteur au-dessus d'un acteur étiqueté AmortiChute
 
+- Bug resolu : la passerelle revenait au rechargement (bNePasSauver actif sur la carte de test) -> passages persistes ; VALIDE PIE AUTO
+
+#### Version organique `/Game/Maps/Test/L_Puits_Organique` (Outils/organique_puits.py) -- galeries validees, puits "ca me va pour le moment"
+- Meme gameplay que le greybox ; roche deformee par un bruit en coordonnees monde, sols plats ; etais, rails, torches, cristaux, sable
+- Puits : une seule roche, piliers d'un seul tenant, encorbellements sous les balcons ; passerelle en planches
+- Apres le script : relancer RebuildNavigation et sauvegarder (la premiere reconstruction finit trop tot)
+
 #### Dettes restantes
-- Boss, habillage, son et poussière des passages -> MAP-Mines / ENEMY-Jewel
+- Vus d'en bas, balcons et plateformes en carres plats ; rebords ocre sur roche sombre -> MAP-Mines
+- Carte organique pas parcourue en entier par Claude ; combats et images/s non testes
+- Boss, son et poussière des passages -> MAP-Mines / ENEMY-Jewel
 
 #### Etat final
-Greybox du puits sur carte de test ; le monde (L_Monde_Acte1) n'est pas modifie.
+Greybox et version organique du puits sur cartes de test ; le monde (L_Monde_Acte1) n'est pas modifie.
 
 ### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros VALIDE ; PNJ refuses)
 
