@@ -168,4 +168,4 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 ## PNJ V2 et tenue du heros (31/12/2026)
 
 - Pretresse / Forgeron / Artificier `_V2` refuses (visages, bottes, bords) : a refaire selon le standard complet, un pilote d'abord (ART_Pipeline.md, "Erreurs a ne pas refaire") ; baton de la Pretresse non fait ; dossiers `_V2` (et `Art/Source/*/v2`) locaux, non commites, supprimables
-- Heros "Tenue2" (SK_Hero) : pas de retour PIE ; revers taches, bord blanc a l'avant-bras, bas de chemise irregulier
+- Heros "Tenue2" (SK_Hero, valide Nico le 31/12) : revers taches, bord blanc a l'avant-bras, bas de chemise irregulier

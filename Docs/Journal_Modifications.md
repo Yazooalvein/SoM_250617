@@ -6,11 +6,11 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
-### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros pas teste / pas de retour ; PNJ refuses)
+### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros VALIDE ; PNJ refuses)
 
 #### Heros : tenue refaite par pieces
 - Chemise, veste, epauliere generees une par une (images validees / choisies), ajustees sur le corps ; `Art/Pipeline/Blender/fiche_tenue_habille.py`
-- SK_Hero reimporte avec cette version (MI_Hero_Tenue2, meme squelette) a la demande de Nico pour test PIE ; resultat du test non communique
+- SK_Hero reimporte avec cette version (MI_Hero_Tenue2, meme squelette) a la demande de Nico ; VALIDE ("le nouveau hero me convient")
 - Defauts connus : revers taches, bord blanc a l'avant-bras, bas de chemise irregulier
 
 #### Standard PJ / PNJ
@@ -24,7 +24,7 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 #### Dettes restantes
 - PNJ V2 a refaire selon le standard complet -> ART (quand ce sera prioritaire)
-- Heros "Tenue2" a juger en PIE ; retour : revenir a SK_Hero du commit 3acc915
+- Heros "Tenue2" : defauts connus acceptes pour le moment
 
 #### Etat final
 Commite et pousse a la demande de Nico : doc, scripts, tenue du heros ; assets `_V2` des PNJ gardes en local, non commites. Aucun PNJ en jeu n'a change.
