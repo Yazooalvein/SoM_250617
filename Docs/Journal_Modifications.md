@@ -31,6 +31,11 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Puits : une seule roche, piliers d'un seul tenant, encorbellements sous les balcons ; passerelle en planches
 - Apres le script : relancer RebuildNavigation et sauvegarder (la premiere reconstruction finit trop tot)
 
+#### Boss Jewel (ENEMY-Jewel) -- VALIDE PIE AUTO, pas joue
+- Fiche Architecture/Boss_Jewel.md validee ; BP_Boss_Jewel, BP_JewelRock, DT_Prog_Jewel ; arene dans L_Puits_Organique
+- Teste : entree, charges, eboulement, etourdissement, phases 2 et 3, mort du boss (R3 et fontaine ouverts), mort du heros
+- Manque : sons, modele du Colosse, animations propres (balayage, ruade, jaillissement, etourdi), deite Gnome
+
 #### Dettes restantes
 - Vus d'en bas, balcons et plateformes en carres plats ; rebords ocre sur roche sombre -> MAP-Mines
 - Carte organique pas parcourue en entier par Claude ; combats et images/s non testes
