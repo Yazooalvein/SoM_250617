@@ -1,4 +1,4 @@
-"""MAP-Mines -- greybox "La mine devoree" : puits, spirale de galeries (paliers A, B, C), eboulis, antre.
+"""MAP-Mines -- greybox "La mine devoree" : puits, spirale de galeries (paliers A, B, C), avancee qui cede, antre.
 
 Editeur : execute_python avec  exec(open(<ce fichier>, encoding='utf-8').read(), {'unreal': unreal})
 (Re)cree /Game/Maps/Test/L_Test_Puits, seule, puis verifie sols et passage. Aucune autre carte n'est touchee.
@@ -24,7 +24,7 @@ exec(bloc('def mat(n):', 'def trimmed(pa):'))
 MAP = TEST_MAP
 
 PAS = 7.5
-FIN_C, FIN_EBOULIS, FIN = 810.0, 907.5, 937.5
+FIN_C, FIN = 810.0, 817.5
 H = 700.0               # hauteur des galeries
 LARGEUR = 800.0
 R_PUITS = 1770.0        # paroi du puits et de l'antre
@@ -34,24 +34,24 @@ HAUT_PUITS = 5800.0 + H
 # balcons : (debut, fin, muret)
 BALCONS = [(7.5, 30.0, True), (105.0, 127.5, False), (195.0, 217.5, True),
            (277.5, 300.0, True), (375.0, 397.5, False), (465.0, 487.5, True),
-           (555.0, 577.5, True), (645.0, 667.5, False), (735.0, 757.5, True)]
+           (555.0, 577.5, True), (645.0, 667.5, False), (735.0, 757.5, True),
+           (802.5, 817.5, False)]                       # acces a l'avancee au-dessus de l'antre
 PASSERELLE = (288.75, 476.25)
 STATION_HAUTE, STATION_BASSE = (15.0, 37.5), (742.5, 757.5)
 LIFT_T, LIFT_R = 746.25, 980.0
 TROUS_ANTRE = (60.0, 105.0, 150.0, 240.0, 285.0, 330.0)
 FAILLE = 15.0
-ENTREE_ANTRE = (907.5, 937.5)
 
 
 def z_de(t):
     if t <= FIN_C:
         i = min(2, int(t // 270))
         return 5800.0 - 1200.0 * i - 1200.0 * max(0.0, t - 270 * i - 30) / 240.0
-    return 2200.0 * max(0.0, 1.0 - (t - FIN_C) / (FIN_EBOULIS - FIN_C))
+    return 2200.0
 
 
 def r_de(t):
-    return 2200.0 + 100.0 * max(0.0, min(1.0, (t - FIN_C) / 15.0))
+    return 2200.0
 
 
 def pt(t, r, z):
@@ -130,15 +130,12 @@ for k in range(N):
     tm = (t0 + t1) / 2
     r = r_de(tm)
     zmin, zmax = z_de(t1), z_de(t0)
-    nom = 'A' if tm < 270 else 'B' if tm < 540 else 'C' if tm < FIN_C else 'Eboulis'
+    nom = 'A' if tm < 270 else 'B' if tm < 540 else 'C'
     ext = r + LARGEUR / 2 + 30
     dalle('Spirale/' + nom, t0, t1, r, r + LARGEUR / 2, LARGEUR + 60, 0.0, TERRE)
     dalle('Plafonds/' + nom, t0, t1, r, ext + 30, LARGEUR + 120, H + 100.0, PIERRE)
     if not dans(tm, 0.0, 15.0) and not dans(tm, 277.5, 292.5):                    # entree, rampe R1
         paroi('Spirale/' + nom, t0, t1, ext, zmin - 100, zmax + H + 60)
-    if tm > FIN_C:                                                                # l'eboulis s'ecarte du puits
-        if not dans(tm, *ENTREE_ANTRE):
-            paroi('Spirale/' + nom, t0, t1, r - LARGEUR / 2 - 30, zmin - 100, zmax + H + 60)
     for muret_t0, muret_t1, muret in BALCONS:
         if dans(tm, muret_t0, muret_t1):
             dalle('Balcons/' + nom, t0, t1, (R_BALCON - 15 + 1800) / 2, 1800.0, 1815 - R_BALCON, 0.0, TERRE)
@@ -154,13 +151,11 @@ for k in range(int(360 / PAS)):
     vides = []
     for tour in range(3):
         t = am + 360 * tour
-        if t > FIN_C:
+        if t > FIN:
             continue
         z0, z1 = z_de(t + PAS / 2), z_de(t - PAS / 2)
         if any(dans(t, b0, b1) for b0, b1, _ in BALCONS):
             vides.append((z0, z1 + H))
-    if any(dans(am + 360 * tour, *ENTREE_ANTRE) for tour in range(4)):
-        vides.append((0.0, 600.0))
     if any(abs((am - a + 180) % 360 - 180) < 8 for a in TROUS_ANTRE):
         vides.append((0.0, 550.0))
     if abs((am - FAILLE + 180) % 360 - 180) < PAS / 2 + 0.1:
@@ -172,7 +167,7 @@ for k in range(int(360 / PAS)):
 
 # fond de galerie (depart et arrivee) et couloir d'entree
 boite('Spirale/A', -1.0, R_PUITS, 2630.0, 5700.0, 5800.0 + H, 60)
-boite('Spirale/Eboulis', FIN + 1.0, R_PUITS, 2730.0, -100.0, H, 60)
+boite('Spirale/C', FIN + 1.0, R_PUITS, 2630.0, 2100.0, 2200.0 + H, 60)
 boite('Entree', 7.5, 2600.0, 4200.0, 5700.0, 5800.0, 600, TERRE)
 boite('Entree', 7.5, 2600.0, 4200.0, 5800.0 + H, 5900.0 + H, 600)
 for cote in (-1, 1):
@@ -183,12 +178,6 @@ for cote in (-1, 1):
         c = (m * math.cos(a) - d * math.sin(a), m * math.sin(a) + d * math.cos(a), 5800 + H / 2)
         mesh('Entree', CUBE, c, ((r1 - r0) / 100, 0.6, (H + 200) / 100), rot(0, 7.5), PIERRE)
 boite('Entree', 7.5, 4200.0, 4260.0, 5700.0, 5900.0 + H, 660)
-
-# passage eboulis -> antre
-for k in range(4):
-    a0, a1 = ENTREE_ANTRE[0] + k * PAS, ENTREE_ANTRE[0] + (k + 1) * PAS
-    dalle('Antre', a0, a1, 1800.0, 1950.0, 300.0, 0.0, TERRE)
-    dalle('Plafonds/Antre', a0, a1, 1830.0, 1950.0, 300.0, 700.0, PIERRE)
 
 # ---------------------------------------------------------------- antre
 mesh('Antre', CYL, (0, 0, -60), (36.0, 36.0, 1.0), material=TERRE)
@@ -202,6 +191,10 @@ for a in TROUS_ANTRE:
         c = (1980 * math.cos(r) - d * math.sin(r), 1980 * math.sin(r) + d * math.cos(r), 300)
         mesh('Antre/Trous', CUBE, c, (4.6, 0.6, 6.0), rot(0, a), PIERRE)
     repere('Trou du Jewel', pt(a, 1650, 620), 60, a + 180)
+# tas de sable sous l'avancee : BP_FallDamageComponent ignore la hauteur au-dessus d'un acteur 'AmortiChute'
+tas = mesh('Antre/Sable', CYL, pt(90, 950, -5), (11.0, 11.0, 0.4), material=mat('MI_Ground_Sable') or TERRE)
+tas.tags = ['AmortiChute']
+repere('Sable', pt(90, 950, 260), 70, 270)
 # faille du Colosse : 150 cm de large, 500 de profond
 boite('Antre/Faille', FAILLE, 1740.0, 2300.0, -100.0, 0.0, 170, TERRE)
 boite('Antre/Faille', FAILLE, 2300.0, 2360.0, 0.0, 350.0, 200)
@@ -227,7 +220,7 @@ mesh('Plafonds/Puits', CYL, (0, 0, HAUT_PUITS + 50), (36.0, 36.0, 1.0), material
 
 # ---------------------------------------------------------------- reperes, Jewel, lumieres
 for label, t in (('Palier A', 15), ('Mur creve (Jewel)', 180), ('Palier B', 285), ('Passerelle : le Jewel la casse', 300),
-                 ('Coffre du fouet', 420), ('Palier C', 555), ('R2 : monte-charge', 780), ('Eboulis', 815)):
+                 ('Coffre du fouet', 420), ('Palier C', 555), ('R2 : monte-charge', 780), ('Avancee', 806)):
     repere(label, pt(t, r_de(t), z_de(t) + 350), 70, t - 90)
 boite('Reperes/Coffre', 420.0, 2480.0, 2580.0, z_de(420), z_de(420) + 90, 130, TERRE)
 
@@ -354,7 +347,7 @@ def controle(nom, points):
 for off in (-200.0, 0.0, 200.0):
     controle('spirale', [pt(i * 2.5, r_de(i * 2.5) + off, z_de(i * 2.5)) for i in range(2, int((FIN - 5) / 2.5))])
 controle('entree', [pt(7.5, r, 5800) for r in range(4100, 2200, -100)])
-controle('antre', [pt(922.5, r, 0) for r in range(2300, 400, -100)])
+controle('antre', [pt(202.5, r, 0) for r in range(1650, 400, -100)])
 controle('passerelle', [tuple(PONT_A[k] + (PONT_B[k] - PONT_A[k]) * i / 30.0 for k in range(3)) for i in range(31)])
 for i, (t0, t1, _) in enumerate(BALCONS):
     tm = (t0 + t1) / 2
@@ -395,6 +388,74 @@ for o in yeux:
                 cle = (int(a // 10) * 10, int(math.hypot(o[0], o[1]) // 500) * 500, int(o[2] // 500) * 500)
                 FUITES[cle] = FUITES.get(cle, 0) + 1
 ext = j.get_actor_bounds(False)[1]
+# ---------------------------------------------------------------- passages du Jewel
+# poses APRES les controles : intacts, le mur et la dalle barrent le chemin
+def debris(a):
+    c = a.static_mesh_component
+    c.set_mobility(unreal.ComponentMobility.MOVABLE)
+    c.set_editor_property('can_ever_affect_navigation', False)   # sinon le navmesh reste coupe apres la casse
+    return a
+
+
+ANIM_COURSE = unreal.load_asset('/Game/Art/Mobs/JewelEater/A_JewelEater_Run')
+BP_PASSAGE = EAL.load_blueprint_class('/Game/Systems/World/BP_JewelPassage')
+
+
+def passage(label, sid, declencheur, rayon, morceaux, depart, arrivee, duree, delai, impulsion):
+    b = spawn(unreal.SkeletalMeshActor, depart, rot(0, math.degrees(math.atan2(arrivee[1] - depart[1],
+                                                                              arrivee[0] - depart[0])) - 90))
+    c = b.skeletal_mesh_component
+    c.set_skeletal_mesh_asset(unreal.load_asset(sk))
+    c.set_collision_profile_name('NoCollision')
+    c.set_mobility(unreal.ComponentMobility.MOVABLE)
+    c.override_animation_data(ANIM_COURSE, True, True)
+    b.set_actor_scale3d(V(3.0, 3.0, 3.0))
+    b.set_actor_hidden_in_game(True)
+    b.set_actor_label('Jewel_' + label)
+    b.set_folder_path('Passages')
+    p = spawn(BP_PASSAGE, declencheur)
+    p.set_actor_label(label)
+    p.set_folder_path('Passages')
+    for k, v in (('ShortcutID', sid), ('Rayon', rayon), ('Debris', morceaux), ('Bete', b), ('BeteDepart', V(*depart)),
+                 ('BeteArrivee', V(*arrivee)), ('DureeBete', duree), ('Delai', delai), ('Impulsion', V(*impulsion)),
+                 ('bNePasSauver', True)):          # carte de test : rejouable a chaque PIE
+        p.set_editor_property(k, v)
+
+
+# A : mur d'eboulis en travers de la galerie
+z = z_de(180)
+mur = [debris(boite('Passages/Mur', 180.0, 1770.0 + 215 * i, 1985.0 + 215 * i, z - 60 + 195 * j, z + 135 + 195 * j, 110))
+       for i in range(4) for j in range(4)]
+passage('Passage_A_Mur', 'Passage_Puits_Mur', pt(165, r_de(165), z_de(165) + 90), 450.0, mur,
+        pt(186, 3600, z - 100), pt(176, 700, z - 150), 1.6, 0.6, (500.0, -700.0, 250.0))
+
+# B : passerelle en huit troncons
+for x in list(eas.get_all_level_actors()):
+    if str(x.get_folder_path()) == 'Passerelle':
+        eas.destroy_actor(x)
+troncons = []
+for i in range(8):
+    c = [PONT_A[k] + (PONT_B[k] - PONT_A[k]) * (i + 0.5) / 8 for k in range(3)]
+    troncons.append(debris(mesh('Passages/Passerelle', CUBE, (c[0], c[1], c[2] - 20),
+                                (math.dist(PONT_A, PONT_B) / 800 + 0.04, 3.0, 0.4),
+                                rot(math.degrees(pitch), math.degrees(yaw)), TERRE)))
+milieu = [(PONT_A[k] + PONT_B[k]) / 2 for k in range(3)]
+travers = (-math.sin(yaw), math.cos(yaw))
+passage('Passage_B_Passerelle', 'Passage_Puits_Passerelle', pt(288.75, 1500, z_de(288.75) + 90), 250.0, troncons,
+        (milieu[0] + travers[0] * 2000, milieu[1] + travers[1] * 2000, milieu[2] - 300),
+        (milieu[0] - travers[0] * 2000, milieu[1] - travers[1] * 2000, milieu[2] - 100), 1.2, 0.45,
+        (0.0, 0.0, -200.0))
+
+# C : avancee au-dessus de l'antre ; elle cede et ne se repare pas (chute de 22 m sur le sable)
+dalles = [debris(mesh('Passages/Avancee', CUBE, (-115.0 + 230 * k, 786.0 + 172 * i, 2180.0), (2.3, 1.72, 0.4),
+                      material=TERRE))
+          for i in range(3) for k in range(2)]
+passage('Passage_C_Sol', 'Passage_Puits_Sol', pt(90, 950, 2290), 300.0, dalles,
+        pt(90, 200, 700), pt(90, 1100, 1900), 0.9, 0.5, (0.0, 0.0, -300.0))
+
+unreal.SystemLibrary.execute_console_command(world, 'RebuildNavigation')
+les.save_current_level()
+
 RESULT = {'fuites': sorted(FUITES.items(), key=lambda x: -x[1])[:30], 'fuites_total': sum(FUITES.values()), 'colonne_monte_charge': colonne, 'acteurs': len(eas.get_all_level_actors()), 'trous': len(TROUS), 'trous_ex': TROUS[:12],
           'bloque': len(BLOQUE), 'bloque_ex': BLOQUE[:12],
           'jewel_taille_cm': [int(ext.x * 2), int(ext.y * 2), int(ext.z * 2)]}
