@@ -20,8 +20,12 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 #### Essences apres une chute -- VALIDE PIE AUTO
 - Bug resolu : mort en l'air apres 22 m, Essence posee flottante dans le vide -> BP_FallDamageComponent memorise le dernier sol (hors plateforme), GameMode.GetEssenceDropSpot l'utilise
 
+#### Passages du Jewel et grande chute -- juge "pas mal" par Nico
+- BP_JewelPassage (enfant de BP_Shortcut_Base) : mur crevé en A, passerelle arrachée en B, avancée qui cède en C ; une seule fois, persisté (désactivé sur la carte de test)
+- L'éboulis est remplacé par une chute de 22 m dans l'antre, sur un tas de sable ; BP_FallDamageComponent ignore la hauteur au-dessus d'un acteur étiqueté AmortiChute
+
 #### Dettes restantes
-- Passages du Jewel, boss, habillage -> MAP-Mines / ENEMY-Jewel
+- Boss, habillage, son et poussière des passages -> MAP-Mines / ENEMY-Jewel
 
 #### Etat final
 Greybox du puits sur carte de test ; le monde (L_Monde_Acte1) n'est pas modifie.

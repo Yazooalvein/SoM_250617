@@ -18,6 +18,7 @@
 - Atterrissage(Chute) : SetStatValue(HealthCurrent) ; PV a 0 -> HC.Die
 
 ## Gotchas
+- Pendant la chute, un sol etiquete `AmortiChute` sous le heros (trace 60 m) remet l'apex a sa hauteur : aucun degat ni mort en l'air
 - Surveiller ne note le sol que heros vivant : ne pas retirer ce test, l'Essence tomberait au fond
 - Deplacement de plus de 10 m en une image = teleportation : chute annulee
 - Chute de plus de HauteurMortelle + 10 m sans atterrir (vide hors terrain) : mort en l'air
