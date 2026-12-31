@@ -215,6 +215,7 @@ A mettre a jour a chaque creation ou modification de document.
 - MAJ 25/12/2026 : MAP-VillageGnome greybox valide (L_C2_Region) ; Architecture/Continent_Sud_Plan.md + .svg + .png ajoutes ; niveau max 25
 - MAJ 25/12/2026 : ENEMY-Mountain + L_C2_Region (Outils/fusion_c2.py) ; fiche Blueprints/BP_Enemy_Mountain.md
 - MAJ 26/12/2026 : MAP-Acte1 monde continu (L_Monde_Acte1) ; Architecture/Acte1_Sortie_Plan.md, Acte1_Assemblage.md, Acte1_Monde_v2.svg, C2b_Redesign.md ajoutes
+- MAJ 31/12/2026 : MAP-Mines, greybox du puits (Outils/greybox_puits.py, L_Test_Puits) -- partiel
 - MAJ 26/12/2026 : ENEMY-Acte1 ; Architecture/Forge_Acte1_Proposition.md et Blueprints/BP_Boss_Acte1.md ajoutes
 - MAJ 27/12/2026 : souterrains organiques dans L_Monde_Acte1 ; Architecture/Souterrains_v2_Plan.svg ajoute
 - MAJ 27/12/2026 : salle de la Mante et sortie vers C2b organiques (Outils/organique_mante, sortie_mante, habillage_sortie_mante, reposer_props)

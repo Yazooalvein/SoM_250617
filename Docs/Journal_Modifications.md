@@ -6,6 +6,26 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 31/12/2026 -- MAP-Mines : greybox "La mine devoree", essences apres une chute -- PARTIEL (greybox juge "pas mal")
+
+#### Design (Nico) -- DESIGN
+- Acte 1 termine apres l'Artificier ; le Jewel = boss de la mine ; mines refaites autour d'un puits que le Jewel devore
+- Le Forgeron attend le Colosse, vrombissement ; Colosse entendu du puits, refugie dans une faille de l'antre ; le fouet remplace le javelot
+
+#### Greybox `/Game/Maps/Test/L_Test_Puits` (Outils/greybox_puits.py) -- joue par Nico
+- Spirale 3 paliers, eboulis, antre au fond du puits, 12 mobs, porte-rampe R1, monte-charges R2 et R3 (R3 bloque sur Boss_Jewel)
+- Bug resolu : aucun mob sur navmesh (carte neuve) -> RebuildNavigation dans le script
+- Bug resolu : jours dans les murs (coude de la rampe R1, raccord a l'entree) -> pans ajoutes + controle par rayons dans le script
+
+#### Essences apres une chute -- VALIDE PIE AUTO
+- Bug resolu : mort en l'air apres 22 m, Essence posee flottante dans le vide -> BP_FallDamageComponent memorise le dernier sol (hors plateforme), GameMode.GetEssenceDropSpot l'utilise
+
+#### Dettes restantes
+- Passages du Jewel, boss, habillage -> MAP-Mines / ENEMY-Jewel
+
+#### Etat final
+Greybox du puits sur carte de test ; le monde (L_Monde_Acte1) n'est pas modifie.
+
 ### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros VALIDE ; PNJ refuses)
 
 #### Heros : tenue refaite par pieces
@@ -49,31 +69,4 @@ Commite et pousse a la demande de Nico : doc, scripts, tenue du heros ; assets `
 
 #### Etat final
 Cinematiques et dash refaits ; prochaine etape : tests de l'acte 1 en PIE.
-
-### 29/12/2026 -- Performances de l'acte 1, PV bloques, Gardien, petits mobs -- VALIDE sauf petits mobs (PIE auto)
-
-#### Performances (cible : milieu de gamme, 60 i/s en 1080p)
-- Jeu seul, point de depart, RTX 3080 Ti : image 8 ms, GPU 7,1 ms en Epique / 5,5 ms en Eleve ; monde = 16 248 acteurs dont 9 730 cubes, tout charge
-- Halo de lock : passe active seulement pendant le verrouillage (poids 0 sur FollowCamera, AddOrUpdateBlendable dans Refresh / ClearLockHighlight) -- VALIDE
-- Reste : preregl. graphique par defaut (menu d'options), tri des cubes, streaming (acte 2), build packagee, vraie machine milieu de gamme
-
-#### PV bloques a 1 / 135 -- VALIDE
-- Cause (lue dans le code, non reproduite) : chargement a la fontaine de la Mante -> heros dans le declencheur avant le retrait du boss vaincu -> borne [1 ; PV max] jamais levee
-- Fix (BP_Enemy_Boss_Base) : StartEncounter refuse un boss vaincu ; HandleGameLoaded appelle EndEncounter avant DestroyActor
-
-#### Gardien : zones annoncees -- VALIDE
-- Frappe / Tourbillon : disque au sol (BP_GroundAOE a 0 degat = visuel seul) via notifs AlerteFrappe / AlerteTourbillon et PoserAlerte
-
-#### Petits mobs intouchables -- PIE auto, a valider
-- BP_Weapon_Base.FrappeBasse : pendant la fenetre de frappe, lame projetee au sol, seule la hauteur est ignoree (cercle large ecarte : on ne pouvait presque plus rater)
-
-#### Degats de chute et cages d ascenseur -- PIE auto, a valider
-- Cause du bug : BP_Shortcut_Lift tuait tout heros eloigne de la nacelle en trajet, sans regarder la hauteur ; regle supprimee (FallDeath retiree)
-- Nouveau BP_FallDamageComponent sur le heros : rien sous 5 m, degats lineaires en PV max jusqu a 12 m, mort au-dela (et apres 22 m sans atterrir : vide)
-- Teleportation (> 10 m en une image) : remet la chute a zero
-- Ascenseurs : bCageFermee (par instance, vrai partout) = 4 rails en collision pendant le trajet ; a decocher pour un futur raccourci
-- PIE auto : 3 m = 0 degat, 8 m = 235 -> 134 PV, cage R2 bloque ; mort, vide et cages des autres ascenseurs non testes
-
-#### Etat final
-Commite et pousse a la demande de Nico ; degats de chute et cages pas encore testes en jeu.
 

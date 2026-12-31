@@ -76,7 +76,7 @@
 
 ## Mise a jour 21/12/2026 -- SYS-EssenceDrop + correctif respawn
 
-- **GetEssenceDropSpot(HeroLocation) -> DropSpot** : line trace vers le bas (50 m, canal Visibility, locale NoIgnore vide) ; sol trouve -> HeroLocation ; sinon LastFountainTransform.location de la save courante
+- **GetEssenceDropSpot(HeroLocation) -> DropSpot** : line trace vers le bas (50 m, canal Visibility, locale NoIgnore vide) ; sol trouve -> HeroLocation ; sinon LastFountainTransform.location de la save courante ; (31/12) mort par chute ou en pleine chute -> FallDamage.DernierSolSur
 - **RespawnPendingEssenceDrop** : detruit tous les BP_EssenceDrop, puis si WorldState.PendingEssenceAmount > 0 ET PendingEssenceMap = nom du niveau courant (GetCurrentLevelName), spawne un BP_EssenceDrop (EssenceValue = montant) a PendingEssenceLocation ; appelee par PC.OnHeroDied et a la fin d'ApplyLoadedSave (apres les LoadData)
 - **RespawnAtLastFountain / ApplyLoadedSave** : le heros est pose a LastFountainTransform.location + (0, 0, demi-hauteur de capsule + 5) -- l'origine d'une fontaine est au sol (avant : heros enfonce et immobile apres la mort)
 - Dette : CurrentSaveGame vit dans le GameMode, perdu au changement de niveau -> SYS-FountainTravel

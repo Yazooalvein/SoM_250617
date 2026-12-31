@@ -266,6 +266,8 @@ C4 — Alpha Test
 
 ---
 
+> **MAP-Mines (31/12/2026)** : greybox du puits sur carte de test (PARTIEL), dans le cadre de MAP-Acte1.
+
 ## CYCLE 3 — Contenu narratif draft
 
 **Objectif :** plusieurs zones enchainables, hub, compagnons (mecanique a definir en session C3), dialogues et quetes en draft. On suit un fil narratif.
