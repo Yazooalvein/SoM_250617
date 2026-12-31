@@ -2,6 +2,24 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 28/12/2026 -- Coup parfait : recharge d'endurance et surbrillance de l'arme -- VALIDE ("c'est bon comme ca"), lot 3 CLOS
+
+#### Recharge (BP_ComboManagerComponent, BP_SoM_HeroCharacter, UI_HUD_Main)
+- 30 % du cout du coup (RecoveryRatio) reste en remanence jaune sur la barre ; coup parfait ou esquive dans la fenetre = rendu, sinon perdu a la fermeture
+- Le parfait sauve a jauge vide (rendu avant le test > 0) ; seuil de 1 point pour eviter l'enchainement sans fin
+- Flash de la jauge et son au gain
+
+#### Signal sur l'arme (M_Eclat_Parfait)
+- Toute l'arme en surbrillance + son a l'ouverture de la fenetre (0,16 s sur le 1er coup d'epee) ; pas d'eclat si appui trop tot
+- Ecartes : eclat discret, lumiere montant le long de la lame (ne se voyait pas)
+
+#### Dettes restantes
+- Surbrillance un peu mate, comprise tard les premieres fois -> session design
+- Bonus de coup parfait au choix par arme (vitesse, attaque, soin...) ; forge du Garcon Loup sortie du lot 3
+
+#### Etat final
+Recit lot 3 clos a la demande de Nico. Commite et pousse.
+
 ### 28/12/2026 -- Recit lot 3 : cinematiques de la fontaine, endurance des attaques -- VALIDE (chute "ca marche bien", endurance "nickel")
 
 #### Chute de la premiere fontaine (cine_chute.py, LS_ChuteF2)

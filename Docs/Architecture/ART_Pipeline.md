@@ -122,26 +122,65 @@ Enchaîné par Claude Code dans un seul script `execute_python` via le MCP UE5.9
 - Canal d'animation `gonfle` (echelle uniforme d'os) dans `anim_build.py` ; fleches / projectiles = asset separe (jamais cuit dans le mesh du mob).
 
 
-## Standard de creation d'un personnage PJ / PNJ (29/12/2026, a valider sur un pilote)
+## Standard de creation d'un personnage PJ / PNJ (30/12/2026, eprouve sur la tenue du Hero)
 
-Modele : `Art/Source/_Standard/fiche_personnage_exemple.jpg`. Remplace, pour les PJ et PNJ, les etapes 1 a 6 du "Flux de production d'un asset" (le rig, l'export et l'import ne changent pas). Bestiaire et props non concernes.
+Modele : `Art/Source/_Standard/fiche_personnage_exemple.jpg`. Remplace, pour les PJ et PNJ, les etapes 1 a 6 du "Flux de production d'un asset" (l'export et l'import ne changent pas). Bestiaire et props non concernes.
 
-Dossier : `Art/Source/<Nom>/fiche/`. **[Nico]** valide a chaque porte avant de passer a la suite.
+Dossiers : `Art/Source/<Nom>/fiche/` (planche, corps, tete) et `Art/Source/<Nom>/<piece>/` (une par vetement ou accessoire). **[Nico]** valide a chaque porte avant de passer a la suite.
 
-| # | Etape | Sortie | Outil | Porte |
-|---|---|---|---|---|
-| 1 | Image de depart (qui est le personnage) | `01_depart.png` | fournie par Nico | -- |
-| 2 | Vue 3/4 (45 deg), corps entier, T-pose, fond neutre | `02_vue45.png` | Qwen-Image-Edit 2511 | **[Nico]** : design et proportions |
-| 3 | Corps en argile grise, 8 azimuts, a partir de la seule `02_vue45` | `03_corps_argile_<az>.png` + planche | Qwen 2511 + LoRA multiple-angles | **[Nico]** : memes volumes sur toutes les vues |
-| 4 | Buste en argile (tete recadree), meme tour | `04_tete_argile_<az>.png` + planche | idem | **[Nico]** : visage et cheveux |
-| 5 | Modele, nettoyage, retopologie, texture | .blend, puis FBX | TRELLIS.2 (corps et tete separes) + scripts Blender | controle par comparaison, puis **[Nico]** |
-| 6 | Rig, poses de test, animations | comme "Flux de production", etape 7 | chaine existante | **[Nico]** sur video |
+| # | Etape | Outil | Porte |
+|---|---|---|---|
+| 1 | Dessin initial (qui est le personnage) | fourni par Nico | -- |
+| 2 | Planche complete : face, profil, dos en T-pose, fond neutre | Qwen-Image-Edit 2511 | **[Nico]** : design et proportions |
+| 3 | Liste des pieces par couche : ce qui passe sur quoi (corps, chemise, veste, epaulieres, ceinture), rigide ou souple | texte | **[Nico]** |
+| 4 | Corps nu en argile, plusieurs vues ; tete (buste) a part | Qwen 2511 + LoRA multiple-angles, Pixal3D | **[Nico]** : memes volumes sur toutes les vues |
+| 5 | Greffe de la tete, squelette et poids sur le corps nu, poses de test, AVANT d'habiller | `Blender/fiche_rig.sh` | controle des poses |
+| 6 | Une image par vetement ou accessoire | Qwen 2511 | **[Nico]** : image par image |
+| 7 | 3D de chaque piece | TRELLIS.2 | controle piece seule |
+| 8 | Assemblage : mise a l'echelle et ajustement sur le corps, couche par couche, poids copies du corps | `Blender/fiche_tenue_habille.py` (propre au Hero) | -- |
+| 9 | Proportions jugees en gris (tete, carrure, epaulieres), avant de soigner les textures | planche Blender | **[Nico]** |
+| 10 | Textures et matieres : harmoniser les pieces generees separement | scripts Blender | **[Nico]** |
+| 11 | Poses de test habille : ce qui traverse | planche Blender | controle |
+| 12 | Allegement et texture unique, puis controle visuel (des defauts apparaissent ici) | `Blender/fiche_final.py` | controle |
+| 13 | Import dans un dossier a part, retargeting, puis remplacement et test PIE | `auto/ue/` | **[Nico]** en jeu |
+
+Deux lecons de la tenue du Hero (30/12/2026) :
+- **Plusieurs vues par piece.** Chemise, veste et epauliere sont parties d'une seule image de face : la 3D a invente le dos. Donner au moins une image de face et une de dos, surtout pour la veste.
+- **Generer les pieces pour ce corps.** Dessiner chaque piece sur la silhouette du corps du personnage (memes proportions, memes bras). Sans cela l'ajustement coute le plus de temps (manches 6 cm trop bas, chemise qui traverse).
 
 Regles :
 - Chaque tour repart d'une seule image de reference, jamais d'une vue deja generee (evite la derive).
-- Controle de l'etape 5 : rendre le modele en gris aux memes azimuts, planche cote a cote avec la fiche, corriger jusqu'a concordance (3 passes maximum, puis decision de Nico).
+- Controle des volumes : rendre le modele en gris aux memes azimuts, planche cote a cote avec la fiche, corriger jusqu'a concordance (3 passes maximum, puis decision de Nico).
+- Ne pas ecraser l'une sur l'autre les faces interieure et exterieure d'un tissu en le degageant du corps : la cuisson de la texture donne des marbrures.
+- Ne jamais ecraser les textures ou le materiau utilises par le heros en jeu : nouvelle version = nouveaux noms.
+- A l'import, assigner le materiau avec `SkeletalMeshToolset.SetMaterial` puis relire le slot.
+- La texture generee par TRELLIS peut sortir inutilisable (chemise : taches) : controler la piece seule, repeindre au besoin.
 - Planche "wireframe" de l'exemple : non retenue. Une image de maillage dessinee n'est pas une topologie exploitable ; les boucles aux articulations se controlent sur le maillage reel (poses de test).
 - Formes du visage (blend shapes) : hors standard tant qu'aucun dialogue anime n'est prevu.
+
+### Chaine courte "PNJ habille" (31/12/2026, Pretresse / Forgeron / Artificier) -- REFUSEE en gros plan
+
+Ecart au standard : corps habille d'un seul tenant (pas de corps nu ni de vetements a part). Scripts : `Art/Pipeline/pnj_v2/` (chemins de travail `C:/AI/Blender/Nuit_3112/` a adapter).
+
+1. Face en T-pose (`Qwen-Image-Edit` si besoin) -> `gen.sh` : profils et dos (LoRA angles), detourage, Pixal3D multivue (forme + couleur), environ 6 min. Lancer par `avec_comfy.sh` au premier plan.
+2. `cuire.py` : 60-70k tris, texture 2048 cuite depuis la peinture d'origine ; visage redessine en HD et reprojete (`visage.sh`, `visage.json`, `zone.json`) ; `torse.json` pour un motif perdu ; `cape.json` pour ecarter une cape du torse.
+3. `rig.py <rig.json>` : squelette du Hero adapte par reperes, poids par zones (cheveux longs, jupe, bottes, cape), poses de test, FBX en cm.
+4. Import dans `/Game/Art/Characters/<Nom>_V2/`, IK et RTG dupliques de `Hero_Tenue`.
+
+**Piege** : les sorties "left side view" / "right side view" du LoRA angles sont INVERSEES par rapport aux entrees left / right de Pixal3D. Inversees, devant et dos se melangent et la couleur se delave.
+
+### Erreurs a ne pas refaire (retour Nico du 31/12/2026 : "pas fou")
+
+| Vu dans Unreal | Cause | La prochaine fois |
+|---|---|---|
+| Qualite annoncee bien au-dessus du reel | Jugement sur de petits rendus sans eclairage | Avant d'annoncer un resultat : captures dans UE, eclairees, en gros plan (visage, mains, pieds) et pendant la course |
+| Visages sales, regard barre (Artificier) | Corps entier en une seule generation : quelques dizaines de pixels pour le visage | Tete generee a part puis greffee (etapes 4 et 5 du standard), sans les sauter |
+| Meme cause, aggravee | Dessin du visage projete sur un relief qui ne correspond pas | Pas de projection d'un dessin 2D sur un visage 3D |
+| Bottes en morceaux (Pretresse), bords dechiquetes (Forgeron) | Maillage d'un seul bloc decoupe par script (`split_edges`) pour supprimer une traine : coques ouvertes | Bottes, jupe et cape = pieces separees et fermees ; ne pas decouper un maillage fusionne pour corriger des poids |
+| Jupe et cape raides ou traversees | Poids calcules par zones sur les os des jambes | Prevoir des os propres (ou de la physique) avant de rigger une robe ou une cape |
+| Essais perdus (couleur delavee, devant / dos melanges) | Profils gauche / droite inverses | Controler la planche des 4 vues (sens des profils) avant la 3D |
+
+Deroulement : faire UN pilote, le montrer, puis seulement enchainer les autres. Generations au premier plan (`avec_comfy.sh`) : les taches de fond sont arretees quand la RAM manque.
 
 Outils et constats (29/12/2026, pilotes Pretresse et Hero, sorties dans `Art/Source/<Nom>/fiche/`) :
 - Etapes 2 et argile de reference : `SoM_QwenEdit2511_GGUF_api.json` (consigne en `9.prompt`). Tour a 8 azimuts : `bash Art/Pipeline/ComfyUI/fiche_tour.sh <reference.png> <prefixe>` (environ 50 s par vue).

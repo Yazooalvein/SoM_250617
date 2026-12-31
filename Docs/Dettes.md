@@ -164,3 +164,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - Tenue : bande brune au bas du dos quand le heros se penche (chemise trop courte) -> prochaine version du heros
 - Pretresse en gris sombre dans la chute de la fontaine (cause non verifiee)
 - Outils/organique_mante.py : ancien volume d'exposition et pas de lumieres en sortie de boyau ; le relancer ecraserait la correction
+
+## PNJ V2 et tenue du heros (31/12/2026)
+
+- Pretresse / Forgeron / Artificier `_V2` refuses (visages, bottes, bords) : a refaire selon le standard complet, un pilote d'abord (ART_Pipeline.md, "Erreurs a ne pas refaire") ; baton de la Pretresse non fait ; dossiers `_V2` (et `Art/Source/*/v2`) locaux, non commites, supprimables
+- Heros "Tenue2" (SK_Hero) : pas de retour PIE ; revers taches, bord blanc a l'avant-bras, bas de chemise irregulier

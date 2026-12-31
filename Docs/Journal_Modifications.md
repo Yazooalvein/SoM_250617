@@ -6,6 +6,29 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros pas teste / pas de retour ; PNJ refuses)
+
+#### Heros : tenue refaite par pieces
+- Chemise, veste, epauliere generees une par une (images validees / choisies), ajustees sur le corps ; `Art/Pipeline/Blender/fiche_tenue_habille.py`
+- SK_Hero reimporte avec cette version (MI_Hero_Tenue2, meme squelette) a la demande de Nico pour test PIE ; resultat du test non communique
+- Defauts connus : revers taches, bord blanc a l'avant-bras, bas de chemise irregulier
+
+#### Standard PJ / PNJ
+- ART_Pipeline.md : 13 etapes avec portes de validation + lecons (plusieurs vues par piece, pieces generees pour ce corps)
+
+#### PNJ V2 (Pretresse, Forgeron, Artificier) -- REFUSES
+- Chaine sans intervention `Art/Pipeline/pnj_v2/` ; assets dans /Game/Art/Characters/*_V2, non branches en jeu
+- Visages et bottes mauvais en gros plan : corps d'un seul bloc, dessin projete sur le visage, maillage decoupe par script
+- Non refaits (personnages secondaires) ; erreurs consignees dans ART_Pipeline.md
+- Bug resolu : couleur delavee a la generation -> profils gauche / droite du LoRA inverses par rapport a Pixal3D
+
+#### Dettes restantes
+- PNJ V2 a refaire selon le standard complet -> ART (quand ce sera prioritaire)
+- Heros "Tenue2" a juger en PIE ; retour : revenir a SK_Hero du commit 3acc915
+
+#### Etat final
+Commite et pousse a la demande de Nico : doc, scripts, tenue du heros ; assets `_V2` des PNJ gardes en local, non commites. Aucun PNJ en jeu n'a change.
+
 ### 30/12/2026 -- Heros "tenue", cinematiques du Gardien, de la chute et de la Mante, nouveau dash -- VALIDE ("ca me semble bien")
 
 #### Heros : fiche de personnage et tenue
@@ -54,20 +77,3 @@ Cinematiques et dash refaits ; prochaine etape : tests de l'acte 1 en PIE.
 #### Etat final
 Commite et pousse a la demande de Nico ; degats de chute et cages pas encore testes en jeu.
 
-### 28/12/2026 -- Coup parfait : recharge d'endurance et surbrillance de l'arme -- VALIDE ("c'est bon comme ca"), lot 3 CLOS
-
-#### Recharge (BP_ComboManagerComponent, BP_SoM_HeroCharacter, UI_HUD_Main)
-- 30 % du cout du coup (RecoveryRatio) reste en remanence jaune sur la barre ; coup parfait ou esquive dans la fenetre = rendu, sinon perdu a la fermeture
-- Le parfait sauve a jauge vide (rendu avant le test > 0) ; seuil de 1 point pour eviter l'enchainement sans fin
-- Flash de la jauge et son au gain
-
-#### Signal sur l'arme (M_Eclat_Parfait)
-- Toute l'arme en surbrillance + son a l'ouverture de la fenetre (0,16 s sur le 1er coup d'epee) ; pas d'eclat si appui trop tot
-- Ecartes : eclat discret, lumiere montant le long de la lame (ne se voyait pas)
-
-#### Dettes restantes
-- Surbrillance un peu mate, comprise tard les premieres fois -> session design
-- Bonus de coup parfait au choix par arme (vitesse, attaque, soin...) ; forge du Garcon Loup sortie du lot 3
-
-#### Etat final
-Recit lot 3 clos a la demande de Nico. Commite et pousse.
