@@ -418,7 +418,7 @@ def passage(label, sid, declencheur, rayon, morceaux, depart, arrivee, duree, de
     p.set_folder_path('Passages')
     for k, v in (('ShortcutID', sid), ('Rayon', rayon), ('Debris', morceaux), ('Bete', b), ('BeteDepart', V(*depart)),
                  ('BeteArrivee', V(*arrivee)), ('DureeBete', duree), ('Delai', delai), ('Impulsion', V(*impulsion)),
-                 ('bNePasSauver', True)):          # carte de test : rejouable a chaque PIE
+                 ('bNePasSauver', False)):         # persiste comme en jeu ; True pour rejouer a chaque PIE
         p.set_editor_property(k, v)
 
 
