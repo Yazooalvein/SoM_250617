@@ -1,0 +1,2 @@
+duree_s 46.1 pic_vram_MiB 11417 statut success
+sortie 16 C:\AI\ComfyUI\ComfyUI\output\img\veste_11_00001_.png

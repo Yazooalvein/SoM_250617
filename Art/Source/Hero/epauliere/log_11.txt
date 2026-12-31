@@ -1,0 +1,2 @@
+duree_s 50.2 pic_vram_MiB 11379 statut success
+sortie 16 C:\AI\ComfyUI\ComfyUI\output\img\epau_11_00001_.png

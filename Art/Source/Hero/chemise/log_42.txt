@@ -1,0 +1,4 @@
+vram_libre_MiB 11337 seuil_MiB 6000 occupants aucun
+prompt_id 51782af7-5e34-4b67-8b23-555650776914 vram_base_MiB 969
+duree_s 42.1 pic_vram_MiB 11387 statut success
+sortie 16 C:\AI\ComfyUI\ComfyUI\output\img\chemise_42_00001_.png

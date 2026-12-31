@@ -1,0 +1,14 @@
+vram_libre_MiB 11309 seuil_MiB 9728 occupants aucun
+prompt_id 2f0e8772-7173-4aa7-9389-36bf824067f1 vram_base_MiB 997
+duree_s 74.6 pic_vram_MiB 11159 statut success
+sortie 303 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_yiepm_00001_.png
+sortie 302 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_ecibu_00001_.png
+sortie 246 C:\AI\ComfyUI\ComfyUI\output\3d\chemise_r1536_1_structure_00001_.glb
+sortie 226 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_zvxsq_00001_.png
+sortie 235 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_kaatg_00001_.png
+sortie 262 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_phycf_00001_.png
+sortie 164 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_smokd_00001_.png
+sortie 208 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_jppsb_00001_.png
+sortie 207 C:\AI\ComfyUI\ComfyUI\temp\ComfyUI_temp_bxtyi_00001_.png
+sortie 323 C:\AI\ComfyUI\ComfyUI\output\3d\chemise_r1536_2_painted_00001_.glb
+sortie 322 C:\AI\ComfyUI\ComfyUI\output\3d\chemise_r1536_3_final_00001_.glb
