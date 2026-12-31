@@ -35,6 +35,15 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Fiche Architecture/Boss_Jewel.md validee ; BP_Boss_Jewel, BP_JewelRock, DT_Prog_Jewel ; arene dans L_Puits_Organique
 - Teste : entree, charges, eboulement, etourdissement, phases 2 et 3, mort du boss (R3 et fontaine ouverts), mort du heros
 - Manque : sons, modele du Colosse, animations propres (balayage, ruade, jaillissement, etourdi), deite Gnome
+- Reglage apres essai de Nico (trop rapide, coups trop larges) : marche 240, charge 1350, griffes / balayage 550 et 15 % plus lents ; juge "pas mal"
+
+#### Integration dans le monde (Outils/monde_puits.py) -- VALIDE PIE AUTO, pas joue
+- `SL_C2_Puits` (copie de L_Puits_Organique, assets dans Monde_Acte1/Puits) ajoute a L_Monde_Acte1, tourne de -167.5 deg ; identifiants C2 (raccourcis, passages, fontaine)
+- Anciennes mines retirees de SL_C2_Souterrain ; rotonde de raccord a la descente du village ; sortie ouest ouverte par Boss_Jewel
+- Teste : rayons (aucun jour), chemin navmesh village -> puits, boss en combat
+- Attention : relancer organique_puits.py / jewel_arene.py ne met PAS a jour le monde
+- Trous (retour Nico) : Outils/controle_trous.py (rayons depuis les points accessibles) puis plaques `Bouche_Trou` dans SL_C2_Puits, gardees seulement si elles ne depassent pas ; 50 plaques, 277 -> 1 rayon sortant (vers le village, hors mine) ; a relancer si SL_C2_Puits est regenere
+- Farm (retour Nico) : 5 Sporgnon niveau 4 ajoutes dans SL_C2b (Spore sechee introuvable apres C2a ; necessaire aux 3 recettes N2) ; ajout direct dans le monde, pas dans les cartes sources ; pas teste en jeu
 
 #### Dettes restantes
 - Vus d'en bas, balcons et plateformes en carres plats ; rebords ocre sur roche sombre -> MAP-Mines

@@ -51,7 +51,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 ; armes N2 = niveau 2 forge
 - **COMBAT-HitFeel (28/12)** : 1a-1c valides ; 1d commite NON valide, animations de combat en pause ; lot 2 Corruption + nacelle R3 : PIE auto, a tester
 - **Recit lot 3 (28/12)** : fee, forgeron, chute et purification Mante ; LOT 3 CLOS
-- **MAP-Mines (31/12)** : puits devore par le Jewel, greybox `L_Test_Puits` (Outils/greybox_puits.py) ; organique `L_Puits_Organique` (Outils/organique_puits.py) ; boss Jewel construit (PIE auto, a jouer)
+- **MAP-Mines (31/12)** : puits devore par le Jewel, puits + boss Jewel integres au monde (`SL_C2_Puits`, Outils/monde_puits.py ; PIE auto, a jouer) ; source `L_Puits_Organique`
 - **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains organiques integres le 27/12 (pas testes par Nico) ; C4a reduit au belvedere le 27/12 (valide Nico) ; salle de la Mante + sortie vers C2b en organique (27/12, valide Nico pour le moment) ; SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
   1. Test Nico en PIE : chutes (seuils 5 / 12 m), cages des ascenseurs, purification apres la Mante, eveil / dash d'ombre, nacelle R3, souterrains, C4a, boss ENEMY-Acte1, niveaux, dash aerien a la manette
