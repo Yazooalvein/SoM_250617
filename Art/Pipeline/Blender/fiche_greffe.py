@@ -13,6 +13,10 @@ MENTON = 0.135      # pointe des cheveux -> menton / H
 COUPE_TETE = 0.156  # pointe des cheveux -> base du cou gardee sur le buste / H
 COUPE_CORPS = 0.135 # pointe des cheveux -> coupe du corps / H
 
+# autres personnages (01/01/2027) : cotes surchargees par variables d'environnement, defauts = heros
+TETE_H, MENTON, COUPE_TETE, COUPE_CORPS = (float(os.environ.get(n, d)) for n, d in (('TETE_H', TETE_H), ('MENTON', MENTON), ('COUPE_TETE', COUPE_TETE), ('COUPE_CORPS', COUPE_CORPS)))
+TETE_DESSUS = float(os.environ.get('TETE_DESSUS', 0))   # pointe des cheveux du buste au-dessus de celle du corps / H
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
@@ -61,7 +65,7 @@ def couper(o, z, garder_dessus):
     bm.to_mesh(o.data); bm.free()
 
 corps = importer(corps_f, 'corps'); tete = importer(tete_f, 'tete')
-cadrer(corps, H, H); cadrer(tete, TETE_H * H, H)
+cadrer(corps, H, H); cadrer(tete, TETE_H * H, H * (1 + TETE_DESSUS))
 # recalage horizontal sur le profil du visage (menton)
 zm = H - MENTON * H
 a = centre_tranche(corps, zm + 0.02, 0.01, 0.05); b = centre_tranche(tete, zm + 0.02, 0.01, 0.05)
@@ -113,6 +117,26 @@ def etêter(o):
     bmesh.ops.delete(bm, geom=loin, context='VERTS'); bm.to_mesh(o.data); bm.free()
 for o in (corps, hauts['corps']): etêter(o)
 couper(tete, H - COUPE_TETE * H, True); couper(hauts['tete'], H - COUPE_TETE * H, True)
+def raccorder_col(c, t):
+    # FICHE_COL=1 : bord du cou du corps coupe net puis plaque sur le cou de la tete (plus de dents de scie)
+    z = H - COUPE_CORPS * H
+    bm = bmesh.new(); bm.from_mesh(c.data)
+    pres = lambda p: (p.x - a.x) ** 2 + (p.y - a.y) ** 2 < 0.13 ** 2
+    geo = [f for f in bm.faces if f.calc_center_median().z > z - 0.06 and pres(f.calc_center_median())]
+    geo = list({x for f in geo for x in [f, *f.edges, *f.verts]})
+    bmesh.ops.bisect_plane(bm, geom=geo, plane_co=(0, 0, z - 0.008), plane_no=(0, 0, 1))
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > z - 0.0079 and pres(v.co)], context='VERTS')
+    bord = {v for e in bm.edges if e.is_boundary for v in e.verts if v.co.z > z - 0.04 and pres(v.co)}
+    voisins = {e.other_vert(v) for v in bord for e in v.link_edges} - bord
+    for verts, poids in ((bord, 1.0), (voisins, 0.5)):
+        for v in verts:
+            ok, loc, nor, _ = t.closest_point_on_mesh(v.co)
+            if ok and (loc - v.co).length < 0.035: v.co = v.co.lerp(loc - nor * 0.0006, poids)
+    print('COL', len(bord), 'sommets de bord')
+    bm.to_mesh(c.data); bm.free()
+if os.environ.get('FICHE_COL') == '1':
+    bpy.context.view_layer.update()
+    for c, t in ((corps, tete), (hauts['corps'], hauts['tete'])): raccorder_col(c, t)
 
 def alleger(o, cible):
     n = sum(len(p.vertices) - 2 for p in o.data.polygons)
@@ -166,7 +190,7 @@ def retoucher(o, partie):
         im.pixels.foreach_set(px); im.update()
 BRUT = os.environ.get('FICHE_BRUT') == '1'   # corps de base : pas de retouches propres a l'ancienne tenue
 for n, o in hauts.items():
-    if not (BRUT and n == 'corps'): retoucher(o, n)
+    if not (BRUT and n == 'corps') and os.environ.get('FICHE_SANS_RETOUCHE') != '1': retoucher(o, n)
 sc.render.engine = 'CYCLES'; sc.cycles.samples = 1
 bpy.ops.object.select_all(action='DESELECT')
 for o in hauts.values(): o.select_set(True)
@@ -204,7 +228,7 @@ def raccord():
             bloc[sel, :3] = (0.70, 0.52, 0.36); n[1] += int(sel.sum())
     img.pixels.foreach_set(px); img.update()
     print('RACCORD col', n[0], 'joue', n[1])
-if not BRUT: raccord()
+if not BRUT and os.environ.get('FICHE_SANS_RETOUCHE') != '1': raccord()
 img.filepath_raw = out + '/T_Hero_fiche_BC.png'; img.file_format = 'PNG'; img.save()
 for o in hauts.values(): bpy.data.objects.remove(o)
 nt = mat.node_tree

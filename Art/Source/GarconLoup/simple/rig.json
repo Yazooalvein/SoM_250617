@@ -1,0 +1,5 @@
+{"dossier":"C:/Users/nmarc/Documents/Unreal Projects/SoM_250617/Art/Source/GarconLoup/simple","nom":"GarconLoup_V2",
+ "z":[0.10,0.38,0.66,0.70,1.00,1.17,1.45],
+ "bras_x":[0.11,0.22,0.32,0.43],"bras_y":[0.0,0.01,0.0,0.0],"bras_z":[1.09,1.075,1.07,1.055],"bras_h":0.12,
+ "yc":0.0,"jambe_x":[0.085,0.13,0.155,0.165],"jambe_y":[0.0,-0.01,0.02,-0.07,-0.13],
+ "cheveux":false,"jupe":false,"jupe_suivi":0.7,"jupe_mollet":0.2,"botte_r":0.09,"botte_z":0.24,"botte_dy":0.06}

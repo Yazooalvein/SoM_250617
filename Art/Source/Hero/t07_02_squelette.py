@@ -66,6 +66,11 @@ if os.path.exists(_rep):
         el_x = sh_x + 0.50 * (wr_x - sh_x)
         rep["mesures"].update(epaule_x=round(sh_x, 3), coude_x=round(el_x, 3))
     rep["menton_source"] = "reperes"
+bras_zs = None
+if os.path.exists(_rep) and "bras_zs" in _r:   # bras tombants (A-pose) : hauteurs cou, epaule, coude, poignet donnees (01/01/27)
+    za, *bras_zs = _r["bras_zs"]
+if os.path.exists(_rep) and "poignet_x" in _r:   # poignet donne (mains longues, 01/01/27)
+    wr_x = float(_r["poignet_x"]); el_x = sh_x + 0.50 * (wr_x - sh_x)
 arm_ob = bpy.data.objects.new("Armature", bpy.data.armatures.new("Armature"))
 bpy.context.scene.collection.objects.link(arm_ob)
 for o in bpy.context.view_layer.objects: o.select_set(False)
@@ -107,6 +112,7 @@ bone("neck_02", (0, ymid, zneck0 + 0.5 * (zhead - zneck0)), (0, ycou, zhead), "n
 bone("head", (0, ycou, zhead), (0, ycou, H), "neck_02", connect=True)
 for side, sfx in ((1, "l"), (-1, "r")):
     ys, zsh = arm_pt(sh_x); ye, ze = arm_pt(el_x); yw, zw = arm_pt(wr_x)
+    if bras_zs: zsh, ze, zw = bras_zs
     ye += 0.01   # coude legerement en arriere : plan de flexion
     bone(f"clavicle_{sfx}", (side * 0.03, yc - 0.02, zsh - 0.01), (side * sh_x, ys, zsh), "spine_05", up=(0, 0, 1))
     bone(f"upperarm_{sfx}", (side * sh_x, ys, zsh), (side * el_x, ye, ze), f"clavicle_{sfx}", up=(0, 0, 1), connect=True)
