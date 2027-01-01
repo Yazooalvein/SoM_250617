@@ -60,6 +60,7 @@ Si absent ou marque PERIME : regenerer la fiche depuis le graphe reel (MCP UE5.9
 | BP_FallDamageComponent | [BP_FallDamageComponent.md](BP_FallDamageComponent.md) | 31/12/2026 | Degats de chute (cree) ; MAP-Mines (dernier sol pour l'Essence, sol AmortiChute) | A JOUR |
 | BP_JewelPassage | [BP_JewelPassage.md](BP_JewelPassage.md) | 31/12/2026 | MAP-Mines (cree) | A JOUR |
 | BP_Boss_Jewel (+ BP_JewelRock) | [BP_Boss_Jewel.md](BP_Boss_Jewel.md) | 31/12/2026 | ENEMY-Jewel (cree) | A JOUR |
+| BP_StoryTrigger | [BP_StoryTrigger.md](BP_StoryTrigger.md) | 01/01/2027 | NAR-Colosse | A JOUR |
 | BP_CollapseFloor | [BP_CollapseFloor.md](BP_CollapseFloor.md) | 28/12/2026 | MAP-Mantis (cree) | A JOUR |
 | BP_NPC_Pretresse | [BP_NPC_Pretresse.md](BP_NPC_Pretresse.md) | 28/12/2026 | ENEMY-Boss1 (cree) | A JOUR |
 | BP_EnemyStatsComponent | [BP_EnemyStatsComponent.md](BP_EnemyStatsComponent.md) | 26/12/2026 | ENEMY-Base (cree) ; ENEMY-Acte1 | A JOUR |

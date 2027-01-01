@@ -2,6 +2,27 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 30/12/2026 -- Heros "tenue", cinematiques du Gardien, de la chute et de la Mante, nouveau dash -- VALIDE ("ca me semble bien")
+
+#### Heros : fiche de personnage et tenue
+- Standard PJ / PNJ par fiche (ART_Pipeline.md) ; corps sans vetements puis objets separes ; SK_Hero remplace par la version "tenue" (MI_Hero_Tenue) -- VALIDE PIE ("tout semble ok"), prototype
+- Deformations vues dans le retargeter : absentes en PIE, ni ABP ni animations en cause
+
+#### Cinematiques
+- Gardien (BP_CorruptionComponent) : mort, releve, saut, temps quasi fige au sommet, dash d'ombre (tuto muet : saut puis dash)
+- Chute de la fontaine (LS_ChuteF2) : vraies animations de chute, d'impact et de releve
+- Nouveau dash (accroupi, bond, fente) : dash d'ombre (AM_Cine_Dash) et dash aerien (MM_Dash, root motion inchange) ; dash aerien teste par script, pas a la manette
+- Bug resolu : purification absente apres la Mante -> BP_CinePurification ne compilait plus (parametre ID en trop sur OnBossDefeated) -> evenement recree
+- Bug resolu : sortie du boyau noire -> volume d'exposition recadre + 4 lumieres (SL_C2a_Mante ; Outils/organique_mante.py a les anciennes valeurs)
+- Bug resolu : taille vrillee au releve -> BVH sans T-pose standard + Spine2 tournee sur elle-meme par Kimodo -> ART_Pipeline.md
+
+#### Dettes restantes
+- Bande brune au bas du dos quand le heros se penche (tenue) -> prochaine version du heros
+- Pretresse en gris sombre dans la chute (cause non verifiee) -> ART
+
+#### Etat final
+Cinematiques et dash refaits ; prochaine etape : tests de l'acte 1 en PIE.
+
 ### 29/12/2026 -- Performances de l'acte 1, PV bloques, Gardien, petits mobs -- VALIDE sauf petits mobs (PIE auto)
 
 #### Performances (cible : milieu de gamme, 60 i/s en 1080p)

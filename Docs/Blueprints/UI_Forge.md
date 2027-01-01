@@ -17,3 +17,6 @@
 - Tick : UI_Forge present -> A_Nain_Attente, tourne vers le heros ; sinon A_Nain_Forge ; NS_Hit_Block a la fin de chaque boucle
 - Variables : bEnDiscussion, PosAnim
 - Interact (BP_Forge_Actor) : n'ouvre UI_Forge que s'il n'est pas deja affiche
+
+## MAJ 01/01/2027 -- NAR-Colosse
+- BP_NPC_Forgeron : replique a l'ouverture de la forge (avant / apres Boss_Jewel) ; timer MajColosse (1 s) : acteurs tagues ColosseVillage visibles si le Jewel est vaincu
