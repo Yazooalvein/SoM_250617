@@ -44,7 +44,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 
 ## Etat
 
-- **ART 31/12** : tenue du heros par pieces (SK_Hero "Tenue2", valide Nico) ; PNJ V2 (Pretresse, Forgeron, Artificier) REFUSES, non branches, persos secondaires -> lire "Erreurs a ne pas refaire" (ART_Pipeline.md) avant tout perso
+- **ART 31/12 - 01/01** : tenue du heros par pieces valide ; PNJ V2 et Colosse REFUSES -> lire "Erreurs a ne pas refaire" (ART_Pipeline.md) avant tout perso ; Loup : course / mort Mesh2Motion (juge pas mal)
 - **Dernier jalon** : ANIM-Cinematiques (30/12, valide Nico) : heros "tenue", scenes du Gardien / chute / purification, nouveau dash. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
 - **ENEMY-Acte1 (26/12)** : mobs C3-C4b, boss Gardien / Fauve / Artificier ; pas teste en jeu
 - **Niveaux / Essence (27/12)** : montee 1-25 OK en PIE auto ; Essence x1.7 des le niveau 9, C3 12-14, C4b 17-19, Fauve 17, Artificier 20 ; rythme PAS teste en jeu
@@ -60,4 +60,4 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **Art a suivre** : ART-Nuit (21/12) mis de cote : props repris un par un en ART-PropsPass (fin C3), reste dans Dettes.md ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : Loup alpha (manivelle) ; raison de l'absence de la Pretresse au boss de la grotte ; C2a a terme zone en caverne ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 01/01/2027 (NAR-Colosse)*
+*Derniere mise a jour : 01/01/2027 (ART-Mesh2Motion)*

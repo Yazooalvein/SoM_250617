@@ -2,6 +2,29 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros VALIDE ; PNJ refuses)
+
+#### Heros : tenue refaite par pieces
+- Chemise, veste, epauliere generees une par une (images validees / choisies), ajustees sur le corps ; `Art/Pipeline/Blender/fiche_tenue_habille.py`
+- SK_Hero reimporte avec cette version (MI_Hero_Tenue2, meme squelette) a la demande de Nico ; VALIDE ("le nouveau hero me convient")
+- Defauts connus : revers taches, bord blanc a l'avant-bras, bas de chemise irregulier
+
+#### Standard PJ / PNJ
+- ART_Pipeline.md : 13 etapes avec portes de validation + lecons (plusieurs vues par piece, pieces generees pour ce corps)
+
+#### PNJ V2 (Pretresse, Forgeron, Artificier) -- REFUSES
+- Chaine sans intervention `Art/Pipeline/pnj_v2/` ; assets dans /Game/Art/Characters/*_V2, non branches en jeu
+- Visages et bottes mauvais en gros plan : corps d'un seul bloc, dessin projete sur le visage, maillage decoupe par script
+- Non refaits (personnages secondaires) ; erreurs consignees dans ART_Pipeline.md
+- Bug resolu : couleur delavee a la generation -> profils gauche / droite du LoRA inverses par rapport a Pixal3D
+
+#### Dettes restantes
+- PNJ V2 a refaire selon le standard complet -> ART (quand ce sera prioritaire)
+- Heros "Tenue2" : defauts connus acceptes pour le moment
+
+#### Etat final
+Commite et pousse a la demande de Nico : doc, scripts, tenue du heros ; assets `_V2` des PNJ gardes en local, non commites. Aucun PNJ en jeu n'a change.
+
 ### 30/12/2026 -- Heros "tenue", cinematiques du Gardien, de la chute et de la Mante, nouveau dash -- VALIDE ("ca me semble bien")
 
 #### Heros : fiche de personnage et tenue

@@ -198,3 +198,10 @@ Outils et constats (29/12/2026, pilotes Pretresse et Hero, sorties dans `Art/Sou
 - Sur les poses couchees, Kimodo fait tourner Spine2 jusqu'a 180 deg (Chest compense) : taille essoree. `cine_bvh_fbx.py` repartit la rotation entre bassin et poitrine.
 - Controle : rotation entre vertebres voisines (ecart a la reference) sur toutes les images, pas seulement a l'image.
 - `cine_anims.py` reecrit les pistes des sequences existantes : montages et LS_ChuteF2 gardent leurs references.
+
+## Animations de creatures Mesh2Motion -> mob existant (01/01/2027)
+- GLB : depot Mesh2Motion/mesh2motion-app, `static/assets/<animal>/animations/` (CC0)
+- Report par directions de segments, recalage au sol : `Art/Source/Loup/essai_mesh2motion/retarget.py` (table d'os a adapter par creature) ; reference du cou et de la tete = renard debout, pas sa pose de repos
+- Export un clip par FBX (`vers_export.py`, `un_clip.py`) ; import UE anim seule sur l'asset existant, `import_uniform_scale=100`
+- Verifier la vitesse des pattes au sol contre la vitesse du mob (PlayRate dans l'ABP)
+

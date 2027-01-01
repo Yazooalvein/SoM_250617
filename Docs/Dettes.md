@@ -10,6 +10,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 
 ### Recit lot 3 (28/12/2026)
 - **Colosse / mines** : pas de modele du Colosse (statue), aucun son (grondement et appels en texte) ; plaques Bouche_Trou planes dans SL_C2_Puits ; outil d'edition de carte demande par Nico
+- **Loup / Mesh2Motion (01/01)** : patinage a juger en jeu ; sources `C:\AI\Blender\Loup` avec les anciennes course et mort ; `L_MobsTest` fait tomber un Loup ; scripts de fiche modifies pour le Colosse, hero non regenere depuis
 - **Forgeron** : place seulement dans SL_C2_Souterrain (pas dans Outils/greybox_village.py) ; enclume en bloc
 - **Reporte (hors lot 3)** : forge accessible a la fontaine suivante par le Garcon Loup
 - **Coup parfait** : surbrillance trop mate (affiner au design) ; bonus au choix par arme (vitesse, attaque, soin...), RecoveryRatio jusqu'a 0,5 ; fenetre tres courte, hache non testee ; anneau UI_PerfectHitCue peut-etre en doublon ; MajLueur garde un parametre Progres inutilise

@@ -849,3 +849,8 @@ HC.ChoosenWeapon supprime. EquipWeapon vit sur ComboManager.
 
 ## 30/12/2026 -- ANIM : un seul dash, et le dash d'ombre s'apprend en le voyant
 - **Decision** (Nico) : la cinematique du Gardien montre le meme dash qu'en jeu, apres un saut bien visible (ralenti), en guise de tutoriel muet
+
+## 01/01/2027 -- ANIM : Mesh2Motion comme banque d'animations pour les creatures
+- **Decision** (Nico) : garder https://mesh2motion.org (code MIT, animations CC0) ; reprise au cas par cas, on ne garde que ce qui est meilleur que l'existant
+- **Raison** : course et mort du renard nettement plus vivantes sur le Loup ; morsure moins lisible, non reprise
+- **Limite** : n'apporte rien aux maillages ; inutile pour les humanoides (retarget Manny + Kimodo)

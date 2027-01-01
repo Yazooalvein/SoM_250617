@@ -6,6 +6,28 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 01/01/2027 -- ART : Mesh2Motion sur le Loup, essais Colosse et Garcon Loup -- PARTIEL (Loup juge "pas mal")
+
+#### Loup : animations Mesh2Motion (CC0) -- VALIDE PIE AUTO
+- A_Loup_Run et A_Loup_Death remplacees par celles du renard (report Blender : `Art/Source/Loup/essai_mesh2motion/`) ; morsure actuelle gardee
+- ABP_Loup : PlayRate de la course 1.15 (essaye d'abord sur une copie) ; patinage a juger en jeu
+- Bug resolu : import anim seul -> os root a l'echelle 1 -> `import_uniform_scale=100`, clip par clip sur l'asset existant
+- Bug resolu : consolidate_assets laisse un redirecteur et bloque le renommage -> asset restaure par git, methode abandonnee
+
+#### Colosse -- REFUSE par Nico ("pas grand chose qui va")
+- `Art/Source/Colosse/` (scripts, notes) ; non importe dans UE ; process a renforcer avec des "juges", plus tard
+
+#### Garcon Loup, version simple -- PARTIEL (pas juge, non importe)
+- `Art/Source/GarconLoup/simple/` : SK_GarconLoup_V2.fbx (hors git), 60k tris, 1,45 m, 56 os
+
+#### Dettes restantes
+- Sources `C:\AI\Blender\Loup` : anciennes course et mort -> un reimport complet du mob les remettrait
+- Scripts de fiche modifies (fiche_greffe, fiche_rig, fiche_rig_prep, t07_02_squelette) : hero non regenere depuis
+- `L_MobsTest` : un Loup tombe dans le vide
+
+#### Etat final
+Nouvelle course et nouvelle mort du Loup en jeu ; Mesh2Motion retenu comme banque d'animations pour les creatures.
+
 ### 01/01/2027 -- NAR-Colosse : accroche des mines -- VALIDE ("ok pour le moment", Nico)
 
 - BP_StoryTrigger (nouveau, reutilisable) : texte, secousse BP_CS_Grondement + poussiere, une fois (WorldState.UnlockFeature EventID), annule si BossInterdit vaincu, AutoSave
@@ -61,26 +83,3 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 #### Etat final
 Greybox et version organique du puits sur cartes de test ; le monde (L_Monde_Acte1) n'est pas modifie.
-
-### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros VALIDE ; PNJ refuses)
-
-#### Heros : tenue refaite par pieces
-- Chemise, veste, epauliere generees une par une (images validees / choisies), ajustees sur le corps ; `Art/Pipeline/Blender/fiche_tenue_habille.py`
-- SK_Hero reimporte avec cette version (MI_Hero_Tenue2, meme squelette) a la demande de Nico ; VALIDE ("le nouveau hero me convient")
-- Defauts connus : revers taches, bord blanc a l'avant-bras, bas de chemise irregulier
-
-#### Standard PJ / PNJ
-- ART_Pipeline.md : 13 etapes avec portes de validation + lecons (plusieurs vues par piece, pieces generees pour ce corps)
-
-#### PNJ V2 (Pretresse, Forgeron, Artificier) -- REFUSES
-- Chaine sans intervention `Art/Pipeline/pnj_v2/` ; assets dans /Game/Art/Characters/*_V2, non branches en jeu
-- Visages et bottes mauvais en gros plan : corps d'un seul bloc, dessin projete sur le visage, maillage decoupe par script
-- Non refaits (personnages secondaires) ; erreurs consignees dans ART_Pipeline.md
-- Bug resolu : couleur delavee a la generation -> profils gauche / droite du LoRA inverses par rapport a Pixal3D
-
-#### Dettes restantes
-- PNJ V2 a refaire selon le standard complet -> ART (quand ce sera prioritaire)
-- Heros "Tenue2" : defauts connus acceptes pour le moment
-
-#### Etat final
-Commite et pousse a la demande de Nico : doc, scripts, tenue du heros ; assets `_V2` des PNJ gardes en local, non commites. Aucun PNJ en jeu n'a change.
