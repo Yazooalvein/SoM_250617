@@ -185,3 +185,9 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Acteur de niveau : reference interdite vers un acteur d'un autre sous-niveau (la carte ne s'enregistre plus)
 - Lumieres : "unitless" 625 = 1 candela ; avec l'exposition du projet, compter en milliers de candelas
 - DSL : comparer un enum par sa valeur numerique, verifier l'ordre en PIE (EAttackInputType : leger = 1)
+
+## Gotchas (02/01/2027, ANIM-Pass1-Hero)
+- Attaque sans root motion = le heros peut marcher pendant le coup -> HC.Move filtre sur CurrentAttackMontage
+- ABP_Hero : Y des blends = vitesse / Max Ground Speed (750) -> mettre les echantillons de course a la vitesse reelle, sinon melange marche / course
+- Ne pas tester une copie d'ABP_Hero en changeant l'anim class : HC caste en ABP_Hero pour donner WeaponType (a renseigner a la main)
+- DSL AnimGraph : BlendListByEnum impossible a recreer (enum inconnu) -> BlendListByInt + Conv_ByteToInt

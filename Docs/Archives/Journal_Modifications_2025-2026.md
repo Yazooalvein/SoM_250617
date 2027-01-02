@@ -2,6 +2,15 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 01/01/2027 -- NAR-Colosse : accroche des mines -- VALIDE ("ok pour le moment", Nico)
+
+- BP_StoryTrigger (nouveau, reutilisable) : texte, secousse BP_CS_Grondement + poussiere, une fois (WorldState.UnlockFeature EventID), annule si BossInterdit vaincu, AutoSave
+- 4 zones dans le monde : grondement a l'arrivee au village, 3 appels du Colosse aux paliers du puits
+- BP_NPC_Forgeron : replique a l'ouverture de la forge (avant / apres le Jewel) ; statue du Colosse (tag ColosseVillage) visible apres le Jewel
+- Outils/recit_colosse.py (repliques provisoires en tete de script)
+- Manque : sons, modele du Colosse
+- Outil d'edition de carte demande par Nico (plus tard)
+
 ### 31/12/2026 -- MAP-Mines : greybox "La mine devoree", essences apres une chute -- PARTIEL (greybox juge "pas mal")
 
 #### Design (Nico) -- DESIGN

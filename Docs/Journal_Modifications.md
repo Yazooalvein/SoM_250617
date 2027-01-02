@@ -6,6 +6,28 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 02/01/2027 (2) -- ANIM-Pass1-Hero (etape B) : 3e coup, course a l'epee -- VALIDE ("c'est tres bien comme ca", Nico, pour la course)
+
+#### Coups -- PIE auto ; 3e coup juge "on est pas mal"
+- 3e coup leger = frappe verticale sautee (`Weapons/Animation/Poids/A_Epee_Vertical`, copie de slash_4, root motion active), meme duree et memes notifies
+- BP_SoM_HeroCharacter.Move : ignore l'entree tant que ComboManager.CurrentAttackMontage joue (ni deplacement ni rotation, toutes armes)
+- Bug resolu : les montages sans root motion (percee, tourbillon, hache) laissaient le heros marcher
+
+#### Course a l'epee 1M -- VALIDE Nico
+- `A_Course_Epee` / `A_Arret_Epee` (copies du jog / idle Manny) : bras poses par Nico, puis oscillations lissees (un aller-retour par foulee)
+- Editeur de poses `Art/Pipeline/combat/editeur_course.py` (8 images cles) -> retouches json -> `lisser_course.py` -> `appliquer_course.py` (dans l'editeur UE)
+- BS_1HSword_Walk_Run : jog / marche Manny, paliers de course pure a y = 550/750 et 700/750
+- ABP_Hero : etat Idle epee = A_Arret_Epee ; en lock, bras droit = A_Arret_Epee (LayeredBoneBlend clavicle_r)
+- Bug resolu : mini repetitions = melange marche / course (Y = vitesse / Max Ground Speed 750)
+- Essais ecartes : bras idle en superposition (trop raide, puis trop faible a 85 %)
+
+#### Dettes restantes
+- Lock : BS_Unarmed_Strafe quelle que soit l'arme, Y = vitesse sans signe (recul joue en avant, lu dans le graphe, pas teste)
+- Autres armes : posture et course non faites ; saut / chute : bras de l'epee non tenu
+
+#### Etat final
+Course et arret a l'epee retenus ; lock et autres armes a faire.
+
 ### 02/01/2027 -- ANIM-Pass1-Hero (etape A) + tenue 3 du heros -- PARTIEL (juge "beaucoup mieux", Nico)
 
 #### Coups a l'epee 1M -- VALIDE PIE Nico ("meilleurs")
@@ -53,12 +75,3 @@ Nouveaux coups et tenue 3 en jeu ; 3e coup et deplacements a reprendre.
 
 #### Etat final
 Nouvelle course et nouvelle mort du Loup en jeu ; Mesh2Motion retenu comme banque d'animations pour les creatures.
-
-### 01/01/2027 -- NAR-Colosse : accroche des mines -- VALIDE ("ok pour le moment", Nico)
-
-- BP_StoryTrigger (nouveau, reutilisable) : texte, secousse BP_CS_Grondement + poussiere, une fois (WorldState.UnlockFeature EventID), annule si BossInterdit vaincu, AutoSave
-- 4 zones dans le monde : grondement a l'arrivee au village, 3 appels du Colosse aux paliers du puits
-- BP_NPC_Forgeron : replique a l'ouverture de la forge (avant / apres le Jewel) ; statue du Colosse (tag ColosseVillage) visible apres le Jewel
-- Outils/recit_colosse.py (repliques provisoires en tete de script)
-- Manque : sons, modele du Colosse
-- Outil d'edition de carte demande par Nico (plus tard)

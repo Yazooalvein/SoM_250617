@@ -3,8 +3,8 @@
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
 ### ANIM-Pass1-Hero / tenue 3 (02/01/2027)
-- **3e coup a l'epee** : meme clip que le 2e (candidat : swordandshieldslash_4, frappe verticale)
-- **Marche / course a l'epee** : posture bouclier, vitesse des clips (course ~410, pas de cote ~120 cm/s) != 550 -> glisse ; candidat : jog / marche Manny
+- **Lock a l'epee** : BS_Unarmed_Strafe (mains nues), Y sans signe -> recul joue en avant (non teste)
+- **Autres armes** : posture / course non faites ; saut et chute sans tenue du bras ; blocage du deplacement teste a l'epee seulement
 - **Non teste** : degats et coup parfait avec les nouveaux montages, esquive hache / 2 mains
 - **Tenue 3** : trous sous les epaulieres, aplats gris en haut des manches, moucheture des blancs, veste terne au soleil ; cinematiques (LS_ChuteF2 reference SK_Hero) a verifier
 - **Art hors git** : anciens dossiers non suivis (Art/Source, _Tests, Essai) a trier

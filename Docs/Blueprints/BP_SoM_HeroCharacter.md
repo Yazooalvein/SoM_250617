@@ -162,3 +162,4 @@
 ## Ajouts 02/01/2027
 - HeroVisual = SK_Hero_Tenue3 (et non SK_Hero)
 - IA_Dodge -> ComboManager.DeferDodge ; ExecuteBufferedDodge lance l'esquive retenue
+- Move : sort aussi tant que ComboManager.CurrentAttackMontage joue sur Mesh (ni deplacement ni rotation)
