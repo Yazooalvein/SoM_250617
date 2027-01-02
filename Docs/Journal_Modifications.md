@@ -17,6 +17,11 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - BP_SoM_HeroCharacter.HeroVisual -> SK_Hero_v0_24 ; textures N / ORM de la Tenue 3 deplacees dans Hero_v0_24
 - Bug resolu : iris mouchete = couches de l'oeil qui se traversaient -> surface lissee commune
 
+#### Nettoyage anciens assets du heros (lot 1) -- VALIDE (lancement PIE)
+- Supprimes : Hero_Test, Art/Characters/Hero_Fiche et Hero_Tenue, Art/_V2/Hero, _Tests/Kimodo/Hero et Pose ; archive D:/Archives_SoM/heros_20270102 (manifeste.csv)
+- Reste : lot 2 (Hero_Tenue2 / Tenue3, LS_ChuteF2 -> v0_24), lot 3 (Model/Hero/V01)
+- Bug resolu : delete_directory bloquait l'editeur (maillage Meshy en attente de compilation) -> suppression sur disque, editeur ferme
+
 #### Dettes restantes
 - Frange sombre entre menton et col ; LS_ChuteF2 montre encore SK_Hero ; course / combat / cinematiques non verifies avec les traits
 
