@@ -54,7 +54,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 - **MAP-Mines / NAR-Colosse (01/01/27)** : puits du Jewel dans le monde (`SL_C2_Puits`, Outils/monde_puits.py, source `L_Puits_Organique`) ; Colosse + forgeron (Outils/recit_colosse.py) ; ok Nico pour le moment
 - **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains organiques integres le 27/12 (pas testes par Nico) ; C4a reduit au belvedere le 27/12 (valide Nico) ; salle de la Mante + sortie vers C2b en organique (27/12, valide Nico pour le moment) ; SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
-  0. ANIM-Pass1-Hero : deplacement en lock a l'epee (ancien strafe a mains nues), puis posture / course des autres armes (meme editeur)
+  0. ANIM-Pass1-Hero : lock corrige (02/01, valide) ; vraies anims de strafe a l'epee et posture / course des autres armes (meme editeur)
   1. Test Nico en PIE : chutes, ascenseurs, purification, eveil / dash d'ombre, nacelle R3, souterrains, C4a, boss ENEMY-Acte1, niveaux, dash aerien manette
   2. Jalon armes arc / fouet / javelot ; matiere de falaise (aspect briques) et pentes de la sortie de montagne
   3. Session design : biomes, textures, lumiere ; COMBAT-ArmesTuning

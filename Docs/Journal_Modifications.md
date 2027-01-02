@@ -22,6 +22,12 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 - Reste : lot 2 (Hero_Tenue2 / Tenue3, LS_ChuteF2 -> v0_24), lot 3 (Model/Hero/V01)
 - Bug resolu : delete_directory bloquait l'editeur (maillage Meshy en attente de compilation) -> suppression sur disque, editeur ferme
 
+#### Lock et nettoyage lot 2 -- VALIDE (Nico)
+- ABP_Hero : variable ForwardDir (produit scalaire avant / vitesse) sur l'axe Y du strafe ; avant, Y = vitesse, le recul jouait la marche avant
+- BS_Unarmed_Strafe : echantillon droit = MF_Unarmed_Jog_Right (etait Jog_Left des deux cotes)
+- LS_ChuteF2 : heros = SK_Hero_v0_24 ; MI / textures Tenue2 deplaces dans Art/Characters/Hero (Hero_Tenue) ; Hero_Tenue2 et Tenue3 supprimes (archive D:)
+- Lot 3 (Model/Hero/V01) garde : utilise par le retargeter du chevalier et un essai SandBox
+
 #### Dettes restantes
 - Frange sombre entre menton et col ; LS_ChuteF2 montre encore SK_Hero ; course / combat / cinematiques non verifies avec les traits
 

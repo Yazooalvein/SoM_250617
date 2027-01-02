@@ -3,11 +3,11 @@
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
 ### ANIM-Pass1-Hero / tenue 3 (02/01/2027)
-- **Lock a l'epee** : BS_Unarmed_Strafe (mains nues), Y sans signe -> recul joue en avant (non teste)
+- **Lock** : deplacement directionnel corrige (02/01/27, valide) ; anims encore a mains nues pour toutes les armes
 - **Autres armes** : posture / course non faites ; saut et chute sans tenue du bras ; blocage du deplacement teste a l'epee seulement
 - **Non teste** : degats et coup parfait avec les nouveaux montages, esquive hache / 2 mains
 - **Visage v0.24** : frange sombre entre menton et col ; traits non verifies en course, combat, cinematiques
-- **Tenue 3** (base de v0.24) : trous sous les epaulieres, aplats gris en haut des manches, moucheture des blancs, veste terne au soleil ; cinematiques (LS_ChuteF2 reference SK_Hero) a verifier
+- **Tenue 3** (base de v0.24) : trous sous les epaulieres, aplats gris en haut des manches, moucheture des blancs, veste terne au soleil ; frange sombre au col en jeu (pose ou eclairage, absente au repos)
 - **Art hors git** : anciens dossiers non suivis (Art/Source, _Tests, Essai) a trier
 
 ### Chutes, cages, performances (29/12/2026)
@@ -79,7 +79,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 ### COMBAT-Block -- reglages restants
 - **AbsorptionBase2H non lue** (pas d'arme 2M) ; reglages de garde dans le composant, pas dans DT_Weapons -> armes 2M / evolutions du bouclier
 - **Regeneration de stamina non suspendue pendant la garde** ; **PlayGuardPose absente** (pas de pose de garde) -> ANIM-Pass1-Hero
-- **Strafe du lock-on = BS_Unarmed_Strafe** (anim sans arme, placeholder) -> ANIM-Pass1-Hero
+- **Strafe du lock-on = BS_Unarmed_Strafe** (anims a mains nues, bras droit tenu par le calque d'arme) -> ANIM-Pass1-Hero
 
 ### Nettoyage opportuniste (quand on touche le BP)
 - **IA_Dodge : LastAxisX/Y jamais remis a zero** au relachement du stick (IA_Move Triggered seulement) -> la roulade peut partir dans la derniere direction tenue
