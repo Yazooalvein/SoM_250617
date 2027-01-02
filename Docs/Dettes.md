@@ -6,7 +6,8 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du proc
 - **Lock a l'epee** : BS_Unarmed_Strafe (mains nues), Y sans signe -> recul joue en avant (non teste)
 - **Autres armes** : posture / course non faites ; saut et chute sans tenue du bras ; blocage du deplacement teste a l'epee seulement
 - **Non teste** : degats et coup parfait avec les nouveaux montages, esquive hache / 2 mains
-- **Tenue 3** : trous sous les epaulieres, aplats gris en haut des manches, moucheture des blancs, veste terne au soleil ; cinematiques (LS_ChuteF2 reference SK_Hero) a verifier
+- **Visage v0.24** : frange sombre entre menton et col ; traits non verifies en course, combat, cinematiques
+- **Tenue 3** (base de v0.24) : trous sous les epaulieres, aplats gris en haut des manches, moucheture des blancs, veste terne au soleil ; cinematiques (LS_ChuteF2 reference SK_Hero) a verifier
 - **Art hors git** : anciens dossiers non suivis (Art/Source, _Tests, Essai) a trier
 
 ### Chutes, cages, performances (29/12/2026)

@@ -2,6 +2,28 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 01/01/2027 -- ART : Mesh2Motion sur le Loup, essais Colosse et Garcon Loup -- PARTIEL (Loup juge "pas mal")
+
+#### Loup : animations Mesh2Motion (CC0) -- VALIDE PIE AUTO
+- A_Loup_Run et A_Loup_Death remplacees par celles du renard (report Blender : `Art/Source/Loup/essai_mesh2motion/`) ; morsure actuelle gardee
+- ABP_Loup : PlayRate de la course 1.15 (essaye d'abord sur une copie) ; patinage a juger en jeu
+- Bug resolu : import anim seul -> os root a l'echelle 1 -> `import_uniform_scale=100`, clip par clip sur l'asset existant
+- Bug resolu : consolidate_assets laisse un redirecteur et bloque le renommage -> asset restaure par git, methode abandonnee
+
+#### Colosse -- REFUSE par Nico ("pas grand chose qui va")
+- `Art/Source/Colosse/` (scripts, notes) ; non importe dans UE ; process a renforcer avec des "juges", plus tard
+
+#### Garcon Loup, version simple -- PARTIEL (pas juge, non importe)
+- `Art/Source/GarconLoup/simple/` : SK_GarconLoup_V2.fbx (hors git), 60k tris, 1,45 m, 56 os
+
+#### Dettes restantes
+- Sources `C:\AI\Blender\Loup` : anciennes course et mort -> un reimport complet du mob les remettrait
+- Scripts de fiche modifies (fiche_greffe, fiche_rig, fiche_rig_prep, t07_02_squelette) : hero non regenere depuis
+- `L_MobsTest` : un Loup tombe dans le vide
+
+#### Etat final
+Nouvelle course et nouvelle mort du Loup en jeu ; Mesh2Motion retenu comme banque d'animations pour les creatures.
+
 ### 01/01/2027 -- NAR-Colosse : accroche des mines -- VALIDE ("ok pour le moment", Nico)
 
 - BP_StoryTrigger (nouveau, reutilisable) : texte, secousse BP_CS_Grondement + poussiere, une fois (WorldState.UnlockFeature EventID), annule si BossInterdit vaincu, AutoSave

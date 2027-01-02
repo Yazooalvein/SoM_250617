@@ -160,6 +160,6 @@
 - Composant FallDamage (BP_FallDamageComponent) : degats de chute -- voir sa fiche
 
 ## Ajouts 02/01/2027
-- HeroVisual = SK_Hero_Tenue3 (et non SK_Hero)
+- HeroVisual = SK_Hero_v0_24 (et non SK_Hero) -- 02/01/2027
 - IA_Dodge -> ComboManager.DeferDodge ; ExecuteBufferedDodge lance l'esquive retenue
 - Move : sort aussi tant que ComboManager.CurrentAttackMontage joue sur Mesh (ni deplacement ni rotation)

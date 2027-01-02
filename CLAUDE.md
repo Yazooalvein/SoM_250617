@@ -45,7 +45,7 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 ## Etat
 
 - **ART 31/12 - 01/01** : tenue du heros par pieces valide ; PNJ V2 et Colosse REFUSES -> lire "Erreurs a ne pas refaire" (ART_Pipeline.md) avant tout perso ; Loup : course / mort Mesh2Motion (juge pas mal)
-- **Dernier jalon** : ANIM-Pass1-Hero etapes A + B (02/01/27, valide Nico) : coups lourds de poids, course / arret a l'epee faits avec `Art/Pipeline/combat/editeur_course`, `Hero_Tenue3` en jeu. CYCLE 1 COMPLET.
+- **Dernier jalon** : ANIM-Pass1-Hero etapes A + B (02/01/27, valide Nico) : coups lourds, course / arret a l'epee (`Art/Pipeline/combat/editeur_course`). CYCLE 1 COMPLET. Heros en jeu : `Hero_v0_24` (traits nets, `Art/Pipeline/visage/`).
 - **ENEMY-Acte1 (26/12)** : mobs C3-C4b, boss Gardien / Fauve / Artificier ; pas teste en jeu
 - **Niveaux / Essence (27/12)** : montee 1-25 OK en PIE auto ; Essence x1.7 des le niveau 9, C3 12-14, C4b 17-19, Fauve 17, Artificier 20 ; rythme PAS teste en jeu
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 ; armes N2 = niveau 2 forge

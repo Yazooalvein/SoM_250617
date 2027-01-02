@@ -6,6 +6,23 @@ On garde ici les 3 dernieres entrees ; les plus anciennes vont dans Docs/Archive
 
 ## Entrees
 
+### 02/01/2027 (3) -- ART : traits nets du visage, heros v0.24 -- VALIDE PIE (Nico : "on va le garder en jeu")
+
+#### Essai Face Lab (toyxyz/Anime-Character-AI-Guide) -- REJETE
+- Tete refaite : "hyper moche" sauf la nettete des traits ; outil limite aux proportions anime (yeux-menton <= 1,4 x demi-largeur)
+
+#### Hero_v0_24 (`Art/Characters/Hero_v0_24`)
+- Tete Tenue 3 conservee ; yeux, sourcils, cicatrice, bouche = fines pieces (+3 264 triangles, materiau MI_Hero_v0_24_Traits)
+- Cause du flou : 0,38 texel/mm sur le visage ; scripts `Art/Pipeline/visage/`
+- BP_SoM_HeroCharacter.HeroVisual -> SK_Hero_v0_24 ; textures N / ORM de la Tenue 3 deplacees dans Hero_v0_24
+- Bug resolu : iris mouchete = couches de l'oeil qui se traversaient -> surface lissee commune
+
+#### Dettes restantes
+- Frange sombre entre menton et col ; LS_ChuteF2 montre encore SK_Hero ; course / combat / cinematiques non verifies avec les traits
+
+#### Etat final
+Heros v0.24 en jeu.
+
 ### 02/01/2027 (2) -- ANIM-Pass1-Hero (etape B) : 3e coup, course a l'epee -- VALIDE ("c'est tres bien comme ca", Nico, pour la course)
 
 #### Coups -- PIE auto ; 3e coup juge "on est pas mal"
@@ -54,24 +71,3 @@ Course et arret a l'epee retenus ; lock et autres armes a faire.
 #### Etat final
 Nouveaux coups et tenue 3 en jeu ; 3e coup et deplacements a reprendre.
 
-### 01/01/2027 -- ART : Mesh2Motion sur le Loup, essais Colosse et Garcon Loup -- PARTIEL (Loup juge "pas mal")
-
-#### Loup : animations Mesh2Motion (CC0) -- VALIDE PIE AUTO
-- A_Loup_Run et A_Loup_Death remplacees par celles du renard (report Blender : `Art/Source/Loup/essai_mesh2motion/`) ; morsure actuelle gardee
-- ABP_Loup : PlayRate de la course 1.15 (essaye d'abord sur une copie) ; patinage a juger en jeu
-- Bug resolu : import anim seul -> os root a l'echelle 1 -> `import_uniform_scale=100`, clip par clip sur l'asset existant
-- Bug resolu : consolidate_assets laisse un redirecteur et bloque le renommage -> asset restaure par git, methode abandonnee
-
-#### Colosse -- REFUSE par Nico ("pas grand chose qui va")
-- `Art/Source/Colosse/` (scripts, notes) ; non importe dans UE ; process a renforcer avec des "juges", plus tard
-
-#### Garcon Loup, version simple -- PARTIEL (pas juge, non importe)
-- `Art/Source/GarconLoup/simple/` : SK_GarconLoup_V2.fbx (hors git), 60k tris, 1,45 m, 56 os
-
-#### Dettes restantes
-- Sources `C:\AI\Blender\Loup` : anciennes course et mort -> un reimport complet du mob les remettrait
-- Scripts de fiche modifies (fiche_greffe, fiche_rig, fiche_rig_prep, t07_02_squelette) : hero non regenere depuis
-- `L_MobsTest` : un Loup tombe dans le vide
-
-#### Etat final
-Nouvelle course et nouvelle mort du Loup en jeu ; Mesh2Motion retenu comme banque d'animations pour les creatures.
