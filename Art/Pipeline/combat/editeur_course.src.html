@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Retouche de la course à l'épée</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;background:#1d2026;color:#eee;display:flex;flex-direction:column;height:100vh}
+header,footer{padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{background:#333a45;color:#eee;border:1px solid #556;border-radius:5px;padding:6px 10px;cursor:pointer;font:inherit}
+button.on{background:#d98a20;color:#111;border-color:#d98a20}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:0 4px;min-height:0}
+.v{position:relative;background:#f4f2ee;border-radius:6px;min-height:0;overflow:hidden}
+.v span{position:absolute;left:8px;top:5px;color:#555;pointer-events:none}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+label{display:flex;align-items:center;gap:5px}
+input[type=range]{width:260px}
+.aide{color:#aab;width:100%}
+</style></head><body>
+<header>
+ <button id="mCourse">Course</button><button id="mArret">À l'arrêt</button>
+ <span id="cles"></span>
+ <button id="jouer">▶ Jouer</button>
+ <select id="vit"><option value="1">vitesse du jeu</option><option value="0.4" selected>ralenti</option><option value="0.15">très lent</option></select>
+ <button id="annuler">↶ Annuler</button>
+ <button id="reinit">Tout remettre comme en jeu</button>
+ <button id="enreg">💾 Enregistrer mes retouches</button>
+</header>
+<main>
+ <div class="v"><span>Profil (devant →)</span><canvas id="profil"></canvas></div>
+ <div class="v"><span>De dos (droite du héros →)</span><canvas id="dos"></canvas></div>
+ <div class="v"><span>Dessus (devant ↑)</span><canvas id="dessus"></canvas></div>
+ <div class="v"><span>Aperçu : glisser pour tourner autour</span><canvas id="libre"></canvas></div>
+</main>
+<footer>
+ <label>Moment de la foulée <input type="range" id="t" min="0" max="1" step="0.005"></label>
+ <label><input type="checkbox" id="tout"> déplacer toutes les images ensemble</label>
+ <button id="copier">Copier cette image sur toutes</button>
+ <div class="aide">Tirez les points : <b style="color:#ff9d1e">main de l'épée</b>, <b style="color:#d63b3b">coude droit</b>, <b style="color:#9b59ff">pointe de la lame</b>, <b style="color:#3b82f6">main et coude gauches</b>. Les jambes et le buste viennent de la course du jeu et ne se modifient pas. La silhouette pâle est l'image précédente.</div>
+ <div class="aide" id="etat"></div>
+</footer>
+<script>
+const D = __DATA__;
+const N = 8, CLE = "som_retouche_course_epee";
+const $ = id => document.getElementById(id);
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const len=a=>Math.hypot(...a), norm=a=>len(a)>1e-6?mul(a,1/len(a)):[0,0,1];
+const mix=(a,b,k)=>add(mul(a,1-k),mul(b,k));
+const copie=o=>JSON.parse(JSON.stringify(o));
+const L1r=len(sub(D.arret.lowerarm_r,D.arret.upperarm_r)), L2r=len(sub(D.arret.hand_r,D.arret.lowerarm_r));
+const L1l=len(sub(D.arret.lowerarm_l,D.arret.upperarm_l)), L2l=len(sub(D.arret.hand_l,D.arret.lowerarm_l));
+
+// corps de la course a la phase f (0..1)
+function corps(f){
+  const n=D.course.length, x=((f%1)+1)%1*n, i=Math.floor(x)%n, j=(i+1)%n, k=x-Math.floor(x), o={};
+  for(const b in D.course[i]) o[b]=mix(D.course[i][b],D.course[j][b],k);
+  return o;
+}
+// ce que le jeu affiche aujourd'hui : bras droit = 85 % tenue basse + 15 % course ; positions relatives aux epaules
+function depart(c){
+  const a=D.arret, rel=(p,b,s)=>sub(p[b],p[s]);
+  return {rh:mix(rel(a,"hand_r","upperarm_r"),rel(c,"hand_r","upperarm_r"),0.15),
+    re:mix(rel(a,"lowerarm_r","upperarm_r"),rel(c,"lowerarm_r","upperarm_r"),0.15),
+    lame:norm(mix(a.lame,c.lame,0.15)),
+    lh:rel(c,"hand_l","upperarm_l"), le:rel(c,"lowerarm_l","upperarm_l")};
+}
+const DEPART={course:Array.from({length:N},(_,i)=>depart(corps(i/N))),
+  arret:[(()=>{const a=D.arret,r=(b,s)=>sub(a[b],a[s]);return{rh:r("hand_r","upperarm_r"),re:r("lowerarm_r","upperarm_r"),lame:a.lame,lh:r("hand_l","upperarm_l"),le:r("lowerarm_l","upperarm_l")};})()]};
+let data=copie(DEPART);
+try{ Object.assign(data, JSON.parse(localStorage.getItem(CLE))||{}); }catch(e){}
+let mode="course", sel=0, phase=0, joue=false, hist=[], angle=0.8;
+
+// interpolation bouclee douce (Catmull-Rom) entre les 8 images cles
+function pose(f){
+  const k=data[mode]; if(k.length===1) return k[0];
+  const x=((f%1)+1)%1*N, i=Math.floor(x)%N, u=x-Math.floor(x), o={};
+  const p=[k[(i+N-1)%N],k[i],k[(i+1)%N],k[(i+2)%N]];
+  for(const c in p[1]){
+    o[c]=[0,1,2].map(j=>{const [a,b,d,e]=p.map(q=>q[c][j]);
+      return 0.5*(2*b+(d-a)*u+(2*a-5*b+4*d-e)*u*u+(3*b-a-3*d+e)*u*u*u);});
+  }
+  o.lame=norm(o.lame); return o;
+}
+// coude le plus proche du point voulu, longueurs d'os conservees
+function ik(main,coude,l1,l2){
+  const dist=Math.max(Math.abs(l1-l2)+1,Math.min(len(main),(l1+l2)*0.998)), n=norm(main);
+  const x=(l1*l1-l2*l2+dist*dist)/(2*dist), h=Math.sqrt(Math.max(l1*l1-x*x,0));
+  const cote=norm(sub(coude,mul(n,dot(coude,n))));
+  return [add(mul(n,x),mul(cote,h)), mul(n,dist)];
+}
+function squelette(p,f){
+  const c=mode==="course"?corps(f):copie(D.arret);
+  const [cd,md]=ik(p.rh,p.re,L1r,L2r), [cg,mg]=ik(p.lh,p.le,L1l,L2l);
+  c.lowerarm_r=add(c.upperarm_r,cd); c.hand_r=add(c.upperarm_r,md);
+  c.lowerarm_l=add(c.upperarm_l,cg); c.hand_l=add(c.upperarm_l,mg);
+  c.pointe=add(c.hand_r,mul(p.lame,70)); c.pommeau=add(c.hand_r,mul(p.lame,-20));
+  return c;
+}
+const OS=[["pelvis","spine_03","#333"],["spine_03","spine_05","#333"],["spine_05","neck_01","#333"],["neck_01","head","#333"],
+ ["spine_05","clavicle_r","#333"],["clavicle_r","upperarm_r","#333"],["spine_05","clavicle_l","#333"],["clavicle_l","upperarm_l","#333"],
+ ["upperarm_r","lowerarm_r","#d63b3b"],["lowerarm_r","hand_r","#d63b3b"],["upperarm_l","lowerarm_l","#2a62c9"],["lowerarm_l","hand_l","#2a62c9"],
+ ["pelvis","thigh_r","#333"],["thigh_r","calf_r","#a66"],["calf_r","foot_r","#a66"],["foot_r","ball_r","#a66"],
+ ["pelvis","thigh_l","#333"],["thigh_l","calf_l","#68a"],["calf_l","foot_l","#68a"],["foot_l","ball_l","#68a"]];
+const VUES={
+  profil:{h:p=>p[1],v:p=>p[2],axes:[1,2],sol:true},
+  dos:{h:p=>p[0],v:p=>p[2],axes:[0,2],sol:true},
+  dessus:{h:p=>p[0],v:p=>p[1],axes:[0,1]},
+  libre:{h:p=>p[0]*Math.cos(angle)+p[1]*Math.sin(angle),v:p=>p[2]+(p[1]*Math.cos(angle)-p[0]*Math.sin(angle))*0.25,sol:true}
+};
+const POIGNEES=[["lowerarm_r","#d63b3b"],["hand_r","#ff9d1e"],["pointe","#9b59ff"],["lowerarm_l","#3b82f6"],["hand_l","#3b82f6"]];
+const geo={};
+function cadre(nom){
+  const c=$(nom), r=c.getBoundingClientRect(); c.width=r.width*devicePixelRatio; c.height=r.height*devicePixelRatio;
+  const x=c.getContext("2d"); x.scale(devicePixelRatio,devicePixelRatio);
+  const haut=nom==="dessus", s=Math.min(r.width/(haut?220:200), r.height/(haut?200:200));
+  return geo[nom]={x,s,ox:r.width/2,oy:haut?r.height*0.55:r.height-14,w:r.width,h:r.height};
+}
+const ecran=(nom,p)=>[geo[nom].ox+VUES[nom].h(p)*geo[nom].s, geo[nom].oy-VUES[nom].v(p)*geo[nom].s];
+function os(x,nom,c){
+  for(const [a,b,coul] of OS){ x.strokeStyle=coul; x.lineWidth=5; x.lineCap="round"; x.beginPath(); x.moveTo(...ecran(nom,c[a])); x.lineTo(...ecran(nom,c[b])); x.stroke(); }
+  x.strokeStyle="#7a4fb0"; x.lineWidth=4; x.beginPath(); x.moveTo(...ecran(nom,c.pommeau)); x.lineTo(...ecran(nom,c.pointe)); x.stroke();
+  x.fillStyle="#333"; x.beginPath(); x.arc(...ecran(nom,c.head),9*geo[nom].s,0,7); x.fill();
+}
+const surCle=()=>mode==="arret"||Math.abs(phase*N-Math.round(phase*N))<0.02;
+function dessine(){
+  const s=squelette(pose(phase),phase);
+  for(const nom in VUES){
+    const f=cadre(nom), x=f.x;
+    x.strokeStyle="#ccc"; x.lineWidth=1; x.beginPath();
+    if(VUES[nom].sol){ x.moveTo(0,f.oy); x.lineTo(f.w,f.oy); } else { x.moveTo(f.ox,0); x.lineTo(f.ox,f.h); }
+    x.stroke();
+    if(!joue&&mode==="course"){ const g=(sel+N-1)%N; x.globalAlpha=0.16; os(x,nom,squelette(data.course[g],g/N)); x.globalAlpha=1; }
+    os(x,nom,s);
+    if(!joue&&surCle()&&nom!=="libre") for(const [pt,coul] of POIGNEES){
+      x.fillStyle=coul; x.strokeStyle="#fff"; x.lineWidth=2; x.beginPath(); x.arc(...ecran(nom,s[pt]),7,0,7); x.fill(); x.stroke(); }
+  }
+}
+function maj(){
+  $("mCourse").className=mode==="course"?"on":""; $("mArret").className=mode==="arret"?"on":"";
+  $("cles").innerHTML="";
+  if(mode==="course") for(let i=0;i<N;i++){ const b=document.createElement("button"); b.textContent="image "+(i+1);
+    if(!joue&&surCle()&&i===sel) b.className="on"; b.onclick=()=>{joue=false; sel=i; phase=i/N; maj();}; $("cles").append(b," "); }
+  $("t").value=phase; $("t").disabled=mode==="arret";
+  $("jouer").textContent=joue?"⏸ Arrêter":"▶ Jouer";
+  $("etat").textContent=joue?"Lecture en cours.":surCle()?"":"Entre deux images clés : cliquez sur « image … » pour modifier.";
+  dessine();
+}
+const memo=()=>{ hist.push(copie(data)); if(hist.length>80) hist.shift(); };
+const garde=()=>localStorage.setItem(CLE,JSON.stringify(data));
+const cibles=()=>($("tout").checked?data[mode]:[data[mode][sel]]);
+let prise=null;
+for(const nom in VUES){
+  const c=$(nom);
+  const souris=e=>{const r=c.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top];};
+  c.onpointerdown=e=>{
+    c.setPointerCapture(e.pointerId);
+    const m=souris(e);
+    if(nom==="libre"){ prise={libre:true,x:m[0],a:angle}; return; }
+    if(joue||!surCle()) return;
+    const s=squelette(pose(phase),phase); let best=null,d=16;
+    for(const [pt] of POIGNEES){ const p=ecran(nom,s[pt]), dd=Math.hypot(p[0]-m[0],p[1]-m[1]); if(dd<d){d=dd;best=pt;} }
+    if(best){ memo(); prise={pt:best,dernier:m,point:s[best].slice(),base:s}; }
+  };
+  c.onpointermove=e=>{
+    if(!prise) return;
+    const m=souris(e);
+    if(prise.libre){ angle=prise.a+(m[0]-prise.x)/120; dessine(); return; }
+    const [a,b]=VUES[nom].axes, delta=[0,0,0];
+    delta[a]=(m[0]-prise.dernier[0])/geo[nom].s; delta[b]=-(m[1]-prise.dernier[1])/geo[nom].s;
+    prise.dernier=m; prise.point=add(prise.point,delta);
+    const pt=prise.pt, s=squelette(pose(phase),phase);
+    for(const k of cibles()){
+      if(pt==="hand_r") k.rh=add(k.rh,delta);
+      else if(pt==="hand_l") k.lh=add(k.lh,delta);
+      else if(pt==="lowerarm_r") k.re=add(k.re,delta);
+      else if(pt==="lowerarm_l") k.le=add(k.le,delta);
+      else k.lame=norm(add(mul(k.lame,70),delta));
+    }
+    garde(); dessine();
+  };
+  c.onpointerup=()=>{prise=null;};
+}
+$("mCourse").onclick=()=>{mode="course"; sel=0; phase=0; maj();};
+$("mArret").onclick=()=>{mode="arret"; sel=0; phase=0; joue=false; maj();};
+$("t").oninput=e=>{joue=false; phase=+e.target.value; sel=Math.round(phase*N)%N; maj();};
+$("jouer").onclick=()=>{ joue=!joue&&mode==="course"; if(!joue){ sel=Math.round(phase*N)%N; phase=sel/N; } maj(); };
+$("annuler").onclick=()=>{ if(hist.length){ data=hist.pop(); garde(); maj(); } };
+$("reinit").onclick=()=>{ if(confirm("Effacer toutes vos retouches ?")){ memo(); data=copie(DEPART); garde(); maj(); } };
+$("copier").onclick=()=>{ memo(); const k=data[mode][sel]; data[mode]=data[mode].map(()=>copie(k)); garde(); maj(); };
+$("enreg").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+  a.download="retouches_course_epee.json"; a.click();
+  $("etat").textContent="Fichier retouches_course_epee.json enregistré dans vos téléchargements.";
+};
+let avant=0;
+function boucle(t){
+  if(joue){ phase=(phase+Math.min(t-avant,100)/1000*+$("vit").value/D.duree)%1; $("t").value=phase; dessine(); }
+  avant=t; requestAnimationFrame(boucle);
+}
+onresize=dessine;
+maj(); requestAnimationFrame(boucle);
+</script></body></html>
