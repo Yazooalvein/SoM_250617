@@ -106,3 +106,7 @@
 - PlayAttackMontage appelle DemarrerLueur ; ResetCombo et ClosePerfectWindow (seulement si fenetre ouverte) effacent la remanence
 - Surbrillance = M_Eclat_Parfait en overlay (parametre Plein) sur les StaticMesh de l'arme
 - Gotcha : InstantParfait est releve des notifies ANS_PerfectWindow ; a regenerer si un montage change
+
+## Ajouts 02/01/2027 -- ANIM-Pass1-Hero etape A (priment sur les valeurs plus haut)
+- Vitesse de base 1.0 (au lieu de 1.25), PerfectHitPlayRate 1.12 (au lieu de 1.4)
+- CurrentAttackMontage ; DodgeLock (Map par montage) ; DeferDodge / ReleaseDodge : esquive engagee, mise en attente puis relachee

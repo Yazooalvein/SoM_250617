@@ -22,7 +22,7 @@ Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire avant toute edit
 - Lock-On : GetComponentByClass(BP_CombatLockOnComponent) sur GetPlayerCharacter(0), PAS GetPlayerController(0)
 - Ennemis : BP_AIController_Enemy_Base.OnPossess force bOrientRotationToMovement + RotationRate 540 -> tout reglage de rotation d'un ennemi se fait apres la possession (ex. Boss.StartEncounter)
 - Python : unreal.Rotator(roll, pitch, yaw) en positionnel -> toujours nommer les arguments
-- DataTable : export_to_json_string / fill_from_json_string perd les TMap a cle enum (ex. FComboStep.NextSteps) -> modifier des lignes avec EditorToolset.DataTableToolset.SetRows
+- DataTable : export_to_json_string / fill_from_json_string perd les TMap a cle enum (ex. FComboStep.NextSteps) -> NE PAS utiliser SetRows (vide NextSteps sur toute la table, 01/01/2027) : unreal.DataTableFunctionLibrary.export_data_table_to_csv_string puis fill_data_table_from_csv_string, verifier NextSteps avant de sauver
 - Combo : InitComboTree ne garde que les lignes dont WeaponID = arme courante -> une nouvelle arme a besoin de sa table DT_Combo_* (ou de lignes a son ID)
 - Composant herite regle pour un enfant : get_object_for_blueprint(data, enfant), jamais get_object (ecrit le template du parent -> tous les enfants changent)
 - DSL : Write efface les boites de commentaire des entrees non reecrites du graphe -> modification ciblee = Read + Edit (scope graphe)

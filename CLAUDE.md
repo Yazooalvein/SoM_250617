@@ -45,19 +45,20 @@ Charge automatiquement par Claude Code a chaque session : le garder COURT (< 6 K
 ## Etat
 
 - **ART 31/12 - 01/01** : tenue du heros par pieces valide ; PNJ V2 et Colosse REFUSES -> lire "Erreurs a ne pas refaire" (ART_Pipeline.md) avant tout perso ; Loup : course / mort Mesh2Motion (juge pas mal)
-- **Dernier jalon** : ANIM-Cinematiques (30/12, valide Nico) : heros "tenue", scenes du Gardien / chute / purification, nouveau dash. Detail : Docs/Journal_Modifications.md. CYCLE 1 COMPLET.
+- **Dernier jalon** : ANIM-Pass1-Hero etape A + tenue 3 (02/01/27, valide Nico "beaucoup mieux") : coups lourds de poids, `Hero_Tenue3` en jeu. Reste : 3e coup = clip du 2e, course / marche laides. CYCLE 1 COMPLET.
 - **ENEMY-Acte1 (26/12)** : mobs C3-C4b, boss Gardien / Fauve / Artificier ; pas teste en jeu
 - **Niveaux / Essence (27/12)** : montee 1-25 OK en PIE auto ; Essence x1.7 des le niveau 9, C3 12-14, C4b 17-19, Fauve 17, Artificier 20 ; rythme PAS teste en jeu
 - **ART-V2** : `/Game/Art/_V2/` cohabite avec les V1 ; armes N2 = niveau 2 forge
-- **COMBAT-HitFeel (28/12)** : 1a-1c valides ; 1d commite NON valide, animations de combat en pause ; lot 2 Corruption + nacelle R3 : PIE auto, a tester
-- **Recit lot 3 (28/12)** : fee, forgeron, chute et purification Mante ; LOT 3 CLOS
+- **COMBAT-HitFeel (28/12)** : 1a-1c valides ; 1d NON valide ; lot 2 Corruption + nacelle R3 : a tester
+- **Recit lot 3** : clos
 - **MAP-Mines / NAR-Colosse (01/01/27)** : puits du Jewel dans le monde (`SL_C2_Puits`, Outils/monde_puits.py, source `L_Puits_Organique`) ; Colosse + forgeron (Outils/recit_colosse.py) ; ok Nico pour le moment
 - **Jalon en cours** : MAP-Acte1 -- monde continu `/Game/Maps/L_Monde_Acte1` (26/12, Outils/continent.py ; verifie par script, pas teste en jeu) ; sources organiques dans Content/Maps/Test ; souterrains organiques integres le 27/12 (pas testes par Nico) ; C4a reduit au belvedere le 27/12 (valide Nico) ; salle de la Mante + sortie vers C2b en organique (27/12, valide Nico pour le moment) ; SYS-Equipment a designer. CYCLE 2 : Docs/Roadmap_Gameplay.md.
 - **Prochaine session** :
-  1. Test Nico en PIE : chutes (seuils 5 / 12 m), cages des ascenseurs, purification apres la Mante, eveil / dash d'ombre, nacelle R3, souterrains, C4a, boss ENEMY-Acte1, niveaux, dash aerien a la manette
+  0. ANIM-Pass1-Hero : clip du 3e coup, marche / course (jog Manny dans BS_1HSword_Walk_Run, propose, pas encore accorde)
+  1. Test Nico en PIE : chutes, ascenseurs, purification, eveil / dash d'ombre, nacelle R3, souterrains, C4a, boss ENEMY-Acte1, niveaux, dash aerien manette
   2. Jalon armes arc / fouet / javelot ; matiere de falaise (aspect briques) et pentes de la sortie de montagne
-  3. Session design : biomes, textures, lumiere ; puis animations du heros (ANIM-Pass1-Hero), COMBAT-ArmesTuning
+  3. Session design : biomes, textures, lumiere ; COMBAT-ArmesTuning
 - **Art a suivre** : ART-Nuit (21/12) mis de cote : props repris un par un en ART-PropsPass (fin C3), reste dans Dettes.md ; musique : maquettes ACE-Step evaluees (20/12), leitmotif a tester (MUS-) ; retour de Nico sur les fiches d'animation, Kid Goblin, baton + animations de la Pretresse ; BP / ABP ennemis -> ENEMY-Mountain, ENEMY-Boss2
 - **Reprise** : Loup alpha (manivelle) ; raison de l'absence de la Pretresse au boss de la grotte ; C2a a terme zone en caverne ; EssenceMana-Full de cote
 
-*Derniere mise a jour : 01/01/2027 (ART-Mesh2Motion)*
+*Derniere mise a jour : 02/01/2027 (ANIM-Pass1-Hero, tenue 3)*

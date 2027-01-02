@@ -110,6 +110,7 @@ A mettre a jour a chaque creation ou modification de document.
 | ART-Bestiaire | 🟡 IMPORTE UE (20/12/2026) | 5 mobs/boss + Pretresse, process `Art/Pipeline/auto/`, fiches `Architecture/Bestiaire_Fiches_Anim.md` -- voir ART_Pipeline_Session.md |
 | ART-Bestiaire cendre / sable | 🟡 PLACEHOLDERS (26/12/2026) | 11 ennemis de test dans `L_Test_CendreSable` -- voir ART_Pipeline_Session |
 | ENEMY-Acte1 | 🟡 PIE AUTO (26/12/2026) | Mobs, tables et boss de l'acte 1 -- voir Blueprints/BP_Boss_Acte1.md, Architecture/Forge_Acte1_Proposition.md |
+| ANIM-Pass1-Hero | 🔧 PARTIEL (02/01/2027) | etape A : coups epee 1M + esquive engagee ; tenue 3 ; 3e coup et locomotion a reprendre |
 | COMBAT-HitFeel lot 2 (Corruption) | 🟡 PIE AUTO (28/12/2026) | eveil au Gardien, dash d'ombre offensif -- voir Blueprints/BP_CorruptionComponent.md |
 | Recit lot 3 (fee, forgeron) | ✅ FAIT (28/12/2026) | BP_Fee, BP_NPC_Forgeron, BP_CinePurification, coup parfait -- voir Blueprints/ |
 | QA-Acte1-Reglages | 🟡 PARTIEL (29/12/2026) | halo, PV, zones du Gardien, lame contre petits mobs valides ; chutes et cages en PIE auto -- voir Blueprints/BP_FallDamageComponent.md |

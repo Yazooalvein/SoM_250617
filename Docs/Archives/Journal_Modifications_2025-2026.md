@@ -2,6 +2,53 @@
 
 Entrees archivees le 15/12/2026 pour alleger le journal lu en debut de session. Contenu inchange.
 
+### 31/12/2026 -- MAP-Mines : greybox "La mine devoree", essences apres une chute -- PARTIEL (greybox juge "pas mal")
+
+#### Design (Nico) -- DESIGN
+- Acte 1 termine apres l'Artificier ; le Jewel = boss de la mine ; mines refaites autour d'un puits que le Jewel devore
+- Le Forgeron attend le Colosse, vrombissement ; Colosse entendu du puits, refugie dans une faille de l'antre ; le fouet remplace le javelot
+
+#### Greybox `/Game/Maps/Test/L_Test_Puits` (Outils/greybox_puits.py) -- joue par Nico
+- Spirale 3 paliers, eboulis, antre au fond du puits, 12 mobs, porte-rampe R1, monte-charges R2 et R3 (R3 bloque sur Boss_Jewel)
+- Bug resolu : aucun mob sur navmesh (carte neuve) -> RebuildNavigation dans le script
+- Bug resolu : jours dans les murs (coude de la rampe R1, raccord a l'entree) -> pans ajoutes + controle par rayons dans le script
+
+#### Essences apres une chute -- VALIDE PIE AUTO
+- Bug resolu : mort en l'air apres 22 m, Essence posee flottante dans le vide -> BP_FallDamageComponent memorise le dernier sol (hors plateforme), GameMode.GetEssenceDropSpot l'utilise
+
+#### Passages du Jewel et grande chute -- juge "pas mal" par Nico
+- BP_JewelPassage (enfant de BP_Shortcut_Base) : mur crevé en A, passerelle arrachée en B, avancée qui cède en C ; une seule fois, persisté
+- L'éboulis est remplacé par une chute de 22 m dans l'antre, sur un tas de sable ; BP_FallDamageComponent ignore la hauteur au-dessus d'un acteur étiqueté AmortiChute
+
+- Bug resolu : la passerelle revenait au rechargement (bNePasSauver actif sur la carte de test) -> passages persistes ; VALIDE PIE AUTO
+
+#### Version organique `/Game/Maps/Test/L_Puits_Organique` (Outils/organique_puits.py) -- galeries validees, puits "ca me va pour le moment"
+- Meme gameplay que le greybox ; roche deformee par un bruit en coordonnees monde, sols plats ; etais, rails, torches, cristaux, sable
+- Puits : une seule roche, piliers d'un seul tenant, encorbellements sous les balcons ; passerelle en planches
+- Apres le script : relancer RebuildNavigation et sauvegarder (la premiere reconstruction finit trop tot)
+
+#### Boss Jewel (ENEMY-Jewel) -- VALIDE PIE AUTO, pas joue
+- Fiche Architecture/Boss_Jewel.md validee ; BP_Boss_Jewel, BP_JewelRock, DT_Prog_Jewel ; arene dans L_Puits_Organique
+- Teste : entree, charges, eboulement, etourdissement, phases 2 et 3, mort du boss (R3 et fontaine ouverts), mort du heros
+- Manque : sons, modele du Colosse, animations propres (balayage, ruade, jaillissement, etourdi), deite Gnome
+- Reglage apres essai de Nico (trop rapide, coups trop larges) : marche 240, charge 1350, griffes / balayage 550 et 15 % plus lents ; juge "pas mal"
+
+#### Integration dans le monde (Outils/monde_puits.py) -- VALIDE PIE AUTO, pas joue
+- `SL_C2_Puits` (copie de L_Puits_Organique, assets dans Monde_Acte1/Puits) ajoute a L_Monde_Acte1, tourne de -167.5 deg ; identifiants C2 (raccourcis, passages, fontaine)
+- Anciennes mines retirees de SL_C2_Souterrain ; rotonde de raccord a la descente du village ; sortie ouest ouverte par Boss_Jewel
+- Teste : rayons (aucun jour), chemin navmesh village -> puits, boss en combat
+- Attention : relancer organique_puits.py / jewel_arene.py ne met PAS a jour le monde
+- Trous (retour Nico) : Outils/controle_trous.py (rayons depuis les points accessibles) puis plaques `Bouche_Trou` dans SL_C2_Puits, gardees seulement si elles ne depassent pas ; 50 plaques, 277 -> 1 rayon sortant (vers le village, hors mine) ; a relancer si SL_C2_Puits est regenere
+- Farm (retour Nico) : 5 Sporgnon niveau 4 ajoutes dans SL_C2b (Spore sechee introuvable apres C2a ; necessaire aux 3 recettes N2) ; ajout direct dans le monde, pas dans les cartes sources ; pas teste en jeu
+
+#### Dettes restantes
+- Vus d'en bas, balcons et plateformes en carres plats ; rebords ocre sur roche sombre -> MAP-Mines
+- Carte organique pas parcourue en entier par Claude ; combats et images/s non testes
+- Boss, son et poussière des passages -> MAP-Mines / ENEMY-Jewel
+
+#### Etat final
+Greybox et version organique du puits sur cartes de test ; le monde (L_Monde_Acte1) n'est pas modifie.
+
 ### 31/12/2026 -- Tenue du heros par pieces, standard de fiche, essai PNJ V2 -- PARTIEL (heros VALIDE ; PNJ refuses)
 
 #### Heros : tenue refaite par pieces

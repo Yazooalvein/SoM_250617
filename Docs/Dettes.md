@@ -2,6 +2,13 @@
 
 Sorties de CLAUDE.md le 19/12/2026 (economie de tokens). A lire au choix du prochain jalon ; tenu a jour par som-commit-protocol.
 
+### ANIM-Pass1-Hero / tenue 3 (02/01/2027)
+- **3e coup a l'epee** : meme clip que le 2e (candidat : swordandshieldslash_4, frappe verticale)
+- **Marche / course a l'epee** : posture bouclier, vitesse des clips (course ~410, pas de cote ~120 cm/s) != 550 -> glisse ; candidat : jog / marche Manny
+- **Non teste** : degats et coup parfait avec les nouveaux montages, esquive hache / 2 mains
+- **Tenue 3** : trous sous les epaulieres, aplats gris en haut des manches, moucheture des blancs, veste terne au soleil ; cinematiques (LS_ChuteF2 reference SK_Hero) a verifier
+- **Art hors git** : anciens dossiers non suivis (Art/Source, _Tests, Essai) a trier
+
 ### Chutes, cages, performances (29/12/2026)
 - **Chutes** : mort par chute, vide hors terrain et seuils 5 / 12 m non testes en jeu ; ni son ni animation d atterrissage lourd -> playtest / ANIM
 - **Cages d ascenseur** : murs invisibles (bCageFermee) ; barreaux visibles a designer ; raccourci en cours de trajet = decocher ou n ouvrir qu un cote ; 4 cages sur 5 non testees

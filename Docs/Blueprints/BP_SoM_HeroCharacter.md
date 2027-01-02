@@ -158,3 +158,7 @@
 ## 29/12/2026
 - FollowCamera : MI_PP_LockHalo a poids 0 par defaut (pilote par le PlayerController)
 - Composant FallDamage (BP_FallDamageComponent) : degats de chute -- voir sa fiche
+
+## Ajouts 02/01/2027
+- HeroVisual = SK_Hero_Tenue3 (et non SK_Hero)
+- IA_Dodge -> ComboManager.DeferDodge ; ExecuteBufferedDodge lance l'esquive retenue

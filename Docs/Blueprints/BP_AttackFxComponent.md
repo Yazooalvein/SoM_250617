@@ -23,3 +23,6 @@ Appele par BP_ComboManagerComponent (OnAttack / Cancel), BP_Weapon_Base (NotifyH
 
 ## Gotchas
 - Timings en dur, lies aux montages de Weapons/Animation/Moves : a revoir si une animation change.
+
+## Ajouts 02/01/2027
+- Timers des coups lourds cales sur les montages Poids (0,75 / 0,93)
